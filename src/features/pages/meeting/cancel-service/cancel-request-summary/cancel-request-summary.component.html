@@ -1,0 +1,145 @@
+<section class="px-6 pt-6 pt-6rounded-2xl bg-[var(--bg-white)]">
+  <header>
+    <h4 class="text-[var(--color-charcoal)] pb-[18px] font-bold text-2xl mb-8 border-b border-[var(--border-silver)]">
+      {{ 'CANCELLATION_REQUEST.TITLE2' | translate }}
+    </h4>
+  </header>
+  <article>
+    <div class="bg-[var(--bg-soft-gray)] p-6 rounded-2xl">
+      <h4 class="text-[var(--color-charcoal)] font-bold text-xl mb-6">
+        {{ 'CANCELLATION_REQUEST.BASE_REQUEST_SUMMARY' | translate }}
+      </h4>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">{{ 'COMMON.NAME_AR' | translate }}</span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ ModelDetails?.nameAr }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">{{ 'COMMON.NAME_En' | translate }}</span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ ModelDetails?.nameEn }}
+          </h5>
+        </div>
+<!--
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'CANCELLATION_REQUEST.LECTURE_DATE' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ ModelDetails?.lectureDate | date: 'yyyy-MM-dd' }}
+          </h5>
+        </div> -->
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">{{
+            'CANCELLATION_REQUEST.CITY_NAME' | translate
+            }}</span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ getArAndEnProprety(ModelDetails, 'city') }}
+          </h5>
+        </div>
+        @if (!ModelDetails?.isTemporaryLocation) {
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">{{
+            'CANCELLATION_REQUEST.EVENT_LOCATION' | translate
+            }}</span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+             {{ getArAndEnProprety(ModelDetails, 'location') }}
+          </h5>
+        </div>
+        }
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">{{
+            'CANCELLATION_REQUEST.EXPECTED_ATTENDEES_COUNT' | translate
+            }}</span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ ModelDetails?.countPepole }}
+          </h5>
+        </div>
+        <div class="w-fit">
+          <span class="text-[var(--color-smoke)] text-sm">{{
+            'CANCELLATION_REQUEST.LICENSE_FEES' | translate
+            }}</span>
+          <div
+            class="px-3 mt-2 rounded-full border border-[var(--border-sky)] bg-[var(--bg-ice-blue)] flex gap-2 items-center text-[var(--color-royal)] font-medium">
+            <!-- {{Fees}} -->
+           {{ serviceFees ?? 0 }} {{ 'JOB.CURRENCY_SAR' | translate }}
+          </div>
+        </div>
+      </div>
+    </div>
+    <form [formGroup]="form">
+      @if (isUpdate) {
+      <div class="relative w-full mt-12">
+        <label class="label" for="">
+          {{ 'COMMON.REQUEST_NOTES' | translate }}
+        </label>
+        <div class="relative w-full">
+          <textarea formControlName="applicantNotesOnRequest"
+            class="h-24 block overflow-auto w-full rounded border border-[#9da4ae] px-4 py-2 px-4 py-3 focus:outline-none resize-none peer"
+            cols="30" [placeholder]="'COMMON.REQUEST_NOTES_PLACEHOLDER' | translate" rows="5"></textarea>
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+        </div>
+        <app-validation-messages [control]="getControl('applicantNotesOnRequest')"></app-validation-messages>
+      </div>
+      }
+      <div class="request-declarations flex flex-col gap-4 mt-12 mb-12">
+        <div class="relative flex gap-2">
+          <input type="checkbox"
+            class="appearance-none w-6 h-6 border border-[var(--border-storm)] rounded-[2px] checked:bg-[var(--bg-deep-emerald)] checked:border-transparent focus:outline-none peer"
+            formControlName="financialFeesApproval" />
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+            stroke-linejoin="round"
+            class="absolute start-1 top-1 w-4 h-4 text-[var(--color-white)] pointer-events-none scale-0 peer-checked:scale-100 transition-transform">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+
+          <div>
+            <label class="text-[var(--color-charcoal)] font-semibold cursor-pointer">
+              {{ 'WORKSHOP_MODIFICATION.FEES_NON_REFUNDABLE' | translate }}
+            </label>
+          </div>
+        </div>
+
+        <div class="relative flex gap-2">
+          <input formControlName="informationCorrectApproval" type="checkbox"
+            class="appearance-none w-6 h-6 border border-[var(--border-storm)] rounded-[2px] checked:bg-[var(--bg-deep-emerald)] checked:border-transparent focus:outline-none peer" />
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+            stroke-linejoin="round"
+            class="absolute start-1 top-1 w-4 h-4 text-[var(--color-white)] pointer-events-none scale-0 peer-checked:scale-100 transition-transform">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+
+          <div>
+            <label class="text-[var(--color-charcoal)] font-semibold cursor-pointer">
+              {{ 'WORKSHOP_MODIFICATION.INFORMATION_ACCURATE' | translate }}
+            </label>
+          </div>
+        </div>
+
+        <div class="relative flex gap-2">
+          <input formControlName="conditionsAndTermsApproval" type="checkbox"
+            class="appearance-none w-6 h-6 border border-[var(--border-storm)] rounded-[2px] checked:bg-[var(--bg-deep-emerald)] checked:border-transparent focus:outline-none peer" />
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+            stroke-linejoin="round"
+            class="absolute start-1 top-1 w-4 h-4 text-[var(--color-white)] pointer-events-none scale-0 peer-checked:scale-100 transition-transform">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+
+          <div>
+            <label class="text-[var(--color-charcoal)] font-semibold cursor-pointer">
+              {{ 'WORKSHOP_MODIFICATION.COMMIT_TO_TERMS' | translate }}
+              <a href="#" (click)="openTermsAndConditions($event)"
+                class="text-[var(--color-emerald)] underline cursor-pointer">
+                {{ 'WORKSHOP_MODIFICATION.TERMS_AND_CONDITIONS' | translate }}
+              </a>
+            </label>
+          </div>
+        </div>
+      </div>
+    </form>
+  </article>
+</section>

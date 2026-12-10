@@ -1,0 +1,131 @@
+<div class="modal-container">
+  <div class="p-6">
+    <button class="block ms-auto" (click)="close()">
+      <i class="pi pi-times"></i>
+    </button>
+
+    <h3 class="text-[var(--color-charcoal)] font-[600] mb-4 text-lg sm:text-xl">
+      {{ 'USER_DETAILS.TITLE' | translate }}
+    </h3>
+
+    <div class="bg-[var(--bg-soft-gray)] rounded-2xl p-4 sm:p-6 mb-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- FULL NAME EN -->
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'USER_DETAILS.NAME_EN' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ userProfile?.fullNameEn ?? '-' }}
+          </h5>
+        </div>
+
+        <!-- FULL NAME AR -->
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'USER_DETAILS.NAME_AR' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ userProfile?.fullNameAr ?? '-' }}
+          </h5>
+        </div>
+
+        <!-- NATIONAL ID -->
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'USER_DETAILS.NATIONAL_ID' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ userProfile?.nationalId ?? '-' }}
+          </h5>
+        </div>
+
+        <!-- NATIONALITY -->
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'USER_DETAILS.NATIONALITY' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ getArAndEnProperty(userProfile.nationality, 'lookup') }}
+          </h5>
+        </div>
+
+        <!-- BIRTHDATE -->
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'USER_DETAILS.BIRTHDATE' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ userProfile?.birthDate ? (userProfile.birthDate | date: 'dd/MM/yyyy') : '-' }}
+          </h5>
+        </div>
+
+        <!-- GENDER -->
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'USER_DETAILS.GENDER' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ getArAndEnProperty(userProfile?.gender, 'lookup') }}
+          </h5>
+        </div>
+
+        <!-- EDUCATION LEVEL -->
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'USER_DETAILS.EDUCATION' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ getArAndEnProperty(userProfile?.educationLevel, 'lookup') }}
+          </h5>
+        </div>
+
+        <!-- REGION -->
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'USER_DETAILS.REGION' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ getArAndEnProperty(userProfile?.region, 'lookup') }}
+          </h5>
+        </div>
+
+        <!-- CITY -->
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'USER_DETAILS.CITY' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ getArAndEnProperty(userProfile?.city, 'lookup') }}
+          </h5>
+        </div>
+
+        <!-- PHONE -->
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'USER_DETAILS.PHONE' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ userProfile?.phoneNumber ?? '-' }}
+          </h5>
+        </div>
+
+        <!-- EMAIL -->
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'USER_DETAILS.EMAIL' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ userProfile?.email ?? '-' }}
+          </h5>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions mt-6 flex items-center justify-between gap-4">
+      <button class="btn cancel-btn" (click)="close()">
+        {{ 'COMMON.CANCEL' | translate }}
+      </button>
+    </div>
+  </div>
+</div>

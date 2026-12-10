@@ -1,0 +1,197 @@
+<div class="home-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+    <p-breadcrumb class="max-w-full" [model]="items" [home]="home" />
+    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">
+      {{ 'REQUEST_DEATAILS.REQUEST_DETAILS_TITLE' | translate }}
+    </h3>
+  </div>
+
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6">
+    <app-request-info [userProfile]="userProfile" [requestInfo]="requestInfo"></app-request-info>
+    <div class="mb-6">
+      <p-tabs [(value)]="tabValue">
+        <div class="tabs-titles">
+          <p-tablist class="my-2">
+            <p-tab value="0">{{ 'REQUEST_DEATAILS.REQUEST_DATA' | translate }}</p-tab>
+            <p-tab value="1">{{ 'REQUEST_DEATAILS.DECISIONS_HISTORY' | translate }}</p-tab>
+            <p-tab value="2">{{ 'REQUEST_DEATAILS.SADAD_INVOICE_DETAILS' | translate }}</p-tab>
+            <p-tab value="3">{{
+              'REQUEST_DEATAILS.MODIFICATION_AND_RELATED_REQUESTS' | translate
+            }}</p-tab>
+            <p-tab value="4">{{ 'CALENDAR_DISPLAY.TITLE' | translate }}</p-tab>
+          </p-tablist>
+        </div>
+        <p-tabpanels>
+          <p-tabpanel value="0">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.CLASSIFICATION_AND_TITLE' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-accompanying-consumptive-decision-title
+                    [data]="accompanyingConsumptive"
+                  ></app-accompanying-consumptive-decision-title>
+                </p-accordion-content>
+              </p-accordion-panel>
+              <p-accordion-panel value="1">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.ATTENDANCE_VISITORS' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-commercial-preview-attendance
+                    [data]="accompanyingConsumptive"
+                  ></app-commercial-preview-attendance>
+                </p-accordion-content>
+              </p-accordion-panel>
+              <app-date [data]="accompanyingConsumptive" (edit)="openEditDateModal()"></app-date>
+              <app-event-manager-preview
+                [data]="accompanyingConsumptive"
+              ></app-event-manager-preview>
+              <p-accordion-panel value="4">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.HOSTING_LOCATION' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-summit-preview-place
+                    [data]="accompanyingConsumptive"
+                    (edit)="openEditLocationModal()"
+                  ></app-summit-preview-place>
+                </p-accordion-content>
+              </p-accordion-panel>
+              @if (accompanyingConsumptive?.civilDefenseDocId) {
+                <p-accordion-panel value="9">
+                  <p-accordion-header>
+                    <h4 class="text-[var(--color-onyx)] font-semibold">
+                      {{ 'REQUEST_DEATAILS.SAFETY_AND_CIVIL_DEFENSE_FILES' | translate }}
+                    </h4>
+                  </p-accordion-header>
+                  <p-accordion-content>
+                    <app-preview-civil-defense [data]="accompanyingConsumptive"></app-preview-civil-defense>
+                  </p-accordion-content>
+                </p-accordion-panel>
+              }
+              <p-accordion-panel value="5">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.PARTICIPATION_DATA' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-summit-data-and-participant
+                    [data]="accompanyingConsumptive"
+                  ></app-summit-data-and-participant>
+                </p-accordion-content>
+              </p-accordion-panel>
+              <p-accordion-panel value="6">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.SPEAKERS_PARTICIPANTS_DATA' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-speakers-data eakers-data [data]="accompanyingConsumptive">
+                  </app-speakers-data>
+                </p-accordion-content>
+              </p-accordion-panel>
+
+              <p-accordion-panel value="7">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.SUPPORTING_ATTACHMENTS' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-attachment-multi-file-preview [attachments]="serviceAttachments">
+                  </app-attachment-multi-file-preview>
+                </p-accordion-content>
+              </p-accordion-panel>
+              <p-accordion-panel value="8">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.DECLARATIONS_AND_APPROVALS' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-decision-and-agreement
+                    [data]="accompanyingConsumptive"
+                  ></app-decision-and-agreement>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+          <p-tabpanel value="1">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold"></h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-decision-log-tab
+                    [logs]="accompanyingConsumptive?.requestActionLogs ?? []"
+                  ></app-decision-log-tab>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+          <p-tabpanel value="2">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.SADAD_INVOICE_DETAILS_TITLE' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-pill-payment-tab
+                    [invoice]="accompanyingConsumptive?.invoice"
+                  ></app-pill-payment-tab>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+          <p-tabpanel value="3">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.MODIFICATIONS_AND_RELATED_REQUESTS_TITLE' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-requests-modification-and-related-requests-tab
+                    [relatedRequests]="accompanyingConsumptive?.relatedRequests"
+                  ></app-requests-modification-and-related-requests-tab>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+          <p-tabpanel value="4">
+            <app-calendar-display-tab
+              #calendarTab
+              (calendarRequestChanged)="calendarRequestState = $event"
+              [request]="accompanyingConsumptive"
+              [editable]="canEditCalendar"
+            ></app-calendar-display-tab>
+          </p-tabpanel>
+        </p-tabpanels>
+      </p-tabs>
+    </div>
+    <app-action-buttons
+      [config]="actionButtonsConfig"
+      [primaryActionLabel]="calendarPrimaryActionLabel"
+      [primaryActionDisabled]="!!calendarTab?.submitBlocked"
+      (primaryActionClicked)="calendarTab?.requestShowOnCalendar()"
+      [dangerActionLabel]="calendarDangerActionLabel"
+      (dangerActionClicked)="calendarTab?.removeFromCalendar()"
+      (actionPerformed)="onActionPerformed($event)"
+    >
+    </app-action-buttons>
+  </div>
+</div>

@@ -1,0 +1,808 @@
+<div class="home-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+    <p-breadcrumb [home]="home" [model]="breadcrumbs" class="max-w-full">
+      <ng-template let-item pTemplate="item">
+        <ng-container *ngIf="item.routerLink; else elseBlock">
+          <a [routerLink]="item.routerLink" class="cursor-pointer">
+            <span class="text-[var(--color-onyx)] font-medium">{{ item.label | translate }}</span>
+          </a>
+        </ng-container>
+        <ng-template #elseBlock>
+          <span class="text-[var(--color-silver)] font-medium">{{ item.label | translate }}</span>
+        </ng-template>
+      </ng-template>
+    </p-breadcrumb>
+    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">
+      {{ 'ENTITY_PROFILE.COMMON.TITLE' | translate }}
+    </h3>
+  </div>
+
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6">
+    <div
+      class="bg-[var(--bg-deep-emerald)] rounded-2xl p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6"
+    >
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'REQUEST_DEATAILS.REQUEST_NUMBER' | translate
+        }}</span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{ profileData?.requestNumber }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'ENTITY_PROFILE.COMMON.ACCOUNT_MANAGER_NAME' | translate
+        }}</span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{
+            IsCurrentLangEnglish()
+              ? profileData?.headerData?.accountManagerName
+              : profileData?.headerData?.accountManagerNameAr || '---------'
+          }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'ENTITY_PROFILE.COMMON.USER_NAME' | translate
+        }}</span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{ profileData?.headerData?.userName }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'ENTITY_PROFILE.COMMON.ACCOUNT_MANAGER_PHONE' | translate
+        }}</span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          <bdi>
+            {{ profileData?.headerData?.phoneNumber || '---------' }}
+          </bdi>
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'ENTITY_PROFILE.COMMON.ACCOUNT_MANAGER_EMAIL' | translate
+        }}</span>
+        <h5 class="text-[var(--color-mint-light)] text-base font-semibold mt-2 truncate">
+          {{ profileData?.headerData?.email || '---------' }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'ENTITY_PROFILE.COMMON.WEBSITE' | translate
+        }}</span>
+        <h5 class="text-[var(--color-mint-light)] text-base font-semibold mt-2 truncate">
+          {{ profileData?.headerData?.websiteUrl || '---------' }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'ENTITY_PROFILE.COMMON.REQUEST_STATUS' | translate
+        }}</span>
+        <div
+          class="flex items-center gap-2 bg-[var(--bg-cream-light)] rounded-full px-4 w-fit mt-2"
+        >
+          <span class="w-[10px] h-[10px] rounded-full bg-[var(--bg-rust-dark)]"></span>
+          <span class="text-[var(--color-rust)] font-semibold">{{
+            IsCurrentLangEnglish()
+              ? profileData?.headerData?.statusName
+              : profileData?.headerData?.statusNameAr || '---------'
+          }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="mb-10">
+      <p-accordion value="0" class="flex flex-col gap-10">
+        <p-accordion-panel value="0">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ENTITY_PROFILE.COMMON.BASIC_INFORMATION' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div
+              class="p-4 bg-[var(--bg-soft-gray)] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.HOSTING_VENUE.ESTABLISHMENT_OWNERSHIP' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{
+                    IsCurrentLangEnglish()
+                      ? profileData?.capabilitiesHeadquarterMainData
+                          ?.capabilitiesHeadquarterAccountOwnershipName
+                      : profileData?.capabilitiesHeadquarterMainData
+                          ?.capabilitiesHeadquarterAccountOwnershipNameAr || '------------'
+                  }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.HOSTING_VENUE.UNIFIED_ENTITY_NUMBER_PRIVATE_ONLY' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{
+                    profileData?.capabilitiesHeadquarterMainData
+                      ?.capabilitiesHeadquarterUnionNumber || '---------'
+                  }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.HOSTING_VENUE.HEADQUARTERS_NAME_PER_REGISTER' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{
+                    IsCurrentLangEnglish()
+                      ? profileData?.capabilitiesHeadquarterMainData?.capabilitiesHeadquarterNameEn
+                      : profileData?.capabilitiesHeadquarterMainData
+                          ?.capabilitiesHeadquarterNameAr || '---------'
+                  }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.HOSTING_VENUE.CEO_NAME' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{
+                    IsCurrentLangEnglish()
+                      ? profileData?.capabilitiesHeadquarterMainData
+                          ?.capabilitiesHeadquarterCEONameEn
+                      : profileData?.capabilitiesHeadquarterMainData
+                          ?.capabilitiesHeadquarterCEONameAr || '---------'
+                  }}
+                </h5>
+              </div>
+
+              <!-- <div>
+                                <span class="text-[var(--color-smoke)] text-sm">{{ 'ENTITY_PROFILE.HOSTING_VENUE.COMMERCIAL_REGISTER_SOURCE' | translate }}</span>
+                                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{
+                                    profileData?.capabilitiesHeadquarterMainData?.capabilitiesHeadquarterSourceOfCommercialLicense }}</h5>
+                            </div>
+
+                            <div>
+                                <span class="text-[var(--color-smoke)] text-sm">{{ 'ENTITY_PROFILE.HOSTING_VENUE.PROMOTIONAL_NAME_AR' | translate }}</span>
+                                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{
+                                    profileData?.capabilitiesHeadquarterMainData?.capabilitiesHeadquarterPromotionalName
+                                    || '---------' }}</h5>
+                            </div>
+
+                            <div>
+                                <span class="text-[var(--color-smoke)] text-sm">{{ 'ENTITY_PROFILE.HOSTING_VENUE.PROMOTIONAL_NAME_EN' | translate }}</span>
+                                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{
+                                    profileData?.capabilitiesHeadquarterMainData?.capabilitiesHeadquarterPromotionalName
+                                    || '---------' }}</h5>
+                            </div> -->
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.HOSTING_VENUE.COMMERCIAL_REGISTER_SOURCE' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{
+                    profileData?.capabilitiesHeadquarterMainData
+                      ?.capabilitiesHeadquarterSourceOfCommercialLicense || '---------'
+                  }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.HOSTING_VENUE.BUSINESS_ACTIVITY_TYPE' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{
+                    profileData?.capabilitiesHeadquarterMainData
+                      ?.capabilitiesHeadquarterCommercialActivityType || '---------'
+                  }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.HOSTING_VENUE.REGISTER_START_DATE' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  <bdi>{{
+                    profileData?.capabilitiesHeadquarterMainData?.capabilitiesHeadquarterIssueDate
+                      | date: 'yyyy-MM-dd'
+                  }}</bdi>
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.HOSTING_VENUE.REGISTER_END_DATE' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{
+                    profileData?.capabilitiesHeadquarterMainData?.capabilitiesHeadquarterDueDate
+                      | date: 'yyyy-MM-dd'
+                  }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.HOSTING_VENUE.IDENTITY_NUMBER' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{
+                    profileData?.capabilitiesHeadquarterMainData?.capabilitiesHeadquarterSSN ||
+                      '---------'
+                  }}
+                </h5>
+              </div>
+
+              <div class="md:col-span-2 lg:col-span-3">
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.HOSTING_VENUE.PROMOTIONAL_NAME' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{
+                    profileData?.capabilitiesHeadquarterMainData
+                      ?.capabilitiesHeadquarterPromotionalName || '---------'
+                  }}
+                </h5>
+              </div>
+              <div class="md:col-span-2 lg:col-span-3">
+                <header>
+                  <div class="flex items-center gap-2 mb-4">
+                    <h2
+                      class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap"
+                    >
+                      {{ 'ENTITY_PROFILE.HOSTING_VENUE.VENUE_DATA' | translate }}
+                    </h2>
+                    <div class="flex-1 border-b border-gray-300"></div>
+                  </div>
+                </header>
+                <article>
+                  <div
+                    class="p-4 bg-[var(--bg-soft-gray)] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+                  >
+                    <div>
+                      <span class="text-[var(--color-smoke)] text-sm">{{
+                        'ENTITY_PROFILE.HOSTING_VENUE.HOSTING_VENUE_TYPE' | translate
+                      }}</span>
+                      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                        {{
+                          IsCurrentLangEnglish()
+                            ? profileData?.capabilitiesHeadquarterMainData
+                                ?.capabilitiesHeadquarterTypeName
+                            : profileData?.capabilitiesHeadquarterMainData
+                                ?.capabilitiesHeadquarterTypeNameAr || '---------'
+                        }}
+                      </h5>
+                    </div>
+                    <div>
+                      <span class="text-[var(--color-smoke)] text-sm">{{
+                        'ENTITY_PROFILE.HOSTING_VENUE.ESTABLISHMENT_CLASSIFICATION' | translate
+                      }}</span>
+                      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                        {{
+                          IsCurrentLangEnglish()
+                            ? profileData?.capabilitiesHeadquarterMainData
+                                ?.capabilitiesHeadquarterCategoryName
+                            : profileData?.capabilitiesHeadquarterMainData
+                                ?.capabilitiesHeadquarterCategoryNameAr || '---------'
+                        }}
+                      </h5>
+                    </div>
+                    <!-- <div>
+                                            <span class="text-[var(--color-smoke)] text-sm">{{ 'ENTITY_PROFILE.HOSTING_VENUE.SUB_CLASSIFICATION' | translate }}</span>
+                                            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                                                {{ IsCurrentLangEnglish() ?
+                                                profileData?.capabilitiesHeadquarterMainData?.capabilitiesHeadquarterSubCategoryName
+                                                :
+                                                profileData?.capabilitiesHeadquarterMainData?.capabilitiesHeadquarterSubCategoryNameAr
+                                                || '---------' }}</h5>
+                                        </div> -->
+                    <div>
+                      <span class="text-[var(--color-smoke)] text-sm">{{
+                        'ENTITY_PROFILE.HOSTING_VENUE.TOTAL_AREA_SQM' | translate
+                      }}</span>
+                      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                        {{
+                          profileData?.capabilitiesHeadquarterMainData
+                            ?.capabilitiesHeadquarterTotalArea || '---------'
+                        }}
+                      </h5>
+                    </div>
+                    <div>
+                      <span class="text-[var(--color-smoke)] text-sm">{{
+                        'ENTITY_PROFILE.HOSTING_VENUE.RECEPTION_AREA_SQM' | translate
+                      }}</span>
+                      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                        {{
+                          profileData?.capabilitiesHeadquarterMainData
+                            ?.capabilitiesHeadquarterTotalReceptionArea || '---------'
+                        }}
+                      </h5>
+                    </div>
+                    <div>
+                      <span class="text-[var(--color-smoke)] text-sm">{{
+                        'ENTITY_PROFILE.HOSTING_VENUE.PARKING_SPACES_COUNT' | translate
+                      }}</span>
+                      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                        {{
+                          profileData?.capabilitiesHeadquarterMainData
+                            ?.capabilitiesHeadquarterNumberParkingSpaces || '---------'
+                        }}
+                      </h5>
+                    </div>
+                    <div class="md:col-span-2 lg:col-span-3">
+                      <span class="text-[var(--color-smoke)] text-sm">{{
+                        'ENTITY_PROFILE.HOSTING_VENUE.MARKETING_BRIEF_AR' | translate
+                      }}</span>
+                      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                        {{
+                          profileData?.capabilitiesHeadquarterMainData
+                            ?.capabilitiesHeadquarterBioAr || '---------'
+                        }}
+                      </h5>
+                    </div>
+                    <div class="md:col-span-2 lg:col-span-3">
+                      <span class="text-[var(--color-smoke)] text-sm">{{
+                        'ENTITY_PROFILE.HOSTING_VENUE.MARKETING_BRIEF_EN' | translate
+                      }}</span>
+                      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                        {{
+                          profileData?.capabilitiesHeadquarterMainData
+                            ?.capabilitiesHeadquarterBioEn || '---------'
+                        }}
+                      </h5>
+                    </div>
+                    @if (
+                      profileData?.capabilitiesHeadquarterMainData
+                        ?.capabilitiesHeadquarterMarketingDocId
+                    ) {
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">{{
+                          'ENTITY_PROFILE.HOSTING_VENUE.MARKETING_ATTACHMENT_OPTIONAL' | translate
+                        }}</span>
+
+                        <app-attachment-one-file-preview
+                          [fileName]="
+                            profileData?.capabilitiesHeadquarterMainData
+                              ?.capabilitiesHeadquarterMarketingDocId
+                          "
+                          [showView]="true"
+                          [fileUrl]="
+                            profileData?.capabilitiesHeadquarterMainData
+                              ?.capabilitiesHeadquarterMarketingDocId
+                          "
+                        >
+                        </app-attachment-one-file-preview>
+                      </div>
+                    }
+
+                    @if (
+                      profileData?.capabilitiesHeadquarterMainData
+                        ?.capabilitiesHeadquarterOwnershipCertificateDocId
+                    ) {
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">{{
+                          'ENTITY_PROFILE.HOSTING_VENUE.OWNERSHIP_CERTIFICATE_ATTACHMENT'
+                            | translate
+                        }}</span>
+
+                        <app-attachment-one-file-preview
+                          [fileName]="
+                            profileData?.capabilitiesHeadquarterMainData
+                              ?.capabilitiesHeadquarterOwnershipCertificateDocId
+                          "
+                          [showView]="true"
+                          [fileUrl]="
+                            profileData?.capabilitiesHeadquarterMainData
+                              ?.capabilitiesHeadquarterOwnershipCertificateDocId
+                          "
+                        >
+                        </app-attachment-one-file-preview>
+                      </div>
+                    }
+                  </div>
+                </article>
+              </div>
+              <div class="md:col-span-2 lg:col-span-3">
+                <header>
+                  <div class="flex items-center gap-2 mb-4">
+                    <h2
+                      class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap"
+                    >
+                      {{ 'ENTITY_PROFILE.HOSTING_VENUE.LICENSE_DATA' | translate }}
+                    </h2>
+                    <div class="flex-1 border-b border-gray-300"></div>
+                  </div>
+                </header>
+                <article>
+                  <div
+                    class="p-4 bg-[var(--bg-soft-gray)] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+                  >
+                    <div>
+                      <span class="text-[var(--color-smoke)] text-sm">
+                        {{ 'ENTITY_PROFILE.HOSTING_VENUE.BALADY_LICENSE_NUMBER' | translate }}
+                      </span>
+                      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                        {{
+                          profileData?.capabilitiesHeadquarterMainData
+                            ?.capabilitiesHeadquarterMyCountryLicenseNumber || '---------'
+                        }}
+                      </h5>
+                    </div>
+                    @if (
+                      profileData?.capabilitiesHeadquarterMainData
+                        ?.capabilitiesHeadquarterMyCountryLicenseDocId
+                    ) {
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">
+                          {{ 'ENTITY_PROFILE.HOSTING_VENUE.BALADY_LICENSE_ATTACHMENT' | translate }}
+                        </span>
+
+                        <app-attachment-one-file-preview
+                          [fileName]="
+                            profileData?.capabilitiesHeadquarterMainData
+                              ?.capabilitiesHeadquarterMyCountryLicenseDocId
+                          "
+                          [showView]="true"
+                          [fileUrl]="
+                            profileData?.capabilitiesHeadquarterMainData
+                              ?.capabilitiesHeadquarterMyCountryLicenseDocId
+                          "
+                        >
+                        </app-attachment-one-file-preview>
+                      </div>
+                    }
+                  </div>
+                  <div
+                    class="p-4 bg-[var(--bg-soft-gray)] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+                  >
+                    <div>
+                      <span class="text-[var(--color-smoke)] text-sm">
+                        {{ 'ENTITY_PROFILE.HOSTING_VENUE.SAFETY_LICENSE_NUMBER' | translate }}
+                      </span>
+                      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                        {{
+                          profileData?.capabilitiesHeadquarterMainData
+                            ?.capabilitiesHeadquarterSafetyLicenseNumber || '---------'
+                        }}
+                      </h5>
+                    </div>
+
+                    @if (
+                      profileData?.capabilitiesHeadquarterMainData
+                        ?.capabilitiesHeadquarterSafetyLicenseDocId
+                    ) {
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">
+                          {{ 'ENTITY_PROFILE.HOSTING_VENUE.SAFETY_LICENSE_ATTACHMENT' | translate }}
+                        </span>
+
+                        <app-attachment-one-file-preview
+                          [fileName]="
+                            profileData?.capabilitiesHeadquarterMainData
+                              ?.capabilitiesHeadquarterSafetyLicenseDocId
+                          "
+                          [showView]="true"
+                          [fileUrl]="
+                            profileData?.capabilitiesHeadquarterMainData
+                              ?.capabilitiesHeadquarterSafetyLicenseDocId
+                          "
+                        >
+                        </app-attachment-one-file-preview>
+                      </div>
+                    }
+                  </div>
+                  <div
+                    class="p-4 bg-[var(--bg-soft-gray)] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+                  >
+                    <div>
+                      <span class="text-[var(--color-smoke)] text-sm">
+                        {{ 'ENTITY_PROFILE.HOSTING_VENUE.TOURISM_LICENSE_NUMBER' | translate }}
+                      </span>
+                      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                        {{
+                          profileData?.capabilitiesHeadquarterMainData
+                            ?.capabilitiesHeadquarterTouristLicenseNumber || '---------'
+                        }}
+                      </h5>
+                    </div>
+                    @if (
+                      profileData?.capabilitiesHeadquarterMainData
+                        ?.capabilitiesHeadquarterTouristLicenseDocId
+                    ) {
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">
+                          {{
+                            'ENTITY_PROFILE.HOSTING_VENUE.TOURISM_LICENSE_ATTACHMENT' | translate
+                          }}
+                        </span>
+
+                        <app-attachment-one-file-preview
+                          [fileName]="
+                            profileData?.capabilitiesHeadquarterMainData
+                              ?.capabilitiesHeadquarterTouristLicenseDocId
+                          "
+                          [showView]="true"
+                          [fileUrl]="
+                            profileData?.capabilitiesHeadquarterMainData
+                              ?.capabilitiesHeadquarterTouristLicenseDocId
+                          "
+                        >
+                        </app-attachment-one-file-preview>
+                      </div>
+                    }
+                  </div>
+                </article>
+              </div>
+              <div class="md:col-span-2 lg:col-span-3">
+                <header>
+                  <div class="flex items-center gap-2 mb-4">
+                    <h2
+                      class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap"
+                    >
+                      {{ 'ENTITY_PROFILE.HOSTING_VENUE.LICENSE_DATA' | translate }}
+                    </h2>
+                    <div class="flex-1 border-b border-gray-300"></div>
+                  </div>
+                </header>
+                <article>
+                  <div
+                    class="p-4 bg-[var(--bg-soft-gray)] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+                  >
+                    <div>
+                      <span class="text-[var(--color-smoke)] text-sm">
+                        {{ 'ENTITY_PROFILE.HOSTING_VENUE.TOURISM_LICENSE_EXPIRY_DATE' | translate }}
+                      </span>
+                      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                        {{
+                          profileData?.capabilitiesHeadquarterMainData
+                            ?.capabilitiesHeadquarterTourismDueDate | date: 'yyyy-MM-dd'
+                        }}
+                      </h5>
+                    </div>
+                    <div>
+                      <span class="text-[var(--color-smoke)] text-sm">
+                        {{ 'ENTITY_PROFILE.HOSTING_VENUE.TOTAL_HOTEL_AREA' | translate }}
+                      </span>
+                      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                        {{
+                          profileData?.capabilitiesHeadquarterMainData
+                            ?.capabilitiesHeadquarterTotalRantedArea || '---------'
+                        }}
+                      </h5>
+                    </div>
+                  </div>
+                  <div
+                    class="p-4 bg-[var(--bg-soft-gray)] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+                  >
+                    <div>
+                      <span class="text-[var(--color-smoke)] text-sm">
+                        {{ 'ENTITY_PROFILE.HOSTING_VENUE.ROOMS_COUNT' | translate }}
+                      </span>
+                      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                        {{
+                          profileData?.capabilitiesHeadquarterMainData
+                            ?.capabilitiesHeadquarterRoomsCount || '---------'
+                        }}
+                      </h5>
+                    </div>
+                    <div>
+                      <span class="text-[var(--color-smoke)] text-sm">
+                        {{ 'ENTITY_PROFILE.HOSTING_VENUE.STARS_COUNT' | translate }}
+                      </span>
+                      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                        {{
+                          profileData?.capabilitiesHeadquarterMainData
+                            ?.capabilitiesHeadquarterStarsCount || '---------'
+                        }}
+                      </h5>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+        <p-accordion-panel value="1">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ENTITY_PROFILE.HOSTING_VENUE.HEADQUARTERS_ADDRESS' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div
+              class="p-4 bg-[var(--bg-soft-gray)] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ENTITY_PROFILE.COMPANY.BUILDING_NUMBER' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{ profileData?.addressData?.buildingNumber || '------------' }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ENTITY_PROFILE.COMPANY.POSTAL_CODE' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{ profileData?.addressData?.postNumber || '------------' }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ENTITY_PROFILE.COMPANY.DISTRICT' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{
+                    IsCurrentLangEnglish()
+                      ? profileData?.addressData?.regionName
+                      : profileData?.addressData?.regionNameAr || '------------'
+                  }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ENTITY_PROFILE.COMPANY.STREET' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{ profileData?.addressData?.street || '------------' }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ENTITY_PROFILE.COMPANY.CITY' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{
+                    IsCurrentLangEnglish()
+                      ? profileData?.addressData?.city
+                      : profileData?.addressData?.cityAr || '------------'
+                  }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ENTITY_PROFILE.COMPANY.SUB_NUMBER' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{ profileData?.addressData?.subNumber || '------------' }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ENTITY_PROFILE.COMPANY.SHORT_ADDRESS' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{ profileData?.addressData?.shortAddress || '------------' }}
+                </h5>
+              </div>
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+        <p-accordion-panel value="2">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ENTITY_PROFILE.HOSTING_VENUE.HALLS_DATA' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div
+              class="p-4 bg-[var(--bg-soft-gray)] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              <div class="md:col-span-2 lg:col-span-3">
+                <article>
+                  <p-table [value]="profileData?.capabilitiesHeadquarterMainData?.halls || []">
+                    <ng-template #header>
+                      <tr>
+                        <th>{{ 'ENTITY_PROFILE.HOSTING_VENUE.HALL_NAME_AR' | translate }}</th>
+                        <th>{{ 'ENTITY_PROFILE.HOSTING_VENUE.HALL_NAME_EN' | translate }}</th>
+                        <th>{{ 'ENTITY_PROFILE.HOSTING_VENUE.SUB_CLASSIFICATION' | translate }}</th>
+                        <th>{{ 'ENTITY_PROFILE.HOSTING_VENUE.TOTAL_AREA' | translate }}</th>
+                        <th>{{ 'ENTITY_PROFILE.HOSTING_VENUE.CAPACITY_PEOPLE' | translate }}</th>
+                        <th>{{ 'ENTITY_PROFILE.COMMON.OPTIONS' | translate }}</th>
+                      </tr>
+                    </ng-template>
+                    <ng-template
+                      #body
+                      let-hall
+                      *ngIf="(profileData?.capabilitiesHeadquarterMainData?.halls ?? []).length > 0"
+                    >
+                      <tr>
+                        <td>{{ hall?.nameAr || '---------' }}</td>
+                        <td>{{ hall?.nameEn || '---------' }}</td>
+                        <td>
+                          {{ hall?.subCategoryNameAr || hall?.subCategoryName || '---------' }}
+                        </td>
+                        <td>{{ hall?.totalArea ?? '---------' }}</td>
+                        <td>{{ hall?.capacity || '---------' }}</td>
+                        <td class="w-[36px]">
+                          <div class="actions flex gap-2">
+                            <button
+                              class="table-action-gray-btn !min-w-[140px]"
+                              (click)="openDialog(hall.hallGalleries)"
+                            >
+                              <img
+                                src="assets/icons/view-action.svg"
+                                [attr.alt]="'ENTITY_PROFILE.COMMON.VIEW' | translate"
+                              />
+                              {{ 'ENTITY_PROFILE.HOSTING_VENUE.VIEW_HALL_IMAGES' | translate }}
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    </ng-template>
+                    <ng-template
+                      #empty
+                      *ngIf="profileData?.capabilitiesHeadquarterMainData?.halls?.length === 0"
+                    >
+                      <tr>
+                        <td colspan="6" class="text-center">
+                          {{ 'ENTITY_PROFILE.HOSTING_VENUE.NO_HALLS' | translate }}
+                        </td>
+                      </tr>
+                    </ng-template>
+                  </p-table>
+                </article>
+              </div>
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+        <p-accordion-panel value="3">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ENTITY_PROFILE.COMMON.SADAD_INVOICE_DETAILS' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <app-pill-payment-tab [invoice]="profileData?.invoiceData"></app-pill-payment-tab>
+          </p-accordion-content>
+        </p-accordion-panel>
+        <p-accordion-panel value="4">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ENTITY_PROFILE.COMMON.ASSIGNED_PERMISSIONS' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div class="p-4 bg-[var(--bg-soft-gray)]">
+              <ul class="text-[var(--color-onyx)] list-disc ps-6">
+                <li *ngFor="let service of profileData?.availableServices">
+                  {{ IsCurrentLangEnglish() ? service?.name : service?.nameAr || '---------' }}
+                </li>
+              </ul>
+              <div
+                *ngIf="!profileData?.availableServices?.length"
+                class="text-sm text-[var(--color-smoke)]"
+              >
+                {{ 'ENTITY_PROFILE.COMMON.NO_ASSIGNED_PERMISSIONS' | translate }}
+              </div>
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+      </p-accordion>
+    </div>
+    <div class="actions flex justify-end">
+      <button class="btn green-btn" (click)="downloadFile()">
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M12.75 5a.75.75 0 0 0-1.5 0v8.462l-.006-.007c-.21-.249-.417-.512-.61-.757l-.045-.057a9.422 9.422 0 0 0-.551-.664.75.75 0 1 0-1.076 1.046c.089.091.235.273.448.544l.047.06c.19.242.413.526.643.797.246.291.521.593.797.828.138.117.293.233.46.323.162.086.385.175.643.175s.48-.089.642-.175c.168-.09.323-.206.461-.323.276-.235.551-.537.797-.828.23-.27.453-.555.643-.797l.047-.06c.213-.271.36-.453.448-.544a.75.75 0 1 0-1.076-1.046c-.157.162-.36.419-.551.664l-.045.057c-.193.245-.4.508-.61.757l-.006.007V5zM5 18.25a.75.75 0 0 0 0 1.5h14a.75.75 0 0 0 0-1.5H5z"
+            fill="#fff"
+          />
+        </svg>
+        {{ 'ENTITY_PROFILE.COMMON.DOWNLOAD_PROFILE_CERTIFICATE' | translate }}
+      </button>
+    </div>
+  </div>
+</div>

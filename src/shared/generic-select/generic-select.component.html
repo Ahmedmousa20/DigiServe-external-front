@@ -1,0 +1,15 @@
+<div class="relative">
+  <p-select
+    class="w-full peer"
+    [options]="options!"
+    [optionValue]="valueProp"
+    [optionLabel]="labelProp"
+    [placeholder]="placeholder"
+    [formControl]="control"
+    (onChange)="emitChange($event)"
+  ></p-select>
+  <span
+    class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+  >
+  </span>
+</div>

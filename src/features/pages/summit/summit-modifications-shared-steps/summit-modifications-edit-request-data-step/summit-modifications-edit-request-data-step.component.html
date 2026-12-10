@@ -1,0 +1,327 @@
+<section class="p-6 rounded-2xl bg-[var(--bg-white)]">
+  <article>
+    <div class="bg-[var(--bg-soft-gray)] p-6 rounded-2xl mb-12">
+      <h4 class="text-[var(--color-charcoal)] font-bold text-xl mb-6">
+        {{ 'WORKSHOP_MODIFICATION.BASIC_REQUEST_SUMMARY' | translate }}
+      </h4>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm"
+            >{{ 'INFORMATIVE.NAME_ARABIC' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ ModificationModel?.summitDetails?.nameAr }}
+          </h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm"
+            >{{ 'INFORMATIVE.NAME_ENGLISH' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ ModificationModel?.summitDetails?.nameEn }}
+          </h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm"
+            >{{ 'WORKSHOP_MODIFICATION.START_DATE' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ ModificationModel?.summitDetails?.issueDateGregorian | date: 'dd/MM/yyyy' }}
+          </h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">{{
+            'COMPANY_REGISTER_ENTITY.EXPIRY_DATE' | translate
+          }}</span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ ModificationModel?.summitDetails?.dueDateGregorian | date: 'dd/MM/yyyy' }}
+          </h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'WORKSHOP_MODIFICATION.CITY_NAME' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ getLocalizedValue(this.ModificationModel?.summitDetails, 'cityNameAr') ?? '--' }}
+          </h5>
+        </div>
+        @if (ModificationModel?.summitDetails?.isLocationCategoryPermenant !== false) {
+          <div>
+            <span class="text-[var(--color-smoke)] text-sm">
+              {{ 'WORKSHOP_MODIFICATION.EVENT_LOCATION' | translate }}
+            </span>
+            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+              {{ getLocalizedValue(this.ModificationModel?.summitDetails, 'locationNameAr') || '--' }}
+            </h5>
+          </div>
+        }
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm"
+            >{{ 'WORKSHOP_MODIFICATION.TOTAL_EXPECTED_ATTENDEES' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{
+              ModificationModel?.summitDetails?.localAttendeesNumber +
+                ModificationModel?.summitDetails?.internationalAttendeesNumber
+            }}
+          </h5>
+        </div>
+        <div class="w-fit">
+          <span class="text-[var(--color-smoke)] text-sm"
+            >{{ 'WORKSHOP_MODIFICATION.FINANCIAL_FEES_LICENSE' | translate }}
+          </span>
+          <div
+            class="px-3 mt-2 rounded-full border border-[var(--border-sky)] bg-[var(--bg-ice-blue)] flex gap-2 items-center text-[var(--color-royal)] font-medium"
+          >
+            {{ FinancialFees ?? '--' }} {{ 'WORKSHOP_MODIFICATION.SAUDI_RIYAL' | translate }}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="px-6 py-4 rounded-lg border border-[var(--bg-slate-light)] bg-[var(--bg-white)] mb-12 flex flex-col sm:flex-row gap-3 border-s-8 border-s-[var(--border-light-blue)]"
+    >
+      <div>
+        <svg
+          width="40"
+          height="40"
+          viewBox="0 0 40 40"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M0 20C0 8.954 8.954 0 20 0s20 8.954 20 20-8.954 20-20 20S0 31.046 0 20z"
+            fill="#EFF8FF"
+          />
+          <path
+            d="m19.575 19.793-.207-.001a.625.625 0 0 1 0-1.25h.029c.17 0 .355 0 .511.02.183.025.417.088.613.285.197.196.26.43.284.613.021.156.021.34.021.511v4.196a.625.625 0 0 1-1.25 0v-4.374zM19.993 15.833a.833.833 0 0 0 0 1.667H20a.833.833 0 1 0 0-1.667h-.007z"
+            fill="#175CD3"
+          />
+          <path
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M11.041 20a8.958 8.958 0 1 0 17.917 0 8.958 8.958 0 0 0-17.917 0zm8.958 7.708a7.708 7.708 0 1 1 0-15.416 7.708 7.708 0 0 1 0 15.416z"
+            fill="#175CD3"
+          />
+        </svg>
+      </div>
+      <div>
+        <h4 class="text-[var(--color-charcoal)] mb-2 font-bold">
+          {{ 'WORKSHOP_MODIFICATION.MODIFICATION_POLICY' | translate }}
+        </h4>
+        <ul class="text-[var(--text-color)]">
+          <li>
+            {{ 'WORKSHOP_MODIFICATION.MODIFICATION_POLICY_ITEM' | translate }}
+          </li>
+        </ul>
+      </div>
+    </div>
+    @if (form) {
+      <form [formGroup]="form" >
+        <div class="mb-12">
+          <label for="" class="text-sm font-normal text-[var(--color-smoke)] block mb-2">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'WORKSHOP_MODIFICATION.SELECT_MODIFICATION_REQUEST' | translate }}
+          </label>
+          <div class="flex flex-wrap items-center gap-4 mb-4">
+            <div class="relative flex space-x-2">
+              <input
+                type="checkbox"
+                (change)="onModifyDateChange($event)"
+                formControlName="isDateChanged"
+                class="appearance-none w-6 h-6 border border-[var(--border-storm)] rounded-[2px] checked:bg-[var(--bg-deep-emerald)] checked:border-transparent focus:outline-none peer"
+              />
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="absolute start-1 top-1 w-4 h-4 text-[var(--color-white)] pointer-events-none scale-0 peer-checked:scale-100 transition-transform"
+              >
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+
+              <div>
+                <label class="text-[var(--color-charcoal)] font-semibold cursor-pointer">
+                  {{ 'WORKSHOP_MODIFICATION.REQUEST_DATE_MODIFICATION' | translate }}
+                </label>
+              </div>
+            </div>
+            <div class="relative flex space-x-2">
+              <input
+                type="checkbox"
+                (change)="onModifyPlaceChange($event)"
+                formControlName="isPlaceChanged"
+                class="appearance-none w-6 h-6 border border-[var(--border-storm)] rounded-[2px] checked:bg-[var(--bg-deep-emerald)] checked:border-transparent focus:outline-none peer"
+              />
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="absolute start-1 top-1 w-4 h-4 text-[var(--color-white)] pointer-events-none scale-0 peer-checked:scale-100 transition-transform"
+              >
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+
+              <div>
+                <label class="text-[var(--color-charcoal)] font-semibold cursor-pointer">
+                  {{ 'WORKSHOP_MODIFICATION.REQUEST_LOCATION_MODIFICATION' | translate }}
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="mb-6">
+            <p-accordion class="flex flex-col gap-10" [(value)]="activePanel">
+              <!-- Date panel -->
+              <p-accordion-panel value="0" data-panel="0" *ngIf="form.get('isDateChanged')?.value">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'WORKSHOP_MODIFICATION.EVENT_DAYS_TITLE' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-summit-modification-date
+                    #dateRef
+                    [form]="form"
+                  ></app-summit-modification-date>
+                </p-accordion-content>
+              </p-accordion-panel>
+
+              <!-- Place panel -->
+              <p-accordion-panel value="1" data-panel="1" *ngIf="form.get('isPlaceChanged')?.value">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'WORKSHOP_MODIFICATION.DATA_PLACE_TITLE' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-summit-modification-place
+                    #placeRef
+                    [form]="form"
+                    [isPlaceChanged]="form.get('isPlaceChanged')?.value"
+                  ></app-summit-modification-place>
+                </p-accordion-content>
+              </p-accordion-panel>
+
+              <!-- Required Files panel -->
+              <p-accordion-panel
+                *ngIf="form.get('isDateChanged')?.value || form.get('isPlaceChanged')?.value"
+                value="2"
+                data-panel="2"
+              >
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.ATTACHMENTS' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- ✅ Permanent files -->
+                    <ng-container *ngIf="form.get('isLocationCategoryPermenant')?.value">
+                      <div>
+                        <label class="label">
+                          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                          {{ 'INFORMATIVE.EVENT_LOCATION_BOOKING' | translate }}
+                        </label>
+
+                        <app-file-upload
+                          formControlName="bokkEventLocationDocId"
+                          [autoUpload]="true"
+                          [multiple]="false"
+                          [enableDragDrop]="false"
+                          [maxFileSize]="2097152"
+                          [acceptedFileTypes]="['.jpg', '.png', '.pdf']"
+                          [uploadZoneText]="'INFORMATIVE.BROWSE_FILES' | translate"
+                          [uploadZoneSubText]="'INFORMATIVE.FILE_SIZE_LIMIT' | translate"
+                        ></app-file-upload>
+
+                        <app-validation-messages
+                          [control]="getControl('bokkEventLocationDocId')"
+                        ></app-validation-messages>
+                      </div>
+
+                      <div>
+                        <label class="label">
+                          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                          {{ 'INFORMATIVE.EVENT_GENERAL_PLAN' | translate }}
+                        </label>
+
+                        <app-file-upload
+                          formControlName="generalEventPlanDocId"
+                          [autoUpload]="true"
+                          [multiple]="false"
+                          [enableDragDrop]="false"
+                          [maxFileSize]="2097152"
+                          [acceptedFileTypes]="['.jpg', '.png', '.pdf']"
+                          [uploadZoneText]="'INFORMATIVE.BROWSE_FILES' | translate"
+                          [uploadZoneSubText]="'INFORMATIVE.FILE_SIZE_LIMIT' | translate"
+                        ></app-file-upload>
+
+                        <app-validation-messages
+                          [control]="getControl('generalEventPlanDocId')"
+                        ></app-validation-messages>
+                      </div>
+                    </ng-container>
+
+                    <!-- ✅ Temporary files -->
+                    <ng-container *ngIf="!form.get('isLocationCategoryPermenant')?.value">
+                      <div>
+                        <label class="label">
+                          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                          {{ 'INFORMATIVE.MUNICIPAL_APPROVAL' | translate }}
+                        </label>
+
+                        <app-file-upload
+                          formControlName="municipalLicenseDocId"
+                          [autoUpload]="true"
+                          [multiple]="false"
+                          [enableDragDrop]="false"
+                          [maxFileSize]="2097152"
+                          [acceptedFileTypes]="['.jpg', '.png', '.pdf']"
+                          [uploadZoneText]="'INFORMATIVE.BROWSE_FILES' | translate"
+                          [uploadZoneSubText]="'INFORMATIVE.FILE_SIZE_LIMIT' | translate"
+                        ></app-file-upload>
+
+                        <app-validation-messages
+                          [control]="getControl('municipalLicenseDocId')"
+                        ></app-validation-messages>
+                      </div>
+
+                      <div>
+                        <label class="label">
+                          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                          {{ 'INFORMATIVE.EVENT_ENGINEERING_PLAN' | translate }}
+                        </label>
+
+                        <app-file-upload
+                          formControlName="eventLayoutDocId"
+                          [autoUpload]="true"
+                          [multiple]="false"
+                          [enableDragDrop]="false"
+                          [maxFileSize]="2097152"
+                          [acceptedFileTypes]="['.jpg', '.png', '.pdf']"
+                          [uploadZoneText]="'INFORMATIVE.BROWSE_FILES' | translate"
+                          [uploadZoneSubText]="'INFORMATIVE.FILE_SIZE_LIMIT' | translate"
+                        ></app-file-upload>
+
+                        <app-validation-messages
+                          [control]="getControl('eventLayoutDocId')"
+                        ></app-validation-messages>
+                      </div>
+
+                    </ng-container>
+                  </div>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </div>
+        </div>
+      </form>
+    }
+  </article>
+</section>

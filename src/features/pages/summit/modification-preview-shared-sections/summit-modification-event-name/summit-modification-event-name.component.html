@@ -1,0 +1,28 @@
+<div class="p-4 bg-[var(--bg-soft-gray)]">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">{{ 'COMMON.NAME_AR' | translate }}</span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ data?.nameAr || '-' }}
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">{{ 'COMMON.NAME_En' | translate }}</span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ data?.nameEn || '-' }}
+      </h5>
+    </div>
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">{{
+        'REQUEST_DEATAILS.SHORT_NAME' | translate
+      }}</span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ data?.shortName || '-' }}
+      </h5>
+    </div>
+  </div>
+
+
+ 
+</div>

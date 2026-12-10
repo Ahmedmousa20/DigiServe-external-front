@@ -1,0 +1,344 @@
+<section class="p-6 rounded-2xl bg-[var(--bg-white)]">
+    <header>
+        <h4
+            class="text-[var(--color-charcoal)] pb-[18px] font-bold text-2xl mb-8 border-b border-[var(--border-silver)]">
+           بيانات المشاركات في المعرض
+        </h4>
+    </header>
+    <article>
+        <div class="mb-6">
+            <h4 class="text-[var(--color-smoke)] mb-2">هل يوجد معرض مصاحب للفعالية خاص بالرعاة و المشاركين و الداعمين
+                فقط؟</h4>
+            <div class="flex flex-wrap gap-4">
+                <label class="relative flex flex-row-reverse items-center cursor-pointer gap-2 justify-between"
+                    for="accompanyingExhibitionRadio-1">
+                    نعم
+                    <div class="relative w-5 h-5">
+                        <input type="radio" id="accompanyingExhibitionRadio-1" name="accompanyingExhibitionRadio"
+                            [(ngModel)]="accomapanyingExhibition" [value]="true" checked
+                            class="peer appearance-none h-5 w-5 cursor-pointer rounded-full border border-[var(--border-storm)] checked:border-[var(--border-forest)] transition-all" />
+                        <span
+                            class="absolute bg-[var(--bg-forest-green)] w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transform top-[50%] left-[50%] -translate-y-1/2 -translate-x-1/2">
+                        </span>
+                    </div>
+                </label>
+                <label class="relative flex flex-row-reverse items-center cursor-pointer gap-2 justify-between"
+                    for="accompanyingExhibitionRadio-2">
+                    لا
+                    <div class="relative w-5 h-5">
+                        <input type="radio" id="accompanyingExhibitionRadio-2" name="accompanyingExhibitionRadio"
+                            [(ngModel)]="accomapanyingExhibition" [value]="false"
+                            class="peer appearance-none h-5 w-5 cursor-pointer rounded-full border border-[var(--border-storm)] checked:border-[var(--border-forest)] transition-all" />
+                        <span
+                            class="absolute bg-[var(--bg-forest-green)] w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transform top-[50%] left-[50%] -translate-y-1/2 -translate-x-1/2">
+                        </span>
+                    </div>
+                </label>
+            </div>
+        </div>
+        @if(accomapanyingExhibition) {
+        <div class="mb-12">
+            <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6 items-end">
+                <div class="relative">
+                    <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                        عدد الجهات العارضة داخل المملكة </label>
+                    <p-inputnumber class="peer w-full" [(ngModel)]="numberOfLocalExhibitors" [showButtons]="true"
+                        buttonLayout="horizontal" inputId="localExhibitors">
+                        <ng-template #incrementbuttonicon>
+                            <span class="pi pi-plus"></span>
+                        </ng-template>
+                        <ng-template #decrementbuttonicon>
+                            <span class="pi pi-minus"></span>
+                        </ng-template>
+                    </p-inputnumber>
+                    <span
+                        class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+                </div>
+                <div class="relative">
+                    <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                        عدد الجهات العارضة خارج المملكة</label>
+                    <p-inputnumber class="peer w-full" [(ngModel)]="numberOfInternationalExhibitors"
+                        [showButtons]="true" buttonLayout="horizontal" inputId="internationalExhibitors">
+                        <ng-template #incrementbuttonicon>
+                            <span class="pi pi-plus"></span>
+                        </ng-template>
+                        <ng-template #decrementbuttonicon>
+                            <span class="pi pi-minus"></span>
+                        </ng-template>
+                    </p-inputnumber>
+                    <span
+                        class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+                </div>
+                <div class="area-input">
+                    <label class="label" for="shiftName">
+                        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                        المساحة الاجمالية المخطط تأجيرها للرعاة  و الداعمين </label>
+
+                    <div class="relative input-container">
+                        <input fluid="true" pInputText [(ngModel)]="totalPlannedArea" class="peer w-full pr-[55px]"
+                            type="text" placeholder="المساحة الاجمالية المخطط..." />
+
+                        <!-- Instead of ::after, we use a span -->
+                        <span
+                            class="absolute top-1/2 -translate-y-1/2 end-[2px] w-[47px] h-[calc(100%-2px)] bg-[var(--bg-gray-light)] text-[var(--color-smoke)] flex justify-center items-center rounded-[4px] pointer-events-none">
+                            م2
+                        </span>
+
+                        <span
+                            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        }
+        <div class="mb-6">
+            <h4 class="text-[var(--color-smoke)] mb-2">هل يوجد رعاة للفعالية؟</h4>
+            <div class="flex flex-wrap gap-4">
+                <label class="relative flex flex-row-reverse items-center cursor-pointer gap-2 justify-between"
+                    for="sponsorshipRadio-1">
+                    نعم
+                    <div class="relative w-5 h-5">
+                        <input type="radio" id="sponsorshipRadio-1" name="sponsorshipRadio" [(ngModel)]="sponsorship"
+                            [value]="true" checked
+                            class="peer appearance-none h-5 w-5 cursor-pointer rounded-full border border-[var(--border-storm)] checked:border-[var(--border-forest)] transition-all" />
+                        <span
+                            class="absolute bg-[var(--bg-forest-green)] w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transform top-[50%] left-[50%] -translate-y-1/2 -translate-x-1/2">
+                        </span>
+                    </div>
+                </label>
+                <label class="relative flex flex-row-reverse items-center cursor-pointer gap-2 justify-between"
+                    for="sponsorshipRadio-2">
+                    لا
+                    <div class="relative w-5 h-5">
+                        <input type="radio" id="sponsorshipRadio-2" name="sponsorshipRadio" [(ngModel)]="sponsorship"
+                            [value]="false"
+                            class="peer appearance-none h-5 w-5 cursor-pointer rounded-full border border-[var(--border-storm)] checked:border-[var(--border-forest)] transition-all" />
+                        <span
+                            class="absolute bg-[var(--bg-forest-green)] w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transform top-[50%] left-[50%] -translate-y-1/2 -translate-x-1/2">
+                        </span>
+                    </div>
+                </label>
+            </div>
+        </div>
+        @if (sponsorship) {
+        <div class="mb-12">
+            <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6 items-end">
+                <div class="relative w-full lg:col-span-5">
+                    <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                        اسم الراعي
+                    </label>
+                    <input pInputText class="peer" type="email" placeholder="اسم الراعي" fluid="true" />
+                    <span
+                        class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <label class="label" for="regionSelect">
+                        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                        فئة الرعاية
+                    </label>
+                    <div class="relative peer">
+                        <p-select placeholder="فئة الرعاية" class="w-full peer"> </p-select>
+
+                        <span
+                            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+                    </div>
+                </div>
+                <div class="lg:col-span-2 ms-auto">
+                    <button class="black-btn btn ms-auto">
+                        <i class="pi pi-plus"></i>
+                        اضافة
+                    </button>
+                </div>
+            </div>
+            <p-table [value]="attendance">
+                <ng-template #header>
+                    <tr>
+                        <th>اسم الراعي</th>
+                        <th>فئة الرعاية</th>
+                        <th>خيارات</th>
+                    </tr>
+                </ng-template>
+                <ng-template #body let-attendance>
+                    <tr>
+                        <td>اسم الراعي</td>
+                        <td>فئة الرعاية</td>
+                        <td class="w-[36px]">
+                            <button class="delete-btn">
+                                <img src="/assets/icons/delete.svg" alt="" />
+                            </button>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+        }
+
+
+
+        <div class="mb-6">
+            <h4 class="text-[var(--color-smoke)] mb-2">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                هل يوجد فعاليات مصاحبة للمعرض (عروض للازياء، ترفيهيه، عزف موسيقى..الخ)
+            </h4>
+            <div class="flex flex-wrap gap-4">
+                <label class="relative flex flex-row-reverse items-center cursor-pointer gap-2 justify-between"
+                    for="static-radio-3">
+                    نعم
+                    <div class="relative w-5 h-5">
+                        <input type="radio" id="static-radio-3" name="radio2" checked [(ngModel)]="isEventExist"
+                            [value]="true"
+                            class="peer appearance-none h-5 w-5 cursor-pointer rounded-full border border-[var(--border-storm)] checked:border-[var(--border-forest)] transition-all" />
+                        <span
+                            class="absolute bg-[var(--bg-forest-green)] w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transform top-[50%] left-[50%] -translate-y-1/2 -translate-x-1/2">
+                        </span>
+                    </div>
+                </label>
+                <label class="relative flex flex-row-reverse items-center cursor-pointer gap-2 justify-between"
+                    for="static-radio-4">
+                    لا
+                    <div class="relative w-5 h-5">
+                        <input type="radio" id="static-radio-4" name="radio2" [(ngModel)]="isEventExist" [value]="false"
+                            class="peer appearance-none h-5 w-5 cursor-pointer rounded-full border border-[var(--border-storm)] checked:border-[var(--border-forest)] transition-all" />
+                        <span
+                            class="absolute bg-[var(--bg-forest-green)] w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transform top-[50%] left-[50%] -translate-y-1/2 -translate-x-1/2">
+                        </span>
+                    </div>
+                </label>
+            </div>
+        </div>
+        @if (isEventExist) {
+        <div class="mb-12">
+            <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6 items-end mb-6">
+                <div class="relative w-full">
+                    <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                        اسم الفعالية المصاحبة
+                    </label>
+                    <input pInputText class="peer" type="email" placeholder="اسم الفعالية المصاحبة" fluid="true" />
+                    <span
+                        class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+                </div>
+                <div>
+                    <label class="label" for="regionSelect">
+                        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                        مرفق التصريح (اختياري)
+                    </label>
+                    <p class="text-[var(--color-storm)] text-sm my-2 mb-4">
+                        الحد الأقصى لحجم الملف المسموح به هو 2 ميجابايت، وتشمل الصيغ المدعومة .jpg و .png و
+                        .pdf.
+                    </p>
+                    <label for="file" class="btn black-btn w-fit">تصفح الملفات</label>
+                    <input type="file" hidden id="file" />
+                </div>
+                <div class="relative w-full lg:col-span-2">
+                    <label class="label" for="regionSelect">
+                        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                        وصف الفعالية المصاحبة
+                    </label>
+                    <textarea
+                        class="h-24 block overflow-auto w-full rounded border border-[#9da4ae] px-4 py-2 px-4 py-3 focus:outline-none resize-none peer"
+                        cols="30" pTextarea placeholder="وصف الفعالية المصاحبة" rows="5"></textarea>
+
+                    <span
+                        class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+                </div>
+                <div>
+                    <button class="black-btn btn ">
+                        <i class="pi pi-plus"></i>
+                        اضافة
+                    </button>
+                </div>
+            </div>
+            <p-table [value]="attendance">
+                <ng-template #header>
+                    <tr>
+                        <th>اسم الفعالية</th>
+                        <th>مرفق التصريح</th>
+                        <th>وصف الفعالية</th>
+                        <th>خيارات</th>
+                    </tr>
+                </ng-template>
+                <ng-template #body let-attendance>
+                    <tr>
+                        <td>اسم الفعالية</td>
+                        <td>اسم المرفق</td>
+                        <td>الوصف للفعالية يكون هنا...</td>
+                        <td class="w-[36px]">
+                            <button class="delete-btn">
+                                <img src="/assets/icons/delete.svg" alt="" />
+                            </button>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+        }
+        <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6 items-end mb-6">
+            <div class="relative w-full group">
+                <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                    <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                    الجهات المستهدفة للمشاركة في المعرض
+                </label>
+                <p-multiselect [options]="mediaCoverageOptions" [(ngModel)]="selectedMediaCoverage" optionLabel="name"
+                    optionValue="value" placeholder="اختر الجهات المستهدفة" [showClear]="true" appendTo="body"
+                    [filter]="true" filterPlaceHolder="بحث..." emptyFilterMessage="لا توجد نتائج"
+                    emptyMessage="لا توجد خيارات" selectedItemsLabel="{0} عناصر مختارة" class="w-full peer">
+                </p-multiselect>
+                <span
+                    class="absolute bottom-0 left-1/2 w-0 h-[0.7px] bg-[var(--bg-black)] transition-all duration-500 group-focus-within:left-0 group-focus-within:w-full"></span>
+            </div>
+            <div class="relative w-full">
+                <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                    <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                    جهة مستهدفة اخرى
+                </label>
+                <input pInputText class="peer" type="email" placeholder="جهة مستهدفة اخرى" fluid="true" />
+                <span
+                    class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+            </div>
+        </div>
+        <div class="mb-12">
+            <header>
+                <div class="flex items-center gap-2 mb-2">
+                    <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+                        الجهات المستهدفة للمشاركة في المعرض
+                    </h2>
+                    <div class="flex-1 border-b border-gray-300"></div>
+                </div>
+            </header>
+            <div class="flex flex-wrap gap-6">
+                <div
+                    class="px-3 py-1 rounded-full border border-[var(--border-sky)] bg-[var(--bg-ice-blue)] flex gap-2 items-center text-[var(--color-royal)] font-medium">
+                    جمعيات خيرية
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M4.102 4.102c.22-.22.576-.22.796 0L9 8.204l4.102-4.102a.562.562 0 1 1 .796.796L9.796 9l4.102 4.102a.562.562 0 1 1-.796.796L9 9.796l-4.102 4.102a.562.562 0 1 1-.796-.796L8.205 9 4.102 4.898a.563.563 0 0 1 0-.796z"
+                            fill="#1849A9" />
+                    </svg>
+                </div>
+                <div
+                    class="px-3 py-1 rounded-full border border-[var(--border-sky)] bg-[var(--bg-ice-blue)] flex gap-2 items-center text-[var(--color-royal)] font-medium">
+                    قطاع خاص
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M4.102 4.102c.22-.22.576-.22.796 0L9 8.204l4.102-4.102a.562.562 0 1 1 .796.796L9.796 9l4.102 4.102a.562.562 0 1 1-.796.796L9 9.796l-4.102 4.102a.562.562 0 1 1-.796-.796L8.205 9 4.102 4.898a.563.563 0 0 1 0-.796z"
+                            fill="#1849A9" />
+                    </svg>
+                </div>
+                <div
+                    class="px-3 py-1 rounded-full border border-[var(--border-sky)] bg-[var(--bg-ice-blue)] flex gap-2 items-center text-[var(--color-royal)] font-medium">
+                    قطاع حكومي
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M4.102 4.102c.22-.22.576-.22.796 0L9 8.204l4.102-4.102a.562.562 0 1 1 .796.796L9.796 9l4.102 4.102a.562.562 0 1 1-.796.796L9 9.796l-4.102 4.102a.562.562 0 1 1-.796-.796L8.205 9 4.102 4.898a.563.563 0 0 1 0-.796z"
+                            fill="#1849A9" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </article>
+</section>

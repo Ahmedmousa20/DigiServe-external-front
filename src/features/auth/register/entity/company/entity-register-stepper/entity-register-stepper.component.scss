@@ -1,0 +1,78 @@
+::ng-deep {
+
+  .p-disabled,
+  .p-component:disabled {
+    opacity: 1;
+  }
+
+  .p-stepper .p-step-header {
+    pointer-events: none !important;
+    cursor: default !important;
+  }
+
+  .p-step-number {
+    cursor: default !important;
+  }
+
+  .p-step-title {
+    cursor: default !important;
+    text-align: start !important;
+  }
+
+  .p-step-header {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start !important;
+  }
+
+  .p-step-active .p-step-header {
+    span {
+      color: #000;
+    }
+
+    p {
+      font-weight: bold;
+      color: var(--color-onyx);
+    }
+  }
+
+  .p-stepper-separator {
+    position: absolute;
+    top: 24px;
+  }
+
+  .p-steppanel .p-stepper-separator {
+    display: none;
+  }
+
+  .p-step-active .p-step-title,
+  .p-step-title {
+    color: var(--color-charcoal) !important;
+    font-weight: normal !important;
+  }
+
+  // Style completed steps with green background and check icon
+  .step-completed {
+    .p-step-number {
+      background-color: var(--bg-forest-green) !important;
+      color: var(--color-white) !important;
+      position: relative;
+      border: unset !important;
+      // Hide the number text
+      font-size: 0 !important;
+
+      // Add check icon using ::before pseudo-element
+      &::before {
+        content: '\e909'; // PrimeIcons check icon unicode
+        font-family: 'primeicons' !important;
+        font-size: 1rem !important;
+        font-weight: bold;
+        color: var(--color-white);
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+    }
+  }
+}

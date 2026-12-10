@@ -1,0 +1,627 @@
+<form [formGroup]="form">
+  <section class="p-6 rounded-2xl bg-[var(--bg-white)]">
+    <header>
+      <h4
+        class="text-[var(--color-charcoal)] pb-[18px] font-bold text-2xl mb-8 border-b border-[var(--border-silver)]"
+      >
+        {{ 'SUMMIT.SPEAKER_PARTICIPATION_DATA' | translate }}
+      </h4>
+    </header>
+    <article>
+      <div>
+        <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div>
+          <div class="relative">
+            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'SUMMIT.LOCAL_MALE_SPEAKERS_COUNT' | translate }}
+            </label>
+            <p-inputnumber
+              class="peer w-full"
+              [showButtons]="true"
+              buttonLayout="horizontal"
+              spinnerMode="vertical"
+              inputId="vertical"
+              [min]="0"
+              formControlName="localMaleSpeakersCount"
+              placeholder="{{ 'SUMMIT.LOCAL_MALE_SPEAKERS_COUNT' | translate }}"
+                          >
+              <ng-template #incrementbuttonicon>
+                <span class="pi pi-plus"></span>
+              </ng-template>
+              <ng-template #decrementbuttonicon>
+                <span class="pi pi-minus"></span>
+              </ng-template>
+            </p-inputnumber>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+            </div>
+              <app-validation-messages
+              [control]="getControl('localMaleSpeakersCount')"
+            ></app-validation-messages>
+          </div>
+          <div>
+          <div class="relative">
+            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'SUMMIT.INTERNATIONAL_MALE_SPEAKERS_COUNT' | translate }}
+            </label>
+            <p-inputnumber
+              class="peer w-full"
+              [showButtons]="true"
+              buttonLayout="horizontal"
+              spinnerMode="vertical"
+              inputId="vertical"
+              [min]="0"
+              formControlName="internationalMaleSpeakersCount"
+               placeholder="{{ 'SUMMIT.INTERNATIONAL_MALE_SPEAKERS_COUNT' | translate }}"
+            >
+              <ng-template #incrementbuttonicon>
+                <span class="pi pi-plus"></span>
+              </ng-template>
+              <ng-template #decrementbuttonicon>
+                <span class="pi pi-minus"></span>
+              </ng-template>
+            </p-inputnumber>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+            </div>
+             <app-validation-messages
+              [control]="getControl('internationalMaleSpeakersCount')"
+            ></app-validation-messages>
+          </div>
+          <div>
+          <div class="relative">
+            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'SUMMIT.LOCAL_FEMALE_SPEAKERS_COUNT' | translate }}
+            </label>
+            <p-inputnumber
+              class="peer w-full"
+              [showButtons]="true"
+              buttonLayout="horizontal"
+              spinnerMode="vertical"
+              inputId="vertical"
+              [min]="0"
+              formControlName="localFemaleSpeakersCount"
+               placeholder="{{ 'SUMMIT.LOCAL_FEMALE_SPEAKERS_COUNT' | translate }}"
+
+            >
+              <ng-template #incrementbuttonicon>
+                <span class="pi pi-plus"></span>
+              </ng-template>
+              <ng-template #decrementbuttonicon>
+                <span class="pi pi-minus"></span>
+              </ng-template>
+            </p-inputnumber>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+            </div>
+             <app-validation-messages
+              [control]="getControl('localFemaleSpeakersCount')"
+            ></app-validation-messages>
+          </div>
+          <div>
+          <div class="relative">
+            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'SUMMIT.INTERNATIONAL_FEMALE_SPEAKERS_COUNT' | translate }}
+            </label>
+            <p-inputnumber
+              class="peer w-full"
+              [showButtons]="true"
+              buttonLayout="horizontal"
+              spinnerMode="vertical"
+              inputId="vertical"
+              [min]="0"
+              formControlName="internationalFemaleSpeakersCount"
+               placeholder="{{ 'SUMMIT.INTERNATIONAL_FEMALE_SPEAKERS_COUNT' | translate }}"
+
+            >
+              <ng-template #incrementbuttonicon>
+                <span class="pi pi-plus"></span>
+              </ng-template>
+              <ng-template #decrementbuttonicon>
+                <span class="pi pi-minus"></span>
+              </ng-template>
+            </p-inputnumber>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+            </div>
+              <app-validation-messages
+              [control]="getControl('internationalFemaleSpeakersCount')"
+            ></app-validation-messages>
+          </div>
+          <div class="bg-[var(--bg-soft-gray)] px-6 py-2 rounded-lg flex flex-col">
+            <div class="text-[var(--color-smoke)] text-sm">
+              {{ 'SUMMIT.TOTAL_SPEAKER_PARTICIPATION_NUMBER' | translate }}
+            </div>
+            <strong class="!text-[var(--color-onyx)] font-bold">
+              {{ calculateTotalSpeakers() }}</strong
+            >
+          </div>
+          <div>
+          <div class="relative">
+            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'SUMMIT.PARTICIPATING_COUNTRIES_COUNT' | translate }}
+            </label>
+            <p-inputnumber
+              class="peer w-full"
+              [showButtons]="true"
+              buttonLayout="horizontal"
+              spinnerMode="vertical"
+              inputId="vertical"
+              [min]="1"
+              formControlName="participatingCountriesCountForSpeakerOrSponsor"
+                 placeholder="{{ 'SUMMIT.PARTICIPATING_COUNTRIES_COUNT' | translate }}"
+
+            >
+              <ng-template #incrementbuttonicon>
+                <span class="pi pi-plus"></span>
+              </ng-template>
+              <ng-template #decrementbuttonicon>
+                <span class="pi pi-minus"></span>
+              </ng-template>
+            </p-inputnumber>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+            </div>
+             <app-validation-messages
+              [control]="getControl('participatingCountriesCountForSpeakerOrSponsor')"
+            ></app-validation-messages>
+          </div>
+          <!-- country -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 lg:col-span-2 gap-6 items-end mb-6">
+            <div>
+              <label class="label" for="regionSelect">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'SUMMIT.COUNTRY' | translate }}
+              </label>
+              <div class="relative peer">
+                <!-- Assuming p-select or similar is used, binding to selectedCountry -->
+                <p-select
+                  [placeholder]="'SUMMIT.COUNTRY' | translate"
+                  class="w-full peer"
+                  [(ngModel)]="selectedCountry"
+                  [options]="countryData"
+                  [optionLabel]="isCurrentLanguageEnglish() ? 'lookupEn' : 'lookupAr'"
+                  [ngModelOptions]="{ standalone: true }"
+                >
+                  <!-- Options typically come from a lookup service, left empty as per plan/available context -->
+                </p-select>
+
+                <span
+                  class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+                ></span>
+              </div>
+              @if (
+                getControl('summitParticipatingCountries').touched &&
+                getControl('summitParticipatingCountries').errors?.['lengthMatchesSibling'];
+                as countriesError
+              ) {
+                <span class="validation-message">
+                  {{
+                    'SUMMIT.PARTICIPATING_COUNTRIES_COUNT_MISMATCH'
+                      | translate: { expected: countriesError.expected }
+                  }}
+                </span>
+              }
+            </div>
+            <div class="ms-auto">
+              <button class="black-btn btn ms-auto" type="button" (click)="addCountry()">
+                <i class="pi pi-plus"></i>
+                {{ 'SUMMIT.ADD_BUTTON' | translate }}
+              </button>
+            </div>
+          </div>
+        </div>
+        @if(summitParticipatingCountries && summitParticipatingCountries.length > 0 ){
+        <div class="mb-6">
+          <p-table [value]="summitParticipatingCountries">
+            <ng-template #header>
+              <tr>
+                <th>{{ 'SUMMIT.TABLE_COUNTRY_NAME' | translate }}</th>
+                <th>{{ 'SUMMIT.TABLE_OPTIONS' | translate }}</th>
+              </tr>
+            </ng-template>
+            <ng-template #body let-country let-rowIndex="rowIndex">
+              <tr>
+                <td>{{ isCurrentLanguageEnglish() ? country?.lookupEn : country?.lookupAr }}</td>
+                <td class="w-[36px]">
+                  <button class="delete-btn" (click)="deleteCountry(rowIndex)">
+                    <img src="/assets/icons/delete.svg" alt="" />
+                  </button>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+        }
+        <!-- country end table -->
+
+        <!-- checkbox speakers - internal speaker commented out -->
+        <div class="mb-6">
+          <header>
+            <div class="flex items-center gap-2 mb-4">
+              <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+               {{ 'SUMMIT.SPEAKERS_DATA' | translate }}
+              </h2>
+              <div class="flex-1 border-b border-gray-300"></div>
+            </div>
+          </header>
+          <div class="flex items-center gap-1">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            <span class="font-[400] text-[var(--color-oynx)]">{{
+              'SUMMIT.ADD_SPEAKERS_TO_EVENT' | translate
+            }}</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-4">
+            <!-- Internal speaker checkbox COMMENTED OUT -->
+            <!--
+            <div class="relative flex space-x-2">
+              <input type="checkbox" id="internalSpeaker" />
+              <div><label for="internalSpeaker">{{ 'SUMMIT.INTERNAL_SPEAKERS' | translate }}</label></div>
+            </div>
+            -->
+            <!-- <div class="relative flex space-x-2">
+              <input
+                type="checkbox"
+                id="externalSpeaker"
+                [(ngModel)]="externalSpeaker"
+                (change)="onExternalSpeakerChange()"
+                [ngModelOptions]="{ standalone: true }"
+                class="appearance-none w-6 h-6 border border-[var(--border-storm)] rounded-[2px] checked:bg-[var(--bg-deep-emerald)] checked:border-transparent focus:outline-none peer"
+              />
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="absolute start-1 top-1 w-4 h-4 text-[var(--color-white)] pointer-events-none scale-0 peer-checked:scale-100 transition-transform"
+              >
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+
+              <div>
+                <label
+                  class="text-[var(--color-charcoal)] font-semibold cursor-pointer"
+                  for="externalSpeaker"
+                >
+                  {{ 'SUMMIT.EXTERNAL_SPEAKERS' | translate }}
+                </label>
+              </div>
+            </div> -->
+          </div>
+        </div>
+        <!-- end checkbox -->
+
+        <!-- #region internal speaker section removed -->
+
+        <div
+          class="px-6 py-4 rounded-lg border border-[var(--bg-slate-light)] bg-white mb-6 flex flex-col sm:flex-row gap-3 border-s-8 border-s-[var(--border-light-blue)]"
+        >
+          <div>
+            <svg
+              width="40"
+              height="40"
+              viewBox="0 0 40 40"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M0 20C0 8.954 8.954 0 20 0s20 8.954 20 20-8.954 20-20 20S0 31.046 0 20z"
+                fill="#EFF8FF"
+              />
+              <path
+                d="m19.575 19.793-.207-.001a.625.625 0 0 1 0-1.25h.029c.17 0 .355 0 .511.02.183.025.417.088.613.285.197.196.26.43.284.613.021.156.021.34.021.511v4.196a.625.625 0 0 1-1.25 0v-4.374zM19.993 15.833a.833.833 0 0 0 0 1.667H20a.833.833 0 1 0 0-1.667h-.007z"
+                fill="#175CD3"
+              />
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M11.041 20a8.958 8.958 0 1 0 17.917 0 8.958 8.958 0 0 0-17.917 0zm8.958 7.708a7.708 7.708 0 1 1 0-15.416 7.708 7.708 0 0 1 0 15.416z"
+                fill="#175CD3"
+              />
+            </svg>
+          </div>
+          <div>
+            <h4 class="text-[var(--color-charcoal)] mb-2 font-bold">
+              {{ 'SUMMIT.SPEAKER_RULES_TITLE' | translate }}
+            </h4>
+            <ul class="text-[var(--text-color)]">
+              <li>
+                {{ 'SUMMIT.SPEAKER_RULES_DESC' | translate }}
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div
+          class="px-6 py-4 rounded-lg border border-[var(--bg-slate-light)] bg-white mb-6 flex flex-col sm:flex-row gap-3 border-s-8 border-s-[var(--border-light-blue)]"
+        >
+          <div>
+            <svg
+              width="40"
+              height="40"
+              viewBox="0 0 40 40"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M0 20C0 8.954 8.954 0 20 0s20 8.954 20 20-8.954 20-20 20S0 31.046 0 20z"
+                fill="#EFF8FF"
+              />
+              <path
+                d="m19.575 19.793-.207-.001a.625.625 0 0 1 0-1.25h.029c.17 0 .355 0 .511.02.183.025.417.088.613.285.197.196.26.43.284.613.021.156.021.34.021.511v4.196a.625.625 0 0 1-1.25 0v-4.374zM19.993 15.833a.833.833 0 0 0 0 1.667H20a.833.833 0 1 0 0-1.667h-.007z"
+                fill="#175CD3"
+              />
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M11.041 20a8.958 8.958 0 1 0 17.917 0 8.958 8.958 0 0 0-17.917 0zm8.958 7.708a7.708 7.708 0 1 1 0-15.416 7.708 7.708 0 0 1 0 15.416z"
+                fill="#175CD3"
+              />
+            </svg>
+          </div>
+          <div>
+            <h4 class="text-[var(--color-charcoal)] mb-2 font-bold">
+              {{ 'SUMMIT.DOWNLOAD_TEMPLATE' | translate }}
+            </h4>
+
+            <div class="text-[var(--text-color)] mt-2">
+              {{ 'SUMMIT.DOWNLOAD_TEMPLATE_DESC' | translate }}
+            </div>
+            <div class="flex items-center mt-4 gap-2">
+              <button
+                class="btn gray-btn"
+                type="button"
+                (click)="downloadTemplate()"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path d="M10.6243 4.16602C10.6243 3.82084 10.3445 3.54102 9.99935 3.54102C9.65417 3.54102 9.37435 3.82084 9.37435 4.16602L9.37435 11.2176L9.3693 11.2117C9.19373 11.0045 9.02182 10.7855 8.86107 10.5807L8.82379 10.5333C8.6636 10.3293 8.49508 10.1151 8.36419 9.9804C8.12361 9.73288 7.72792 9.72725 7.4804 9.96784C7.23288 10.2084 7.22725 10.6041 7.46784 10.8516C7.54176 10.9277 7.66311 11.0792 7.84077 11.3054L7.87999 11.3553C8.03837 11.5571 8.2242 11.7938 8.41563 12.0198C8.6208 12.2619 8.85044 12.5134 9.08001 12.7089C9.19505 12.8069 9.32471 12.9035 9.4642 12.9782C9.59874 13.0502 9.78411 13.1243 9.99935 13.1243C10.2146 13.1243 10.4 13.0502 10.5345 12.9782C10.674 12.9035 10.8037 12.8069 10.9187 12.7089C11.1483 12.5134 11.3779 12.2619 11.5831 12.0198C11.7745 11.7938 11.9603 11.5572 12.1187 11.3554L12.1579 11.3054C12.3356 11.0792 12.4569 10.9277 12.5309 10.8516C12.7714 10.6041 12.7658 10.2084 12.5183 9.96784C12.2708 9.72725 11.8751 9.73288 11.6345 9.9804C11.5036 10.1151 11.3351 10.3293 11.1749 10.5333L11.1377 10.5807C10.9769 10.7855 10.805 11.0045 10.6294 11.2117L10.6243 11.2176V4.16602Z" fill="#161616"/>
+                  <path d="M4.16602 15.2077C3.82084 15.2077 3.54102 15.4875 3.54102 15.8327C3.54102 16.1779 3.82084 16.4577 4.16602 16.4577H15.8327C16.1779 16.4577 16.4577 16.1779 16.4577 15.8327C16.4577 15.4875 16.1779 15.2077 15.8327 15.2077H4.16602Z" fill="#161616"/>
+                </svg>
+                <span>
+                  {{ ('SUMMIT.DOWNLOAD_TEMPLATE_BUTTON' ) | translate }}
+                </span>
+              </button>
+              <button type="button" class="btn black-btn" (click)="openTermsAndConditionsModal()">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M10 13.125a3.125 3.125 0 1 1 0-6.25 3.125 3.125 0 0 1 0 6.25zM8.125 10a1.875 1.875 0 1 0 3.75 0 1.875 1.875 0 0 0-3.75 0z"
+                    fill="#fff"
+                  />
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M10 3.542c-2.142 0-3.978.943-5.4 2.052-1.422 1.11-2.474 2.423-3.062 3.247l-.045.062c-.21.294-.451.629-.451 1.097 0 .469.24.804.451 1.097l.045.062c.588.825 1.64 2.136 3.062 3.247 1.422 1.11 3.258 2.052 5.4 2.052 2.142 0 3.978-.942 5.4-2.052 1.422-1.11 2.474-2.422 3.062-3.247l.044-.062c.212-.293.452-.628.452-1.097 0-.468-.24-.803-.451-1.097l-.045-.062c-.588-.824-1.64-2.136-3.062-3.247-1.422-1.11-3.258-2.052-5.4-2.052zM2.556 9.567c.55-.771 1.521-1.978 2.813-2.987C6.663 5.57 8.234 4.792 10 4.792c1.765 0 3.337.778 4.63 1.788 1.293 1.009 2.264 2.216 2.814 2.987.137.191.201.284.24.358.024.048.024.06.024.073v.004c0 .013 0 .026-.024.073a3.55 3.55 0 0 1-.24.358c-.55.771-1.521 1.979-2.813 2.988-1.294 1.01-2.866 1.787-4.631 1.787-1.766 0-3.337-.777-4.63-1.787-1.293-1.01-2.264-2.216-2.814-2.988-.137-.19-.201-.284-.24-.358-.024-.047-.024-.06-.024-.073v-.004c0-.013 0-.025.024-.073.039-.074.103-.167.24-.358z"
+                    fill="#fff"
+                  />
+                </svg>
+                {{ 'SUMMIT.SPEAKER_TERMS_CONDITIONS' | translate }}
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="flex-1 grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6 items-end">
+          <div>
+            <label class="label" for="regionSelect">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'SUMMIT.UPLOAD_FILE_LABEL' | translate }}
+            </label>
+            <app-file-upload
+              formControlName="externalSpeakersDocId"
+              [files]="uploadedFiles"
+              [autoUpload]="true"
+              [multiple]="false"
+              [enableDragDrop]="false"
+              [maxFileSize]="2097152"
+              [acceptedFileTypes]="['.xlsx']"
+              [uploadZoneText]="'SUMMIT.UPLOAD_FILE_LABEL' | translate"
+              [uploadZoneSubText]="'SUMMIT.UPLOAD_HINT' | translate"
+              (uploadComplete)="onUploadComplete($event)"
+              (fileRemoved)="onExternalFileRemoved($event)"
+            ></app-file-upload>
+            <app-validation-messages
+              [control]="getControl('externalSpeakersDocId')"
+            ></app-validation-messages>
+          </div>
+        </div>
+        @if (summitExternalSpeaker.length > 0) {
+          <div class="flex-1 grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6 items-end">
+            <div>
+              <h4 class="text-[var(--color-onyx)] text-sm mb-1">
+                {{ 'SUMMIT.COVERAGE_TEXT' | translate: { covered: 40, total: 80, remaining: 40 } }}
+              </h4>
+              <div class="h-1 bg-[var(--bg-gray-light)] rounded relative">
+                <span
+                  class="absolute bottom-0 start-0 w-[50%] h-full bg-[var(--bg-forest-green)] rounded"
+                ></span>
+              </div>
+            </div>
+          </div>
+        }
+        @if (summitExternalSpeaker && summitExternalSpeaker.length > 0) {
+          <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6 items-end">
+            <div class="relative w-full lg:col-span-5">
+              <input
+                pInputText
+                class="peer w-full"
+                type="text"
+                placeholder=" {{ 'SUMMIT.SEARCH_SPEAKER' | translate }}"
+                [(ngModel)]="externalSearchTerm"
+                [ngModelOptions]="{ standalone: true }"
+              />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+              ></span>
+            </div>
+            <div class="lg:col-span-7">
+              <button
+                class="btn red-btn ms-auto"
+                (click)="deleteAllExternalSpeakers()"
+                type="button"
+                [disabled]="summitExternalSpeaker.length === 0"
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M7.917 14.375a.625.625 0 0 1-.625-.625v-5a.625.625 0 1 1 1.25 0v5c0 .345-.28.625-.625.625zM12.708 8.75a.625.625 0 1 0-1.25 0v5a.625.625 0 0 0 1.25 0v-5z"
+                    fill="#fff"
+                  />
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M10.055 1.042h-.053c-.421 0-.778 0-1.075.027-.314.028-.607.09-.89.241-.113.06-.22.128-.32.205-.254.195-.432.436-.589.71-.147.26-.295.584-.47.967l-.35.766H2.5a.625.625 0 0 0 0 1.25h.662L3.632 13c.063 1.042.113 1.868.216 2.528.107.677.278 1.24.621 1.734.314.451.719.832 1.188 1.118.513.313 1.086.45 1.768.516.665.063 1.493.063 2.537.063h.064c1.042 0 1.869 0 2.533-.063.682-.066 1.254-.202 1.767-.514a3.958 3.958 0 0 0 1.187-1.117c.344-.492.515-1.055.623-1.731.104-.66.155-1.485.22-2.525l.482-7.8h.662a.625.625 0 1 0 0-1.25h-3.729l-.41-.845c-.178-.37-.33-.683-.48-.932a2.278 2.278 0 0 0-.59-.685 2.29 2.29 0 0 0-.314-.197 2.278 2.278 0 0 0-.873-.231c-.29-.026-.638-.026-1.049-.026zm5.53 4.166h-2.192a.59.59 0 0 1-.026 0H4.414l.464 7.684c.065 1.08.112 1.847.205 2.441.092.584.22.939.412 1.214.215.309.492.57.813.765.286.175.648.282 1.237.338.598.058 1.366.058 2.449.058 1.081 0 1.848 0 2.446-.058.588-.056.95-.163 1.235-.337.321-.195.598-.456.813-.764.192-.275.32-.63.413-1.212.094-.593.142-1.359.209-2.438l.475-7.69zm-3.203-1.25h-4.7l.102-.223c.189-.414.314-.687.43-.89.11-.193.189-.28.264-.338.046-.035.094-.066.145-.093.084-.045.196-.08.417-.1.234-.022.534-.022.989-.022.444 0 .736 0 .964.02.216.02.326.054.408.097.05.026.098.056.143.09.075.055.154.14.265.325.118.196.246.459.44.858l.133.276z"
+                    fill="#fff"
+                  />
+                </svg>
+                {{ 'SUMMIT.DELETE_ALL_SPEAKERS' | translate }}
+              </button>
+            </div>
+          </div>
+        }
+        @if (filteredExternalSpeakers.length > 0) {
+          <div class="mt-6 relative">
+            <p-table
+              [value]="filteredExternalSpeakers"
+              [scrollable]="true"
+              [tableStyle]="{ 'min-width': '220rem' }"
+            >
+              <ng-template #header>
+                <tr>
+                  <th class="w-[50px] !border-e !border-[#e2e8f0]">
+                    <div class="relative flex items-center justify-center">
+                      <input
+                        type="checkbox"
+                        [checked]="allExternalSelected"
+                        (change)="toggleAllExternalSpeakers($event)"
+                        class="appearance-none w-5 h-5 border border-[var(--border-storm)] rounded-[2px] checked:bg-[var(--bg-deep-emerald)] checked:border-transparent focus:outline-none peer cursor-pointer"
+                      />
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="absolute w-3.5 h-3.5 text-[var(--color-white)] pointer-events-none scale-0 peer-checked:scale-100 transition-transform"
+                      >
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                    </div>
+                  </th>
+                  @for (column of speakerColumns; track column.field) {
+                    <th>{{ column.label | translate }}</th>
+                  }
+                  <th>{{ 'SUMMIT.TABLE_OPTIONS' | translate }}</th>
+                </tr>
+              </ng-template>
+              <ng-template #body let-speaker let-rowIndex="rowIndex">
+                <tr>
+                  <td class="w-[50px] !border-e !border-[#e2e8f0]">
+                    <div class="relative flex items-center justify-center">
+                      <input
+                        type="checkbox"
+                        [checked]="isExternalSpeakerSelected(speaker)"
+                        (change)="toggleExternalSpeakerSelection(speaker)"
+                        class="appearance-none w-5 h-5 border border-[var(--border-storm)] rounded-[2px] checked:bg-[var(--bg-deep-emerald)] checked:border-transparent focus:outline-none peer cursor-pointer"
+                      />
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="absolute w-3.5 h-3.5 text-[var(--color-white)] pointer-events-none scale-0 peer-checked:scale-100 transition-transform"
+                      >
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                    </div>
+                  </td>
+                  @if (
+                    !speaker?.firstName &&
+                    !speaker?.secondName &&
+                    !speaker?.thirdName &&
+                    !speaker?.lastName &&
+                    speaker?.fullName
+                  ) {
+                    <!-- Legacy records retain their full name until the sheet is uploaded again. -->
+                    <td>{{ speaker.fullName }}</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                  } @else {
+                    <td>{{ speaker?.firstName || '-' }}</td>
+                    <td>{{ speaker?.secondName || '-' }}</td>
+                    <td>{{ speaker?.thirdName || '-' }}</td>
+                    <td>{{ speaker?.lastName || '-' }}</td>
+                  }
+                  @for (column of speakerDetailColumns; track column.field) {
+                    <td>{{ speaker?.[column.field] || '-' }}</td>
+                  }
+                  <td class="w-[36px]">
+                    <button
+                      class="delete-btn"
+                      type="button"
+                      (click)="deleteExternalSpeaker(rowIndex)"
+                    >
+                      <img src="/assets/icons/delete.svg" alt="" />
+                    </button>
+                  </td>
+                </tr>
+              </ng-template>
+            </p-table>
+            @if (selectedExternalSpeakers.length > 0) {
+              <div
+                class="mt-4 px-6 py-4 rounded-2xl flex items-center justify-between shadow-[0_32px_64px_-12px_rgba(16,24,40,0.14)] bg-white"
+              >
+                <div class="flex items-center gap-2 text-[var(--color-onyx)]">
+                  <div class="image me-4 pe-4 border-e border-[var(--border-silver)]">
+                    <img src="/assets/icons/exit-icon.png" alt="" />
+                  </div>
+                  <div
+                    class="rounded-full border border-[var(--border-gray-light)] text-sm px-2 py-1 font-[500]"
+                  >
+                    {{ selectedExternalSpeakers.length }}
+                  </div>
+                  متحدث من إجمالى
+                  {{ summitExternalSpeaker.length }}
+                </div>
+                <button
+                  class="btn red-btn"
+                  type="button"
+                  (click)="deleteSelectedExternalSpeakers()"
+                >
+                  <img src="/assets/icons/delete-icon.png" alt="" />
+                  {{ 'SUMMIT.DELETE_SELECTED' | translate }}
+                </button>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </article>
+  </section>
+</form>

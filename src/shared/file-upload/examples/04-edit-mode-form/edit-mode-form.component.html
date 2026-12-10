@@ -1,0 +1,154 @@
+<div class="edit-mode-form-example">
+  <div class="example-header">
+    <h2>Edit Mode Form Example</h2>
+    <p class="example-description">
+      This example demonstrates how to integrate the FileUploadComponent with Angular Reactive Forms
+      in an edit scenario. The form loads existing files and allows adding new ones.
+    </p>
+  </div>
+
+  <div class="form-container">
+    <form [formGroup]="editForm" (ngSubmit)="onSubmit()" class="edit-form">
+      
+      <!-- Title Field -->
+      <div class="form-field">
+        <label for="title" class="form-label">
+          Title <span class="required">*</span>
+        </label>
+        <input
+          id="title"
+          type="text"
+          formControlName="title"
+          class="form-input"
+          [class.error]="hasError('title')"
+          placeholder="Enter title"
+        />
+        <div class="error-message" *ngIf="hasError('title')">
+          {{ getErrorMessage('title') }}
+        </div>
+      </div>
+
+      <!-- Description Field -->
+      <div class="form-field">
+        <label for="description" class="form-label">
+          Description <span class="required">*</span>
+        </label>
+        <textarea
+          id="description"
+          formControlName="description"
+          class="form-textarea"
+          [class.error]="hasError('description')"
+          placeholder="Enter description"
+          rows="4"
+        ></textarea>
+        <div class="error-message" *ngIf="hasError('description')">
+          {{ getErrorMessage('description') }}
+        </div>
+      </div>
+
+      <!-- File Upload Field -->
+      <div class="form-field">
+        <label class="form-label">
+          Attachments <span class="required">*</span>
+        </label>
+        
+        <!--
+          FileUploadComponent integrated with reactive forms using formControlName
+          
+          Key configuration:
+          - formControlName="attachmentIds": Binds to the form control
+          - [autoUpload]="true": Automatically uploads files to server
+          - [multiple]="true": Allows multiple file selection
+          - [enableDownload]="true": Shows download buttons for existing files
+          - [maxFileCount]="5": Limits to 5 files maximum
+          
+          The component implements ControlValueAccessor, which means:
+          1. When form is initialized with attachment IDs, the component automatically
+             loads those files from the server via loadExistingFiles()
+          2. When files are uploaded, the component updates the form control value
+             with the new attachment IDs
+          3. When files are removed, the component updates the form control value
+             by removing the attachment ID
+          
+          This provides seamless two-way synchronization between the form and the component.
+        -->
+        <app-file-upload
+          formControlName="attachmentIds"
+          [autoUpload]="true"
+          [multiple]="true"
+          [enableDownload]="true"
+          [maxFileCount]="5"
+          uploadZoneText="Upload Files (Required)"
+          uploadZoneSubText="Max 5 files, 10MB each. Supported: PDF, DOC, DOCX, XLS, XLSX, PNG, JPG"
+          (uploadComplete)="onUploadComplete($event)"
+          (uploadError)="onUploadError($event)"
+          (fileRemoved)="onFileRemoved($event)"
+          (filesSelected)="onFilesSelected($event)"
+        ></app-file-upload>
+        
+        <div class="error-message" *ngIf="hasError('attachmentIds')">
+          {{ getErrorMessage('attachmentIds') }}
+        </div>
+        
+        <div class="field-hint">
+          In edit mode, existing files are automatically loaded from the server.
+          You can add new files or remove existing ones.
+        </div>
+      </div>
+
+      <!-- Form Actions -->
+      <div class="form-actions">
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="uploadInProgress"
+        >
+          <span *ngIf="!uploadInProgress">Save Changes</span>
+          <span *ngIf="uploadInProgress">Uploading...</span>
+        </button>
+        
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="onReset()"
+          [disabled]="uploadInProgress"
+        >
+          Reset
+        </button>
+      </div>
+
+      <!-- Form Status Display -->
+      <div class="form-status" *ngIf="submitted">
+        <div class="status-message" [class.success]="editForm.valid" [class.error]="editForm.invalid">
+          <span *ngIf="editForm.valid">✓ Form is valid and ready to submit</span>
+          <span *ngIf="editForm.invalid">✗ Please fix the errors above</span>
+        </div>
+      </div>
+
+    </form>
+
+    <!-- Debug Information (for demonstration purposes) -->
+    <div class="debug-info">
+      <h3>Form State (Debug Info)</h3>
+      <div class="debug-content">
+        <div class="debug-item">
+          <strong>Form Valid:</strong> {{ editForm.valid }}
+        </div>
+        <div class="debug-item">
+          <strong>Form Touched:</strong> {{ editForm.touched }}
+        </div>
+        <div class="debug-item">
+          <strong>Upload In Progress:</strong> {{ uploadInProgress }}
+        </div>
+        <div class="debug-item">
+          <strong>Current Attachment IDs:</strong>
+          <pre>{{ editForm.get('attachmentIds')?.value | json }}</pre>
+        </div>
+        <div class="debug-item">
+          <strong>Full Form Value:</strong>
+          <pre>{{ editForm.value | json }}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

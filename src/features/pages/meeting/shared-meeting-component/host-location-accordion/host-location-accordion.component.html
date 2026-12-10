@@ -1,0 +1,99 @@
+<div class="p-4 bg-[var(--bg-soft-gray)]">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'workshopRequest.host.locationCategory' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ getLocalizedValueArAndName(hostPlace?.locationCategory, 'name') ?? '-------' }}
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'workshopRequest.host.region' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ getLocalizedArAndEn(hostPlace?.region, 'lookup') ?? '-------' }}
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'workshopRequest.host.city' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ getLocalizedArAndEn(hostPlace?.city, 'subLookup') ?? '-------' }}
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'workshopRequest.host.locationName' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ getLocalizedArAndEn(hostPlace?.location, 'name') ?? '-------' }}
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'workshopRequest.host.exhibitionAreasCount' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ hostPlace?.numberRegions ?? '-------' }}
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'workshopRequest.host.eventLocationArea' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ hostPlace?.location?.totalArea ?? '0' }}  {{ 'INFORMATIVE.SQUARE_METERS' | translate }}
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'workshopRequest.host.rentedAreaSqm' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ hostPlace?.amountOfRentedArea ?? '0' }}  {{ 'INFORMATIVE.SQUARE_METERS' | translate }}
+      </h5>
+    </div>
+  </div>
+
+  <header>
+    <div class="flex items-center gap-2 mt-6 mb-2">
+      <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+        {{ 'workshopRequest.host.exhibitionHallsSection' | translate }}
+      </h2>
+      <div class="flex-1 border-b border-gray-300"></div>
+    </div>
+  </header>
+
+  <p-table [value]="halls ?? []">
+    <ng-template #header>
+      <tr>
+        <th class="w-[50%]">{{ 'workshopRequest.host.table.hallName' | translate }}</th>
+        <th class="w-[50%]">{{ 'workshopRequest.host.table.capacity' | translate }}</th>
+      </tr>
+    </ng-template>
+
+    <ng-template #body let-hall let-i="rowIndex">
+      <tr>
+        <td class="!bg-[var(--bg-soft-gray)]">
+          {{
+            getLocalizedArAndEn(hall, 'name')
+          }}
+        </td>
+        <td class="!bg-[var(--bg-soft-gray)]">{{ hall?.capacity ?? '-------' }}</td>
+      </tr>
+    </ng-template>
+  </p-table>
+
+  <ng-template #noHalls>
+    <div class="text-[var(--color-smoke)] text-sm">-------</div>
+  </ng-template>
+</div>

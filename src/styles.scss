@@ -1,0 +1,1045 @@
+// start kareem
+:root {
+  //chart color
+  --text-color: #384250;
+  // colors
+  --color-charcoal: #1f2a37;
+  --color-emerald: #1b8354;
+  --color-forest-green: #067647;
+  --color-onyx: #161616;
+  --color-slate: #384250;
+  --color-smoke: #6c737f;
+  --color-crimson: #b42318;
+  --color-pine: #14573a;
+  --color-forest: #085d3a;
+  --color-rust: #93370d;
+  --color-royal: #1849a9;
+  --color-storm: #64748b;
+  --color-black: #000000;
+  --color-mint: #b8eacb;
+  --color-white: #ffffff;
+  --color-red-600: #dc2626;
+  --color-red-500: #ef4444;
+  --color-red-700: #b91c1c;
+  --color-gray-500: #6b7280;
+  --color-crimson-dark: #912018;
+  --color-mint-light: #88d8ad;
+  --color-slate-light: #9da4ae;
+  --color-silver: #d2d6db;
+  --color-brown: #b54708;
+  // bg
+  --bg-royal: #1849a9;
+
+  --bg-deep-emerald: #074d31;
+  --bg-white-transparent: #ffffff33;
+  --bg-forest-green: #1b8354;
+  --bg-jungle-green: #166a45;
+  --bg-soft-gray: #f9fafb;
+  --bg-mint-cloud: #f3fcf6;
+  --bg-white: #fff;
+  --bg-forest-green-10: #1b83541a;
+  --bg-mint-light: #ecfdf3;
+  --bg-cream-light: #fffaeb;
+  --bg-ice-blue: #eff8ff;
+  --bg-gray-light-main: #f3f4f6;
+  --bg-gray-light: #f3f4f6;
+  --bg-gray-light2: #f3f4f6;
+  --bg-gray-soft: #e5e7eb;
+  --bg-midnight: #0d121c;
+  --bg-midnight-hover: #1f2a37;
+  --bg-white-50: #ffffff88;
+  --bg-lightest: #fafafa;
+  --bg-muted: #e4e4e7;
+  --bg-dark: #27272a;
+  --bg-surface-dark: #18181b;
+  --bg-black: #000000;
+  --bg-forest-dark: #39715a;
+  --bg-silver-light: #f1f1f1;
+  --bg-slate-light: #d2d6db;
+  --bg-rose-light: #fef3f2;
+  --bg-mint-very-light: #f7fdf9;
+  --bg-forest-green: #067647;
+  --bg-crimson-dark: #b42318;
+  --bg-slate-dark: #4d5761;
+  --bg-pine-dark: #085d3a;
+  --bg-crimson-deep: #912018;
+  --bg-rust-dark: #93370d;
+  --bg-peach-light: #fee4e2;
+  --bg-charcoal: #fff;
+  --bg-emerald-green: #079455;
+  --bg-translucent: #ffffff99;
+  --bg-light-blue: #1570ef;
+  --bg-slate-dark: #384250;
+  --bg-brown: #b54708;
+  --bg-steel: #384250;
+  //border
+  --border-light: #ffffff4c;
+  --border-forest: #1b8354;
+  --border-storm: #6c737f;
+  --border-silver: #d2d6db;
+  --border-cloud: #384250;
+  --border-smoke: #9da4ae;
+  --border-charcoal: #161616;
+  --border-mint: #abefc6;
+  --border-sunshine: #fedf89;
+  --border-sky: #b2ddff;
+  --border-muted: #e4e4e7;
+  --border-light: #d1d5db;
+  --border-dark: #27272a;
+  --border-midnight: #0d121c;
+  --border-mint-light: #b8eacb;
+  --border-gray-light: #e5e7eb;
+  --border-peach-light: #fecdca;
+  --border-forest-dark: #074d31;
+  --border-light-blue: #1570ef;
+  --border-forest-green: #067647;
+  --border-orange: #dc6803;
+
+  //prime ng color
+  //pagination
+  //accordion
+  --p-accordion-header-padding: 1rem !important;
+  --p-accordion-content-border-color: var(--bg-silver) !important;
+  --p-accordion-content-padding: 0 !important;
+  // for eservice
+  --p-accordion-header-background: var(--bg-soft-gray) !important;
+  --p-accordion-header-active-background: var(--bg-white) !important;
+  --p-accordion-header-active-hover-background: var(--bg-white) !important;
+  --p-accordion-header-hover-background: var(--bg-soft-gray) !important;
+
+  //tabs
+  --p-tabs-tab-active-color: var(--color-onyx) !important;
+  --p-tabs-tab-color: var(--color-slate) !important;
+  --p-paginator-background: transparent !important;
+  --p-tabs-tab-hover-background: var(--bg-gray-soft) !important;
+  --p-tabs-tab-hover-color: var(--color-slate) !important;
+  --p-tabs-tabpanel-background: var(--bg-white) !important;
+  //inputs
+  --p-inputtext-hover-border-color: #384250 !important;
+  --p-select-hover-border-color: #384250 !important;
+  --p-textarea-hover-border-color: #384250 !important;
+  //header
+  --p-megamenu-horizontal-orientation-padding: 0 0 0 16px !important;
+  --p-megamenu-item-focus-color: #161616 !important;
+  --p-megamenu-item-color: #161616 !important;
+  --p-megamenu-item-focus-background: #f3f4f6 !important;
+  --p-megamenu-item-active-background: #1b8354 !important;
+  --p-megamenu-submenu-label-color: #1b8354 !important;
+  --p-megamenu-item-active-color: #fff !important;
+  --p-megamenu-horizontal-orientation-gap: 0 !important;
+  --p-megamenu-gap: 0 !important;
+  --p-megamenu-submenu-padding: 0 !important;
+  --p-megamenu-overlay-gap: 32px 8px !important;
+  --p-megamenu-submenu-label-padding: 8px 16px !important;
+  --p-megamenu-submenu-label-font-weight: bold !important;
+  --p-megamenu-submenu-label-background: transparent !important;
+  --p-megamenu-background: var(--bg-charcoal) !important;
+  --p-megamenu-overlay-background: #fff !important;
+  --p-megamenu-overlay-border-radius: 0 !important;
+
+  --p-inputnumber-button-border-color: var(--border-smoke) !important;
+
+  // Stepper
+  --p-stepper-step-number-active-border-color: var(--bg-forest-green) !important;
+  --p-stepper-step-number-active-color: var(--bg-forest-green) !important;
+  --p-stepper-separator-active-background: var(--bg-forest-green) !important;
+  --p-stepper-step-number-background: var(--bg-white) !important;
+  --p-button-primary-background: var(--bg-forest-green) !important;
+  --p-button-primary-border-color: var(--bg-forest-green) !important;
+  --p-button-primary-color: #fff !important;
+  --p-button-primary-hover-background: var(--bg-jungle-green) !important;
+  --p-button-primary-hover-border-color: var(--bg-jungle-green) !important;
+  --p-button-primary-hover-color: #fff !important;
+  --p-button-secondary-background: var(--bg-gray-light) !important;
+
+  //accordion
+  //for eservice only
+  --p-accordion-panel-border-width: 1px 0 0 0 !important;
+  //for all
+  --p-accordion-panel-border-color: var(--border-silver) !important;
+  // p-accordion .p-accordioncontent {
+  //  overflow: visible !important;
+  // }
+  --p-accordion-header-active-hover-color: var(--color-onyx) !important;
+
+  --p-checkbox-height: 1rem !important;
+  --p-checkbox-width: 1rem !important;
+  --p-checkbox-checked-background: #0d121c !important;
+  --p-checkbox-checked-border-color: #0d121c !important;
+  --p-checkbox-border-color: #9da4ae !important;
+  --p-multiselect-option-selected-background: transparent !important;
+  --p-multiselect-option-selected-focus-background: #f1f5f9 !important;
+  --p-checkbox-checked-hover-background: #555555 !important;
+  --p-checkbox-checked-hover-border-color: #555555 !important;
+  --p-multiselect-option-selected-focus-color: #334155 !important;
+  --p-multiselect-option-selected-color: #334155 !important;
+  --p-checkbox-border-radius: 2px !important;
+  --p-checkbox-icon-size: 12px !important;
+  --p-multiselect-border-color: #9da4ae !important;
+  --p-multiselect-focus-border-color: #9da4ae !important;
+  --p-multiselect-padding-x: 16px !important;
+  --p-multiselect-background: #fff !important;
+  --p-multiselect-color: #334155 !important;
+}
+
+//general
+.table-action-gray-btn {
+  color: #161616;
+}
+
+textarea {
+  @apply text-[#334155];
+  border-color: #9da4ae;
+
+  &:hover {
+    border-color: var(--border-cloud);
+  }
+}
+
+.notification-content .p-avatar img {
+  filter: invert(1);
+  width: 24px;
+  height: 24px;
+}
+
+.disabled {
+  background-color: #e5e7eb;
+  color: #9da4ae;
+  cursor: unset;
+
+  &:hover {
+    background-color: #e5e7eb;
+    color: #9da4ae;
+  }
+}
+
+.light-logo {
+  display: block;
+}
+
+.dark-logo {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #0d121c;
+    color: #ffffff;
+  }
+
+  :root {
+    //chart color
+    --text-color: #f3f4f6;
+    // prime ng
+
+    //input
+    --p-inputtext-background: #1f2a37 !important;
+    --p-inputtext-border-color: #6c737f !important;
+    --p-inputtext-hover-border-color: #e5e7eb !important;
+    --p-inputtext-focus-border-color: #6c737f !important;
+    --p-inputtext-color: #f3f4f6 !important;
+    --p-textarea-background: #1f2a37 !important;
+    --p-textarea-border-color: #6c737f !important;
+    --p-textarea-hover-border-color: #e5e7eb !important;
+    --p-textarea-focus-border-color: #6c737f !important;
+    --p-textarea-color: #f3f4f6 !important;
+    --p-select-background: #1f2a37 !important;
+    --p-select-border-color: #6c737f !important;
+    --p-select-hover-border-color: #e5e7eb !important;
+    --p-select-focus-border-color: #6c737f !important;
+    --p-select-color: #f3f4f6 !important;
+
+    //datepicker
+    --p-datepicker-panel-background: #1f2a37 !important;
+    --p-datepicker-header-background: #1f2a37 !important;
+    --p-datepicker-today-background: transparent !important;
+    --p-datepicker-date-hover-background: #1b8354 !important;
+    --p-datepicker-date-selected-color: #fff !important;
+    --p-datepicker-today-color: #1b8354 !important;
+    //carousel
+    --p-carousel-indicator-background: #4d5761 !important;
+    //breadcrum
+    --p-breadcrumb-background: transparent !important;
+    --p-breadcrumb-item-color: #efe7eb !important;
+    // header
+    --p-megamenu-item-focus-background: #384250 !important;
+    --p-megamenu-item-focus-color: #fff !important;
+    --p-megamenu-item-color: #fff !important;
+    --p-megamenu-overlay-background: #1f2a37 !important;
+    //text
+
+    --color-onyx: #fff;
+    --color-onyx-hover: #161616;
+    --color-slate: #f3f4f6;
+    --color-charcoal: #f9fafb;
+    --color-pine: #dff6e7;
+
+    // bg
+    --bg-black: #fcfcfd;
+    --bg-gray-light: #384250;
+    --bg-white: #111927;
+    --bg-gray-light2: #1f2a37;
+    --bg-midnight: #fff;
+    --bg-midnight-hover: #f3f4f6;
+    --bg-charcoal: #1f2a37;
+    --bg-gray-soft: #4d5761;
+    --bg-soft-gray: #1f2a37;
+    --bg-muted: #1f2a37;
+    --bg-forest-green-10: #166a451a;
+    --bg-lightest: #1f2a37;
+    --bg-gray-light-main: #0d121c;
+    --bg-ice-blue: #1e3a5f;
+    //border
+    --border-silver: #6c737f;
+    --border-cloud: #e5e7eb;
+    --border-charcoal: #fff;
+    --border-midnight: #fff;
+    --border-sky: #2563eb;
+    //table
+    --p-datatable-header-cell-color: var(--color-slate) !important;
+    --p-datatable-header-cell-background: var(--bg-gray-light) !important;
+    --p-datatable-header-cell-border-color: var(--border-silver) !important;
+    --p-paginator-nav-button-selected-background: var(--bg-gray-light) !important;
+    --p-datatable-body-cell-border-color: var(--border-silver) !important;
+    //multiselect
+    --p-multiselect-background: #1f2a37 !important;
+
+    //img
+    .header-user-icon {
+      filter: invert(1);
+    }
+
+    .p-datepicker-input-icon-container {
+      filter: invert(1);
+    }
+  }
+
+  .notification-content .p-avatar img {
+    filter: unset !important;
+  }
+
+  //img
+  .header-user-icon {
+    filter: invert(1);
+  }
+
+  .p-datepicker-input-icon-container {
+    filter: invert(1);
+  }
+
+  .top-header .p-avatar img {
+    filter: invert(1);
+  }
+
+  //general
+  .label {
+    color: var(--color-onyx);
+  }
+
+  .p-datatable-tbody>tr>td {
+    color: var(--color-onyx);
+    background-color: var(--bg-white);
+  }
+
+  .p-datatable-table {
+    border-color: var(--border-silver) !important;
+  }
+
+  textarea {
+    @apply text-[#fff];
+    background-color: #1f2a37 !important;
+    border-color: #6c737f;
+
+    &:hover {
+      border-color: var(--border-cloud);
+    }
+
+    &::placeholder {
+      color: #a1a1aa;
+    }
+  }
+
+  .light-logo {
+    display: none;
+  }
+
+  .dark-logo {
+    display: block;
+  }
+}
+
+.mat-mdc-dialog-component-host>div {
+  background-color: var(--bg-white);
+}
+
+.table-action-gray-btn {
+  gap: 4px;
+}
+
+.p-select-option.p-select-option-selected.p-focus,
+.p-select-option.p-select-option-selected {
+  background-color: #e5e7eb !important;
+  color: #19293b !important;
+}
+
+.p-select-option:not(.p-select-option-selected):not(.p-disabled).p-focus {
+  background: var(--bg-gray-light) !important;
+}
+
+// end kareem
+
+// Start SideMenu
+.p-drawer-header {
+  display: none !important;
+}
+
+.sidebar-header {
+  background: #14573a !important;
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 9;
+}
+
+.p-drawer-content {
+  background: #074d31;
+  padding: 0 !important;
+  padding-bottom: 44px !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+}
+
+.p-drawer-left,
+.p-drawer {
+  border: unset !important;
+
+  @media (min-width: 768px) {
+    width: 256px !important;
+    position: fixed !important;
+    height: 100vh !important;
+    top: 0;
+    transform: unset !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .p-overlay-mask-enter.p-drawer-mask {
+    position: fixed !important;
+    transform: unset !important;
+  }
+}
+
+.menu-list {
+  font-size: 14px;
+  font-weight: 600;
+  color: #161616;
+
+  &>li {
+    margin-top: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+
+    &:last-child {
+      border: unset;
+    }
+
+    .menu-item {
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-weight: 600;
+      position: relative;
+      transition: 0.2s;
+      color: #fff;
+
+      &:hover,
+      &.active {
+        background-color: #83a698;
+
+        &::before {
+          background-color: #2d6b4f;
+        }
+      }
+
+      &::before {
+        position: absolute;
+        top: 50%;
+        inset-inline-start: 0;
+        width: 6px;
+        height: 80%;
+        border-radius: 10px;
+        transition: 0.2s;
+        transform: translateY(-50%);
+        content: '';
+      }
+    }
+  }
+
+  .sub-links {
+    border: unset;
+    padding: 8px 16px;
+    border-radius: 4px;
+    margin-top: 8px;
+    font-weight: 600;
+    position: relative;
+    transition: 0.2s;
+    color: #fff;
+    padding-inline-start: 50px;
+
+    &:hover,
+    &.active {
+      background-color: #83a698;
+
+      &::before {
+        background-color: #2d6b4f;
+      }
+    }
+
+    &::before {
+      position: absolute;
+      top: 50%;
+      inset-inline-start: 0;
+      width: 6px;
+      height: 80%;
+      border-radius: 10px;
+      transition: 0.2s;
+      transform: translateY(-50%);
+      content: '';
+    }
+  }
+}
+
+.p-drawer-right .p-drawer {
+  align-self: baseline !important;
+  transform: unset !important;
+}
+
+// End SideMenu
+
+.p-datatable-thead>tr>th {
+  white-space: nowrap;
+}
+
+// M3red Only For Modal View
+.cdk-overlay-container {
+  z-index: 999;
+}
+
+.p-password-toggle-mask-icon {
+  inset-inline-end: unset !important;
+  inset-inline-start: 16px !important;
+}
+
+// // New Page Structure For M3ared Admin
+
+.p-drawer-left {
+  z-index: 99 !important;
+}
+
+.p-password:has(.p-password-toggle-mask-icon) .p-password-clear-icon,
+.p-password:has(.p-password-toggle-mask-icon) .p-password-input {
+  padding-inline-end: 0 !important;
+  padding-inline-start: 44px !important;
+  cursor: pointer;
+}
+
+p-select .p-overlay {
+  width: 100%;
+  overflow: hidden;
+}
+
+// start kareem eservice
+
+//general
+.gray-btn-transparent {
+  background-color: transparent;
+  color: var(--color-onyx);
+
+  &:hover {
+    background-color: var(--bg-gray-soft);
+  }
+}
+
+.cancel-btn {
+  background-color: transparent;
+  color: var(--color-onyx);
+  border: 1px solid var(--border-silver);
+  min-width: 60px;
+  border-radius: 6px;
+  padding: 8px;
+
+  &:hover {
+    background-color: var(--bg-gray-soft);
+  }
+}
+
+// for eservice
+.p-splitbutton button.p-splitbutton-button {
+  display: block !important;
+}
+
+//inputnumber
+.p-inputnumber-horizontal .p-inputnumber-input {
+  width: 100% !important;
+  border-inline: unset;
+}
+
+//button with dropdown
+.p-splitbutton {
+  position: relative;
+
+  .p-button-icon-only {
+    width: 100%;
+    position: absolute !important;
+    background-color: transparent;
+    display: flex;
+    left: 0;
+    top: 0;
+    width: 100% !important;
+    display: flex;
+    justify-content: start !important;
+    background-color: #0d121c !important;
+    transform: rotate(180deg);
+    height: 40px !important;
+
+    svg {
+      margin-inline-start: 20px;
+      color: var(--color-white);
+      transform: rotate(180deg);
+    }
+
+    &:hover {
+      background-color: #1f2a37 !important;
+    }
+  }
+
+  .p-splitbutton-button {
+    width: auto !important;
+    padding-inline-end: 44px !important;
+    text-align: start;
+    color: var(--color-white) !important;
+    background-color: transparent !important;
+    position: relative;
+    z-index: 99;
+    pointer-events: none;
+    top: 0;
+  }
+}
+
+.p-tieredmenu {
+  min-width: unset !important;
+}
+
+.p-tieredmenu-root-list {
+  padding: 24px !important;
+
+  & {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 0 !important;
+    column-gap: 24px !important;
+  }
+
+  .p-tieredmenu-item {
+    text-align: start !important;
+  }
+
+  .p-tieredmenu-item.pdf-option {
+    width: 100% !important;
+    position: relative;
+
+    .p-tieredmenu-item-content::after {
+      content: 'PDF';
+      font-weight: 500;
+      color: var(--color-royal);
+      margin-inline-start: auto;
+      position: absolute;
+      top: 50%;
+      font-size: 12px;
+      inset-inline-end: 16px;
+      transform: translateY(-50%);
+      padding: 4px 8px;
+      border: 1px solid var(--border-sky);
+      border-radius: 50%;
+    }
+  }
+
+  .p-tieredmenu-item-content {
+    display: flex;
+    justify-content: start;
+    border-radius: 8px !important;
+
+    .p-tieredmenu-item-link {
+      padding: 16px;
+      text-align: start;
+      justify-content: start;
+      color: var(--color-onyx) !important;
+    }
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.delete-btn {
+  background-color: var(--bg-rose-light);
+  border-radius: 0.25rem;
+  padding: 0.5rem;
+  min-width: 36px;
+
+  img {
+    width: 20px;
+  }
+
+  &:hover {
+    background-color: var(--bg-peach-light);
+  }
+}
+
+label.required::before {
+  content: ' *';
+  color: #b42318;
+  font-weight: bold;
+}
+
+label.required::after {
+  all: unset;
+}
+
+.date.higri {
+  opacity: 0.6;
+
+  div {
+    position: relative;
+
+    img {
+      position: absolute;
+      inset-inline-start: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    input {
+      padding-inline-start: 44px !important;
+    }
+  }
+}
+
+form {
+  &.ng-touched.ng-invalid {
+    label {
+      color: var(--color-onyx);
+    }
+  }
+}
+
+// Keep unchecked final-step declarations neutral when shared styles mark fields invalid.
+:is(.config-stepper__body--final, .request-declarations) input[type='checkbox'].ng-touched.ng-invalid:not(:checked) {
+  border-color: var(--border-storm) !important;
+  color: var(--color-charcoal);
+}
+
+.p-inputnumber {
+  flex-direction: row-reverse;
+
+  .p-inputnumber-horizontal .p-inputnumber-button {
+    background: var(--bg-gray-light) !important;
+  }
+
+  .p-inputnumber-button {
+    transform: scale(-1);
+    background: var(--bg-gray-light) !important;
+  }
+}
+
+.mdc-dialog--open .mat-mdc-dialog-surface {
+  border-radius: 8px;
+}
+
+.date.higri {
+
+  span,
+  label {
+    color: #9da4ae;
+  }
+
+  input {
+    color: #9da4ae !important;
+
+    border: 1px solid #d2d6db;
+    background-color: transparent;
+
+    &:hover {
+      border: 1px solid #d2d6db;
+    }
+  }
+}
+
+.p-accordion .p-accordioncontent {
+  table {
+    td {
+      background-color: var(--bg-soft-gray);
+    }
+  }
+}
+
+.p-datepicker-time-picker {
+  direction: ltr !important;
+
+  // Reorder: AM/PM first, then separator, then hours, separator, minutes
+  // DOM order: hour(1) sep(2) minute(3) sep(4) ampm(5)
+  // Visual order: ampm(1) sep(2) hour(3) sep(4) minute(5)
+  > :nth-child(5) { order: 1 !important; } // ampm → first
+  > :nth-child(4) { order: 2 !important; } // separator (before ampm) → second
+  > :nth-child(1) { order: 3 !important; } // hour → third
+  > :nth-child(2) { order: 4 !important; } // separator (between hour/minute) → fourth
+  > :nth-child(3) { order: 5 !important; } // minute → fifth
+}
+
+.footer-actions {
+  .p-button-secondary {
+    color: var(--color-onyx) !important;
+    background-color: var(--bg-soft-gray) !important;
+  }
+}
+
+.p-select.ng-touched.ng-invalid {
+  >span {
+    color: #b42318 !important;
+  }
+}
+
+.ng-pristine.ng-invalid.ng-touched {
+  .time-picker-container .input-trigger {
+    border-color: #b42318 !important;
+
+    span {
+      color: #b42318 !important;
+    }
+  }
+}
+
+p-selectitem {
+  .p-ripple {
+    span {
+      text-overflow: ellipsis;
+      width: 100%;
+      overflow: hidden;
+    }
+  }
+}
+
+.p-datatable-thead>tr>th.p-datatable-column-sorted,
+.p-datatable-sortable-column:not(.p-datatable-column-sorted):hover {
+  background: var(--bg-gray-light) !important;
+  color: var(--color-slate) !important;
+
+  &:hover {
+    background: var(--bg-gray-light) !important;
+  }
+}
+
+.p-datatable-sortable-column {
+  img {
+    min-width: 16px;
+  }
+}
+
+td {
+  max-width: 200px !important;
+}
+
+td:has(> div.badge-blue),
+td:has(> div.badge-green),
+td:has(> div.badge-orange),
+td:has(> div.badge-red),
+td:has(> div.badge-gray) {
+  max-width: unset !important;
+}
+
+.btn {
+  min-height: 40px !important;
+}
+
+.table-action-black-btn {
+  display: flex;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--spacing) * 1);
+  border-radius: 0.25rem;
+  font-weight: 500;
+  color: var(--color-white);
+  background-color: #0d121c;
+  padding: 8px;
+
+  &:hover {
+    background-color: #1f2a37;
+  }
+}
+
+// design toster
+.p-toast-message-success {
+  border: unset !important;
+  background: var(--bg-white) !important;
+  border-inline-start: 8px solid var(--bg-emerald-green) !important;
+  border-radius: 8px !important;
+}
+
+.p-toast-close-button {
+  inset-inline-end: 32px;
+  top: 8px;
+  left: unset !important;
+  width: 12px !important;
+  height: 12px !important;
+
+  svg {
+    color: var(--color-onyx);
+  }
+}
+
+.p-toast-message-icon {
+  background-image: url('/assets/icons/success-tooltip.png');
+  background-size: 100% 100%;
+  background-position: center center;
+  background-repeat: no-repeat;
+  width: 35px !important;
+  height: 35px !important;
+
+  .p-iconwrapper {
+    display: none;
+  }
+
+  // PrimeNG 20 renders the default severity icon as this <svg> itself (no
+  // .p-iconwrapper), so hide its drawn glyph and keep only the image above.
+  > * {
+    display: none;
+  }
+}
+
+.p-toast-message-success .p-toast-detail {
+  color: var(--color-charcoal) !important;
+  font-weight: 600 !important;
+}
+
+/*
+ * PrimeNG 20 compatibility
+ *
+ * The shared styles package is still authored against PrimeNG 19.  Keep the
+ * corrections here so the application remains independent of the package's
+ * release cycle.
+ */
+
+// A v20 DatePicker host is also the rendered .p-datepicker element.  The
+// package's legacy height: 100% makes regular input pickers stretch and lets
+// their border overlap surrounding controls.
+p-datepicker.p-datepicker:has(.p-datepicker-input) {
+  display: flex;
+  width: 100%;
+  height: auto !important;
+}
+
+// Keep the form-control contract consistent across PrimeNG inputs.
+.p-inputtext,
+.p-select,
+.p-inputnumber .p-inputnumber-input,
+.p-password .p-password-input,
+p-datepicker.p-datepicker .p-datepicker-input {
+  box-sizing: border-box;
+  min-height: 40px;
+  height: 40px;
+}
+
+p-datepicker.p-datepicker .p-datepicker-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+// PrimeNG 20 renders the SplitButton main action as a direct button. The
+// shared v19 styles hide it, leaving only the dropdown chevron visible.
+//
+// Colours use the Style Guide pair --bg-midnight / --bg-white: both flip in
+// dark mode (--bg-midnight goes white, --bg-white goes near-black), so the
+// label keeps its contrast against the button in either theme.
+p-splitbutton.p-splitbutton {
+  display: inline-flex;
+  position: relative;
+  min-height: 40px;
+}
+
+p-splitbutton.p-splitbutton > button.p-splitbutton-button {
+  display: inline-flex !important;
+  align-items: center;
+  min-width: 0;
+  min-height: 40px !important;
+  padding-inline-end: 44px !important;
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+  color: var(--bg-white) !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  border-radius: 4px !important;
+}
+
+p-splitbutton.p-splitbutton > button.p-splitbutton-button .p-button-label {
+  display: inline-block !important;
+}
+
+// The previous shared style made the whole visual button the dropdown trigger.
+// Keep that behaviour: clicking the label or any empty part opens the menu,
+// while the label itself remains above the trigger and visible.
+p-splitbutton.p-splitbutton > button.p-splitbutton-dropdown {
+  position: absolute !important;
+  inset: 0;
+  left: 0;
+  z-index: 1;
+  width: 100% !important;
+  min-height: 40px !important;
+  padding: 0 16px !important;
+  color: var(--bg-white) !important;
+  background: var(--bg-midnight) !important;
+  border: 0 !important;
+  border-radius: 4px !important;
+  transform: none !important;
+  direction: ltr;
+  justify-content: flex-start !important;
+  transition: background-color 0.15s ease-in-out;
+}
+
+// Hover / focus. The label layer above has pointer-events: none, so hovering
+// anywhere over the component lands on this trigger. --bg-midnight-hover is
+// the themed companion of --bg-midnight: one step lighter than the near-black
+// surface in light mode, one step darker than the white surface in dark mode.
+p-splitbutton.p-splitbutton:hover > button.p-splitbutton-dropdown,
+p-splitbutton.p-splitbutton > button.p-splitbutton-dropdown:hover,
+p-splitbutton.p-splitbutton > button.p-splitbutton-dropdown:focus-visible {
+  background: var(--bg-midnight-hover) !important;
+}
+
+p-splitbutton.p-splitbutton > button.p-splitbutton-dropdown svg {
+  margin: 0 !important;
+  color: currentColor !important;
+  transform: none !important;
+}
+
+// Popovers are appended to body by PrimeNG; keep them above the Material CDK
+// overlay layer used throughout the application.
+.p-popover {
+  z-index: 1001 !important;
+}
+
+// The SplitButton menu is also an overlay and must not sit under the Material
+// CDK container (which is intentionally kept at z-index: 999 above).
+.p-tieredmenu.p-tieredmenu {
+  z-index: 1001 !important;
+}
+

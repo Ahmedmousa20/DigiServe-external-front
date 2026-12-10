@@ -1,0 +1,155 @@
+<div class="home-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+    <p-breadcrumb class="max-w-full" [model]="items" [home]="home" />
+    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">
+      التواصل مع خدمة العملاء
+    </h3>
+  </div>
+
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6">
+    <div
+      class="bg-[var(--bg-deep-emerald)] rounded-2xl p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6"
+    >
+      <div>
+        <span class="text-[var(--color-white)] text-sm">رقم الطلب</span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">#123456789</h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">نوع الطلب </span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">خدمة عملاء</h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">مقدم الطلب </span>
+        <h5 class="text-[var(--color-mint-light)] text-base font-semibold mt-2">محمد أحمد</h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">حالة الطلب </span>
+        <div class="flex items-center gap-2 bg-[var(--bg-ice-blue)] rounded-full px-4 w-fit mt-2">
+          <span class="w-[10px] h-[10px] rounded-full bg-[var(--bg-royal)]"></span>
+          <span class="text-[var(--color-royal)] font-semibold"> الدراسة</span>
+        </div>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">تاريخ الإرسال </span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">26/05/2025</h5>
+      </div>
+    </div>
+    <div class="mb-6">
+      <p-accordion value="0">
+        <p-accordion-panel value="0">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">تفاصيل الطلب</h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div
+              class="p-4 bg-[var(--bg-soft-gray)] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">البريد الإلكتروني</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  mohamedgmail.com
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">الهاتف</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  +966 123456789
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">نوع التعريف</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">-----</h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">رقم الإقامة</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">123456789</h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm"
+                  >اسم نوع التواصل باللغة الإنجليزية</span
+                >
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">Complains</h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm"
+                  >اسم نوع التواصل باللغة العربية</span
+                >
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">الشكاوى</h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">سبب التواصل باللغة الإنجليزية</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  Tech. Complains
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">سبب التواصل باللغة العربية</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">شكوى تقنية</h5>
+              </div>
+
+              <div class="lg:col-span-3 md:col-span-2 lg:col-span-2">
+                <span class="text-[var(--color-smoke)] text-sm">الرسالة</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  محتوى الرسالة يكتب هنا محتوى الرسالة يكتب هنا محتوى الرسالة يكتب هنا محتوى الرسالة
+                  يكتب هنا
+                </h5>
+              </div>
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+        <p-accordion-panel value="1">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">سجل القرارات</h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div class="p-4 bg-[var(--bg-soft-gray)]">
+              <p-table [value]="attendance">
+                <ng-template #header>
+                  <tr>
+                    <th>متخذ القرار</th>
+                    <th>حالة الطلب</th>
+                    <th>قرار سير العمل</th>
+                    <th>تاريخ القرار</th>
+                    <th>التعليقات</th>
+                  </tr>
+                </ng-template>
+                <ng-template #body let-attendance>
+                  <tr>
+                    <td>محمد أحمد</td>
+                    <td>
+                      <div
+                        class="flex items-center gap-2 bg-[var(--bg-cream-light)] rounded-full px-4 w-fit mt-2"
+                      >
+                        <span
+                          class="w-[10px] h-[10px] rounded-full bg-[var(--bg-rust-dark)]"
+                        ></span>
+                        <span class="text-[var(--color-rust)] font-semibold">
+                          بانتظار رد القسم المسؤول</span
+                        >
+                      </div>
+                    </td>
+                    <td>ارسال</td>
+                    <td>27/05/2025</td>
+                    <td>-------</td>
+                  </tr>
+                </ng-template>
+              </p-table>
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+      </p-accordion>
+    </div>
+    <div class="actions">
+      <button class="btn cancel-btn">
+        <img src="/assets/icons/right-arrow.svg" alt="" />
+        {{ 'COMMON.BACK' | translate }}
+      </button>
+    </div>
+  </div>
+</div>

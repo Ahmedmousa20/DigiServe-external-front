@@ -1,0 +1,38 @@
+/* Override Angular's validation styling for radio buttons */
+:host {
+  ::ng-deep {
+    /* Target radio buttons specifically and override all validation styling */
+    input[type="radio"] {
+      border-color: var(--border-storm) !important;
+      
+      &:checked {
+        border-color: var(--border-forest) !important;
+      }
+    }
+    
+    /* Override validation classes on radio buttons */
+    input[type="radio"].ng-invalid,
+    input[type="radio"].ng-dirty,
+    input[type="radio"].ng-touched,
+    input[type="radio"].ng-invalid.ng-dirty,
+    input[type="radio"].ng-invalid.ng-touched,
+    input[type="radio"].ng-dirty.ng-touched,
+    input[type="radio"].ng-invalid.ng-dirty.ng-touched {
+      border-color: var(--border-storm) !important;
+      
+      &:checked {
+        border-color: var(--border-forest) !important;
+      }
+    }
+    
+    /* Override form-level validation affecting radio buttons */
+    form.ng-invalid input[type="radio"],
+    .ng-invalid input[type="radio"] {
+      border-color: var(--border-storm) !important;
+      
+      &:checked {
+        border-color: var(--border-forest) !important;
+      }
+    }
+  }
+}

@@ -1,0 +1,188 @@
+<div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-8">
+  <div class="p-6 sm:p-8 rounded-2xl bg-[var(--bg-gray-light-main)]">
+    <div class="flex items-center justify-between">
+      <h5 class="text-base sm:text-lg md:text-xl font-bold text-[var(--color-onyx)]">
+        {{ 'MY_ORDERS.FILTER_TITLE' | translate }}
+      </h5>
+    </div>
+
+    <div class="pt-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-8">
+        <!-- Request Number -->
+        <div class="relative">
+          <label class="label" for="requestNumber">
+            {{ 'MY_ORDERS.REQUEST_NUMBER' | translate }}
+          </label>
+          <input id="requestNumber" type="text" pInputText class="peer" fluid="true"
+            [(ngModel)]="filterModel.applicationNumber"
+            placeholder="{{ 'MY_ORDERS.REQUEST_NUMBER_PLACEHOLDER' | translate }}" />
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+        </div>
+
+        <!-- Date From -->
+        <div class="relative">
+          <label class="label" for="creationDateFrom">
+            {{ 'MY_ORDERS.CREATION_DATE_FROM' | translate }}
+          </label>
+
+          <p-datepicker id="creationDateFrom" class="peer block w-full" [(ngModel)]="filterModel.creationDateFrom"
+            [iconDisplay]="'input'" [showIcon]="true"
+            placeholder="{{ 'MY_ORDERS.CREATION_DATE_FROM_PLACEHOLDER' | translate }}">
+            <ng-template pTemplate="inputicon">
+              <img src="assets/icons/calender-icon.svg" alt="" />
+            </ng-template>
+          </p-datepicker>
+
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+        </div>
+
+        <!-- Date To -->
+        <div class="relative">
+          <label class="label" for="creationDateTo">
+            {{ 'MY_ORDERS.CREATION_DATE_TO' | translate }}
+          </label>
+
+          <p-datepicker id="creationDateTo" class="peer block w-full" [(ngModel)]="filterModel.creationDateTo"
+            [iconDisplay]="'input'" [showIcon]="true"
+            placeholder="{{ 'MY_ORDERS.CREATION_DATE_TO_PLACEHOLDER' | translate }}">
+            <ng-template pTemplate="inputicon">
+              <img src="assets/icons/calender-icon.svg" alt="" />
+            </ng-template>
+          </p-datepicker>
+
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+        </div>
+
+        <!-- Request Type -->
+        <div class="relative">
+          <label class="label" for="requestTypeSelect">
+            {{ 'MY_ORDERS.REQUEST_TYPE' | translate }}
+          </label>
+          <ng-container>
+            <p-select id="requestTypeSelect" class="w-full peer" [options]="serviceOptions" optionLabel="label"
+              optionValue="value" [(ngModel)]="filterModel.fkServiceId" [showClear]="true"
+              (onChange)="onServiceChange($event)"
+              placeholder="{{ 'MY_ORDERS.REQUEST_TYPE_PLACEHOLDER' | translate }}"></p-select>
+          </ng-container>
+
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+        </div>
+
+        <!-- Request Status -->
+        <div class="relative">
+          <label class="label" for="statusSelect">
+            {{ 'MY_ORDERS.REQUEST_STATUS' | translate }}
+          </label>
+          <ng-container>
+            <p-select id="statusSelect" class="w-full peer" [options]="statusOptions" optionLabel="label"
+              optionValue="value" [(ngModel)]="filterModel.fkStatusId"
+              placeholder="{{ 'MY_ORDERS.REQUEST_STATUS_PLACEHOLDER' | translate }}"></p-select>
+          </ng-container>
+
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+        </div>
+
+        <!-- Process Status -->
+        <div class="relative">
+          <label class="label" for="processSelect">
+            {{ 'MY_ORDERS.REQUEST_PROCESS' | translate }}
+          </label>
+          <ng-container>
+            <p-select id="processSelect" class="w-full peer" [options]="processOptions" optionLabel="label"
+              optionValue="value" [(ngModel)]="filterModel.ProcessId"
+              placeholder="{{ 'MY_ORDERS.REQUEST_PROCESS_PLACEHOLDER' | translate }}"></p-select>
+          </ng-container>
+
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions flex items-center gap-4 pt-6">
+        <button class="btn black-btn" (click)="search()">
+          {{ 'MY_ORDERS.SEARCH' | translate }}
+        </button>
+
+        <button class="btn gray-btn border border-[#d2d6db]" (click)="resetSearch()">
+          {{ 'MY_ORDERS.RESET' | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results Section -->
+  <div class="mt-6">
+    <div class="flex items-start xl:items-center justify-between flex-col xl:flex-row gap-4 rounded-lg mb-6 mt-10">
+      <h4 class="text-lg sm:text-xl md:text-2xl font-bold text-[var(--color-onyx)]">
+        {{ 'MY_ORDERS.RESULTS_COUNT' | translate }} “{{ paginationInfo.totalItems || 0 }}”
+      </h4>
+
+      <button class="table-head-action-btn" (click)="exportExcel('MyOrders.xlsx', false)">
+        <img src="/assets/icons/excel.svg" alt="" />
+      </button>
+    </div>
+
+    <!-- Table -->
+    <p-table [value]="list" [lazy]="true" (onLazyLoad)="sortTable($event)" [paginator]="true" [rows]="rows"
+      [first]="first">
+      <ng-template #header>
+        <tr>
+          <th>{{ 'MY_ORDERS.TABLE.REQUEST_NUMBER' | translate }}</th>
+          <th>{{ 'MY_ORDERS.TABLE.SHORT_NAME' | translate }}</th>
+          <th pSortableColumn="CreationDate">
+            <div class="flex items-center justify-between gap-2">
+              {{ 'MY_ORDERS.TABLE.REQUEST_DATE' | translate }}
+              <img src="/assets/icons/sort-icon.svg" alt="" />
+            </div>
+          </th>
+          <th>{{ 'MY_ORDERS.TABLE.REQUEST_TYPE' | translate }}</th>
+          <th>{{ 'MY_ORDERS.TABLE.REQUEST_STATUS' | translate }}</th>
+          <th>{{ 'MY_ORDERS.TABLE.REQUEST_PROCESS' | translate }}</th>
+          <th>{{ 'MY_ORDERS.TABLE.OPTIONS' | translate }}</th>
+        </tr>
+      </ng-template>
+
+      <ng-template #body let-item>
+        <tr>
+          <td>
+            {{ item.applicationNumber }}
+          </td>
+
+          <td>{{ item.shortName?.trim() ? item.shortName : '----' }}</td>
+
+          <td>{{ item.creationDate | date: 'dd/MM/yyyy' }}</td>
+
+          <td>{{ getLocalizedValue(item, 'serviceNameEn', 'serviceNameAr') }}</td>
+
+          <td>
+            <div class="flex items-center gap-2 rounded-full px-4 w-fit"
+              [ngClass]="getStatusStyle(item.fkStatusId).badge">
+              <span class="w-[10px] h-[10px] rounded-full" [ngClass]="getStatusStyle(item.fkStatusId).dot"></span>
+
+              <span class="font-semibold">
+                {{ getLocalizedValue(item, 'statusNameEn', 'statusNameAr') }}
+              </span>
+            </div>
+          </td>
+
+          <td>{{ getLocalizedValue(item, 'processNameEn', 'processNameAr') }}</td>
+
+          <td>
+            <p-splitbutton [label]="'MY_ORDERS.OPTIONS_BUTTON_LABEL' | translate"
+              [model]="getActionsForItem(item)"></p-splitbutton>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+
+    <!-- Pagination -->
+    <p-paginator class="mt-6" (onPageChange)="onPageChange($event)" [first]="first" [rows]="rows"
+      [totalRecords]="paginationInfo.totalItems || 0" [rowsPerPageOptions]="[10, 20, 30]"></p-paginator>
+  </div>
+</div>

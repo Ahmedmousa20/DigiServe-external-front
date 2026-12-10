@@ -1,0 +1,323 @@
+<form [formGroup]="form">
+  <section class="px-6 pt-6 rounded-2xl bg-[var(--bg-white)] mb-12">
+    <header>
+      <h4 class="text-[var(--color-charcoal)] pb-[18px] font-bold text-2xl mb-8 border-b border-[var(--border-silver)]">
+        {{ 'CONSUMPTIVE.OWNERS_AND_EMPLOYEES' | translate }}
+      </h4>
+    </header>
+    <article>
+      <div class="mb-6">
+        <label class="text-[var(--color-smoke)] text-sm block mb-2">
+          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+          {{ 'INFORMATIVE.EVENT_OWNER_GOVERNMENT_QUESTION' | translate }}</label>
+        <div class="flex flex-wrap gap-4 mb-6">
+          <label class="relative flex flex-row-reverse items-center cursor-pointer gap-2 justify-between"
+            for="static-radio-1">
+            <span class="!text-[var(--color-onyx)]">{{ 'INFORMATIVE.YES' | translate }}</span>
+            <div class="relative w-5 h-5">
+              <input type="radio" id="static-radio-1" formControlName="isEventOwnerGovernmentOrOther" [value]="true"
+                class="peer appearance-none h-5 w-5 cursor-pointer rounded-full border border-[var(--border-storm)] checked:border-[var(--border-forest)] transition-all"
+                (change)="onChangeGovernment($event)" />
+              <span
+                class="absolute bg-[var(--bg-forest-green)] w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transform top-[50%] left-[50%] -translate-y-1/2 -translate-x-1/2">
+              </span>
+            </div>
+          </label>
+          <label class="relative flex flex-row-reverse items-center cursor-pointer gap-2 justify-between"
+            for="static-radio-2">
+            <span class="!text-[var(--color-onyx)]">{{ 'INFORMATIVE.NO' | translate }}</span>
+            <div class="relative w-5 h-5">
+              <input type="radio" id="static-radio-2" formControlName="isEventOwnerGovernmentOrOther" [value]="false"
+                class="peer appearance-none h-5 w-5 cursor-pointer rounded-full border border-[var(--border-storm)] checked:border-[var(--border-forest)] transition-all"
+                (change)="onChangeGovernment($event)" />
+              <span
+                class="absolute bg-[var(--bg-forest-green)] w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transform top-[50%] left-[50%] -translate-y-1/2 -translate-x-1/2">
+              </span>
+            </div>
+          </label>
+        </div>
+      </div>
+      @if (form.get('isEventOwnerGovernmentOrOther')?.value) {
+      <div>
+        <div>
+          <label class="text-[var(--color-smoke)] text-sm block mb-2">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'INFORMATIVE.SELECT_ENTITY' | translate }}</label>
+          <div class="flex flex-wrap gap-4 mb-6">
+            <label class="relative flex flex-row-reverse items-center cursor-pointer gap-2 justify-between"
+              for="static-radio-3">
+              <span class="!text-[var(--color-onyx)]">{{
+                'INFORMATIVE.INSIDE_KINGDOM' | translate
+                }}</span>
+              <div class="relative w-5 h-5">
+                <input type="radio" id="static-radio-3" formControlName="isInsideKingdom" [value]="true"
+                  class="peer appearance-none h-5 w-5 cursor-pointer rounded-full border border-[var(--border-storm)] checked:border-[var(--border-forest)] transition-all"
+                  (change)="onChangeKingidom($event)" />
+                <span
+                  class="absolute bg-[var(--bg-forest-green)] w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transform top-[50%] left-[50%] -translate-y-1/2 -translate-x-1/2">
+                </span>
+              </div>
+            </label>
+            <label class="relative flex flex-row-reverse items-center cursor-pointer gap-2 justify-between"
+              for="static-radio-4">
+              <span class="!text-[var(--color-onyx)]">{{
+                'INFORMATIVE.OUTSIDE_KINGDOM' | translate
+                }}</span>
+              <div class="relative w-5 h-5">
+                <input type="radio" id="static-radio-4" formControlName="isInsideKingdom" [value]="false"
+                  class="peer appearance-none h-5 w-5 cursor-pointer rounded-full border border-[var(--border-storm)] checked:border-[var(--border-forest)] transition-all"
+                  (change)="onChangeKingidom($event)" />
+                <span
+                  class="absolute bg-[var(--bg-forest-green)] w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transform top-[50%] left-[50%] -translate-y-1/2 -translate-x-1/2">
+                </span>
+              </div>
+            </label>
+          </div>
+        </div>
+        <!-- inside kingdom section -->
+        @if (form.get('isInsideKingdom')?.value == true) {
+        <div class="mb-6 grid grid-cols-1 lg:grid-cols-2 gap-6 items-end">
+          <div>
+            <div class="relative w-full">
+              <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                <!-- <span class="text-[var(--color-crimson)] font-[600]">*</span> -->
+                {{ 'INFORMATIVE.UNIFIED_700_NUMBER' | translate }}
+              </label>
+              <input pInputText class="peer" type="email" [placeholder]="'INFORMATIVE.UNIFIED_700_NUMBER' | translate"
+                fluid="true" formControlName="unifiedNumber" />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+            </div>
+            <app-validation-messages [control]="getControl('unifiedNumber')"></app-validation-messages>
+          </div>
+          <div class="relative w-full">
+            <label class="label">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'INFORMATIVE.AUTHORIZATION_LETTER_ATTACHMENT' | translate }}
+            </label>
+            <app-file-upload formControlName="authorizationLetterAttachmentDocId" [autoUpload]="true" [multiple]="false"
+              [enableDragDrop]="false" [maxFileSize]="2097152" [acceptedFileTypes]="['.jpg', '.png', '.pdf']"
+              [uploadZoneText]="'ملفات لتحميل (اختياري)'" [uploadZoneSubText]="
+                    'الحد الأقصى لحجم الملف 2 ميجابايت، وتشمل الصيغ المدعومة .jpg و .png و .pdf.'
+                  "></app-file-upload>
+            <app-validation-messages
+              [control]="getControl('authorizationLetterAttachmentDocId')"></app-validation-messages>
+          </div>
+        </div>
+        }
+        <!-- out side kingdom section -->
+        @if (form.get('isInsideKingdom')?.value == false) {
+        <div class="mb-12 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div>
+            <div class="relative w-full">
+              <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'INFORMATIVE.OWNER_ENTITY_NAME' | translate }}
+              </label>
+              <input pInputText class="peer" type="email" [placeholder]="'INFORMATIVE.OWNER_ENTITY_NAME' | translate"
+                fluid="true" formControlName="ownerEntityName" />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+            </div>
+            <app-validation-messages [control]="getControl('ownerEntityName')"></app-validation-messages>
+          </div>
+          <div>
+            <div class="relative w-full">
+              <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'INFORMATIVE.BUSINESS_ACTIVITY' | translate }}
+              </label>
+              <input pInputText class="peer" type="email" [placeholder]="'INFORMATIVE.BUSINESS_ACTIVITY' | translate"
+                fluid="true" formControlName="businessActivity" />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+            </div>
+            <app-validation-messages [control]="getControl('businessActivity')"></app-validation-messages>
+          </div>
+          <div>
+            <div class="relative w-full">
+              <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'INFORMATIVE.RESPONSIBLE_PERSON_NAME' | translate }}
+              </label>
+              <input pInputText class="peer" type="email"
+                [placeholder]="'INFORMATIVE.RESPONSIBLE_PERSON_NAME' | translate" fluid="true"
+                formControlName="responsiblePersonName" />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+            </div>
+            <app-validation-messages [control]="getControl('responsiblePersonName')"></app-validation-messages>
+          </div>
+          <div>
+            <div class="relative w-full">
+              <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'INFORMATIVE.MOBILE_NUMBER' | translate }}
+              </label>
+              <input pInputText class="peer" type="email" [placeholder]="'INFORMATIVE.MOBILE_NUMBER' | translate"
+                fluid="true" formControlName="mobileNumber" />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+            </div>
+            <app-validation-messages [control]="getControl('mobileNumber')"></app-validation-messages>
+          </div>
+          <div>
+            <div class="relative w-full">
+              <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'INFORMATIVE.EMAIL' | translate }}
+              </label>
+              <input pInputText class="peer" type="email" [placeholder]="'INFORMATIVE.EMAIL' | translate" fluid="true"
+                formControlName="email" />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+            </div>
+            <app-validation-messages [control]="getControl('email')"></app-validation-messages>
+          </div>
+          <div>
+            <label class="label">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'INFORMATIVE.AUTHORIZATION_LETTER_ATTACHMENT' | translate }}
+            </label>
+            <div class="relative">
+              <app-file-upload formControlName="authorizationLetterAttachmentDocId" [autoUpload]="true"
+                [multiple]="false" [enableDragDrop]="false" [maxFileSize]="2097152"
+                [acceptedFileTypes]="['.jpg', '.png', '.pdf']" [uploadZoneText]="'ملفات لتحميل (اختياري)'"
+                [uploadZoneSubText]="
+                      'الحد الأقصى لحجم الملف 2 ميجابايت، وتشمل الصيغ المدعومة .jpg و .png و .pdf.'
+                    "></app-file-upload>
+            </div>
+            <app-validation-messages
+              [control]="getControl('authorizationLetterAttachmentDocId')"></app-validation-messages>
+          </div>
+        </div>
+        }
+      </div>
+      }
+      <header>
+        <div class="flex items-center gap-2 mb-2 mt-6">
+          <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+            {{ 'INFORMATIVE.EMPLOYEES_COUNT' | translate }}
+          </h2>
+          <div class="flex-1 border-b border-gray-300"></div>
+        </div>
+      </header>
+      <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <div>
+          <div class="relative">
+            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'INFORMATIVE.PERMANENT_JOBS' | translate }}
+            </label>
+            <p-inputnumber class="peer w-full" [showButtons]="true" buttonLayout="horizontal" spinnerMode="vertical"
+              inputId="vertical" formControlName="numberOfPermanentJobs" [min]="1">
+              <ng-template #incrementbuttonicon>
+                <span class="pi pi-plus"></span>
+              </ng-template>
+              <ng-template #decrementbuttonicon>
+                <span class="pi pi-minus"></span>
+              </ng-template>
+            </p-inputnumber>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+          </div>
+          <app-validation-messages [control]="getControl('numberOfPermanentJobs')"></app-validation-messages>
+        </div>
+        <div>
+          <div class="relative">
+            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'INFORMATIVE.TEMPORARY_JOBS' | translate }}
+            </label>
+            <p-inputnumber class="peer w-full" [showButtons]="true" buttonLayout="horizontal" spinnerMode="vertical"
+              inputId="vertical" [min]="1" formControlName="numberOfTemporaryJobs">
+              <ng-template #incrementbuttonicon>
+                <span class="pi pi-plus"></span>
+              </ng-template>
+              <ng-template #decrementbuttonicon>
+                <span class="pi pi-minus"></span>
+              </ng-template>
+            </p-inputnumber>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+          </div>
+          <app-validation-messages [control]="getControl('numberOfTemporaryJobs')"></app-validation-messages>
+        </div>
+      </div>
+      <div>
+        <header>
+          <div class="flex items-center gap-2 mb-2">
+            <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+              {{ 'INFORMATIVE.EVENT_MANAGER_DATA' | translate }}
+            </h2>
+            <div class="flex-1 border-b border-gray-300"></div>
+          </div>
+        </header>
+
+        <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-4 items-end">
+          <div>
+            <label class="label" for="regionSelect">{{ 'INFORMATIVE.EVENT_MANAGER' | translate }}
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            </label>
+            <div>
+              <div class="relative">
+                <p-select class="w-full peer" id="regionSelect" formControlName="fkEventManagerId" optionValue="id"
+                  placeholder="{{ 'INFORMATIVE.EVENT_MANAGER' | translate }}" [options]="managers"
+                  [optionLabel]="getPropertyName()" optionValue="id" (onChange)="onManagerSelected($event)">
+                </p-select>
+                <span
+                  class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+              </div>
+              <app-validation-messages [control]="getControl('fkEventManagerId')"></app-validation-messages>
+            </div>
+          </div>
+          <button type="button" class="black-btn btn ms-auto" (click)="openAddNewManagerModal()">
+            <i class="pi pi-plus"></i>
+            {{ 'INFORMATIVE.ADD_EVENT_MANAGER' | translate }}
+          </button>
+        </div>
+        @if (this.form.get('fkEventManagerId')?.value) {
+        <div class="bg-[var(--bg-soft-gray)] p-6 rounded-2xl mt-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div>
+              <span class="text-[var(--color-smoke)] text-sm">{{
+                'INFORMATIVE.EVENT_MANAGER_NAME' | translate
+                }}</span>
+              <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                {{ getPropretyArAndEn(selectedManager, 'fullNameAr') }}
+              </h5>
+            </div>
+
+            <div>
+              <span class="text-[var(--color-smoke)] text-sm">{{
+                'INFORMATIVE.PHONE_NUMBER' | translate
+                }}</span>
+              <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                <bdi>{{ selectedManager?.phoneNumber }}</bdi>
+              </h5>
+            </div>
+            <div>
+              <span class="text-[var(--color-smoke)] text-sm">{{
+                'INFORMATIVE.ALTERNATIVE_PHONE' | translate
+                }}</span>
+              <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                <bdi>
+                  {{ selectedManager?.replacementPhoneNumber }}
+                </bdi>
+              </h5>
+            </div>
+            <div>
+              <span class="text-[var(--color-smoke)] text-sm">{{
+                'INFORMATIVE.EMAIL' | translate
+                }}</span>
+              <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2 truncate">
+                {{ selectedManager?.email }}
+              </h5>
+            </div>
+          </div>
+        </div>
+        }
+      </div>
+    </article>
+  </section>
+</form>

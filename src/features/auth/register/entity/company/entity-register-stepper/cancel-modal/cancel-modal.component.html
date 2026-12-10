@@ -1,0 +1,17 @@
+<div class="modal-container">
+    <div class="p-6">
+        <div>
+            <button class="block ms-auto" (click)="close()">
+                <i class="pi pi-times"></i>
+            </button>
+
+        </div>
+        <h3 class="text-[var(--color-charcoal)] font-[600] mb-4 text-lg sm:text-xl mt-6">
+            {{ "COMPANY_REGISTER_ENTITY.CONFIRM_CANCEL_LINKING" | translate }} </h3>
+        <div class="actions mt-6 flex items-center justify-between gap-4">
+            <button class="btn cancel-btn" (click)="close()">{{ "COMMON.CANCEL" | translate }}</button>
+            <button class="btn red-btn" type="button" (click)=" resetData()"> {{ "INFORMATIVE.YES" | translate
+                }}</button>
+        </div>
+    </div>
+</div>

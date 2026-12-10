@@ -1,0 +1,234 @@
+<div class="modal-container" [dir]="direction" role="dialog" aria-labelledby="modal-title" aria-modal="true">
+  <div class="p-6">
+    <button class="block ms-auto" (click)="close()"
+      [attr.aria-label]="'MANAGER.ADD_MANAGER_MODAL.ARIA.CLOSE_MODAL' | translate"
+      [attr.title]="'MANAGER.ADD_MANAGER_MODAL.ARIA.CLOSE_TITLE' | translate">
+      <i class="pi pi-times" aria-hidden="true"></i>
+    </button>
+
+    <h3 id="modal-title" class="text-[var(--color-charcoal)] font-[600] mb-4 text-lg sm:text-xl">{{
+      'MANAGER.ADD_MANAGER_MODAL.TITLE' | translate }}</h3>
+
+    <!-- Loading State -->
+    <div *ngIf="isLoadingLookups" class="loading-state p-6 text-center" role="status" aria-live="polite">
+      <i class="pi pi-spinner pi-spin text-3xl mb-3" aria-hidden="true"></i>
+      <p class="text-gray-600">{{ 'MANAGER.ADD_MANAGER_MODAL.LOADING' | translate }}</p>
+    </div>
+
+    <!-- Error Display -->
+    <div *ngIf="error && !isLoadingLookups" class="error-banner mb-4" role="alert" aria-live="assertive">
+      <i class="pi pi-exclamation-triangle" aria-hidden="true"></i>
+      <span>{{ error }}</span>
+    </div>
+
+    <form *ngIf="!isLoadingLookups && managerForm" [formGroup]="managerForm" (ngSubmit)="onSubmit()">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="label" for="proofType">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span> {{
+            'MANAGER.ADD_MANAGER_MODAL.FIELDS.PROOF_TYPE.LABEL' | translate }}
+          </label>
+          <div class="relative">
+            <p-select class="w-full peer" id="proofType"
+              [placeholder]="'MANAGER.ADD_MANAGER_MODAL.FIELDS.PROOF_TYPE.PLACEHOLDER' | translate"
+              [options]="proofTypes" optionLabel="name" optionValue="id" formControlName="proofType">
+            </p-select>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+          </div>
+          <span *ngIf="managerForm?.get('proofType')?.invalid && managerForm?.get('proofType')?.touched"
+            class="validation-message">{{ 'COMMON.REQUIRED_FIELD' | translate }}</span>
+        </div>
+        <div>
+          <label class="label" for="idNumber">
+            <span *ngIf="managerForm?.get('proofType')?.value === 1"
+              class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'MANAGER.ADD_MANAGER_MODAL.FIELDS.ID_NUMBER.LABEL' | translate }}
+          </label>
+          <div class="relative">
+            <input class="peer" fluid="true" id="idNumber" pInputText
+              [placeholder]="'MANAGER.ADD_MANAGER_MODAL.FIELDS.ID_NUMBER.PLACEHOLDER' | translate" type="text"
+              formControlName="idNumber" />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+          </div>
+          <span *ngIf="managerForm?.get('idNumber')?.invalid && managerForm?.get('idNumber')?.touched"
+            class="validation-message">{{ 'COMMON.REQUIRED_FIELD' | translate }}</span>
+
+          <span
+            *ngIf="
+              managerForm.get('idNumber')?.hasError('startsWithTen') &&
+              managerForm.get('idNumber')?.touched
+            "
+            class="validation-message"
+          >
+            {{ 'COMMON.START_WITH_10' | translate }}
+          </span>
+        </div>
+        <div>
+          <label class="label" for="nameAr">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'MANAGER.ADD_MANAGER_MODAL.FIELDS.NAME_AR.LABEL' | translate }}
+          </label>
+          <div class="relative">
+            <input class="peer" fluid="true" id="nameAr" pInputText
+              [placeholder]="'MANAGER.ADD_MANAGER_MODAL.FIELDS.NAME_AR.PLACEHOLDER' | translate" type="text"
+              formControlName="nameAr" />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+          </div>
+          <span *ngIf="managerForm?.get('nameAr')?.invalid && managerForm?.get('nameAr')?.touched"
+            class="validation-message">
+            <span *ngIf="managerForm?.get('nameAr')?.errors?.['required']">{{ 'COMMON.REQUIRED_FIELD' | translate }}</span>
+            <span *ngIf="managerForm?.get('nameAr')?.errors?.['AR_NUM']">{{ 'COMMON.ARABIC_ONLY' | translate }}</span>
+          </span>
+        </div>
+        <div>
+          <label class="label" for="nameEn">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'MANAGER.ADD_MANAGER_MODAL.FIELDS.NAME_EN.LABEL' | translate }}
+          </label>
+          <div class="relative">
+            <input class="peer" fluid="true" id="nameEn" pInputText
+              [placeholder]="'MANAGER.ADD_MANAGER_MODAL.FIELDS.NAME_EN.PLACEHOLDER' | translate" type="text"
+              formControlName="nameEn" />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+          </div>
+          <span *ngIf="managerForm?.get('nameEn')?.invalid && managerForm?.get('nameEn')?.touched"
+            class="validation-message">
+            <span *ngIf="managerForm?.get('nameEn')?.errors?.['required']">{{ 'COMMON.REQUIRED_FIELD' | translate }}</span>
+            <span *ngIf="managerForm?.get('nameEn')?.errors?.['ENG_NUM']">{{ 'COMMON.ENGLISH_ONLY' | translate }}</span>
+          </span>
+        </div>
+        <div>
+          <label class="label" for="nationality">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span> {{
+            'MANAGER.ADD_MANAGER_MODAL.FIELDS.NATIONALITY.LABEL' | translate }}
+          </label>
+          <div class="relative">
+            <p-select class="w-full peer" id="nationality"
+              [placeholder]="'MANAGER.ADD_MANAGER_MODAL.FIELDS.NATIONALITY.PLACEHOLDER' | translate"
+              [options]="nationalities" optionLabel="lookupAr" optionValue="id" [filter]="true"
+              [emptyFilterMessage]="'COMMON.NO_RESULTS' | translate"
+              [emptyMessage]="'COMMON.NO_OPTIONS' | translate"
+              formControlName="nationality">
+            </p-select>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+          </div>
+          <span *ngIf="
+              managerForm?.get('nationality')?.invalid && managerForm?.get('nationality')?.touched
+            " class="validation-message">{{ 'COMMON.REQUIRED_FIELD' | translate }}</span>
+        </div>
+        <div>
+          <label class="label" for="gender">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span> {{
+            'MANAGER.ADD_MANAGER_MODAL.FIELDS.GENDER.LABEL' | translate }}
+          </label>
+          <div class="relative">
+            <p-select class="w-full peer" id="gender"
+              [placeholder]="'MANAGER.ADD_MANAGER_MODAL.FIELDS.GENDER.PLACEHOLDER' | translate" [options]="genders"
+              optionLabel="lookupAr" optionValue="id" formControlName="gender">
+            </p-select>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+          </div>
+          <span *ngIf="managerForm?.get('gender')?.invalid && managerForm?.get('gender')?.touched"
+            class="validation-message">{{ 'COMMON.REQUIRED_FIELD' | translate }}</span>
+        </div>
+        <div>
+          <label class="label" for="phoneNumber">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'MANAGER.ADD_MANAGER_MODAL.FIELDS.PHONE_NUMBER.LABEL' | translate }}
+          </label>
+          <div class="relative">
+            <input class="peer" fluid="true" id="phoneNumber" pInputText
+              [placeholder]="'MANAGER.ADD_MANAGER_MODAL.FIELDS.PHONE_NUMBER.PLACEHOLDER' | translate" type="text"
+              formControlName="phoneNumber" />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+          </div>
+          <span *ngIf="
+              managerForm?.get('phoneNumber')?.invalid && managerForm?.get('phoneNumber')?.touched
+            " class="validation-message">
+            <span *ngIf="managerForm?.get('phoneNumber')?.errors?.['required']">{{ 'COMMON.REQUIRED_FIELD' | translate
+              }}</span>
+            <span *ngIf="managerForm?.get('phoneNumber')?.errors?.['pattern']">{{
+              'COMMON_ERROR_VALIDATION_INPUT.PHONE_NUMBER_VALIDATION' | translate }}</span>
+          </span>
+        </div>
+        <div>
+          <label class="label" for="alternatePhone">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'MANAGER.ADD_MANAGER_MODAL.FIELDS.ALTERNATE_PHONE.LABEL' | translate }}
+          </label>
+          <div class="relative">
+            <input class="peer" fluid="true" id="alternatePhone" pInputText
+              [placeholder]="'MANAGER.ADD_MANAGER_MODAL.FIELDS.ALTERNATE_PHONE.PLACEHOLDER' | translate" type="text"
+              formControlName="alternatePhone" />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+          </div>
+          <span *ngIf="
+              managerForm?.get('alternatePhone')?.invalid && managerForm?.get('alternatePhone')?.touched
+            " class="validation-message">
+            <span *ngIf="managerForm?.get('alternatePhone')?.errors?.['required']">{{ 'COMMON.REQUIRED_FIELD' |
+              translate }}</span>
+            <span *ngIf="managerForm?.get('alternatePhone')?.errors?.['pattern']">{{
+              'COMMON_ERROR_VALIDATION_INPUT.PHONE_NUMBER_VALIDATION' | translate }}</span>
+          </span>
+        </div>
+        <div>
+          <label class="label" for="educationLevel">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span> {{
+            'MANAGER.ADD_MANAGER_MODAL.FIELDS.EDUCATION_LEVEL.LABEL' | translate }}
+          </label>
+          <div class="relative">
+            <p-select class="w-full peer" id="educationLevel"
+              [placeholder]="'MANAGER.ADD_MANAGER_MODAL.FIELDS.EDUCATION_LEVEL.PLACEHOLDER' | translate"
+              [options]="educationLevels" optionLabel="lookupAr" optionValue="id" formControlName="educationLevel">
+            </p-select>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+          </div>
+          <span *ngIf="
+              managerForm?.get('educationLevel')?.invalid &&
+              managerForm?.get('educationLevel')?.touched
+            " class="validation-message">{{ 'COMMON.REQUIRED_FIELD' | translate }}</span>
+        </div>
+        <div>
+          <label class="label" for="email">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'MANAGER.ADD_MANAGER_MODAL.FIELDS.EMAIL.LABEL' | translate }}
+          </label>
+          <div class="relative">
+            <input class="peer" fluid="true" id="email" pInputText
+              [placeholder]="'MANAGER.ADD_MANAGER_MODAL.FIELDS.EMAIL.PLACEHOLDER' | translate" type="email"
+              formControlName="email" />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+          </div>
+          <span *ngIf="managerForm?.get('email')?.invalid && managerForm?.get('email')?.touched"
+            class="validation-message">
+            <span *ngIf="managerForm?.get('email')?.errors?.['required']">{{ 'COMMON.REQUIRED_FIELD' | translate
+              }}</span>
+            <span *ngIf="managerForm?.get('email')?.errors?.['email']">{{
+              'COMMON_ERROR_VALIDATION_INPUT.EMAIL_VALIDATION' | translate }}</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="actions mt-6 flex items-center justify-between gap-4">
+        <button type="submit" class="btn green-btn" [disabled]="isSubmitting" [attr.aria-busy]="isSubmitting">
+          <span *ngIf="!isSubmitting">{{ 'MANAGER.ADD_MANAGER_MODAL.BUTTONS.ADD' | translate }}</span>
+          <span *ngIf="isSubmitting" role="status" aria-live="polite">{{ 'MANAGER.ADD_MANAGER_MODAL.BUTTONS.SAVING' |
+            translate }}</span>
+        </button>
+        <button type="button" class="btn cancel-btn" (click)="close()" [disabled]="isSubmitting"
+          [attr.aria-label]="'MANAGER.ADD_MANAGER_MODAL.ARIA.CANCEL_AND_CLOSE' | translate">{{
+          'MANAGER.ADD_MANAGER_MODAL.BUTTONS.CANCEL' | translate }}</button>
+      </div>
+    </form>
+  </div>
+</div>

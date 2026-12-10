@@ -1,0 +1,422 @@
+<div class="edit-request-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+    <p-breadcrumb class="max-w-full" [model]="items" [home]="home">
+      <ng-template pTemplate="item" let-item>
+        <span>{{ item.label | translate }}</span>
+      </ng-template>
+
+      <ng-template pTemplate="home" let-home>
+        <a routerLink="home.routerLink" class="flex items-center gap-2">
+          <i [class]="home.icon"></i>
+          <span>{{ 'COMMON.HOME' | translate }}</span>
+        </a>
+      </ng-template>
+    </p-breadcrumb>
+
+    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">
+      {{ 'GATHERING.GATHERING_MOD.PAGE_TITLE' | translate }}
+    </h3>
+  </div>
+
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6">
+    <div
+      class="bg-[var(--bg-deep-emerald)] rounded-2xl p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6"
+    >
+      <div>
+        <span class="text-white text-sm">
+          {{ 'GATHERING.GATHERING_MOD.SUMMARY_APPLICATION_NUMBER_LABEL' | translate }}
+        </span>
+        <h5 class="text-white text-base font-semibold mt-2" (click)="navigateToOriginalGathering()">
+          {{ summary?.modification?.applicationNumber ?? '-' }}
+        </h5>
+      </div>
+
+      <div>
+        <span class="text-[var(--color-white)] text-sm">
+          {{ 'GATHERING.GATHERING_MOD.SUMMARY_REQUEST_TYPE_LABEL' | translate }}
+        </span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{ getArAndEnProprety(summary?.modification?.applicationInbox, 'serviceName') ?? '-' }}
+        </h5>
+      </div>
+
+      <div>
+        <span class="text-[var(--color-white)] text-sm block">
+          {{ 'GATHERING.GATHERING_MOD.SUMMARY_APPLICANT_NAME_LABEL' | translate }}
+        </span>
+        <button
+          type="button"
+          class="text-[var(--color-mint-light)] text-base font-semibold mt-2 cursor-pointer"
+          (click)="viewDetailsModal()"
+        >
+          {{ getArAndEnProprety(summary?.baseRequest, 'applicantName') ?? '-' }}
+        </button>
+      </div>
+
+      <div>
+        <span class="text-[var(--color-white)] text-sm">
+          {{ 'GATHERING.GATHERING_MOD.SUMMARY_STATUS_LABEL' | translate }}
+        </span>
+
+        <div
+          class="flex items-center gap-2 rounded-full px-4 w-fit mt-2"
+          [ngClass]="
+            getStatusStyle(summary?.modification?.fkStatusId ?? 0)?.badge ||
+            'bg-[var(--bg-cream-light)]'
+          "
+        >
+          <span
+            class="w-[10px] h-[10px] rounded-full"
+            [ngClass]="
+              getStatusStyle(summary?.modification?.fkStatusId ?? 0)?.dot ||
+              'bg-[var(--bg-rust-dark)]'
+            "
+          ></span>
+
+          <span
+            class="font-semibold"
+            [ngClass]="
+              getStatusStyle(summary?.modification?.fkStatusId ?? 0) || 'text-[var(--color-rust)]'
+            "
+          >
+            {{ getArAndEnProprety(summary?.modification?.applicationInbox, 'statusName') ?? '-' }}
+          </span>
+        </div>
+      </div>
+
+      <div>
+        <span class="text-[var(--color-white)] text-sm">
+          {{ 'GATHERING.GATHERING_MOD.SUMMARY_CREATION_DATE_LABEL' | translate }}
+        </span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{ summary?.modification?.applicationInbox?.creationDate | date: 'dd/MM/yyyy' }}
+        </h5>
+      </div>
+
+      <div>
+        <span class="text-[var(--color-white)] text-sm">
+          {{ 'GATHERING.GATHERING_MOD.SUMMARY_OWNER_LABEL' | translate }}
+        </span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{ getArAndEnProprety(summary?.applicationInbox?.modification, 'employeeName') ?? '-' }}
+        </h5>
+      </div>
+
+      <div>
+        <span class="text-[var(--color-white)] text-sm">
+          {{ 'workshopRequest.info.fee' | translate }}
+        </span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{ serviceFees }} {{ 'COMMON.SAUDI_RIYAL' | translate }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-white text-sm">
+          {{ 'REQUEST_DEATAILS.BASE_REQUEST_NUMBER' | translate }}
+        </span>
+        <h5
+          (click)="navigateToOriginalGathering()"
+          class="!text-green-600 cursor-pointer text-base font-semibold mt-2"
+        >
+          {{ summary?.baseRequest?.applicationNumber ?? '-' }}
+        </h5>
+      </div>
+    </div>
+
+    <app-returned-for-modification-notes
+      [requestNumber]="summary?.modification?.requestNumber"
+      [statusId]="summary?.modification?.fkStatusId"
+    ></app-returned-for-modification-notes>
+
+    <div class="mb-6">
+      <!-- PANEL 0: اسم الفعالية -->
+      <p-accordion value="0" class="flex flex-col gap-10">
+        <p-accordion-panel value="0">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'GATHERING.GATHERING_MOD.ACC_NAME_PANEL_TITLE' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <app-meeting-modification-title
+              [data]="summary?.modification"
+            ></app-meeting-modification-title>
+          </p-accordion-content>
+        </p-accordion-panel>
+      </p-accordion>
+
+      <p-tabs [(value)]="tabValue">
+        <p-tablist class="my-2">
+          <p-tab value="0">{{ 'GATHERING.GATHERING_MOD.TAB_REQUEST_DATA' | translate }}</p-tab>
+          <p-tab value="1">{{ 'GATHERING.GATHERING_MOD.TAB_DECISIONS_LOG' | translate }}</p-tab>
+          <p-tab value="2">{{ 'GATHERING.GATHERING_MOD.TAB_INVOICE_DETAILS' | translate }}</p-tab>
+        </p-tablist>
+
+        <p-tabpanels>
+          <!-- TAB 0 -->
+          <p-tabpanel value="0">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <!-- PANEL 1: نوع و سبب التعديل -->
+              <p-accordion-panel value="1">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'GATHERING.GATHERING_MOD.ACC_EDIT_TYPE_TITLE' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-meeting-modification-edit-reason-type
+                    [data]="summary?.modification"
+                  ></app-meeting-modification-edit-reason-type>
+                </p-accordion-content>
+              </p-accordion-panel>
+              @if (summary?.modification?.isDateChanged) {
+                <!-- PANEL 2: ايام انعقاد الفعالية -->
+                <p-accordion-panel value="2">
+                  <p-accordion-header>
+                    <h4 class="text-[var(--color-onyx)] font-semibold">
+                      {{ 'GATHERING.GATHERING_MOD.ACC_EVENT_DAYS_TITLE' | translate }}
+                    </h4>
+                  </p-accordion-header>
+                  <p-accordion-content>
+                    <app-metting-modification-date
+                      [data]="summary?.modification"
+                    ></app-metting-modification-date>
+                  </p-accordion-content>
+                </p-accordion-panel>
+              }
+              @if (summary?.modification?.isPlaceChanged) {
+                <!-- PANEL 3: المكان المستضيف -->
+                <p-accordion-panel value="3">
+                  <p-accordion-header>
+                    <h4 class="text-[var(--color-onyx)] font-semibold">
+                      {{ 'GATHERING.GATHERING_MOD.ACC_HOST_LOCATION_TITLE' | translate }}
+                    </h4>
+                  </p-accordion-header>
+
+                  <p-accordion-content>
+                    <app-metting-modification-place
+                      [data]="summary?.modification"
+                    ></app-metting-modification-place>
+                  </p-accordion-content>
+                </p-accordion-panel>
+              }
+              <p-accordion-panel value="4">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.DECLARATIONS_AND_APPROVALS' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-meeting-modification-terms-approval
+                    [data]="summary?.modification"
+                  ></app-meeting-modification-terms-approval>
+                </p-accordion-content>
+              </p-accordion-panel>
+              <app-action-buttons
+                [config]="actionButtonsConfig"
+                (actionPerformed)="onActionPerformed($event)"
+              >
+              </app-action-buttons>
+            </p-accordion>
+          </p-tabpanel>
+
+          <!-- TAB 1 -->
+          <p-tabpanel value="1">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.DECISIONS_HISTORY' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <!-- <div class="p-4 bg-[var(--bg-soft-gray)]">
+                    <div>
+                      <div class="flex items-start gap-3 card-item-step">
+                        <div class="flex-shrink-0 mt-1">
+                          <div
+                            class="w-6 h-6 bg-[#1b8354] text-white rounded-full flex items-center justify-center relative z-[9]"
+                          >
+                            <svg
+                              width="16"
+                              height="16"
+                              viewBox="0 0 16 16"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <path
+                                fill-rule="evenodd"
+                                clip-rule="evenodd"
+                                d="M13.012 3.972a.5.5 0 0 1 .016.707l-7 7.334a.5.5 0 0 1-.715.008L2.979 9.688a.5.5 0 0 1 .708-.708l1.971 1.972 6.647-6.963a.5.5 0 0 1 .707-.017z"
+                                fill="#161616"
+                                stroke="#fff"
+                                stroke-width="1.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              />
+                            </svg>
+                          </div>
+                        </div>
+                        <div class="flex-1 text-sm text-gray-800">
+                          <p>
+                            <span class="font-semibold">
+                              {{ 'GATHERING.GATHERING_MOD.DECISION_APPROVED_LABEL' | translate }}
+                            </span>
+                          </p>
+                          <p>
+                            أيمن طه محمد سلمان
+                            <br />
+                            <span class="text-gray-500">
+                              {{ 'GATHERING.GATHERING_MOD.DECISION_RESPONSIBLE_ROLE' | translate }}
+                            </span>
+                          </p>
+                          <p class="text-gray-400 text-xs mt-4">15:17 - 22/06/2025</p>
+                          <p>{{ 'GATHERING.GATHERING_MOD.DECISION_ACTION_TEXT' | translate }}</p>
+                          <a
+                            href="#"
+                            class="text-green-600 text-xs mt-6 inline-block underline mb-4"
+                          >
+                            {{ 'GATHERING.GATHERING_MOD.DECISION_VIEW_NOTES_LINK' | translate }}
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div> -->
+                  <app-decision-log-tab
+                    [logs]="summary?.requestActionLogs ?? []"
+                  ></app-decision-log-tab>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+
+          <!-- TAB 2 -->
+          <p-tabpanel value="2">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.ACC_INVOICE_DETAILS_TITLE' | translate }}
+                  </h4>
+                </p-accordion-header>
+
+                <p-accordion-content>
+                  <!-- <div class="p-4 bg-[var(--bg-soft-gray)]">
+                    <ng-container *ngIf="summary?.baseRequest?.invoice?.length; else noInvoice">
+                      <ng-container *ngIf="summary?.baseRequest?.invoice?.[0] as inv">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                          <div>
+                            <span class="text-[var(--color-smoke)] text-sm">
+                              {{ 'GATHERING.GATHERING_MOD.BILL_NUMBER_LABEL' | translate }}
+                            </span>
+                            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                              {{ inv?.invoiceNumber ?? '-' }}
+                            </h5>
+                          </div>
+
+                          <div>
+                            <span class="text-[var(--color-smoke)] text-sm">
+                              {{ 'GATHERING.GATHERING_MOD.BILL_IS_PAID_LABEL' | translate }}
+                            </span>
+                            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                              {{
+                                inv.isPaid ? ('COMMON.YES' | translate) : ('COMMON.NO' | translate)
+                              }}
+                            </h5>
+                          </div>
+
+                          <div>
+                            <span class="text-[var(--color-smoke)] text-sm">
+                              {{ 'GATHERING.GATHERING_MOD.BILL_AMOUNT_LABEL' | translate }}
+                            </span>
+                            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                              {{ inv?.amount ?? 0 | number: '1.2-2' }}
+                            </h5>
+                          </div>
+
+                          <div>
+                            <span class="text-[var(--color-smoke)] text-sm">
+                              {{ 'GATHERING.GATHERING_MOD.BILL_PAYMENT_DATE_LABEL' | translate }}
+                            </span>
+                            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                              {{ inv.paymentDate ? (inv.paymentDate | date: 'yyyy-MM-dd') : '-' }}
+                            </h5>
+                          </div>
+
+                          <div>
+                            <span class="text-[var(--color-smoke)] text-sm">
+                              {{ 'GATHERING.GATHERING_MOD.BILL_DUE_AMOUNT_LABEL' | translate }}
+                            </span>
+                            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                              {{ inv?.amountDue ?? 0 | number: '1.2-2' }}
+                            </h5>
+                          </div>
+
+                          <div>
+                            <span class="text-[var(--color-smoke)] text-sm">
+                              {{ 'GATHERING.GATHERING_MOD.BILL_BANK_LABEL' | translate }}
+                            </span>
+                            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                              {{ inv?.fkBankId ?? '-' }}
+                            </h5>
+                          </div>
+
+                          <div>
+                            <span class="text-[var(--color-smoke)] text-sm">
+                              {{ 'GATHERING.GATHERING_MOD.BILL_ACCOUNT_LABEL' | translate }}
+                            </span>
+                            <h5
+                              class="text-[var(--color-onyx)] text-base font-semibold mt-2 break-all"
+                            >
+                              {{ inv?.invoiceAccount ?? '-' }}
+                            </h5>
+                          </div>
+
+                          <div>
+                            <span class="text-[var(--color-smoke)] text-sm">
+                              {{ 'GATHERING.GATHERING_MOD.BILL_DUE_DATE_LABEL' | translate }}
+                            </span>
+                            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                              {{ inv.dueDate ? (inv.dueDate | date: 'yyyy-MM-dd') : '-' }}
+                            </h5>
+                          </div>
+
+                          <div>
+                            <span class="text-[var(--color-smoke)] text-sm">
+                              {{ 'GATHERING.GATHERING_MOD.BILL_EXPIRY_DATE_LABEL' | translate }}
+                            </span>
+                            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                              {{ inv.expiryDate ? (inv.expiryDate | date: 'yyyy-MM-dd') : '-' }}
+                            </h5>
+                          </div>
+
+                          <div class="md:col-span-2 lg:col-span-3">
+                            <span class="text-[var(--color-smoke)] text-sm">
+                              {{ 'GATHERING.GATHERING_MOD.BILL_NOTES_LABEL' | translate }}
+                            </span>
+                            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                              {{ inv.note ?? '-' }}
+                            </h5>
+                          </div>
+                        </div>
+                      </ng-container>
+                    </ng-container>
+
+                    <ng-template #noInvoice>
+                      <div class="text-[var(--color-smoke)] text-sm">
+                        {{ 'GATHERING.GATHERING_MOD.NO_INVOICE_FOUND' | translate }}
+                      </div>
+                    </ng-template>
+                  </div> -->
+                  <app-pill-payment-tab
+                    [invoice]="summary?.modification?.invoice?.[0]"
+                  ></app-pill-payment-tab>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+        </p-tabpanels>
+      </p-tabs>
+    </div>
+  </div>
+</div>

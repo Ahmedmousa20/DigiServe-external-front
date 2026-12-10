@@ -1,0 +1,15 @@
+export enum RequestActionLogEnum {
+  RequestSubmitted = 47,
+  RequestPicked = 48,
+  ReturnedToApplicant = 49,
+  RequestReturnedToApplicant = 50,
+  RequestRejected = 51,
+  RequestCanceled = 52,
+  PayFees = 53,
+  RequestResubmitted = 54,
+  RequestAssignedToEmployee = 55,
+  RequestApproved = 56,
+  RequestApprovedAndPendingForInvoicePayment = 57,
+  RequestReturnedForModification=80,
+  RequestBasicApprovedViaEmployeeOrLicenseManager = 88,
+}

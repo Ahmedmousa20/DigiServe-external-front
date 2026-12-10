@@ -1,0 +1,654 @@
+<div class="edit-request-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+    <p-breadcrumb class="max-w-full" [model]="items" [home]="home" />
+    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">
+      {{ 'WORKSHOP_MOD.PAGE_TITLE' | translate }}
+    </h3>
+  </div>
+
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6">
+    <div
+      class="bg-[var(--bg-deep-emerald)] rounded-2xl p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6"
+    >
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'INFORMATIVE.REQUEST_NUMBER' | translate
+        }}</span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{ modification.requestNumber || '-' }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm"
+          >{{ 'INFORMATIVE.REQUEST_TYPE' | translate }}
+        </span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{ isEnglish() ? modification?.service?.name : modification?.service?.nameAr || '-' }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm block"
+          >{{ 'INFORMATIVE.APPLICANT' | translate }}
+        </span>
+        <button
+          (click)="viewDetailsModal()"
+          class="text-[var(--color-mint-light)] text-base font-semibold mt-2"
+        >
+          {{
+            isEnglish()
+              ? modification.creationUser?.fullNameEn
+              : modification.creationUser?.fullNameAr
+          }}
+        </button>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm"
+          >{{ 'INFORMATIVE.REQUEST_STATUS' | translate }}
+        </span>
+        <div
+          class="flex items-center gap-2 bg-[var(--bg-cream-light)] rounded-full px-4 w-fit mt-2"
+        >
+          <span class="w-[10px] h-[10px] rounded-full bg-[var(--bg-rust-dark)]"></span>
+          <span class="font-semibold text-[var(--color-rust)]">{{
+            isEnglish() ? modification.statusNameEn : modification.statusNameAr
+          }}</span>
+        </div>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm"
+          >{{ 'INFORMATIVE.SENT_DATE' | translate }}
+        </span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{ modification?.creationDate | date: 'dd/MM/yyyy' }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'INFORMATIVE_PREVIEW.MONEY' | translate
+        }}</span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{ calculateFees() }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'REQUEST_DEATAILS.BASE_REQUEST_NUMBER' | translate
+        }}</span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2" (click)="navigateToParentRequest()">
+          {{ informative.requestNumber || '-' }}
+        </h5>
+      </div>
+    </div>
+    
+    <div class="mb-6">
+      <p-accordion value="0" class="flex flex-col gap-10">
+        <p-accordion-panel value="0">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'INFORMATIVE.EVENT_NAME' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div class="p-4 bg-[var(--bg-soft-gray)]">
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'COMMON.NAME_AR' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    {{ modification.nameAr || '-' }}
+                  </h5>
+                </div>
+
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'COMMON.NAME_En' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    {{ modification.nameEn || '-' }}
+                  </h5>
+                </div>
+              </div>
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+      </p-accordion>
+      <p-tabs [(value)]="tabValue">
+        <p-tablist class="my-2">
+          <p-tab value="0">بيانات الطلب</p-tab>
+          <p-tab value="1">سجل القرارات</p-tab>
+          <p-tab value="2">تفاصيل فاتورة سداد</p-tab>
+          <!-- <p-tab value="3">محفوظات التدقيق</p-tab> -->
+        </p-tablist>
+        <p-tabpanels>
+          <p-tabpanel value="0">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">نوع و سبب التعديل</h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <div class="p-4 bg-[var(--bg-soft-gray)]">
+                    <div class="grid grid-cols-1 gap-6">
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">نوع طلب التعديل</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{
+                            isEnglish() ? modification.service.name : modification.service.nameAr
+                          }}
+                        </h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">سبب التعديل</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{ modificationReason.editReason }}
+                        </h5>
+                      </div>
+                    </div>
+                  </div>
+                </p-accordion-content>
+              </p-accordion-panel>
+              <p-accordion-panel value="1">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'INFORMATIVE.EVENT_DAYS' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <div class="p-4 bg-[var(--bg-soft-gray)]">
+                    <div class="mb-6">
+                      <header>
+                        <div class="flex items-center gap-2 mt-6 mb-2">
+                          <h2
+                            class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap"
+                          >
+                            {{ 'INFORMATIVE.EVENT_DAYS' | translate }}
+                          </h2>
+                          <div class="flex-1 border-b border-gray-300"></div>
+                        </div>
+                      </header>
+                      <p-table [value]="[modificationDateModel]">
+                        <ng-template #header>
+                          <tr>
+                            <th>{{ 'INFORMATIVE.START_DATE_GREG' | translate }}</th>
+                            <th>{{ 'INFORMATIVE.START_DATE_HIJRI' | translate }}</th>
+                            <th>{{ 'INFORMATIVE.END_DATE_GREG' | translate }}</th>
+                            <th>{{ 'INFORMATIVE.END_DATE_HIJRI' | translate }}</th>
+                          </tr>
+                        </ng-template>
+                        <ng-template #body let-attendance>
+                          <tr>
+                            <td class="!bg-[#f9fafb]">
+                              {{ modificationDateModel.issueDateGregorian | date: 'shortDate' }}
+                            </td>
+                            <td class="!bg-[#f9fafb]">
+                              {{ convertDate(modificationDateModel.issueDateGregorian) }}
+                            </td>
+                            <td class="!bg-[#f9fafb]">
+                              {{ modificationDateModel.dueDateGregorian | date: 'shortDate' }}
+                            </td>
+                            <td class="!bg-[#f9fafb]">
+                              {{ convertDate(modificationDateModel.dueDateGregorian) }}
+                            </td>
+                          </tr>
+                        </ng-template>
+                      </p-table>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">{{
+                          'INFORMATIVE.EVENT_DAYS_TOTAL_DAYS_LABEL' | translate
+                        }}</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{ modification.durationDays || '-' }}
+                        </h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">{{
+                          'INFORMATIVE.TIME_FROM' | translate
+                        }}</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{ modificationDateModel?.timeFrom || '-' }}
+                        </h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">{{
+                          'INFORMATIVE.TIME_TO' | translate
+                        }}</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{ modificationDateModel?.timeTo || '-' }}
+                        </h5>
+                      </div>
+                    </div>
+                  </div>
+                </p-accordion-content>
+              </p-accordion-panel>
+              <p-accordion-panel value="2">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'INFORMATIVE.HOSTING_LOCATION' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <div class="p-4 bg-[var(--bg-soft-gray)]">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">{{
+                          'INFORMATIVE.SITE_CLASSIFICATION' | translate
+                        }}</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{isEnglish() ? modification?.siteClassificationEn : modification?.siteClassificationAr || '-' }}
+                        </h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">{{
+                          'INFORMATIVE.REGION' | translate
+                        }}</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{ modificationPlaceModel?.fkRegionId || '-' }}
+                        </h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">{{
+                          'INFORMATIVE.CITY_NAME' | translate
+                        }}</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{ modificationPlaceModel?.fkCityId || '-' }}
+                        </h5>
+                      </div>
+
+                      <!--  WORKPLAN (old grey row wrapper) -->
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">
+                          {{ 'INFORMATIVE.WORKPLAN_DOC' | translate }}
+                        </span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          <div class="file-input-like">
+                            <app-file-upload
+                              [(files)]="workplanFiles"
+                              [readonly]="true"
+                              [enableDownload]="false"
+                              [multiple]="false"
+                            ></app-file-upload>
+                          </div>
+                        </h5>
+                      </div>
+
+                      <!--  GENERAL PLAN (old grey row wrapper) -->
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">
+                          {{ 'INFORMATIVE.GENERAL_EVENT_PLAN' | translate }}
+                        </span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          <div class="file-input-like">
+                            <app-file-upload
+                              [(files)]="generalEventPlanFiles"
+                              [readonly]="true"
+                              [enableDownload]="false"
+                              [multiple]="false"
+                            ></app-file-upload>
+                          </div>
+                        </h5>
+                      </div>
+
+                      <!--  BOOKING (old grey row wrapper) -->
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">
+                          {{ 'INFORMATIVE.EVENT_LOCATION_BOOKING' | translate }}
+                        </span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          <div class="file-input-like">
+                            <app-file-upload
+                              [(files)]="eventLocationBookingFiles"
+                              [readonly]="true"
+                              [enableDownload]="false"
+                              [multiple]="false"
+                            ></app-file-upload>
+                          </div>
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">{{
+                          'INFORMATIVE.LOCATION_NAME' | translate
+                        }}</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{ modificationPlaceModel?.locationDescription || '-' }}
+                        </h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">{{
+                          'INFORMATIVE.DISPLAY_AREAS_COUNT' | translate
+                        }}</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{ modificationPlaceModel?.amountOfRentedSpace || '-' }}
+                        </h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">{{
+                          'INFORMATIVE.VENUE_SPACE' | translate
+                        }}</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{ modificationPlaceModel?.eventVenueSpace || '-' }}
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">{{
+                          'INFORMATIVE.RENTED_SPACE' | translate
+                        }}</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{ modificationPlaceModel?.amountOfRentedSpace || '-' }}
+                        </h5>
+                      </div>
+                    </div>
+                    <header>
+                      <div class="flex items-center gap-2 mt-6 mb-2">
+                        <h2
+                          class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap"
+                        >
+                          {{ 'INFORMATIVE.DISPLAY_HALLS' | translate }}
+                        </h2>
+                        <div class="flex-1 border-b border-gray-300"></div>
+                      </div>
+                    </header>
+                    <p-table [value]="modificationPlaceModel?.halls || []">
+                      <ng-template #header>
+                        <tr>
+                          <th class="w-[50%]">
+                            {{ 'WORKSHOP_MOD.HOST_HALLS_INDEX_HEADER' | translate }}
+                          </th>
+                          <th class="w-[50%]">{{ 'INFORMATIVE.HALL_CAPACITY' | translate }}</th>
+                        </tr>
+                      </ng-template>
+                      <ng-template #body let-attendance>
+                        <tr>
+                          <td class="!bg-[#f9fafb]">1</td>
+                          <td class="!bg-[#f9fafb]">1</td>
+                        </tr>
+                        <tr>
+                          <td class="!bg-[#f9fafb]">1</td>
+                          <td class="!bg-[#f9fafb]">1</td>
+                        </tr>
+                      </ng-template>
+                    </p-table>
+                  </div>
+                </p-accordion-content>
+              </p-accordion-panel>
+               <p-accordion-panel value="4">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.DECLARATIONS_AND_APPROVALS' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-exhibition-modification-decision-and-agreement
+                    [data]="declarationModel"
+                  ></app-exhibition-modification-decision-and-agreement>
+                </p-accordion-content>
+              </p-accordion-panel>
+
+            </p-accordion>
+          </p-tabpanel>
+          <p-tabpanel value="1">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">  {{ 'REQUEST_DEATAILS.DECISIONS_HISTORY' | translate }}</h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                 <app-decision-log-tab
+                    [logs]="modification?.requestActionLogs"
+                  ></app-decision-log-tab>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+          <p-tabpanel value="2">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'INFORMATIVE.ACC_INVOICE_DETAILS_TITLE' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                   <app-pill-payment-tab [invoice]="modification?.invoice"></app-pill-payment-tab>
+                  <!-- <div class="p-4 bg-[var(--bg-soft-gray)]">
+                    <ng-container *ngIf="modification?.invoice; else noInvoice">
+                      <ng-container *ngIf="modification?.invoice as inv">
+                        <div class="grid grid-cols-1 md:grid-cols-2 l g:grid-cols-3 gap-6">
+                          <div>
+                            <span class="text-[var(--color-smoke)] text-sm">
+                              {{ 'INFORMATIVE.BILL_NUMBER_LABEL' | translate }}
+                            </span>
+                            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                              {{ inv.invoiceNumber ?? '-' }}
+                            </h5>
+                          </div>
+
+                          <div>
+                            <span class="text-[var(--color-smoke)] text-sm">
+                              {{ 'INFORMATIVE.BILL_IS_PAID_LABEL' | translate }}
+                            </span>
+                            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                              {{
+                                inv.isPaid ? ('COMMON.YES' | translate) : ('COMMON.NO' | translate)
+                              }}
+                            </h5>
+                          </div>
+
+                          <div>
+                            <span class="text-[var(--color-smoke)] text-sm">
+                              {{ 'INFORMATIVE.BILL_AMOUNT_LABEL' | translate }}
+                            </span>
+                            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                              {{ inv.amount ?? 0 | number: '1.2-2' }}
+                            </h5>
+                          </div>
+
+                          <div>
+                            <span class="text-[var(--color-smoke)] text-sm">
+                              {{ 'INFORMATIVE.BILL_PAYMENT_DATE_LABEL' | translate }}
+                            </span>
+                            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                              {{ inv.paymentDate ? (inv.paymentDate | date: 'yyyy-MM-dd') : '-' }}
+                            </h5>
+                          </div>
+
+                          <div>
+                            <span class="text-[var(--color-smoke)] text-sm">
+                              {{ 'INFORMATIVE.BILL_DUE_AMOUNT_LABEL' | translate }}
+                            </span>
+                            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                              {{ inv.amountDue ?? 0 | number: '1.2-2' }}
+                            </h5>
+                          </div>
+
+                          <div>
+                            <span class="text-[var(--color-smoke)] text-sm">
+                              {{ 'INFORMATIVE.BILL_BANK_LABEL' | translate }}
+                            </span>
+                            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                              {{ inv.fkBankId ?? '-' }}
+                            </h5>
+                          </div>
+
+                          <div>
+                            <span class="text-[var(--color-smoke)] text-sm">
+                              {{ 'INFORMATIVE.BILL_ACCOUNT_LABEL' | translate }}
+                            </span>
+                            <h5
+                              class="text-[var(--color-onyx)] text-base font-semibold mt-2 break-all"
+                            >
+                              {{ inv.invoiceAccount ?? '-' }}
+                            </h5>
+                          </div>
+
+                          <div>
+                            <span class="text-[var(--color-smoke)] text-sm">
+                              {{ 'INFORMATIVE.BILL_DUE_DATE_LABEL' | translate }}
+                            </span>
+                            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                              {{ inv.dueDate ? (inv.dueDate | date: 'yyyy-MM-dd') : '-' }}
+                            </h5>
+                          </div>
+
+                          <div>
+                            <span class="text-[var(--color-smoke)] text-sm">
+                              {{ 'INFORMATIVE.BILL_EXPIRY_DATE_LABEL' | translate }}
+                            </span>
+                            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                              {{ inv.expiryDate ? (inv.expiryDate | date: 'yyyy-MM-dd') : '-' }}
+                            </h5>
+                          </div>
+
+                          <div class="md:col-span-2 lg:col-span-3">
+                            <span class="text-[var(--color-smoke)] text-sm">
+                              {{ 'INFORMATIVE.BILL_NOTES_LABEL' | translate }}
+                            </span>
+                            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                              {{ inv.note ?? '-' }}
+                            </h5>
+                          </div>
+                        </div>
+                      </ng-container>
+                    </ng-container>
+
+                    <ng-template #noInvoice>
+                      <div class="text-[var(--color-smoke)] text-sm">
+                        {{ 'INFORMATIVE.NO_INVOICE_FOUND' | translate }}
+                      </div>
+                    </ng-template>
+                  </div> -->
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+          <p-tabpanel value="3">
+            <p-accordion value="1" class="flex flex-col gap-10">
+              <p-accordion-panel value="1">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">محفوظات التدقيق</h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <div class="p-4 bg-[var(--bg-soft-gray)]">
+                    <section class="p-8 rounded-[8px] bg-[#e5e7eb] mb-5">
+                      <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-8">
+                        <div class="relative">
+                          <label class="label" for="nationalityAr">بحث</label>
+                          <input
+                            placeholder="بحث"
+                            class="peer"
+                            fluid="true"
+                            id="nationalityAr"
+                            pInputText
+                            type="text"
+                          />
+                          <span
+                            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+                          ></span>
+                        </div>
+                        <div class="relative">
+                          <label class="label" for="nationalityAr">تاريخ التعديل - من</label>
+                          <p-datepicker
+                            [iconDisplay]="'input'"
+                            [showIcon]="true"
+                            class="peer block w-full"
+                            id="joinDate-popup"
+                            inputId="joinDate"
+                            name="joinDate"
+                            placeholder="تاريخ التعديل - من"
+                          >
+                            <ng-template pTemplate="inputicon">
+                              <img alt="" src="assets/icons/calender-icon.svg" />
+                            </ng-template>
+                          </p-datepicker>
+                          <span
+                            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+                          ></span>
+                        </div>
+                        <div class="relative">
+                          <label class="label" for="nationalityAr">تاريخ التعديل - الى</label>
+                          <p-datepicker
+                            [iconDisplay]="'input'"
+                            [showIcon]="true"
+                            class="peer block w-full"
+                            id="joinDate-popup"
+                            inputId="joinDate"
+                            name="joinDate"
+                            placeholder="تاريخ التعديل - الى"
+                          >
+                            <ng-template pTemplate="inputicon">
+                              <img alt="" src="assets/icons/calender-icon.svg" />
+                            </ng-template>
+                          </p-datepicker>
+                          <span
+                            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+                          ></span>
+                        </div>
+                        <div>
+                          <label class="label" for="regionSelect">تم التعديل بواسطة</label>
+                          <div class="relative">
+                            <p-select
+                              class="w-full peer"
+                              id="regionSelect"
+                              placeholder="تم التعديل بواسطة"
+                            >
+                            </p-select>
+                            <span
+                              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+                            ></span>
+                          </div>
+                        </div>
+
+                        <div class="actions flex items-center gap-4">
+                          <button class="btn black-btn">بحث</button>
+                          <button class="btn gray-btn border bg border-[var(--border-silver)]">
+                            إعادة تعيين
+                          </button>
+                        </div>
+                      </div>
+                    </section>
+                    <div class="mb-6">
+                      <p-table [value]="attendance">
+                        <ng-template #header>
+                          <tr>
+                            <th>اسم العنصر</th>
+                            <th>القيمة السابقة</th>
+                            <th>القيمة الحالية</th>
+                            <th>تاريخ التعديل</th>
+                            <th>تم التعديل بواسطة</th>
+                          </tr>
+                        </ng-template>
+                        <ng-template #body let-attendance>
+                          <tr>
+                            <td class="!bg-[#f9fafb]">---------</td>
+                            <td class="!bg-[#f9fafb]">---------</td>
+                            <td class="!bg-[#f9fafb]">---------</td>
+                            <td class="!bg-[#f9fafb]">---------</td>
+                            <td class="!bg-[#f9fafb]">
+                              <div>
+                                <strong class="block text-[#161616]">أيمن طه محمد سلمان</strong>
+                                <span class="text-[#64748b]">مسئول التراخيص</span>
+                              </div>
+                            </td>
+                          </tr>
+                        </ng-template>
+                      </p-table>
+                    </div>
+                  </div>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+        </p-tabpanels>
+      </p-tabs>
+    </div>
+  </div>
+</div>

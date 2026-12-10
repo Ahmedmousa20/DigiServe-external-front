@@ -1,0 +1,51 @@
+<div class="relative time-picker-container">
+
+  <!-- Trigger -->
+  <div
+    class="group input-trigger relative w-full border border-[#cbd5e1] rounded-md px-3 py-2 cursor-pointer bg-white flex items-center gap-2 outline-none"
+    [class.border-black]="isOpen" (click)="togglePicker()" tabindex="0" cdkOverlayOrigin #trigger="cdkOverlayOrigin">
+    <img src="assets/icons/time-icon.svg" class="w-5 h-5 opacity-60" />
+    <span class="text-[#334155]">{{ value }}</span>
+    <span
+      class="absolute bottom-0 left-1/2 w-0 h-0.25 bg-[var(--bg-black)] transition-all duration-500 group-focus:left-0 group-focus:w-full"></span>
+  </div>
+
+  <!-- Dropdown -->
+  <ng-template cdkConnectedOverlay [cdkConnectedOverlayOrigin]="trigger" [cdkConnectedOverlayOpen]="isOpen"
+    [cdkConnectedOverlayWidth]="trigger.elementRef.nativeElement.offsetWidth" [cdkConnectedOverlayPositions]="positions"
+    (overlayOutsideClick)="isOpen = false">
+    <div class="bg-white rounded-xl shadow-lg border-[#cbd5e1] w-full rounded-md overflow-hidden select-none">
+      <div class="columns-container relative flex justify-between px-4 py-2">
+        <div class="highlight-bar absolute w-full left-0 pointer-events-none"></div>
+
+        <!-- Minutes -->
+        <div class="column" #minutesCol (scroll)="onScroll($event,'minute')">
+          <div class="spacer"></div>
+          <div *ngFor="let m of minutes" class="item" [class.selected]="selectedMinute === m" (click)="selectMinute(m)">
+            {{ m }}
+          </div>
+          <div class="spacer"></div>
+        </div>
+
+        <!-- Hours -->
+        <div class="column" #hoursCol (scroll)="onScroll($event,'hour')">
+          <div class="spacer"></div>
+          <div *ngFor="let h of hours" class="item" [class.selected]="selectedHour === h" (click)="selectHour(h)">
+            {{ h }}
+          </div>
+          <div class="spacer"></div>
+        </div>
+
+        <!-- Period -->
+        <div class="column" #periodsCol (scroll)="onScroll($event,'period')">
+          <div class="spacer"></div>
+          <div *ngFor="let p of periods" class="item" [class.selected]="selectedPeriod === p" (click)="selectPeriod(p)">
+            {{ p }}
+          </div>
+          <div class="spacer"></div>
+        </div>
+
+      </div>
+    </div>
+  </ng-template>
+</div>

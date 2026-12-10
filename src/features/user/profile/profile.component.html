@@ -1,0 +1,148 @@
+<div class="bg-[var(--bg-white)]">
+  <div class="bg-[var(--bg-soft-gray)] p-3 sm:p-6">
+    <div class="header bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+      <p-breadcrumb [home]="home" [model]="breadcrumbs" class="max-w-full">
+        <ng-template let-item pTemplate="item">
+          <ng-container *ngIf="item.routerLink; else elseBlock">
+            <a [routerLink]="item.routerLink" class="cursor-pointer">
+              <span class="text-[var(--color-onyx)] font-medium">{{ item.label | translate }}</span>
+            </a>
+          </ng-container>
+          <ng-template #elseBlock>
+            <span class="text-[var(--color-silver)] font-medium">{{ item.label | translate }}</span>
+          </ng-template>
+        </ng-template>
+      </p-breadcrumb>
+      <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">
+        {{ 'USER_PROFILE.USER_PROFILE_TITLE' | translate }}
+      </h3>
+    </div>
+    <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-8 border border-[var(--border-silver)]">
+      <section>
+        <header>
+          <div class="flex items-center gap-2 mb-4">
+            <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+              {{ 'USER_PROFILE.USER_DETAILS' | translate }}
+            </h2>
+            <div class="flex-1 border-b border-gray-300"></div>
+          </div>
+        </header>
+        <article class="bg-[var(--bg-soft-gray)] p-6 rounded-2xl">
+          <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">
+                {{ 'USER_PROFILE.FULL_NAME' | translate }}
+              </p>
+              <p class="font-bold text-[var(--color-onyx)]">
+                {{ dynamicLanguageService(userProfile, 'fullName') }}
+              </p>
+            </div>
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">
+                {{ 'USER_PROFILE.USER_NAME' | translate }}
+              </p>
+              <p class="font-bold text-[var(--color-onyx)]">{{ this.userProfile.nationalId }}</p>
+            </div>
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">
+                {{ 'USER_PROFILE.EMAIL' | translate }}
+              </p>
+              <p class="font-bold text-[var(--color-onyx)]">{{ this.userProfile.email }}</p>
+            </div>
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">
+                {{ 'USER_PROFILE.PHONE_NUMBER' | translate }}
+              </p>
+              <p class="font-bold text-[var(--color-onyx)]">
+                <bdi>{{ this.userProfile.phoneNumber }}</bdi>
+              </p>
+            </div>
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">
+                {{ 'USER_PROFILE.ACTIVATION_STATUS' | translate }}
+              </p>
+              <p *ngIf="this.userProfile.isActive" class="font-bold text-[var(--color-onyx)]">
+                <span
+                  class="px-4 rounded-full bg-[var(--bg-forest-green)] text-white inline-flex gap-2"
+                >
+                  <strong class="text-white/60">⬤</strong>
+                  <span>{{ 'USER_PROFILE.ACTIVE_STATUS' | translate }}</span>
+                </span>
+              </p>
+              <p
+                *ngIf="!this.userProfile.isActive"
+                class="font-bold text-[var(--color-crimson-dark)]"
+              >
+                <span
+                  class="px-4 rounded-full bg-[var(--bg-rose-light)] text-white inline-flex gap-2"
+                >
+                  <strong class="text-[var(--color-crimson-dark)]">⬤</strong>
+                  <span class="text-[var(--color-crimson-dark)]">{{
+                    'USER_PROFILE.IN_ACTIVE_STATUS' | translate
+                  }}</span>
+                </span>
+              </p>
+            </div>
+          </div>
+        </article>
+      </section>
+      <section class="mt-6">
+        <header>
+          <div class="flex items-center gap-2 mb-4">
+            <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+              {{ 'USER_PROFILE.PROFILE_DATA' | translate }}
+            </h2>
+            <div class="flex-1 border-b border-gray-300"></div>
+          </div>
+        </header>
+        <article class="bg-[var(--bg-soft-gray)] p-6 rounded-2xl">
+          <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">
+                {{ 'USER_PROFILE.COMPANY_TYPE' | translate }}
+              </p>
+              <p class="font-bold text-[var(--color-onyx)]">
+                {{ this.userProfile.linkedAccounts[0]?.company?.companyType }}
+              </p>
+            </div>
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">
+                {{ 'USER_PROFILE.COMMERCIAL_License' | translate }}
+              </p>
+              <p class="font-bold text-[var(--color-onyx)]">
+                {{ this.userProfile.linkedAccounts[0]?.company?.unionNumber }}
+              </p>
+            </div>
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">
+                {{ 'USER_PROFILE.COMPANY_NAME' | translate }}
+              </p>
+              <p class="font-bold text-[var(--color-onyx)]">
+                {{ this.userProfile.linkedAccounts[0]?.company?.name }}
+              </p>
+            </div>
+          </div>
+        </article>
+      </section>
+      <section class="mt-6">
+        <header>
+          <div class="flex items-center gap-2 mb-4">
+            <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+              {{ 'USER_PROFILE.ROLES' | translate }}
+            </h2>
+            <div class="flex-1 border-b border-gray-300"></div>
+          </div>
+        </header>
+        <article class="p-6">
+          <ul class="list-disc">
+            @for (item of this.userProfile.roles; track $index) {
+              <li class="text-[var(--color-onyx)] mb-2">
+                {{ this.getLocalizedValueArAndEn(item, 'roleName') }}
+              </li>
+            }
+          </ul>
+        </article>
+      </section>
+    </div>
+  </div>
+</div>

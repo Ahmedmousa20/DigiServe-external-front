@@ -1,0 +1,56 @@
+<section
+  class="my-20 max-w-[596px] rounded-2xl shadow-[0_8px_8px_-4px_rgba(16,24,40,0.03),_0_20px_24px_-4px_rgba(16,24,40,0.08)] bg-[var(--bg-white)] overflow-hidden mx-auto"
+>
+  <div
+    class="py-[24px] px-[24px] sm:py-[32px] sm:px-[40px] md:py-[48px] md:px-[64px] lg:py-[48px] lg:px-[80px]"
+  >
+    <div class="flex items-center flex-col">
+      <img src="assets/icons/mobile-otp-icon.svg" alt="" />
+      <h1 class="text-[24px] sm:text-[30px] lg:text-[36px] font-bold text-[var(--color-onyx)] mt-6">
+        {{ 'REST_PASSWORD.SENT_VERIFICATION_CODE' | translate }}
+      </h1>
+      <p
+        class="text-[var(--color-slate)] text-lg font-semibold mb-[32px] sm:mb-[48px] mt-4 text-center"
+      >
+        {{ 'REST_PASSWORD.SENT_VERIFICATION_CODE_EMAIL' | translate }}
+      </p>
+    </div>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="relative w-full">
+        <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+          {{ 'CHANGE_PASSWORD.OTP' | translate }}</label
+        >
+        <input
+          class="peer"
+          type="text"
+          pInputText
+          [placeholder]="'CHANGE_PASSWORD.OTP' | translate"
+          fluid="true"
+          formControlName="otp"
+        />
+        <span
+          class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+        ></span>
+      </div>
+      <app-validation-messages [control]="otpControl"></app-validation-messages>
+      <div class="text-[var(--color-charcoal)] font-semibold text-center mt-6">
+        {{ 'REST_PASSWORD.REMAINING' | translate }} {{ timerText }}
+        {{ 'REST_PASSWORD.REQUEST_AFTER_MINUTE' | translate }}
+        <a
+          class="text-[var(--color-emerald)] hover:text-[var(--color-mint-light)] hover:underline"
+          (click)="onResendClick()"
+          [class.opacity-50]="isCounting"
+          [class.pointer-events-none]="isCounting"
+        >
+          {{ 'REST_PASSWORD.RESEND' | translate }}</a
+        >
+      </div>
+      <div class="flex items-center gap-4 mt-8 pt-8 border-t border-[var(--border-silver)]">
+        <button type="button" class="btn gray-btn" (click)="navigateToMobileResetPassword()">
+          {{ 'COMMON.BACK' | translate }}
+        </button>
+        <button class="btn green-btn w-full">{{ 'REST_PASSWORD.VERIFY' | translate }}</button>
+      </div>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,24 @@
+@if (isVisible()) {
+<div
+    class="px-6 py-4 rounded-lg border border-[var(--bg-slate-light)] bg-[var(--bg-white)] mb-6 flex flex-col sm:flex-row gap-3 border-s-8 border-s-[var(--border-gray-light)]">
+    <div>
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 20C0 8.954 8.954 0 20 0s20 8.954 20 20-8.954 20-20 20S0 31.046 0 20z" fill="#F9FAFB" />
+            <path
+                d="M19.576 19.793c-.058-.002-.125-.002-.207-.002a.625.625 0 1 1 0-1.25h.028c.171 0 .356 0 .512.021.183.025.416.088.613.285.196.196.26.43.284.612.021.156.021.341.02.512v4.195a.625.625 0 1 1-1.25 0v-4.373zM19.994 15.833a.833.833 0 1 0 0 1.667H20a.833.833 0 0 0 0-1.667h-.007z"
+                fill="#161616" />
+            <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M11.042 20a8.958 8.958 0 1 0 17.916 0 8.958 8.958 0 0 0-17.916 0zM20 27.708a7.708 7.708 0 1 1 0-15.417 7.708 7.708 0 0 1 0 15.417z"
+                fill="#161616" />
+        </svg>
+    </div>
+    <div>
+        <h4 class="text-[var(--color-charcoal)] mb-2 font-bold">
+            {{ 'RETURNED_REQUEST.DETAILS_NOTES_TITLE' | translate }}
+        </h4>
+        <p class="text-[var(--text-color)] whitespace-pre-line break-words">
+            {{ note() || ('RETURNED_REQUEST.NO_NOTES' | translate) }}
+        </p>
+    </div>
+</div>
+}

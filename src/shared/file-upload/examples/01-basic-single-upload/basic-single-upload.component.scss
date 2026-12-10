@@ -1,0 +1,94 @@
+.basic-single-upload-example {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+
+  h2 {
+    color: #333;
+    margin-bottom: 1rem;
+    font-size: 1.75rem;
+  }
+
+  .description {
+    color: #666;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+  }
+
+  .file-info {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+
+    h3 {
+      color: #333;
+      margin-bottom: 1rem;
+      font-size: 1.25rem;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1rem 0;
+
+      li {
+        padding: 0.5rem 0;
+        color: #555;
+        border-bottom: 1px solid #e0e0e0;
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        strong {
+          color: #333;
+          margin-right: 0.5rem;
+        }
+      }
+    }
+
+    .note {
+      margin: 1rem 0 0 0;
+      padding: 1rem;
+      background-color: #fff3cd;
+      border: 1px solid #ffc107;
+      border-radius: 4px;
+      color: #856404;
+      font-size: 0.9rem;
+
+      strong {
+        color: #856404;
+      }
+    }
+  }
+
+  .no-file-message {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    text-align: center;
+    color: #999;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    border: 2px dashed #ddd;
+
+    p {
+      margin: 0;
+    }
+  }
+}
+
+// RTL Support
+[dir="rtl"] .basic-single-upload-example {
+  .file-info {
+    ul {
+      li {
+        strong {
+          margin-right: 0;
+          margin-left: 0.5rem;
+        }
+      }
+    }
+  }
+}

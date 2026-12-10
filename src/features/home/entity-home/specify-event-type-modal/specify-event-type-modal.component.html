@@ -1,0 +1,180 @@
+<div class="modal-container">
+    <div class="p-6">
+        <button class="block ms-auto">
+            <i class="pi pi-times"></i>
+        </button>
+        <!-- <h3 class="text-[#1f2a37 font-[600] mb-4 text-lg sm:text-xl">تعديل القائمة المرجعية</h3> -->
+
+        <h3 class="text-[var(--color-charcoal)] font-[600] mb-4 text-lg sm:text-xl">{{ 'SPECIFY_EVENT_TYPE_MODAL.TITLE' | translate }}</h3>
+        <form>
+            <div>
+                <div
+                    class="px-6 py-4 rounded-lg border border-[var(--bg-slate-light)] bg-white mb-6 flex flex-col sm:flex-row gap-3 border-s-8 border-s-[var(--border-light-blue)]">
+                    <div>
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0 20C0 8.954 8.954 0 20 0s20 8.954 20 20-8.954 20-20 20S0 31.046 0 20z"
+                                fill="#EFF8FF" />
+                            <path
+                                d="m19.575 19.793-.207-.001a.625.625 0 0 1 0-1.25h.029c.17 0 .355 0 .511.02.183.025.417.088.613.285.197.196.26.43.284.613.021.156.021.34.021.511v4.196a.625.625 0 0 1-1.25 0v-4.374zM19.993 15.833a.833.833 0 0 0 0 1.667H20a.833.833 0 1 0 0-1.667h-.007z"
+                                fill="#175CD3" />
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M11.041 20a8.958 8.958 0 1 0 17.917 0 8.958 8.958 0 0 0-17.917 0zm8.958 7.708a7.708 7.708 0 1 1 0-15.416 7.708 7.708 0 0 1 0 15.416z"
+                                fill="#175CD3" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="text-[var(--color-charcoal)] mb-2 font-bold">{{ 'SPECIFY_EVENT_TYPE_MODAL.PARTICIPANT_DATA_CONTROLS' | translate }}</h4>
+                        <ul class="text-[var(--text-color)]">
+                            <li>
+                               {{ 'SPECIFY_EVENT_TYPE_MODAL.PARTICIPANT_DATA_CONTROLS_DESC' | translate }} </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="mb-6">
+                    <h4 class="text-[var(--color-smoke)] mb-2">{{ 'SPECIFY_EVENT_TYPE_MODAL.EXHIBITION_QUESTION' | translate }}</h4>
+                    <div class="flex flex-wrap gap-4">
+                        <label class="relative flex flex-row-reverse items-center cursor-pointer gap-2 justify-between"
+                            for="yes">
+                            {{ 'COMMON.YES' | translate }}
+                            <div class="relative w-5 h-5">
+                                <input [(ngModel)]="accompanyingExhibitionRadio" [value]="true" type="radio" id="yes"
+                                    name="accompanyingExhibitionRadio"
+                                    class="peer appearance-none h-5 w-5 cursor-pointer rounded-full border border-[var(--border-storm)] checked:border-[var(--border-forest)] transition-all" />
+                                <span
+                                    class="absolute bg-[var(--bg-forest-green)] w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transform top-[50%] left-[50%] -translate-y-1/2 -translate-x-1/2">
+                                </span>
+                            </div>
+                        </label>
+                        <label class="relative flex flex-row-reverse items-center cursor-pointer gap-2 justify-between"
+                            for="no">
+                            {{ 'COMMON.NO' | translate }}
+                            <div class="relative w-5 h-5">
+                                <input [(ngModel)]="accompanyingExhibitionRadio" [value]="false" type="radio" id="no"
+                                    name="accompanyingExhibitionRadio"
+                                    class="peer appearance-none h-5 w-5 cursor-pointer rounded-full border border-[var(--border-storm)] checked:border-[var(--border-forest)] transition-all" />
+                                <span
+                                    class="absolute bg-[var(--bg-forest-green)] w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transform top-[50%] left-[50%] -translate-y-1/2 -translate-x-1/2">
+                                </span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                @if(accompanyingExhibitionRadio){
+                <div class="mb-6">
+                    <h4 class="text-[var(--color-smoke)] mb-2">{{ 'SPECIFY_EVENT_TYPE_MODAL.EXHIBITION_TYPE' | translate }}</h4>
+                    <div class="flex flex-wrap gap-4">
+                        <label class="relative flex flex-row-reverse items-center cursor-pointer gap-2 justify-between"
+                            for="accompanyingExhibitionRadio-1">
+                            {{ 'SPECIFY_EVENT_TYPE_MODAL.COMMERCIAL' | translate }}
+                            <div class="relative w-5 h-5">
+                                <input [(ngModel)]="commercialType" type="radio" id="accompanyingExhibitionRadio-1"
+                                    name="type" [value]="true"
+                                    class="peer appearance-none h-5 w-5 cursor-pointer rounded-full border border-[var(--border-storm)] checked:border-[var(--border-forest)] transition-all" />
+                                <span
+                                    class="absolute bg-[var(--bg-forest-green)] w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transform top-[50%] left-[50%] -translate-y-1/2 -translate-x-1/2">
+                                </span>
+                            </div>
+                        </label>
+                        <label class="relative flex flex-row-reverse items-center cursor-pointer gap-2 justify-between"
+                            for="accompanyingExhibitionRadio-2">
+                            {{ 'SPECIFY_EVENT_TYPE_MODAL.CONSUMER' | translate }}
+                            <div class="relative w-5 h-5">
+                                <input [(ngModel)]="commercialType" type="radio" id="accompanyingExhibitionRadio-2"
+                                    name="type" [value]="false"
+                                    class="peer appearance-none h-5 w-5 cursor-pointer rounded-full border border-[var(--border-storm)] checked:border-[var(--border-forest)] transition-all" />
+                                <span
+                                    class="absolute bg-[var(--bg-forest-green)] w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transform top-[50%] left-[50%] -translate-y-1/2 -translate-x-1/2">
+                                </span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                <div class="bg-[var(--bg-gray-light)] p-6 rounded-2xl">
+                    <h3 class="font-bold text-xl mb-4">{{ 'SPECIFY_EVENT_TYPE_MODAL.SERVICES_DEFINITION' | translate }}</h3>
+                    <div class="bg-[var(--bg-white)] border border-[var(--border-silver)] p-4 rounded-2xl mb-4">
+                        <h4 class="text-[var(--color-charcoal)] font-bold text-lg mb-2">{{ 'SPECIFY_EVENT_TYPE_MODAL.COMMERCIAL_EXHIBITION' | translate }}</h4>
+                        <p class="text-[var(--color-charcoal)]">{{ 'SPECIFY_EVENT_TYPE_MODAL.COMMERCIAL_EXHIBITION_DESC' | translate }}</p>
+                    </div>
+
+                    <div class="bg-[var(--bg-white)] border border-[var(--border-silver)] p-4 rounded-2xl">
+                        <h4 class="text-[var(--color-charcoal)] font-bold text-lg mb-2">{{ 'SPECIFY_EVENT_TYPE_MODAL.CONSUMER_EXHIBITION' | translate }}</h4>
+                        <p class="text-[var(--color-charcoal)]">{{ 'SPECIFY_EVENT_TYPE_MODAL.CONSUMER_EXHIBITION_DESC' | translate }}</p>
+                    </div>
+                </div>
+                }
+                @else{
+                <div class="bg-[var(--bg-gray-light)] p-6 rounded-2xl">
+                    <h3 class="font-bold text-xl mb-4">{{ 'SPECIFY_EVENT_TYPE_MODAL.SERVICES_DEFINITION' | translate }}</h3>
+                    <label for="service-1" class="service">
+                        <div
+                            class="bg-[var(--bg-white)] border border-[var(--border-silver)] p-4 rounded-2xl mb-4 flex gap-6 ">
+                            <div class="flex-1">
+                                <h5 class="text-[var(--color-charcoal)] text-lg font-bold mb-2">
+                                    {{ 'SPECIFY_EVENT_TYPE_MODAL.CONFERENCE' | translate }} </h5>
+                                <p class="text-[var(--color-charcoal)]">
+                                    {{ 'SPECIFY_EVENT_TYPE_MODAL.CONFERENCE_DESC' | translate }}
+                                </p>
+                            </div>
+                            <div class="flex items-start justify-between gap-4">
+                                <div class="relative w-5 h-5 order-2 input-container">
+                                    <input [(ngModel)]="selectedService" [value]="SERVICE_TYPE_ENUM.CONFERENCE"
+                                        type="radio"
+                                        class="peer h-5 w-5 cursor-pointer appearance-none rounded-full border border-[var(--border-silver)] checked:border-[var(--bg-forest-green)] transition-all"
+                                        id="service-1" name="service" />
+                                    <span
+                                        class="absolute bg-[var(--bg-forest-green)] w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </label>
+                    <label for="service-2" class="service">
+                        <div
+                            class="bg-[var(--bg-white)] border border-[var(--border-silver)] p-4 rounded-2xl mb-4 flex gap-6 ">
+                            <div class="flex-1">
+                                <h4 class="text-[var(--color-charcoal)] font-bold text-lg mb-2">{{ 'SPECIFY_EVENT_TYPE_MODAL.FORUM' | translate }}</h4>
+                                <p class="text-[var(--color-charcoal)]">{{ 'SPECIFY_EVENT_TYPE_MODAL.FORUM_DESC' | translate }}</p>
+                            </div>
+                            <div class="flex items-start justify-between gap-4">
+                                <div class="relative w-5 h-5 order-2 input-container">
+                                    <input [(ngModel)]="selectedService" [value]="SERVICE_TYPE_ENUM.FORUM" type="radio"
+                                        class="peer h-5 w-5 cursor-pointer appearance-none rounded-full border border-[var(--border-silver)] checked:border-[var(--bg-forest-green)] transition-all"
+                                        id="service-2" name="service" />
+                                    <span
+                                        class="absolute bg-[var(--bg-forest-green)] w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </label>
+                    <label for="service-3" class="service">
+                        <div
+                            class="bg-[var(--bg-white)] border border-[var(--border-silver)] p-4 rounded-2xl mb-4 flex gap-6 ">
+                            <div class="flex-1">
+                                <h4 class="text-[var(--color-charcoal)] font-bold text-lg mb-2">{{ 'SPECIFY_EVENT_TYPE_MODAL.SEMINAR' | translate }}</h4>
+                                <p class="text-[var(--color-charcoal)]">{{ 'SPECIFY_EVENT_TYPE_MODAL.SEMINAR_DESC' | translate }}</p>
+                            </div>
+                            <div class="flex items-start justify-between gap-4">
+                                <div class="relative w-5 h-5 order-2 input-container">
+                                    <input [(ngModel)]="selectedService" [value]="SERVICE_TYPE_ENUM.SEMINAR"
+                                        type="radio"
+                                        class="peer h-5 w-5 cursor-pointer appearance-none rounded-full border border-[var(--border-silver)] checked:border-[var(--bg-forest-green)] transition-all"
+                                        id="service-3" name="service" />
+                                    <span
+                                        class="absolute bg-[var(--bg-forest-green)] w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </label>
+                </div>
+                }
+            </div>
+
+            <div class="actions mt-6 flex items-center justify-between gap-4">
+                <button class="btn cancel-btn">{{ 'COMMON.CANCEL' | translate }}</button>
+                <button class="btn green-btn" (click)="submit()">{{ 'COMMON.ADD' | translate }}</button>
+            </div>
+        </form>
+    </div>
+</div>

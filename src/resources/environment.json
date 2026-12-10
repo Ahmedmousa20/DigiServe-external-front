@@ -1,0 +1,20 @@
+{
+  "ENVIRONMENTS_URLS": {
+    "DEV": "http://localhost:5000/api",
+    "TEST": "http://localhost:3000"
+  },
+  "API_VERSION": "",
+  "PORTAL_URL": "http://localhost:64152/",
+  "BASE_ENVIRONMENT": "DEV",
+  "DEV_VARIABLES": {
+    "INTEGRATION1": "http//dev/integration1",
+    "INTEGRATION2": "http//dev/integration2"
+  },
+  "TEST_VARIABLES": {
+    "INTEGRATION1": "http//test/integration1",
+    "INTEGRATION2": "http//test/integration2"
+  },
+  "fileTypes": {
+    "defaultFileTypesImageOnly": ["image/jpeg", "image/png", "image/jpg", "image/gif", "image/bmp"]
+  }
+}

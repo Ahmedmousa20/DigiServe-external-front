@@ -1,0 +1,77 @@
+<form [formGroup]="form">
+  <section class="mb-10">
+    <article>
+      <div class="flex-1 grid grid-cols-2 gap-4">
+        <div>
+          <p class="text-[var(--color-smoke)] mb-2 text-sm">
+            {{ 'COMPANY_REGISTER_ENTITY.ACCOUNT_MANAGER_NAME' | translate }}
+          </p>
+          <p class="font-bold text-[var(--color-onyx)]">
+            {{ getArAndEnProprety(userData, 'fullName') }}
+          </p>
+        </div>
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <p class="text-[var(--color-smoke)] mb-2 text-sm">
+              {{ 'COMPANY_REGISTER_ENTITY.ACCOUNT_MANAGER_PHONE' | translate }}
+            </p>
+            <p class="font-bold text-[var(--color-onyx)]">
+              <bdi>{{ verifiedPhoneForEntityRegisteriation() || userData?.phoneNumber }}</bdi>
+            </p>
+          </div>
+          <div>
+            <button class="black-btn btn" type="button" (click)="openDialog()">
+              {{ 'COMPANY_REGISTER_ENTITY.CHANGE_TO_ANOTHER_PHONE' | translate }}
+            </button>
+          </div>
+        </div>
+        <div>
+          <p class="text-[var(--color-smoke)] mb-2 text-sm">
+            {{ 'COMPANY_REGISTER_ENTITY.ACCOUNT_MANAGER_EMAIL' | translate }}
+          </p>
+          <p class="font-bold text-[var(--color-onyx)] truncate">{{ userData?.email }}</p>
+        </div>
+      </div>
+    </article>
+    <section class="mt-10">
+      <header>
+        <div class="flex items-center gap-2 mb-4">
+          <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+            {{ 'COMPANY_REGISTER_ENTITY.ENTITY_DATA' | translate }}
+          </h2>
+          <div class="flex-1 border-b border-gray-300"></div>
+        </div>
+      </header>
+      <article>
+        <div class="flex-1 grid grid-cols-2 gap-4">
+          <div class="relative w-full">
+            <div class="relative">
+            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              {{ 'COMPANY_REGISTER_ENTITY.WEBSITE' | translate }}
+            </label>
+            <div dir="ltr">
+              <input
+                class="text-left !pl-[90px] peer"
+                pInputText
+                type="url"
+                placeholder="https://www."
+                fluid="true"
+                formControlName="websiteUrl"
+              />
+              <div
+                class="absolute bottom-0.5 left-0.5 bg-[var(--bg-gray-light)] inline-flex h-[39px] min-w-[80px] items-center justify-center"
+              >
+                {{ 'COMPANY_REGISTER_ENTITY.LINK' | translate }}
+              </div>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+                ></span>
+              </div>
+                  </div>
+              <app-validation-messages [control]="getControl('websiteUrl')"> </app-validation-messages>
+          </div>
+        </div>
+      </article>
+    </section>
+  </section>
+</form>

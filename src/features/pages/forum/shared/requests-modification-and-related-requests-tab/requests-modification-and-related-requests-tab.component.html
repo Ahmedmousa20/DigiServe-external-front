@@ -1,0 +1,47 @@
+<div class="p-4 bg-[var(--bg-soft-gray)]">
+    <p-table [value]="attendance">
+        <ng-template #header>
+            <tr>
+                <th>رقم الطلب</th>
+                <th>نوع الطلب</th>
+                <th>حالة الطلب</th>
+                <th>تاريخ انشاء الطلب</th>
+            </tr>
+        </ng-template>
+
+        <ng-template #body let-attendance>
+            <tr>
+                <td class="!bg-[var(--bg-soft-gray)]">
+                    <div class="text-[var(--color-emerald)]">
+                        ---------
+                    </div>
+                </td>
+
+                <td class="!bg-[var(--bg-soft-gray)]">
+                    ---------
+                </td>
+
+                <td class="!bg-[var(--bg-soft-gray)]">
+                    <div class="flex items-center gap-2 rounded-full px-4 w-fit mt-2 bg-[var(--bg-brown)]">
+                        <span class="w-[10px] h-[10px] rounded-full bg-[var(--bg-translucent)]"></span>
+
+                        <span class="font-semibold text-[var(--color-white)]">
+                            ------
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-2 rounded-full px-4 w-fit mt-2 bg-[var(--bg-light-blue)]">
+                        <span class="w-[10px] h-[10px] rounded-full bg-[var(--bg-translucent)]"></span>
+
+                        <span class="font-semibold text-[var(--color-white)]">
+                            ------
+                        </span>
+                    </div>
+                </td>
+
+                <td class="!bg-[var(--bg-soft-gray)]">
+                    ---------
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>

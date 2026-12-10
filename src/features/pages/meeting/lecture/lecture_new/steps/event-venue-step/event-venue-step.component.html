@@ -1,0 +1,286 @@
+<section class="p-6">
+  <!-- #region Header -->
+  <header>
+    <h4 class="text-var[--color-charcoal)] pb-[18px] font-bold text-2xl mb-6 border-b border-[var(--border-silver)]">
+      {{ 'WORKSHOP.EVENT_VENUE.TITLE' | translate }}
+    </h4>
+  </header>
+  <!-- #endregion -->
+
+  <article>
+    <form [formGroup]="form">
+      <!-- #region Location Category Section -->
+      <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <!-- #region Location Category -->
+        <div>
+          <label class="label" for="locationCategory">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'WORKSHOP.EVENT_VENUE.LOCATION_CATEGORY' | translate }}
+          </label>
+          <div class="relative peer">
+            <p-select [options]="groupedLocationCategories" optionLabel="label" optionValue="value"
+              [placeholder]="'WORKSHOP.EVENT_VENUE.LOCATION_CATEGORY' | translate" class="w-full peer"
+              formControlName="fkLocationCategoryId" (onChange)="onLocationCategorySelected($event)">
+            </p-select>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+          </div>
+          <app-validation-messages [control]="form.get('fkLocationCategoryId')!" />
+        </div>
+        <!-- #endregion -->
+      </div>
+
+      <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
+        <!-- #region Region -->
+        <div>
+          <label class="label" for="region">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'WORKSHOP.EVENT_VENUE.REGION' | translate }}
+          </label>
+          <div class="relative peer">
+            <app-generic-select controlName="fkRegionId" [options]="regions" [valueProp]="'id'" [labelProp]="'lookupAr'"
+              [placeholder]="'WORKSHOP.EVENT_VENUE.REGION' | translate"
+              (onChange)="onRegionSelected($event)"></app-generic-select>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+          </div>
+          <app-validation-messages [control]="form.get('fkRegionId')!" />
+        </div>
+        <!-- #endregion -->
+
+        <!-- #region City -->
+        <div>
+          <label class="label" for="city">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'WORKSHOP.EVENT_VENUE.CITY' | translate }}
+          </label>
+          <div class="relative peer">
+            <app-generic-select controlName="fkCityId" [dependsOn]="'fkRegionId'" [valueProp]="'id'"
+              [labelProp]="'subLookupAr'" [fetchOptionsFn]="getCitiesByRegion"
+              [placeholder]="'WORKSHOP.EVENT_VENUE.CITY' | translate" (onChange)="onCitySelected($event)"
+              (optionsLoaded)="onCitiesLoaded($event)"></app-generic-select>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+          </div>
+          <app-validation-messages [control]="form.get('fkCityId')!" />
+        </div>
+        <!-- #endregion -->
+
+        <!-- #region Location Name -->
+        <div>
+          <label class="label" for="location">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'WORKSHOP.EVENT_VENUE.LOCATION_NAME' | translate }}
+          </label>
+          <div class="relative peer">
+            <app-generic-select controlName="fkLocationId" [dependsOn]="'fkCityId'" [valueProp]="'id'"
+              [labelProp]="'nameAr'" [fetchOptionsFn]="getLocationsForCity"
+              [placeholder]="'WORKSHOP.EVENT_VENUE.LOCATION_NAME' | translate" (onChange)="onLocationSelected($event)"
+              (optionsLoaded)="onLocationsLoaded($event)"></app-generic-select>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+          </div>
+          <app-validation-messages [control]="form.get('fkLocationId')!" />
+        </div>
+        <!-- #endregion -->
+
+        <!-- #region Number of Regions -->
+        <div>
+          <label class="label" for="numberRegions">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'WORKSHOP.EVENT_VENUE.NUMBER_OF_REGIONS' | translate }}
+          </label>
+          <div class="relative peer">
+            <p-inputnumber class="peer full-size" formControlName="numberRegions" [showButtons]="true"
+              buttonLayout="horizontal" spinnerMode="vertical" inputId="numberRegions" [min]="1" placeholder="00000">
+              <ng-template #incrementbuttonicon>
+                <span class="pi pi-plus"></span>
+              </ng-template>
+              <ng-template #decrementbuttonicon>
+                <span class="pi pi-minus"></span>
+              </ng-template>
+            </p-inputnumber>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+          </div>
+          <app-validation-messages [control]="form.get('numberRegions')!" />
+        </div>
+        <!-- #endregion -->
+
+        <!-- #region Event Area Display -->
+        <div>
+          <div class="bg-[var(--bg-soft-gray)] px-4 py-3 rounded-lg">
+            <label class="label">{{ 'WORKSHOP.EVENT_VENUE.EVENT_AREA' | translate }}</label>
+            <span class="text-[var(--color-onyx)] font-bold">
+              {{ selectedLocationArea > 0 ? (selectedLocationArea + ' ' + ('WORKSHOP.EVENT_VENUE.SQUARE_METERS' |
+              translate)) : ('--') }}
+            </span>
+          </div>
+        </div>
+        <!-- #endregion -->
+
+        <!-- #region Rented Area -->
+        <div>
+          <label class="label" for="amountOfRentedArea">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'WORKSHOP.EVENT_VENUE.RENTED_AREA' | translate }}
+          </label>
+          <div class="relative">
+            <p-inputnumber class="peer w-full" formControlName="amountOfRentedArea" [min]="1"
+              [placeholder]="'WORKSHOP.EVENT_VENUE.RENTED_AREA' | translate"
+              [suffix]="' ' + ('WORKSHOP.EVENT_VENUE.SQUARE_METERS' | translate)" />
+            <span
+              class="absolute top-1/2 -translate-y-1/2 end-[2px] w-[37px] h-[calc(100%-2px)] bg-[var(--bg-gray-light)] text-[var(--color-silver)] flex justify-center items-center rounded-[4px] pointer-events-none">
+              {{ 'WORKSHOP.EVENT_VENUE.SQUARE_METERS' | translate }}
+            </span>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+          </div>
+          <app-validation-messages [control]="form.get('amountOfRentedArea')!" />
+
+          <!-- Custom validation message for rented area exceeds location -->
+          <small
+            *ngIf="form.get('amountOfRentedArea')?.hasError('rentedAreaExceedsLocation') && form.get('amountOfRentedArea')?.touched"
+            class="text-red-500 block mt-1">
+            {{ 'WORKSHOP.EVENT_VENUE.VALIDATION.RENTED_AREA_EXCEEDS_LOCATION' | translate: {max: selectedLocationArea}
+            }}
+          </small>
+
+          <!-- Helpful hint showing maximum allowed area -->
+          <small
+            *ngIf="selectedLocationArea > 0 && !form.get('amountOfRentedArea')?.hasError('rentedAreaExceedsLocation')"
+            class="text-gray-500 block mt-1">
+            {{ 'WORKSHOP.EVENT_VENUE.MAX_AREA_HINT' | translate: {max: selectedLocationArea} }}
+          </small>
+        </div>
+        <!-- #endregion -->
+      </div>
+      <!-- #endregion -->
+
+      <!-- #region Halls Section - Always visible -->
+      <div>
+        <!-- #region Halls Header -->
+        <header>
+          <div class="flex items-center gap-2 mb-4">
+            <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+              {{ 'WORKSHOP.EVENT_VENUE.HALLS_SECTION_TITLE' | translate }}
+            </h2>
+            <div class="flex-1 border-b border-gray-300"></div>
+          </div>
+        </header>
+        <!-- #endregion -->
+
+        <!-- #region Hall Selection Fields -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- #region Hall Selection -->
+          <div>
+            <label class="label" for="hallSelect">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'WORKSHOP.EVENT_VENUE.HALL_NAME' | translate }}
+            </label>
+            <div class="relative peer">
+              <p-select [options]="halls" optionLabel="name" optionValue="id"
+                [placeholder]="'WORKSHOP.EVENT_VENUE.HALL_NAME' | translate" class="w-full peer"
+                [(ngModel)]="selectedHallId" [ngModelOptions]="{ standalone: true }">
+              </p-select>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+            </div>
+          </div>
+          <!-- #endregion -->
+
+          <!-- #region Capacity Display -->
+          <div class="flex items-end gap-4">
+            <div class="flex-1">
+              <div class="bg-[var(--bg-soft-gray)] px-4 py-3 rounded-lg w-fit">
+                <label class="label">{{ 'WORKSHOP.EVENT_VENUE.HALL_CAPACITY' | translate }}</label>
+                <span class="text-[var(--color-onyx)] font-bold">{{ selectedHallCapacity }}</span>
+              </div>
+            </div>
+            <button type="button" class="btn black-btn" (click)="addHall()">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M12.75 4a.75.75 0 0 0-1.5 0v7.25H4a.75.75 0 0 0 0 1.5h7.25V20a.75.75 0 0 0 1.5 0v-7.25H20a.75.75 0 0 0 0-1.5h-7.25V4z"
+                  fill="#fff" />
+              </svg>
+              {{ 'WORKSHOP.EVENT_VENUE.ADD_BUTTON' | translate }}
+            </button>
+          </div>
+          <!-- #endregion -->
+        </div>
+        <!-- #endregion -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <!-- #region Progress Bar -->
+          <div class="mb-4" *ngIf="selectedHalls.length > 0">
+            <p class="text-sm text-[var(--color-smoke)] mb-2">
+              {{ 'WORKSHOP.EVENT_VENUE.COVERAGE_TEXT' | translate: {covered: totalCapacity, total: totalAttendees,
+              remaining: remainingCapacity} }}
+            </p>
+            <div class="w-full bg-gray-200 rounded-full h-2">
+              <div class="bg-[var(--bg-forest-green)] h-2 rounded-full" [style.width.%]="coveragePercentage"></div>
+            </div>
+          </div>
+          <!-- #endregion -->
+        </div>
+
+        <!-- #region Selected Halls Table -->
+        <div *ngIf="selectedHalls.length > 0">
+          <p-table [value]="selectedHalls">
+            <ng-template #header>
+              <tr>
+                <th>{{ 'WORKSHOP.EVENT_VENUE.TABLE_NUMBER' | translate }}</th>
+                <th>{{ 'WORKSHOP.EVENT_VENUE.TABLE_HALL_NAME' | translate }}</th>
+                <th>{{ 'WORKSHOP.EVENT_VENUE.TABLE_CAPACITY' | translate }}</th>
+                <th class="w-[100px]">{{ 'WORKSHOP.EVENT_VENUE.TABLE_OPTIONS' | translate }}</th>
+              </tr>
+            </ng-template>
+            <ng-template #body let-hall let-i="rowIndex">
+              <tr>
+                <td>{{ i + 1 }}</td>
+                <td>{{ hall.name }}</td>
+                <td>{{ hall.capacity }}</td>
+                <td>
+                  <button type="button" class="delete-btn" (click)="removeHall(i)">
+                    <img src="assets/icons/delete.svg" class="w-5" alt="" />
+                  </button>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+        <!-- #endregion -->
+
+        <!-- #region Validation Messages -->
+        <app-validation-messages [control]="form.get('hallIds')!" />
+
+        <!-- Custom validation message for insufficient hall capacity -->
+        <small *ngIf="form.get('hallIds')?.hasError('insufficientHallCapacity') && form.get('hallIds')?.touched"
+          class="text-red-500 block mt-1">
+          {{ 'WORKSHOP.EVENT_VENUE.VALIDATION.INSUFFICIENT_HALL_CAPACITY' | translate: {
+          totalCapacity: totalCapacity,
+          totalAttendees: totalAttendees,
+          shortfall: totalAttendees - totalCapacity
+          } }}
+        </small>
+
+        <!-- Form-level validation messages -->
+        <div *ngIf="form.errors && (form.touched || form.dirty)" class="mt-2">
+          <small *ngIf="form.errors['hallsRequiredForHotels']" class="text-red-500 block">
+            {{ 'WORKSHOP.EVENT_VENUE.VALIDATION.HALLS_REQUIRED_FOR_HOTELS' | translate }}
+          </small>
+          <small *ngIf="form.errors['cityNotInRegion']" class="text-red-500 block">
+            {{ 'WORKSHOP.EVENT_VENUE.VALIDATION.CITY_NOT_IN_REGION' | translate }}
+          </small>
+          <small *ngIf="form.errors['locationNotInCity']" class="text-red-500 block">
+            {{ 'WORKSHOP.EVENT_VENUE.VALIDATION.LOCATION_NOT_IN_CITY' | translate }}
+          </small>
+          <small *ngIf="form.errors['hallsNotInLocation']" class="text-red-500 block">
+            {{ 'WORKSHOP.EVENT_VENUE.VALIDATION.HALLS_NOT_IN_LOCATION' | translate }}
+          </small>
+        </div>
+        <!-- #endregion -->
+      </div>
+      <!-- #endregion -->
+    </form>
+  </article>
+</section>

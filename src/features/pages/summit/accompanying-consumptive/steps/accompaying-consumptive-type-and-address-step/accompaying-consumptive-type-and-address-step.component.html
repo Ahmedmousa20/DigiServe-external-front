@@ -1,0 +1,712 @@
+<section class="p-6 rounded-2xl bg-[var(--bg-white)]">
+  <header>
+    <h4
+      class="text-[var(--color-charcoal)] pb-[18px] font-bold text-2xl mb-8 border-b border-[var(--border-silver)]"
+    >
+      {{ 'SUMMIT.SECTION_TITLE' | translate }}
+    </h4>
+    <div
+      class="px-6 py-4 rounded-lg border border-[var(--bg-slate-light)] bg-var(--bg-white) mb-6 flex flex-col sm:flex-row gap-3 border-s-8 border-s-[#1570ef]"
+    >
+      <div>
+        <svg
+          width="40"
+          height="40"
+          viewBox="0 0 40 40"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M0 20C0 8.954 8.954 0 20 0s20 8.954 20 20-8.954 20-20 20S0 31.046 0 20z"
+            fill="#EFF8FF"
+          />
+          <path
+            d="M20 16.459c-.576 0-1.042.466-1.042 1.041a.625.625 0 1 1-1.25 0 2.292 2.292 0 1 1 4.22 1.24 7.5 7.5 0 0 1-.468.63l-.084.104c-.13.16-.247.306-.357.456-.27.37-.395.65-.395.904v.416a.625.625 0 1 1-1.25 0v-.416c0-.666.327-1.217.635-1.64.13-.178.271-.354.4-.514l.077-.094c.154-.191.285-.36.39-.523A1.042 1.042 0 0 0 20 16.459zM19.993 23.334a.833.833 0 0 0 0 1.666H20a.833.833 0 1 0 0-1.666h-.007z"
+            fill="#175CD3"
+          />
+          <path
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M11.041 20a8.958 8.958 0 1 1 17.917 0 8.958 8.958 0 0 1-17.917 0zm8.958-7.708a7.708 7.708 0 1 0 0 15.417 7.708 7.708 0 0 0 0-15.417z"
+            fill="#175CD3"
+          />
+        </svg>
+      </div>
+      <div>
+        <h4 class="text-[var(--color-charcoal)] mb-2 font-bold">
+          {{ 'CONSUMPTIVE.CONSUMER_FORUM_LICENSE_DEFINITION' | translate }}
+        </h4>
+        <ul class="text-[var(--text-color)]">
+          <li>
+            {{ 'CONSUMPTIVE.CONSUMER_FORUM_LICENSE_DESCRIPTION' | translate }}
+          </li>
+        </ul>
+      </div>
+    </div>
+  </header>
+  <article>
+    <header>
+      <div class="flex items-center gap-2 mb-2">
+        <h2
+          class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap flex items-center gap-1"
+        >
+          {{ 'SUMMIT.ECONOMIC_CLASSIFICATION_LABEL' | translate }}
+          <svg
+            width="28"
+            height="28"
+            viewBox="0 0 28 28"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M14 23.166a9.167 9.167 0 1 0 0-18.333 9.167 9.167 0 0 0 0 18.333z"
+              fill="#fff"
+            />
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M23.166 14a9.167 9.167 0 1 1-18.333 0 9.167 9.167 0 0 1 18.333 0zm-10.152-3.104a1.667 1.667 0 0 1 2.51 1.44c0 .392-.303.8-.878 1.182a5.045 5.045 0 0 1-1.039.524l-.013.004a.833.833 0 0 0 .528 1.581l-.264-.79.265.79h.001l.003-.002.01-.003.028-.01a6.542 6.542 0 0 0 .422-.17c.263-.117.62-.295.983-.537.676-.45 1.621-1.292 1.622-2.567a3.334 3.334 0 0 0-6.478-1.111.833.833 0 1 0 1.572.553c.13-.371.388-.684.728-.884zm.91 6.44a.833.833 0 0 0 0 1.667h.01a.833.833 0 1 0 0-1.666h-.01z"
+              fill="#9DA4AE"
+            />
+          </svg>
+        </h2>
+        <div class="flex-1 border-b border-gray-300"></div>
+      </div>
+    </header>
+
+    <form [formGroup]="form">
+      <div class="mb-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="relative w-full group">
+          <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'SUMMIT.SECTION_LABEL' | translate }}
+          </label>
+          <app-generic-select
+            controlName="fkEconomicSectionId"
+            label="economic"
+            [options]="economicSectionData"
+            [valueProp]="'id'"
+            [labelProp]="isCurrentLangEnglish() ? 'nameEn' : 'nameAr'"
+            [placeholder]="'SUMMIT.SECTION_LABEL' | translate"
+          ></app-generic-select>
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-[0.7px] bg-[var(--bg-black)] transition-all duration-500 group-focus-within:left-0 group-focus-within:w-full"
+          ></span>
+          <app-validation-messages
+            [control]="getControl('fkEconomicSectionId')"
+          ></app-validation-messages>
+        </div>
+
+        <div class="relative w-full group">
+          <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'SUMMIT.GROUP_LABEL' | translate }}
+          </label>
+          <app-generic-select
+            controlName="fkClassificationGroupId"
+            label="fkEcnomicSection"
+            [dependsOn]="'fkEconomicSectionId'"
+            [valueProp]="'id'"
+            [labelProp]="isCurrentLangEnglish() ? 'nameEn' : 'nameAr'"
+            [fetchOptionsFn]="getGroupClassification"
+            [placeholder]="'SUMMIT.GROUP_LABEL' | translate"
+          >
+          </app-generic-select>
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-[0.7px] bg-[var(--bg-black)] transition-all duration-500 group-focus-within:left-0 group-focus-within:w-full"
+          ></span>
+          <app-validation-messages
+            [control]="getControl('fkClassificationGroupId')"
+          ></app-validation-messages>
+        </div>
+
+        <div class="relative w-full group">
+          <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'SUMMIT.CATEGORY_LABEL' | translate }}
+          </label>
+          <app-generic-select
+            controlName="fkCategoryId"
+            label="fkClassificationGroupId"
+            [dependsOn]="'fkClassificationGroupId'"
+            [valueProp]="'id'"
+            [labelProp]="isCurrentLangEnglish() ? 'nameEn' : 'nameAr'"
+            [fetchOptionsFn]="getCategory"
+            [placeholder]="'SUMMIT.CATEGORY_LABEL' | translate"
+          >
+          </app-generic-select>
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-[0.7px] bg-[var(--bg-black)] transition-all duration-500 group-focus-within:left-0 group-focus-within:w-full"
+          ></span>
+          <app-validation-messages [control]="getControl('fkCategoryId')"></app-validation-messages>
+        </div>
+      </div>
+
+      <div class="mb-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div>
+          <div class="relative w-full">
+            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'SUMMIT.NAME_AR_LABEL' | translate }}
+            </label>
+            <input
+              pInputText
+              class="peer"
+              type="email"
+              placeholder="{{ 'SUMMIT.NAME_AR_PLACEHOLDER' | translate }}"
+              fluid="true"
+              formControlName="nameAr"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+            ></span>
+          </div>
+
+          <app-validation-messages [control]="getControl('nameAr')"></app-validation-messages>
+        </div>
+        <div>
+          <div class="relative w-full">
+            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'SUMMIT.NAME_EN_LABEL' | translate }}
+            </label>
+            <input
+              pInputText
+              class="peer"
+              type="email"
+              placeholder="{{ 'SUMMIT.NAME_EN_PLACEHOLDER' | translate }}"
+              fluid="true"
+              formControlName="nameEn"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+            ></span>
+          </div>
+          <app-validation-messages [control]="getControl('nameEn')"></app-validation-messages>
+        </div>
+
+        <div class="relative w-full lg:col-span-2">
+          <label class="label" for="">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'SUMMIT.PROMO_DESC_AR_LABEL' | translate }}
+          </label>
+          <div class="relative w-full">
+            <textarea
+              class="h-24 block overflow-auto w-full rounded border border-[#9da4ae] px-4 py-2 px-4 py-3 focus:outline-none resize-none peer"
+              cols="30"
+              pTextarea
+              placeholder="{{ 'SUMMIT.PROMO_DESC_AR_PLACEHOLDER' | translate }}"
+              rows="5"
+              formControlName="descriptionAr"
+            ></textarea>
+
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+            ></span>
+          </div>
+          <app-validation-messages
+            [control]="getControl('descriptionAr')"
+          ></app-validation-messages>
+        </div>
+
+        <div class="relative w-full lg:col-span-2">
+          <label class="label" for="">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'SUMMIT.PROMO_DESC_EN_LABEL' | translate }}
+          </label>
+          <div class="relative w-full">
+            <textarea
+              class="h-24 block overflow-auto w-full rounded border border-[#9da4ae] px-4 py-2 px-4 py-3 focus:outline-none resize-none peer"
+              cols="30"
+              pTextarea
+              placeholder="{{ 'SUMMIT.PROMO_DESC_EN_PLACEHOLDER' | translate }}"
+              rows="5"
+              formControlName="description"
+            ></textarea>
+
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+            ></span>
+          </div>
+          <app-validation-messages [control]="getControl('description')"></app-validation-messages>
+        </div>
+
+        <div class="relative w-full">
+          <label class="label" for="">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'SUMMIT.GOALS_LABEL' | translate }}
+          </label>
+          <div class="relative w-full">
+            <textarea
+              class="h-24 block overflow-auto w-full rounded border border-[#9da4ae] px-4 py-2 px-4 py-3 focus:outline-none resize-none peer"
+              cols="30"
+              pTextarea
+              placeholder="{{ 'SUMMIT.GOALS_PLACEHOLDER' | translate }}"
+              rows="5"
+              formControlName="goals"
+            ></textarea>
+
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+            ></span>
+          </div>
+          <app-validation-messages [control]="getControl('goals')"></app-validation-messages>
+        </div>
+
+        <div class="relative w-full">
+          <label class="label" for="">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'SUMMIT.VISION_LABEL' | translate }}
+          </label>
+          <div class="relative w-full">
+            <textarea
+              class="h-24 block overflow-auto w-full rounded border border-[#9da4ae] px-4 py-2 px-4 py-3 focus:outline-none resize-none peer"
+              cols="30"
+              pTextarea
+              placeholder="{{ 'SUMMIT.VISION_PLACEHOLDER' | translate }}"
+              rows="5"
+              formControlName="vision"
+            ></textarea>
+
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+            ></span>
+          </div>
+          <app-validation-messages [control]="getControl('vision')"></app-validation-messages>
+        </div>
+
+        <div class="relative w-full lg:col-span-2">
+          <label class="label" for="">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'SUMMIT.MESSAGE_LABEL' | translate }}
+          </label>
+          <div class="relative w-full">
+            <textarea
+              class="h-24 block overflow-auto w-full rounded border border-[#9da4ae] px-4 py-2 px-4 py-3 focus:outline-none resize-none peer"
+              cols="30"
+              pTextarea
+              placeholder="{{ 'SUMMIT.MESSAGE_PLACEHOLDER' | translate }}"
+              rows="5"
+              formControlName="message"
+            ></textarea>
+
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+            ></span>
+          </div>
+          <app-validation-messages [control]="getControl('message')"></app-validation-messages>
+        </div>
+
+        <div class="relative w-full">
+          <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+            {{ 'SUMMIT.SHORT_NAME_LABEL' | translate }}
+          </label>
+          <input
+            pInputText
+            class="peer"
+            type="email"
+            placeholder="{{ 'SUMMIT.SHORT_NAME_PLACEHOLDER' | translate }}"
+            fluid="true"
+            formControlName="shortName"
+          />
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+          ></span>
+          <app-validation-messages [control]="getControl('shortName')"></app-validation-messages>
+        </div>
+
+        <div class="area-input">
+          <label class="label" for="shiftName">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'SUMMIT.WEBSITE_LABEL' | translate }}
+          </label>
+
+          <div class="relative input-container">
+            <input
+              fluid="true"
+              pInputText
+              class="peer w-full pr-[55px]"
+              type="text"
+              placeholder="{{ 'SUMMIT.WEBSITE_PLACEHOLDER' | translate }}"
+              formControlName="website"
+            />
+            <span
+              class="absolute top-1/2 -translate-y-1/2 end-[2px] w-[57px] h-[calc(100%-2px)] bg-[var(--bg-gray-light)] text-[var(--color-silver)] flex justify-center items-center rounded-[4px] pointer-events-none"
+            >
+              {{ 'SUMMIT.LINK_BADGE' | translate }}
+            </span>
+
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+            ></span>
+          </div>
+          <app-validation-messages [control]="getControl('website')"></app-validation-messages>
+        </div>
+      </div>
+
+      <div class="mb-12">
+        <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 mb-3">
+          <div class="relative w-full group col-span-6">
+            <div>
+              <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'INFORMATIVE.MEDIA_COVERAGE_LEVEL' | translate }}
+              </label>
+              <p-multiselect
+                [options]="levelMediaCoverage"
+                formControlName="summitMediaCoverageLevels"
+                [optionLabel]="getPropertyName('lookupEn', 'lookupAr')"
+                [dataKey]="'id'"
+                placeholder=" {{ 'INFORMATIVE.MEDIA_COVERAGE_LEVEL' | translate }}"
+                appendTo="body"
+                [filter]="true"
+                filterPlaceHolder="{{ 'INFORMATIVE.SEARCH' | translate }}..."
+                emptyFilterMessage="{{ 'INFORMATIVE.NO_RESULTS' | translate }}"
+                emptyMessage="{{ 'INFORMATIVE.NO_OPTIONS' | translate }}"
+                selectedItemsLabel="{0} {{ 'INFORMATIVE.SELECTED_ITEMS' | translate }}"
+                class="w-full peer"
+                (onChange)="onChangeMediaCoverage($event)"
+              >
+              </p-multiselect>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-[0.7px] bg-[var(--bg-black)] transition-all duration-500 group-focus-within:left-0 group-focus-within:w-full"
+              ></span>
+            </div>
+            <app-validation-messages
+              [control]="getControl('summitMediaCoverageLevels')"
+            ></app-validation-messages>
+          </div>
+        </div>
+        <div class="mt-6">
+          @if (selectedMediaCoverage != null && selectedMediaCoverage.length > 0) {
+            <header class="mt-6">
+              <div class="flex items-center gap-2 mb-4 mt-4">
+                <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+                  {{ 'INFORMATIVE.SELECT_MEDIA_COVERAGE_LEVEL' | translate }}
+                </h2>
+                <div class="flex-1 border-b border-gray-300"></div>
+              </div>
+            </header>
+          }
+
+          <div class="flex flex-wrap gap-6">
+            @if (selectedMediaCoverage.length > 0) {
+              @for (item of selectedMediaCoverage; track item) {
+                <div
+                  (click)="removeMediaCoverage(item)"
+                  class="px-3 py-1 rounded-full border border-[var(--border-sky)] bg-[var(--bg-ice-blue)] flex gap-2 items-center text-[var(--color-royal)] font-medium"
+                >
+                  {{ isCurrentLangEnglish() ? item.lookupEn : item.lookupAr }}
+                  <svg class="cursor-pointer"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 18 18"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      d="M4.102 4.102c.22-.22.576-.22.796 0L9 8.204l4.102-4.102a.562.562 0 1 1 .796.796L9.796 9l4.102 4.102a.562.562 0 1 1-.796.796L9 9.796l-4.102 4.102a.562.562 0 1 1-.796-.796L8.205 9 4.102 4.898a.563.563 0 0 1 0-.796z"
+                      fill="#1849A9"
+                    />
+                  </svg>
+                </div>
+              }
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="relative w-full lg:col-span-2">
+        <header class="mt-6">
+          <div class="flex items-center gap-2 mb-4 mt-4">
+            <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+              {{ 'SUMMIT.TOPIC_DESCRIPTION_HEADER' | translate }}
+            </h2>
+            <div class="flex-1 border-b border-gray-300"></div>
+          </div>
+        </header>
+        <label class="label" for="">
+          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+          {{ 'SUMMIT.TOPIC_DESCRIPTION' | translate }}
+        </label>
+        <div class="relative w-full mb-6">
+          <textarea
+            class="h-24 block overflow-auto w-full rounded border border-[#9da4ae] px-4 py-2 px-4 py-3 focus:outline-none resize-none peer"
+            cols="30"
+            pTextarea
+            placeholder="{{ 'SUMMIT.TOPIC_DESCRIPTION' | translate }}"
+            rows="5"
+            formControlName="topicDescription"
+          ></textarea>
+
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+          ></span>
+        </div>
+        <app-validation-messages
+          [control]="getControl('topicDescription')"
+        ></app-validation-messages>
+      </div>
+
+      <div class="mb-6">
+        <h4 class="text-[var(--color-smoke)] mb-2">
+          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+          {{ 'SUMMIT.IS_REPEATED_QUESTION' | translate }}
+        </h4>
+
+        <div class="flex flex-wrap gap-4">
+          <label
+            class="relative flex flex-row-reverse items-center cursor-pointer gap-2 justify-between"
+            for="repeatedYes"
+          >
+            {{ 'SUMMIT.YES' | translate }}
+            <div class="relative w-5 h-5">
+              <input
+                type="radio"
+                id="repeatedYes"
+                formControlName="isRepeated"
+                [value]="true"
+                (change)="handleEventReapeted()"
+                class="peer appearance-none h-5 w-5 cursor-pointer rounded-full border border-[var(--border-storm)] checked:border-[var(--border-forest)] transition-all"
+              />
+              <span
+                class="absolute bg-[var(--bg-forest-green)] w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transform top-[50%] left-[50%] -translate-y-1/2 -translate-x-1/2"
+              ></span>
+            </div>
+          </label>
+
+          <label
+            class="relative flex flex-row-reverse items-center cursor-pointer gap-2 justify-between"
+            for="repeatedNo"
+          >
+            {{ 'SUMMIT.NO' | translate }}
+            <div class="relative w-5 h-5">
+              <input
+                type="radio"
+                id="repeatedNo"
+                formControlName="isRepeated"
+                [value]="false"
+                (change)="handleEventReapeted()"
+                class="peer appearance-none h-5 w-5 cursor-pointer rounded-full border border-[var(--border-storm)] checked:border-[var(--border-forest)] transition-all"
+              />
+              <span
+                class="absolute bg-[var(--bg-forest-green)] w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transform top-[50%] left-[50%] -translate-y-1/2 -translate-x-1/2"
+              ></span>
+            </div>
+          </label>
+        </div>
+
+        <app-validation-messages [control]="getControl('isRepeated')"></app-validation-messages>
+      </div>
+
+      <div *ngIf="eventReapetedValue">
+        <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 mb-3">
+          <div class="relative col-span-6">
+            <div class="relative col-span-6">
+              <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'COMMERCIAL.LOCAL_OCCURRENCES_LABEL' | translate }}
+              </label>
+              <p-inputnumber
+                class="peer w-full"
+                [showButtons]="true"
+                buttonLayout="horizontal"
+                spinnerMode="vertical"
+                inputId="vertical"
+                formControlName="eventLocalOccurrencesPerYear"
+                [min]="1"
+              >
+                <ng-template #incrementbuttonicon>
+                  <span class="pi pi-plus"></span>
+                </ng-template>
+                <ng-template #decrementbuttonicon>
+                  <span class="pi pi-minus"></span>
+                </ng-template>
+              </p-inputnumber>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+              ></span>
+            </div>
+            <app-validation-messages
+              [control]="getControl('eventLocalOccurrencesPerYear')"
+            ></app-validation-messages>
+          </div>
+        </div>
+
+        @if (form.get('eventLocalOccurrencesPerYear')?.value) {
+          <p-tabs [(value)]="tabValue">
+            <p-tablist>
+              <p-tab value="0" *ngIf="form.get('eventLocalOccurrencesPerYear')?.value !== 0">
+                {{ 'COMMERCIAL.LOCAL_TAB' | translate }}
+                @if (hasPreviousEventsCountError()) {
+                  <i class="pi pi-exclamation-circle ms-1 text-[var(--color-crimson)]"></i>
+                }
+              </p-tab>
+            </p-tablist>
+
+            <p-tabpanels>
+              <p-tabpanel value="0" *ngIf="form.get('eventLocalOccurrencesPerYear')?.value !== 0">
+                <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6 mb-3">
+                  <div class="relative w-full">
+                    <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                      <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                      {{ 'COMMERCIAL.CITY_LABEL' | translate }}
+                    </label>
+                    <p-select
+                      [options]="city"
+                      [optionLabel]="getPropertyName('lookupEn', 'lookupAr')"
+                      optionValue="id"
+                      placeholder="{{ 'COMMERCIAL.SELECT_CITY_PLACEHOLDER' | translate }}"
+                      appendTo="body"
+                      [filter]="true"
+                      filterPlaceholder="{{ 'CONSUPMTION.SEARCH_DOTS' | translate }}"
+                      emptyFilterMessage="{{ 'CONSUPMTION.NO_RESULTS' | translate }}"
+                      emptyMessage="{{ 'CONSUPMTION.NO_OPTIONS' | translate }}"
+                      class="w-full peer"
+                      formControlName="fkcityId"
+                    >
+                    </p-select>
+                    <span
+                      class="absolute bottom-0 left-1/2 w-0 h-[0.7px] bg-[var(--bg-black)] transition-all duration-500 group-focus-within:left-0 group-focus-within:w-full"
+                    ></span>
+                    <app-validation-messages
+                      [control]="getControl('fkcityId')"
+                    ></app-validation-messages>
+                  </div>
+
+                  <div class="relative w-full">
+                    <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                      <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                      {{ 'COMMERCIAL.VERSION_NUMBER_LABEL' | translate }}
+                    </label>
+                    <input
+                      pInputText
+                      class="peer w-full"
+                      type="text"
+                      placeholder="{{ 'COMMERCIAL.SHORT_NAME_PLACEHOLDER' | translate }}"
+                      fluid="true"
+                      formControlName="localVersionNumber"
+                      maxlength="250"
+                    />
+                    <span
+                      class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+                    ></span>
+                    <app-validation-messages
+                      [control]="getControl('localVersionNumber')"
+                    ></app-validation-messages>
+                  </div>
+
+                  <div class="relative date">
+                    <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                      {{ 'COMMERCIAL.EVENT_DATE_GREGORIAN_LABEL' | translate }}
+                    </label>
+                    <p-datepicker
+                      [hourFormat]="'12'"
+                      [iconDisplay]="'input'"
+                      [placeholder]="'INFORMATIVE.PLACE_HOLDER_HIGRI' | translate"
+                      [showIcon]="true"
+                      class="peer block w-full"
+                      id="date"
+                      inputId="icondisplay"
+                      formControlName="localEventDateGregorian"
+                      appendTo="body"
+                      [maxDate]="allDatesBeforeToday"
+                    >
+                      <ng-template pTemplate="inputicon">
+                        <img alt="" src="assets/icons/calender-icon.svg" />
+                      </ng-template>
+                    </p-datepicker>
+                    <span
+                      class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+                    ></span>
+                    <app-validation-messages
+                      [control]="getControl('localEventDateGregorian')"
+                    ></app-validation-messages>
+                  </div>
+
+                  <div class="relative date higri">
+                    <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                      {{ 'COMMERCIAL.EVENT_DATE_HIJRI_LABEL' | translate }}
+                    </label>
+                    <div>
+                      <img alt="" src="assets/icons/calender-icon.svg" />
+                      <input
+                        pInputText
+                        type="text"
+                        class="peer block w-full"
+                        readonly
+                        [placeholder]="'INFORMATIVE.PLACE_HOLDER_HIGRI' | translate"
+                        formControlName="localEventDateHijri"
+                        value="{{
+                          form.value.localEventDateHijri
+                            ? ' ' + form.value.localEventDateHijri + ''
+                            : ''
+                        }}"
+                      />
+                    </div>
+                    <span
+                      class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+                    ></span>
+                    <app-validation-messages
+                      [control]="getControl('localEventDateHijri')"
+                    ></app-validation-messages>
+                  </div>
+                </div>
+
+                <div class="mt-6">
+                  <button type="button" class="black-btn btn mb-4" (click)="addLocalEvent()">
+                    <i class="pi pi-plus"></i>
+                    {{ 'COMMERCIAL.ADD_BUTTON' | translate }}
+                  </button>
+
+                  @if (localEvents && localEvents.length > 0) {
+                    <p-table [value]="localEvents">
+                      <ng-template #header>
+                        <tr>
+                          <th>{{ 'COMMERCIAL.TABLE_CITY_NAME' | translate }}</th>
+                          <th>{{ 'COMMERCIAL.TABLE_EVENT_DATE_GREGORIAN' | translate }}</th>
+                          <th>{{ 'COMMERCIAL.TABLE_EVENT_DATE_HIJRI' | translate }}</th>
+                          <th>{{ 'COMMERCIAL.TABLE_VERSION_NUMBER' | translate }}</th>
+                          <th>{{ 'COMMERCIAL.TABLE_OPTIONS' | translate }}</th>
+                        </tr>
+                      </ng-template>
+
+                      <ng-template pTemplate="body" let-item let-i="rowIndex">
+                        <tr>
+                          <td>
+                            {{
+                              item.fkcityId
+                                ? getCityName(item.fkcityId)
+                                : getCityName(item.fkCityId)
+                            }}
+                          </td>
+                          <td>{{ item.localEventDateGregorian | date: 'dd/MM/yyyy' }}</td>
+                          <td>{{ item.localEventDateHijri }}</td>
+                          <td>{{ item.localVersionNumber }}</td>
+                          <td class="w-[36px]">
+                            <button class="delete-btn" (click)="deleteLocalEvent(i)">
+                              <img src="/assets/icons/delete.svg" alt="" />
+                            </button>
+                          </td>
+                        </tr>
+                      </ng-template>
+                    </p-table>
+                  }
+                  @if (hasPreviousEventsCountError()) {
+                    <span class="validation-message">
+                      {{ 'VALIDATION.CITIES_COUNT_NOT_MATCH_EVENT_REPEAT' | translate }}
+                    </span>
+                  }
+                </div>
+              </p-tabpanel>
+            </p-tabpanels>
+          </p-tabs>
+        }
+      </div>
+    </form>
+  </article>
+</section>

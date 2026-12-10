@@ -1,0 +1,333 @@
+<section class="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+  <!-- خطة العمل -->
+  <div>
+    <label class="label" for="regionSelect">
+      <span class="text-[var(--color-crimson)] font-[600]">*</span>
+      {{ 'INFORMATIVE.BUSINESS_PLAN' | translate }}
+    </label>
+    <p class="text-[var(--text-storm)] text-sm my-2 mb-4">
+      {{ 'INFORMATIVE.FILE_SIZE_LIMIT' | translate }}
+    </p>
+
+    @if (!fileNames['workplan']) {
+      <label for="workplanFile" class="btn black-btn w-fit">
+        {{ 'INFORMATIVE.BROWSE_FILES' | translate }}
+      </label>
+      <input
+        #workplanUploader
+        type="file"
+        hidden
+        id="workplanFile"
+        (change)="
+          UploadImageBase(
+            $event,
+            'workplanDocId',
+            1,
+            'image+pdf',
+            'workplan'
+          )
+        "
+      />
+    }
+    @if (fileNames['workplan']) {
+      <div
+        class="w-full bg-[var(--bg-gray-light)] border border-[var(--border-silver)] rounded flex justify-between p-2 mt-4"
+      >
+        <div class="flex gap-2 items-center">
+          <img src="/assets/icons/feedback-icon-success-check.svg" alt="" />
+          <span class="text-[var(--color-onyx)] text-[14px] font-medium">
+            {{ fileNames['workplan'] }}
+          </span>
+        </div>
+        <img
+          src="/assets/icons/close-icon.svg"
+          alt=""
+          (click)="
+            deleteAttachedFile(
+              'workplanDocId',
+              'workplan',
+              form.get('workplanDocId')?.value
+            )
+          "
+        />
+      </div>
+    }
+  </div>
+
+  <!-- إثبات ملكية -->
+  <div>
+    <label class="label" for="ownershipFile">
+      <span class="text-[var(--color-crimson)] font-[600]">*</span>
+      {{ 'INFORMATIVE.PRODUCT_AGENCY_OWNERSHIP_PROOF' | translate }}
+    </label>
+    <p class="text-[var(--text-storm)] text-sm my-2 mb-4">
+      {{ 'INFORMATIVE.FILE_SIZE_LIMIT' | translate }}
+    </p>
+
+    @if (!fileNames['ownership']) {
+      <label for="ownershipFile" class="btn black-btn w-fit">
+        {{ 'INFORMATIVE.BROWSE_FILES' | translate }}
+      </label>
+      <input
+        #ownershipUploader
+        type="file"
+        hidden
+        id="ownershipFile"
+        (change)="
+          UploadImageBase(
+            $event,
+            'productOwnershipDocId',
+            1,
+            'image+pdf',
+            'ownership'
+          )
+        "
+      />
+    }
+    @if (fileNames['ownership']) {
+      <div
+        class="w-full bg-[var(--bg-gray-light)] border border-[var(--border-silver)] rounded flex justify-between p-2 mt-4"
+      >
+        <div class="flex gap-2 items-center">
+          <img src="/assets/icons/feedback-icon-success-check.svg" alt="" />
+          <span class="text-[var(--color-onyx)] text-[14px] font-medium">
+            {{ fileNames['ownership'] }}
+          </span>
+        </div>
+        <img
+          src="/assets/icons/close-icon.svg"
+          alt=""
+          (click)="
+            deleteAttachedFile(
+              'productOwnershipDocId',
+              'ownership',
+              form.get('productOwnershipDocId')?.value
+            )
+          "
+        />
+      </div>
+    }
+  </div>
+
+  <!-- ملفات خاصة بالموقع الدائم -->
+  @if (isPermanent) {
+    <div>
+      <label class="label" for="bookingFile">
+        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+        {{ 'INFORMATIVE.EVENT_LOCATION_BOOKING' | translate }}
+      </label>
+      <p class="text-[var(--text-storm)] text-sm my-2 mb-4">
+        {{ 'INFORMATIVE.FILE_SIZE_LIMIT' | translate }}
+      </p>
+
+      @if (!fileNames['booking']) {
+        <label for="bookingFile" class="btn black-btn w-fit">
+          {{ 'INFORMATIVE.BROWSE_FILES' | translate }}
+        </label>
+        <input
+          #bookingUploader
+          type="file"
+          hidden
+          id="bookingFile"
+          (change)="
+            UploadImageBase(
+              $event,
+              'bokkEventLocationDocId',
+              1,
+              'image+pdf',
+              'booking'
+            )
+          "
+        />
+      }
+      @if (fileNames['booking']) {
+        <div
+          class="w-full bg-[var(--bg-gray-light)] border border-[var(--border-silver)] rounded flex justify-between p-2 mt-4"
+        >
+          <div class="flex gap-2 items-center">
+            <img src="/assets/icons/feedback-icon-success-check.svg" alt="" />
+            <span class="text-[var(--color-onyx)] text-[14px] font-medium">
+              {{ fileNames['booking'] }}
+            </span>
+          </div>
+          <img
+            src="/assets/icons/close-icon.svg"
+            alt=""
+            (click)="
+              deleteAttachedFile(
+                'bokkEventLocationDocId',
+                'booking',
+                form.get('bokkEventLocationDocId')?.value
+              )
+            "
+          />
+        </div>
+      }
+    </div>
+
+    <div>
+      <label class="label" for="generalPlanFile">
+        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+        {{ 'INFORMATIVE.EVENT_GENERAL_PLAN' | translate }}
+      </label>
+      <p class="text-[var(--text-storm)] text-sm my-2 mb-4">
+        {{ 'INFORMATIVE.FILE_SIZE_LIMIT' | translate }}
+      </p>
+
+      @if (!fileNames['generalPlan']) {
+        <label for="generalPlanFile" class="btn black-btn w-fit">
+          {{ 'INFORMATIVE.BROWSE_FILES' | translate }}
+        </label>
+        <input
+          #generalPlanUploader
+          type="file"
+          hidden
+          id="generalPlanFile"
+          (change)="
+            UploadImageBase(
+              $event,
+              'generalEventPlanDocId',
+              1,
+              'image+pdf',
+              'generalPlan'
+            )
+          "
+        />
+      }
+      @if (fileNames['generalPlan']) {
+        <div
+          class="w-full bg-[var(--bg-gray-light)] border border-[var(--border-silver)] rounded flex justify-between p-2 mt-4"
+        >
+          <div class="flex gap-2 items-center">
+            <img src="/assets/icons/feedback-icon-success-check.svg" alt="" />
+            <span class="text-[var(--color-onyx)] text-[14px] font-medium">
+              {{ fileNames['generalPlan'] }}
+            </span>
+          </div>
+          <img
+            src="/assets/icons/close-icon.svg"
+            alt=""
+            (click)="
+              deleteAttachedFile(
+                'generalEventPlanDocId',
+                'generalPlan',
+                form.get('generalEventPlanDocId')?.value
+              )
+            "
+          />
+        </div>
+      }
+    </div>
+  }
+
+  <!-- ملفات خاصة بالموقع المؤقت -->
+  @if (!isPermanent) {
+    <div>
+      <label class="label" for="municipalFile">
+        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+        {{ 'INFORMATIVE.MUNICIPAL_APPROVAL' | translate }}
+      </label>
+      <p class="text-[var(--text-storm)] text-sm my-2 mb-4">
+        {{ 'INFORMATIVE.FILE_SIZE_LIMIT' | translate }}
+      </p>
+
+      @if (!fileNames['municipal']) {
+        <label for="municipalFile" class="btn black-btn w-fit">
+          {{ 'INFORMATIVE.BROWSE_FILES' | translate }}
+        </label>
+        <input
+          #municipalUploader
+          type="file"
+          hidden
+          id="municipalFile"
+          (change)="
+            UploadImageBase(
+              $event,
+              'municipalLicense',
+              1,
+              'image+pdf',
+              'municipal'
+            )
+          "
+        />
+      }
+      @if (fileNames['municipal']) {
+        <div
+          class="w-full bg-[var(--bg-gray-light)] border border-[var(--border-silver)] rounded flex justify-between p-2 mt-4"
+        >
+          <div class="flex gap-2 items-center">
+            <img src="/assets/icons/feedback-icon-success-check.svg" alt="" />
+            <span class="text-[var(--color-onyx)] text-[14px] font-medium">
+              {{ fileNames['municipal'] }}
+            </span>
+          </div>
+          <img
+            src="/assets/icons/close-icon.svg"
+            alt=""
+            (click)="
+              deleteAttachedFile(
+                'municipalLicense',
+                'municipal',
+                form.get('municipalLicense')?.value
+              )
+            "
+          />
+        </div>
+      }
+    </div>
+
+    <div>
+      <label class="label" for="engineeringFile">
+        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+        {{ 'INFORMATIVE.EVENT_ENGINEERING_PLAN' | translate }}
+      </label>
+      <p class="text-[var(--text-storm)] text-sm my-2 mb-4">
+        {{ 'INFORMATIVE.FILE_SIZE_LIMIT' | translate }}
+      </p>
+
+      @if (!fileNames['engineeringPlan']) {
+        <label for="engineeringFile" class="btn black-btn w-fit">
+          {{ 'INFORMATIVE.BROWSE_FILES' | translate }}
+        </label>
+        <input
+          #engineeringUploader
+          type="file"
+          hidden
+          id="engineeringFile"
+          (change)="
+            UploadImageBase(
+              $event,
+              'eventLayoutDocId',
+              1,
+              'image+pdf',
+              'engineeringPlan'
+            )
+          "
+        />
+      }
+      @if (fileNames['engineeringPlan']) {
+        <div
+          class="w-full bg-[var(--bg-gray-light)] border border-[var(--border-silver)] rounded flex justify-between p-2 mt-4"
+        >
+          <div class="flex gap-2 items-center">
+            <img src="/assets/icons/feedback-icon-success-check.svg" alt="" />
+            <span class="text-[var(--color-onyx)] text-[14px] font-medium">
+              {{ fileNames['engineeringPlan'] }}
+            </span>
+          </div>
+          <img
+            src="/assets/icons/close-icon.svg"
+            alt=""
+            (click)="
+              deleteAttachedFile(
+                'eventLayoutDocId',
+                'engineeringPlan',
+                form.get('eventLayoutDocId')?.value
+              )
+            "
+          />
+        </div>
+      }
+    </div>
+  }
+</section>

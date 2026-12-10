@@ -1,0 +1,44 @@
+<form [formGroup]="form" (ngSubmit)="openPhoneVerification()">
+  <div class="modal-container">
+    <div class="p-6">
+      <button class="block ms-auto" type="button" (click)="close()">
+        <i class="pi pi-times"></i>
+      </button>
+      <h3 class="text-[var(--color-charcoal)] font-[600] mb-4 text-lg sm:text-xl">
+        {{ 'COMPANY_REGISTER_ENTITY.EDIT_PHONE_NUMBER' | translate }}
+      </h3>
+      <div>
+        <div>
+          <div class="relative w-full">
+            <!-- <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+          رقم الجوال
+        </label> -->
+            <app-generic-astric [labelKey]="'REST_PASSWORD.PHONE_NUMBER'"></app-generic-astric>
+            <input
+              id="userName"
+              pInputText
+              class="peer"
+              type="text"
+              formControlName="phoneNumber"
+              placeholder="{{ 'REST_PASSWORD.PHONE_NUMBER' | translate }}"
+              fluid="true"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+            ></span>
+          </div>
+          <app-validation-messages [control]="phoneNumberControl"> </app-validation-messages>
+        </div>
+      </div>
+      <div class="actions mt-6 flex items-center justify-between gap-4">
+        <button class="btn cancel-btn" type="button" (click)="close()">
+          {{ 'COMMON.CANCEL' | translate }}
+        </button>
+        <button class="btn green-btn" type="submit">
+          {{ 'COMMON.CONFIRM' | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+</form>

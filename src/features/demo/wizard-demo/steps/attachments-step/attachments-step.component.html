@@ -1,0 +1,31 @@
+<section class="step">
+  <h3 class="step-title">Attachments</h3>
+
+  <form [formGroup]="form" class="grid" *ngIf="form">
+    <label class="field">
+      <span class="label">Document Type</span>
+      <select formControlName="documentType">
+        <option value="passport">Passport</option>
+        <option value="id">National ID</option>
+        <option value="license">Driver's License</option>
+      </select>
+    </label>
+
+    <label class="field">
+      <span class="label">Documents</span>
+      <input type="file" formControlName="documents" multiple accept=".pdf,.jpg,.png" />
+      <small class="error" *ngIf="form.controls['documents'].touched && form.controls['documents'].invalid">
+        At least one document is required.
+      </small>
+    </label>
+
+    <label class="field">
+      <span class="label">Notes (Optional)</span>
+      <textarea formControlName="notes" placeholder="Additional notes about your documents..."></textarea>
+    </label>
+
+    <p class="hint">
+      Tip: You can read prior step values — e.g., <code>profile</code> — via <code>stepper.valueOf()</code>.
+    </p>
+  </form>
+</section>

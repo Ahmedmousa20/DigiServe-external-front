@@ -1,0 +1,235 @@
+/* ───────────── Horizontal (default) ───────────── */
+.config-stepper[data-orientation='horizontal'] {
+
+  /* regular document flow; header on top, content in body */
+  .config-stepper__header .p-stepper {
+    display: block;
+    /* Prime manages internal layout */
+  }
+
+  /* Step list horizontal row (Prime default, but enforce if themed) */
+  .config-stepper__header .p-steplist {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+  }
+}
+
+/* ───────────────────────── Vertical layout ───────────────────────── */
+.config-stepper[data-orientation='vertical'] {
+  // /* 2-column layout: left sidebar (steps), right content (#host)  */
+  // display: grid;
+  // grid-template-columns: 1fr 300px;
+  // /* tweak 320px to your taste */
+  // grid-template-rows: auto 1fr auto;
+  // grid-template-areas:
+  //   'breadcrumb breadcrumb'
+  //   'main      aside'
+  //   'footer    footer';
+  // gap: 1.25rem;
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 24px;
+  margin-top: 24px;
+
+  @media (max-width:991px) {
+    flex-direction: column;
+    margin-top: 0 !important;
+  }
+}
+
+/* Let header’s children become grid items (breadcrumb + stepper) */
+.config-stepper[data-orientation='vertical']>.config-stepper__header {
+  display: contents;
+}
+
+.config-stepper[data-orientation='vertical'] .p-breadcrumb {
+  grid-area: breadcrumb;
+}
+
+/* Sidebar card (the step list) */
+.config-stepper[data-orientation='vertical'] ::ng-deep .p-stepper {
+  grid-area: aside;
+  /* Card look like in screenshot */
+  background-color: var(--bg-white);
+  border-radius: 16px;
+  padding: 24px;
+  position: sticky;
+  top: 24px;
+  overflow: visible;
+  height: fit-content;
+  min-width: 360px;
+
+  @media (max-width:991px) {
+    position: relative;
+    margin-bottom: 24px;
+  }
+}
+
+/* Right content area (#host lives inside) */
+// .config-stepper[data-orientation='vertical'] .config-stepper__body {
+//   grid-area: main;
+//   background: var(--bg-white);
+//   border-radius: 16px;
+//   padding: 24px;
+
+// }
+
+
+
+/* Footer spans full width */
+.config-stepper[data-orientation='vertical'] .config-stepper__footer {
+  grid-area: footer;
+}
+
+/* ───────────────────────── Step list styling ───────────────────────── */
+.config-stepper[data-orientation='vertical'] ::ng-deep .p-steplist {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75rem;
+  padding-inline: 0.25rem;
+}
+
+/* Each step row */
+.config-stepper[data-orientation='vertical'] ::ng-deep .p-step {
+  position: relative;
+  padding-inline-start: 0;
+  padding-bottom: 2.5rem;
+}
+
+/* Vertical connector line like screenshot */
+.config-stepper[data-orientation='vertical'] ::ng-deep {
+  .p-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    inset-inline-start: 17px;
+    top: 50px;
+    bottom: -26px;
+    width: 2px;
+    background: var(--bg-slate-light);
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .p-step:has(~ .p-step-active) {
+    &::after {
+      background: var(--p-stepper-separator-active-background);
+    }
+  }
+
+  .p-step-active .p-step-title {
+    color: var(--bg-forest-green) !important;
+    font-weight: 500;
+  }
+
+  .p-stepper-separator {
+    display: none;
+  }
+}
+
+/* Completed connector becomes green */
+.config-stepper[data-orientation='vertical'] ::ng-deep .p-step.is-completed:not(:last-child)::after,
+.config-stepper[data-orientation='vertical'] ::ng-deep .p-step.p-step-visited:not(:last-child)::after {
+  background: var(--bg-forest-green);
+  opacity: 1;
+}
+
+/* Number circle */
+.config-stepper[data-orientation='vertical'] ::ng-deep .p-step-number {
+  position: relative;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--border-silver);
+  color: var(--color-silver);
+  font-weight: 600;
+}
+
+/* Active step number: green outline */
+.config-stepper[data-orientation='vertical'] ::ng-deep .p-step-active .p-step-number {
+  border-color: var(--bg-forest-green);
+  color: var(--bg-forest-green);
+}
+
+/* Completed step number: solid green with ✓ */
+.config-stepper[data-orientation='vertical'] ::ng-deep .p-step.is-completed .p-step-number,
+.config-stepper[data-orientation='vertical'] ::ng-deep .p-step.p-step-visited .p-step-number {
+  background: var(--bg-forest-green);
+  border-color: var(--border-forest);
+  color: transparent;
+  /* hide the number */
+}
+
+.config-stepper[data-orientation='vertical'] ::ng-deep .p-step.is-completed .p-step-number::before,
+.config-stepper[data-orientation='vertical'] ::ng-deep .p-step.p-step-visited .p-step-number::before {
+  content: '✓';
+  /* checkmark - using Unicode check mark */
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--color-white);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Step title (Arabic RTL-friendly) */
+.config-stepper[data-orientation='vertical'] ::ng-deep .p-step-title {
+  color: var(--color-onyx) !important;
+  text-align: start !important;
+}
+
+.p-stepper {
+  .p-disabled {
+    opacity: unset !important;
+  }
+}
+
+.config-stepper[data-orientation='vertical'] ::ng-deep .p-step-active .p-step-title {
+  color: var(--color-onyx);
+  font-weight: 600;
+  text-align: start !important;
+}
+
+/* Optional: fine tune for small screens (stack vertically) */
+@media (max-width: 768px) {
+  .config-stepper[data-orientation='vertical'] {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'breadcrumb'
+      'aside'
+      'main'
+      'footer';
+  }
+}
+
+.step-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.step-line {
+  white-space: normal;
+}
+
+/* deferValidationMode 'full': on submit every step is set up and checked in a hidden container, so the
+   visible step never changes during the check. Only the footer is disabled until the check is done; the
+   step headers stay clickable (a header click cancels the check and goes straight to that step). */
+.config-stepper--validating .config-stepper__footer {
+  pointer-events: none;
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.config-stepper__offscreen {
+  display: none;
+}

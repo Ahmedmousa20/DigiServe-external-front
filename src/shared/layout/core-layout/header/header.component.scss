@@ -1,0 +1,585 @@
+::ng-deep {
+  .p-megamenu {
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  .p-megamenu-horizontal {
+    padding: 0 32px !important;
+  }
+
+  .p-megamenu-overlay {
+    border: unset !important;
+  }
+
+  .p-megamenu-horizontal .p-megamenu-end {
+    // margin-inline-start: auto;
+    margin-left: unset !important;
+
+    @media (min-width: 1200px) {
+      & {
+        margin-inline-start: auto !important;
+      }
+    }
+  }
+
+  .p-avatar-image {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  .p-megamenu-mobile .p-megamenu-button {
+    margin-inline-start: auto !important;
+  }
+
+  .p-megamenu-item-content {
+    .menu-link {
+      position: relative;
+
+      i {
+        display: none;
+      }
+
+      &:after {
+        content: '';
+        transition: 0.2s;
+        position: absolute;
+        bottom: 0;
+        height: 6px;
+        background-color: #9da4ae;
+        border-radius: 10px;
+        width: 100%;
+        left: 0;
+        display: none;
+      }
+    }
+
+    &:hover {
+      .menu-link {
+        &:after {
+          display: block;
+        }
+      }
+    }
+  }
+
+  .p-megamenu-item-active {
+    >.p-megamenu-item-content {
+      background-color: #1b8354 !important;
+
+      span {
+        color: white;
+      }
+
+      i {
+        color: white;
+      }
+    }
+
+    .p-megamenu-item-content {
+      .menu-link {
+        &:after {
+          background-color: #54c08a;
+
+          display: block;
+        }
+      }
+    }
+  }
+
+  .notification-icon-wrapper {
+    width: 24px;
+    height: 24px;
+  }
+
+  .lang-container,
+  .profile-container {
+    transition: 0.2s;
+    cursor: pointer;
+
+    .lang-icon,
+    .profile-btn {
+      &:after {
+        transition: 0.2s;
+        content: '';
+        transition: 0.2s;
+        position: absolute;
+        bottom: -5px;
+        height: 6px;
+        background-color: #9da4ae;
+        border-radius: 10px;
+        width: 100%;
+        left: 0;
+        display: none;
+      }
+
+      &:hover {
+        &:after {
+          display: block;
+        }
+      }
+
+      position: relative;
+    }
+
+    .profile-btn {
+      &:after {
+        bottom: -9px;
+      }
+    }
+
+    &:hover {
+
+      .lang-icon,
+      .profile-btn {
+        &:after {
+          display: block;
+        }
+      }
+    }
+  }
+
+  .p-megamenu-submenu-label {
+    font-size: 18px;
+  }
+
+  // try this kemo to solve swith of design in ar  to en (Mostafa)
+  .p-megamenu-horizontal .p-megamenu-root-list {
+    margin-inline-start: 16px;
+  }
+
+  .p-popover-content {
+    max-height: 400px;
+    overflow-y: auto;
+
+    // Custom scrollbar
+    &::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 4px;
+
+      @media (prefers-color-scheme: dark) {
+        background: #2a2a2a;
+      }
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #888;
+      border-radius: 4px;
+
+      &:hover {
+        background: #555;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        background: #666;
+
+        &:hover {
+          background: #777;
+        }
+      }
+    }
+  }
+}
+
+.serach-section {
+  box-shadow:
+    0 4px 6px -2px rgba(16, 24, 40, 0.03),
+    0 12px 16px -4px rgba(16, 24, 40, 0.08);
+  border-radius: 0 0 16px 16px;
+
+  svg {
+    inset-inline-start: 12px;
+  }
+}
+
+.active-search {
+  background-color: #1b8354;
+
+  .search-icon {
+    position: relative;
+
+    &:after {
+      content: '';
+      transition: 0.2s;
+      position: absolute;
+      bottom: 0;
+      height: 6px;
+      background-color: #54c08a;
+      border-radius: 10px;
+      width: 100%;
+      left: 0;
+      display: none;
+    }
+  }
+
+  .search-icon {
+    &:after {
+      display: block;
+    }
+  }
+}
+
+
+// PrimeNG Overlay Panel Customization
+::ng-deep {
+  .user-menu-dropdown {
+    .p-popover-content {
+      padding: 0;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+
+      @media (min-width: 768px) {
+        min-width: 650px;
+      }
+    }
+  }
+}
+
+// Main Container
+.dropdown-container {
+  display: flex;
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+
+  @media (max-width: 767px) {
+    flex-direction: column;
+  }
+
+  @media (min-width: 767px) {
+    min-width: 600px;
+  }
+}
+
+// Sections Base Style
+.section {
+  flex: 1;
+  padding: 24px;
+
+  @media (max-width: 767px) {
+    padding: 20px;
+  }
+}
+
+// Section Title
+.section-title {
+  color: #047857;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 16px 0;
+}
+
+// Linked Accounts Section
+.linked-accounts {
+  .accounts-list {
+    margin-bottom: 20px;
+  }
+
+  .account-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: #f3f4f6;
+    }
+
+    &.active {
+      background-color: #f0fdf4;
+
+      .icon-check {
+        width: 20px;
+        height: 20px;
+      }
+    }
+  }
+
+  .account-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .status-badge {
+    font-size: 12px;
+    background-color: #dbeafe;
+    color: #2563eb;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    border: solid 1px #b2ddff;
+    background-color: #eff8ff;
+    font-weight: 500;
+  }
+}
+
+// Link Account Button
+.link-account-btn {
+  width: 100%;
+  background-color: #000000;
+  color: #ffffff;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: #1f2937;
+  }
+
+  .plus-icon {
+    font-size: 18px;
+    font-weight: 300;
+  }
+}
+
+// Divider
+.divider {
+  width: 1px;
+  background-color: #e5e7eb;
+  margin: 24px 0;
+
+  @media (max-width: 767px) {
+    width: 100%;
+    height: 1px;
+    margin: 0;
+  }
+}
+
+// Current Account Section
+.current-account {
+  .menu-items {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: #f3f4f6;
+    }
+
+    &.logout:hover {
+      background-color: #fee2e2;
+      color: #dc2626;
+    }
+  }
+}
+
+// Typography
+span {
+  font-size: 14px;
+  color: #1f2937;
+  font-weight: 600;
+}
+
+// Notification Dropdown Styles
+::ng-deep {
+  .notification-content {
+    .p-avatar img {
+      filter: brightness(0) invert(0);
+    }
+
+    .notification-icon-wrapper {
+      position: relative;
+      display: inline-block;
+      height: 24px !important;
+    }
+
+    .notification-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background-color: #dc2626;
+      color: white;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      border: 2px solid var(--bg-surface-light);
+    }
+  }
+
+  .notification-dropdown {
+    .p-popover-content {
+      padding: 0 !important;
+    }
+
+    .notification-dropdown-content {
+      width: 672px;
+      max-height: 500px;
+      overflow-y: auto;
+      background: var(--bg-white);
+      border-radius: 8px;
+
+      @media (max-width: 768px) {
+        width: calc(100vw - 32px);
+        max-width: 400px;
+      }
+
+      @media (max-width: 480px) {
+        width: 100%;
+        max-width: 350px;
+      }
+    }
+
+    .notification-item {
+      display: flex;
+      gap: 16px;
+      padding: 16px 24px;
+      cursor: pointer;
+      background-color: var(--bg-white);
+      transition: background-color 0.2s;
+
+      @media (max-width: 768px) {
+        padding: 12px 16px;
+        gap: 12px;
+      }
+
+      @media (max-width: 480px) {
+        padding: 10px 12px;
+        gap: 10px;
+      }
+
+      &:hover {
+
+        .notification-title {
+          text-decoration: underline;
+        }
+      }
+
+      .notification-icon {
+        flex-shrink: 0;
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        background-color: #f3fcf6;
+
+        @media (max-width: 480px) {
+          width: 32px;
+          height: 32px;
+        }
+
+        img {
+          width: 20px;
+          height: 20px;
+          filter: brightness(0) invert(1);
+
+          @media (max-width: 480px) {
+            width: 16px;
+            height: 16px;
+          }
+        }
+      }
+
+      .notification-text {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 0;
+
+        .notification-title {
+          font-size: 16px;
+          font-weight: 600;
+          color: var(--color-charcoal);
+          margin: 0;
+          line-height: 1.4;
+
+          @media (max-width: 768px) {
+            font-size: 14px;
+          }
+
+          @media (max-width: 480px) {
+            font-size: 13px;
+          }
+        }
+
+        .notification-description {
+          font-size: 14px;
+          color: var(--color-charcoal);
+          margin: 0;
+          line-height: 1.5;
+
+          @media (max-width: 768px) {
+            font-size: 13px;
+          }
+
+          @media (max-width: 480px) {
+            font-size: 12px;
+            line-height: 1.4;
+          }
+        }
+      }
+    }
+
+    .notification-footer {
+      text-align: center;
+      border-top: 1px solid #e5e7eb;
+      background-color: var(--bg-white);
+
+      .view-more-link {
+        padding: 16px 24px;
+        color: var(--color-onyx);
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: color 0.2s;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        cursor: pointer;
+        justify-content: center;
+
+        .arrow-icon {
+          transition: transform 0.2s;
+          transform: scaleX(-1);
+
+        }
+
+        &:hover {
+          height: 100%;
+        }
+
+        @media (max-width: 768px) {
+          padding: 12px 16px;
+        }
+
+        @media (max-width: 480px) {
+          padding: 10px 12px;
+          font-size: 13px;
+        }
+      }
+    }
+  }
+}

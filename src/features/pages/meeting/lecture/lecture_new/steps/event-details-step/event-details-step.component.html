@@ -1,0 +1,71 @@
+<section class="p-6">
+  <!-- #region Header -->
+  <header>
+    <h4 class="text-var[--color-charcoal)] pb-[18px] font-bold text-2xl mb-6 border-b border-[var(--border-silver)]">
+      {{ 'WORKSHOP.EVENT_DETAILS.TITLE' | translate }}
+    </h4>
+  </header>
+  <!-- #endregion -->
+
+  <article>
+    <form [formGroup]="form">
+
+      <app-request-action-logs></app-request-action-logs>
+      <!-- #region Form Fields -->
+      <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <!-- #region Name Arabic -->
+        <div>
+          <div class="relative w-full">
+            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'WORKSHOP.EVENT_DETAILS.NAME_ARABIC' | translate }}
+            </label>
+            <input pInputText class="peer" type="text" [placeholder]="'WORKSHOP.EVENT_DETAILS.NAME_ARABIC' | translate"
+              fluid="true" formControlName="nameAr" />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+          </div>
+          <small *ngIf="form.get('nameAr')?.invalid && form.get('nameAr')?.touched" class="text-red-500">
+            {{ 'WORKSHOP.EVENT_DETAILS.NAME_ARABIC_REQUIRED' | translate }}
+          </small>
+        </div>
+        <!-- #endregion -->
+
+        <!-- #region Name English -->
+        <div>
+          <div class="relative w-full">
+            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'WORKSHOP.EVENT_DETAILS.NAME_ENGLISH' | translate }}
+            </label>
+            <input pInputText class="peer" type="text" [placeholder]="'WORKSHOP.EVENT_DETAILS.NAME_ENGLISH' | translate"
+              fluid="true" formControlName="nameEn" />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+          </div>
+          <small *ngIf="form.get('nameEn')?.invalid && form.get('nameEn')?.touched" class="text-red-500">
+            {{ 'WORKSHOP.EVENT_DETAILS.NAME_ENGLISH_REQUIRED' | translate }}
+          </small>
+        </div>
+        <!-- #endregion -->
+
+        <!-- #region Short Name -->
+        <div class="relative w-full">
+          <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+            {{ 'WORKSHOP.EVENT_DETAILS.SHORT_NAME' | translate }}
+          </label>
+          <input pInputText class="peer" type="text" [placeholder]="'WORKSHOP.EVENT_DETAILS.SHORT_NAME' | translate"
+            fluid="true" formControlName="shortName" />
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+        </div>
+        <!-- #endregion -->
+
+
+
+
+      </div>
+      <!-- #endregion -->
+    </form>
+  </article>
+</section>

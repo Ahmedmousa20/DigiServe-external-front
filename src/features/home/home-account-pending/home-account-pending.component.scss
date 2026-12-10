@@ -1,0 +1,53 @@
+.page-container {
+  background-image: url('/assets/bg/auth-bg.png');
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100vh - 188px);
+}
+/* Blue - Under Processing */
+.badge-blue {
+  background: #e8f1ff;
+  color: #1d4ed8;
+}
+.dot-blue {
+  background: #1d4ed8;
+}
+
+/* Orange */
+.badge-orange {
+  background: #fffaeb;
+  color: #93370d;
+}
+.dot-orange {
+  background: #93370d;
+}
+
+/* Green */
+.badge-green {
+  background: #ecfdf3;
+  color: #085d3a;
+}
+.dot-green {
+  background: #085d3a;
+}
+
+/* Red */
+.badge-red {
+  background: #fef3f2;
+  color: #912018;
+}
+.dot-red {
+  background: #912018;
+}
+
+/* Gray */
+.badge-gray {
+  background: #f9fafb;
+  color: #1f2a37;
+}
+.dot-gray {
+  background: #1f2a37;
+}

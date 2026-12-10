@@ -1,0 +1,24 @@
+<!-- cancel-request-notes-modal.component.html -->
+<div class="modal-container">
+    <div class="p-6">
+        <button class="block ms-auto" (click)="close()">
+            <i class="pi pi-times"></i>
+        </button>
+        <h3 class="text-[var(--color-charcoal)] font-[600] mb-4 text-lg sm:text-xl">
+            {{ 'LINKED_ACCOUNT.REQUEST_NOTES' | translate }}
+        </h3>
+        <div>
+            <span class="text-[var(--color-smoke)] text-sm">
+                {{ 'WORKSHOP_MOD.DECISION_EXTERNAL_NOTES_LABEL' | translate }}
+            </span>
+            <h5 class="text-[var(--color-onyx)] text-base font-[600] mt-2">
+  {{ data.cancelLinkedAccountNote }}
+</h5>
+        </div>
+        <div class="actions mt-6 flex items-center justify-between gap-4">
+            <button class="btn cancel-btn" (click)="close()">
+                {{ 'COMMON.CANCEL' | translate }}
+            </button>
+        </div>
+    </div>
+</div>

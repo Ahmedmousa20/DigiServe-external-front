@@ -1,0 +1,48 @@
+// Action buttons component styles
+.actions {
+  min-height: 40px;
+
+  // Buttons keep their intrinsic width on every breakpoint (no full-width stretching).
+  .btn {
+    flex: 0 0 auto;
+    width: auto;
+  }
+}
+
+// End-side group (primary action + options menu). `ms-auto` in the template keeps it at the
+// inline-end even after it wraps to its own row, so it always sits opposite the back button.
+.actions-end {
+  flex-shrink: 0;
+  max-width: 100%;
+}
+
+// Back button specific styles
+.btn.cancel-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  img {
+    transition: transform 0.2s ease;
+  }
+
+  &:hover img {
+    transform: translateX(-2px);
+  }
+}
+
+// Destructive action (e.g. "إزالة الفعالية من التقويم"). Deeper than the shared
+// `.red-btn` so it reads as a removal rather than as an error state.
+.btn.danger-btn {
+  background-color: #912018;
+  color: #fff;
+
+  &:hover:not(:disabled) {
+    background-color: #7a271a;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}

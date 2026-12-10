@@ -1,0 +1,631 @@
+<section class="p-6 rounded-2xl bg-[var(--bg-white)]">
+    <header>
+        <h4
+            class="text-[var(--color-charcoal)] pb-[18px] font-bold text-2xl mb-8 border-b border-[var(--border-silver)]">
+            بيانات المشاركين (المتحدثين) </h4>
+    </header>
+    <article>
+        <div>
+            <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6 ">
+                <div class="relative ">
+                    <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                        عدد المشاركين الرجال المحليين (المتحدثين)
+                    </label>
+                    <p-inputnumber class="peer w-full" [showButtons]="true" buttonLayout="horizontal"
+                        spinnerMode="vertical" inputId="vertical">
+                        <ng-template #incrementbuttonicon>
+                            <span class="pi pi-plus"></span>
+                        </ng-template>
+                        <ng-template #decrementbuttonicon>
+                            <span class="pi pi-minus"></span>
+                        </ng-template>
+                    </p-inputnumber>
+                    <span
+                        class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+                </div>
+                <div class="relative ">
+                    <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                        عدد المشاركين الرجال الدوليين (المتحدثين)
+                    </label>
+                    <p-inputnumber class="peer w-full" [showButtons]="true" buttonLayout="horizontal"
+                        spinnerMode="vertical" inputId="vertical">
+                        <ng-template #incrementbuttonicon>
+                            <span class="pi pi-plus"></span>
+                        </ng-template>
+                        <ng-template #decrementbuttonicon>
+                            <span class="pi pi-minus"></span>
+                        </ng-template>
+                    </p-inputnumber>
+                    <span
+                        class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+                </div>
+                <div class="relative ">
+                    <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                        عدد المشاركين النساء المحليين (المتحدثين)
+                    </label>
+                    <p-inputnumber class="peer w-full" [showButtons]="true" buttonLayout="horizontal"
+                        spinnerMode="vertical" inputId="vertical">
+                        <ng-template #incrementbuttonicon>
+                            <span class="pi pi-plus"></span>
+                        </ng-template>
+                        <ng-template #decrementbuttonicon>
+                            <span class="pi pi-minus"></span>
+                        </ng-template>
+                    </p-inputnumber>
+                    <span
+                        class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+                </div>
+                <div class="relative ">
+                    <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                        عدد المشاركين النساء الدوليين (المتحدثين)
+                    </label>
+                    <p-inputnumber class="peer w-full" [showButtons]="true" buttonLayout="horizontal"
+                        spinnerMode="vertical" inputId="vertical">
+                        <ng-template #incrementbuttonicon>
+                            <span class="pi pi-plus"></span>
+                        </ng-template>
+                        <ng-template #decrementbuttonicon>
+                            <span class="pi pi-minus"></span>
+                        </ng-template>
+                    </p-inputnumber>
+                    <span
+                        class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+                </div>
+                <div class="relative ">
+                    <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                        عدد الدول المشاركة بالفعالية لكلَا من العارض | المتحدث | الراعي </label>
+                    <p-inputnumber class="peer w-full" [showButtons]="true" buttonLayout="horizontal"
+                        spinnerMode="vertical" inputId="vertical">
+                        <ng-template #incrementbuttonicon>
+                            <span class="pi pi-plus"></span>
+                        </ng-template>
+                        <ng-template #decrementbuttonicon>
+                            <span class="pi pi-minus"></span>
+                        </ng-template>
+                    </p-inputnumber>
+                    <span
+                        class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 lg:col-span-2 gap-6 items-end mb-6 ">
+                    <div>
+                        <label class="label" for="regionSelect">
+                            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                            الدولة </label>
+                        <div class="relative peer">
+                            <p-select placeholder="الدولة" class="w-full peer"> </p-select>
+
+                            <span
+                                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+                        </div>
+                    </div>
+                    <div class=" ms-auto">
+                        <button class="black-btn btn ms-auto">
+                            <i class="pi pi-plus"></i>
+                            اضافة
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-6">
+                <p-table [value]="attendance">
+                    <ng-template #header>
+                        <tr>
+                            <th> اسم الدولة</th>
+                            <th>خيارات</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template #body let-attendance>
+                        <tr>
+                            <td>مصر </td>
+                            <td class="w-[36px]">
+                                <button class="delete-btn">
+                                    <img src="/assets/icons/delete.svg" alt="" />
+                                </button>
+                            </td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+            <div class="mb-6">
+                <label for="" class="text-sm font-normal text-[var(--color-smoke)] block mb-2">
+                    <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                    اضافة متحدثين للفعالية </label>
+                <div class="flex flex-wrap items-center gap-4">
+                    <div class="relative flex space-x-2">
+                        <input type="checkbox" id="internalSpeaker" [(ngModel)]="internalSpeaker"
+                            class="appearance-none w-6 h-6 border border-[var(--border-storm)] rounded-[2px] checked:bg-[var(--bg-deep-emerald)] checked:border-transparent focus:outline-none peer" />
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                            stroke-linecap="round" stroke-linejoin="round"
+                            class="absolute start-1 top-1 w-4 h-4 text-[var(--color-white)] pointer-events-none scale-0 peer-checked:scale-100 transition-transform">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+
+                        <div>
+                            <label class="text-[var(--color-charcoal)] font-semibold cursor-pointer"
+                                for="internalSpeaker">
+                                متحدثين من المسجلين بالهيئة </label>
+                        </div>
+                    </div>
+                    <div class="relative flex space-x-2">
+                        <input type="checkbox" id="externalSpeaker" [(ngModel)]="externalSpeaker"
+                            class="appearance-none w-6 h-6 border border-[var(--border-storm)] rounded-[2px] checked:bg-[var(--bg-deep-emerald)] checked:border-transparent focus:outline-none peer" />
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                            stroke-linecap="round" stroke-linejoin="round"
+                            class="absolute start-1 top-1 w-4 h-4 text-[var(--color-white)] pointer-events-none scale-0 peer-checked:scale-100 transition-transform">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+
+                        <div>
+                            <label class="text-[var(--color-charcoal)] font-semibold cursor-pointer"
+                                for="externalSpeaker">
+                                متحدثين خارجيين </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            @if(internalSpeaker && !externalSpeaker){
+            <div
+                class="px-6 py-4 rounded-lg border border-[var(--bg-slate-light)] bg-white mb-6 flex flex-col sm:flex-row gap-3 border-s-8 border-s-[var(--border-light-blue)]">
+                <div>
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0 20C0 8.954 8.954 0 20 0s20 8.954 20 20-8.954 20-20 20S0 31.046 0 20z"
+                            fill="#EFF8FF" />
+                        <path
+                            d="m19.575 19.793-.207-.001a.625.625 0 0 1 0-1.25h.029c.17 0 .355 0 .511.02.183.025.417.088.613.285.197.196.26.43.284.613.021.156.021.34.021.511v4.196a.625.625 0 0 1-1.25 0v-4.374zM19.993 15.833a.833.833 0 0 0 0 1.667H20a.833.833 0 1 0 0-1.667h-.007z"
+                            fill="#175CD3" />
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M11.041 20a8.958 8.958 0 1 0 17.917 0 8.958 8.958 0 0 0-17.917 0zm8.958 7.708a7.708 7.708 0 1 1 0-15.416 7.708 7.708 0 0 1 0 15.416z"
+                            fill="#175CD3" />
+                    </svg>
+                </div>
+                <div>
+                    <h4 class="text-[var(--color-charcoal)] mb-2 font-bold">ضوابط بيانات المشاركين
+                        (المتحدثين)
+                    </h4>
+                    <ul class="text-[var(--text-color)]">
+                        <li>
+                            لا يتطلب ادخال معلومات الشخصيات الاعتبارية كالوزراء، رؤساء الدول الحاليين...
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6 items-end">
+                <div class="lg:col-span-5">
+                    <label class="label" for="shiftName">
+                        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                        رقم وثيقة المتحدث </label>
+
+                    <div class="relative input-container">
+                        <input fluid="true" pInputText class="peer w-full pr-[55px]" type="text"
+                            placeholder="رقم وثيقة المتحدث" />
+                        <span
+                            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+                    </div>
+                </div>
+                <div class="lg:col-span-5">
+                    <label class="label" for="shiftName">
+                        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                        رقم جوال المتحدث</label>
+
+                    <div class="relative input-container">
+                        <input fluid="true" pInputText class="peer w-full pr-[55px]" type="text"
+                            placeholder="رقم جوال المتحدث" />
+                        <span
+                            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+                    </div>
+                </div>
+                <button class="black-btn btn lg:col-span-2 ms-auto">
+                    <i class="pi pi-plus"></i>
+                    اضافة
+                </button>
+            </div>
+            <div class="flex-1 grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6 items-end">
+                <div>
+                    <h4 class="text-[var(--color-onyx)] text-sm mb-1">
+                        تمت تغطية 40 من اجمالي المتحدثين 80، المتبقي 40 شخص
+                    </h4>
+                    <div class="h-1 bg-[var(--bg-gray-light)] rounded relative">
+                        <span
+                            class="absolute bottom-0 start-0 w-[50%] h-full bg-[var(--bg-forest-green)] rounded"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-6">
+
+                <p-table [value]="attendance">
+                    <ng-template #header>
+                        <tr>
+                            <th> الاسم رباعي</th>
+                            <th>خيارات</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template #body let-attendance>
+                        <tr>
+                            <td>محمد أحمد طه محمود</td>
+                            <td class="w-[36px]">
+                                <button class="delete-btn">
+                                    <img src="/assets/icons/delete.svg" alt="" />
+                                </button>
+                            </td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+
+            }
+            @if(externalSpeaker && !internalSpeaker){
+            <div
+                class="px-6 py-4 rounded-lg border border-[var(--bg-slate-light)] bg-white mb-6 flex flex-col sm:flex-row gap-3 border-s-8 border-s-[var(--border-light-blue)]">
+                <div>
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0 20C0 8.954 8.954 0 20 0s20 8.954 20 20-8.954 20-20 20S0 31.046 0 20z"
+                            fill="#EFF8FF" />
+                        <path
+                            d="m19.575 19.793-.207-.001a.625.625 0 0 1 0-1.25h.029c.17 0 .355 0 .511.02.183.025.417.088.613.285.197.196.26.43.284.613.021.156.021.34.021.511v4.196a.625.625 0 0 1-1.25 0v-4.374zM19.993 15.833a.833.833 0 0 0 0 1.667H20a.833.833 0 1 0 0-1.667h-.007z"
+                            fill="#175CD3" />
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M11.041 20a8.958 8.958 0 1 0 17.917 0 8.958 8.958 0 0 0-17.917 0zm8.958 7.708a7.708 7.708 0 1 1 0-15.416 7.708 7.708 0 0 1 0 15.416z"
+                            fill="#175CD3" />
+                    </svg>
+                </div>
+                <div>
+                    <h4 class="text-[var(--color-charcoal)] mb-2 font-bold">ضوابط بيانات المشاركين
+                        (المتحدثين)
+                    </h4>
+                    <ul class="text-[var(--text-color)]">
+                        <li>
+                            لا يتطلب ادخال معلومات الشخصيات الاعتبارية كالوزراء، رؤساء الدول الحاليين...
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div
+                class="px-6 py-4 rounded-lg border border-[var(--bg-slate-light)] bg-white mb-6 flex flex-col sm:flex-row gap-3 border-s-8 border-s-[var(--border-orange)]">
+                <div>
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0 20C0 8.954 8.954 0 20 0s20 8.954 20 20-8.954 20-20 20S0 31.046 0 20z"
+                            fill="#FFFAEB" />
+                        <path
+                            d="M19.16 23.334c0-.46.373-.834.834-.834H20a.833.833 0 0 1 0 1.667h-.008a.833.833 0 0 1-.833-.834zM19.375 20.834a.625.625 0 1 0 1.25 0V17.5a.625.625 0 1 0-1.25 0v3.334z"
+                            fill="#B54708" />
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M18.635 11.68a4.33 4.33 0 0 1 2.73 0c.883.293 1.577.988 2.274 1.965.694.974 1.462 2.332 2.45 4.082l.04.069c.989 1.75 1.756 3.108 2.235 4.21.48 1.106.72 2.061.528 2.98a4.507 4.507 0 0 1-1.356 2.399c-.69.633-1.627.9-2.808 1.03-1.174.127-2.71.127-4.687.127h-.082c-1.977 0-3.513 0-4.687-.128-1.181-.128-2.119-.396-2.808-1.03a4.506 4.506 0 0 1-1.357-2.399c-.19-.918.049-1.873.53-2.98.478-1.1 1.245-2.458 2.234-4.209l.04-.069c.988-1.75 1.756-3.108 2.45-4.082.697-.977 1.39-1.672 2.274-1.966zm2.336 1.186a3.079 3.079 0 0 0-1.942 0c-.497.165-.996.588-1.65 1.505-.652.914-1.387 2.214-2.4 4.006-1.013 1.792-1.747 3.093-2.196 4.127-.45 1.035-.563 1.694-.452 2.227.14.67.484 1.278.98 1.734.39.358.996.587 2.096.707 1.099.119 2.567.12 4.593.12s3.494-.001 4.593-.12c1.1-.12 1.707-.349 2.096-.707.496-.456.84-1.063.98-1.734.11-.533-.002-1.192-.452-2.228-.449-1.033-1.183-2.334-2.196-4.126-1.013-1.792-1.748-3.092-2.4-4.006-.654-.917-1.153-1.34-1.65-1.505z"
+                            fill="#B54708" />
+                    </svg>
+
+                </div>
+                <div>
+                    <h4 class="text-[var(--color-charcoal)] mb-2 font-bold">تعذر استيراد البيانات بالكامل، ملف
+                        الاستيراد يحتوي على بيانات غير صحيحة
+                    </h4>
+                    <ul class="text-[var(--text-color)]">
+                        <li>
+                            تم استيراد البيانات الصالحة بنجاح، بينما وُجدت بعض السجلات تحتوي على أخطاء تحتاج إلى
+                            تصحيح قبل اعتمادها أو بيانات مكررة.
+                            يمكنك تحميل ملف المراجعة للاطلاع على تفاصيل السجلات التي لم يتم استيرادها وتصحيحها، ثم
+                            إعادة رفع الملف بعد التعديل </li>
+                    </ul>
+                    <div class="flex items-center mt-4 gap-2">
+                        <button class="btn gray-btn">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M10.625 4.167a.625.625 0 1 0-1.25 0v7.051l-.005-.006c-.176-.207-.348-.426-.508-.63l-.038-.048a7.867 7.867 0 0 0-.46-.553.625.625 0 1 0-.896.871c.074.076.196.228.373.454l.04.05c.158.202.344.439.535.665.205.242.435.493.665.689.115.098.244.194.384.269.134.072.32.146.535.146.215 0 .4-.074.535-.146.14-.075.27-.171.384-.27.23-.195.46-.446.665-.688.191-.226.377-.463.535-.665l.04-.05c.177-.226.299-.378.372-.454a.625.625 0 1 0-.896-.87c-.13.134-.3.348-.46.552l-.037.047c-.16.205-.332.424-.508.631l-.005.006V4.167zM4.167 15.208a.625.625 0 1 0 0 1.25h11.666a.625.625 0 1 0 0-1.25H4.167z"
+                                    fill="#161616" />
+                            </svg>
+                            تحميل النموذج
+                        </button>
+                        <button class="btn black-btn" (click)="openTermsAndConditionsModal()">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M10 13.125a3.125 3.125 0 1 1 0-6.25 3.125 3.125 0 0 1 0 6.25zM8.125 10a1.875 1.875 0 1 0 3.75 0 1.875 1.875 0 0 0-3.75 0z"
+                                    fill="#fff" />
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M10 3.542c-2.142 0-3.978.943-5.4 2.052-1.422 1.11-2.474 2.423-3.062 3.247l-.045.062c-.21.294-.451.629-.451 1.097 0 .469.24.804.451 1.097l.045.062c.588.825 1.64 2.136 3.062 3.247 1.422 1.11 3.258 2.052 5.4 2.052 2.142 0 3.978-.942 5.4-2.052 1.422-1.11 2.474-2.422 3.062-3.247l.044-.062c.212-.293.452-.628.452-1.097 0-.468-.24-.803-.451-1.097l-.045-.062c-.588-.824-1.64-2.136-3.062-3.247-1.422-1.11-3.258-2.052-5.4-2.052zM2.556 9.567c.55-.771 1.521-1.978 2.813-2.987C6.663 5.57 8.234 4.792 10 4.792c1.765 0 3.337.778 4.63 1.788 1.293 1.009 2.264 2.216 2.814 2.987.137.191.201.284.24.358.024.048.024.06.024.073v.004c0 .013 0 .026-.024.073a3.55 3.55 0 0 1-.24.358c-.55.771-1.521 1.979-2.813 2.988-1.294 1.01-2.866 1.787-4.631 1.787-1.766 0-3.337-.777-4.63-1.787-1.293-1.01-2.264-2.216-2.814-2.988-.137-.19-.201-.284-.24-.358-.024-.047-.024-.06-.024-.073v-.004c0-.013 0-.025.024-.073.039-.074.103-.167.24-.358z"
+                                    fill="#fff" />
+                            </svg>
+                            شروط وضوابط اضافة متحدثين
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="flex-1 grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6 items-end">
+                <div>
+                    <label class="label" for="regionSelect">
+                        رفع الملف </label>
+                    <p class="text-[var(--color-storm)] text-sm my-2 mb-4">
+                        الحد الأقصى لحجم الملف المسموح به هو 2 ميجابايت، وتشمل الصيغ المدعومة .xlsx
+                    </p>
+                    <div
+                        class="w-full bg-[var(--bg-gray-light)] border border-[var(--border-silver)] rounded flex justify-between p-2 mt-4">
+                        <div class="flex gap-2 items-center">
+                            <span class="text-[var(--color-onyx)] text-[14px] font-medium">
+                                اسم الملف.CSV
+                            </span>
+                        </div>
+                        <div class="flex gap-2 items-center">
+                            <img src="/assets/icons/view.svg" alt="" class="cursor-pointer" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex-1 grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6 items-end">
+                <div>
+                    <h4 class="text-[var(--color-onyx)] text-sm mb-1">
+                        تمت تغطية 40 من اجمالي المتحدثين 80، المتبقي 40 شخص
+                    </h4>
+                    <div class="h-1 bg-[var(--bg-gray-light)] rounded relative">
+                        <span
+                            class="absolute bottom-0 start-0 w-[50%] h-full bg-[var(--bg-forest-green)] rounded"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-6">
+                <p-table [value]="attendance">
+                    <ng-template #header>
+                        <tr>
+                            <th> الاسم رباعي</th>
+                            <th>نوع الوثيقة</th>
+                            <th>رقم الوثيقة</th>
+                            <th>الجنسية</th>
+                            <th>بلد الإقامة</th>
+                            <th>روز الدولة</th>
+                            <th>رقم الجوال</th>
+                            <th>البريد الالكتروني</th>
+                            <th>خيارات</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template #body let-attendance>
+                        <tr>
+                            <td>محمد أحمد طه محمود</td>
+                            <td>هوية وطنية</td>
+                            <td>123456789</td>
+                            <td>السعودية</td>
+                            <td>بلد الإقامة</td>
+                            <td>+966</td>
+                            <td>123456789</td>
+                            <td>mohamedgmail.com</td>
+                            <td class="w-[36px]">
+                                <button class="delete-btn">
+                                    <img src="/assets/icons/delete.svg" alt="" />
+                                </button>
+                            </td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+            }
+            @if(internalSpeaker && externalSpeaker){
+            <p-tabs [(value)]="tabValue">
+                <p-tablist>
+                    <p-tab value="0">متحدثين من المسجلين بالهيئة</p-tab>
+                    <p-tab value="1">متحدثين خارجيين</p-tab>
+                </p-tablist>
+                <p-tabpanels>
+                    <p-tabpanel value="0">
+                        <div
+                            class="px-6 py-4 rounded-lg border border-[var(--bg-slate-light)] bg-white mb-6 flex flex-col sm:flex-row gap-3 border-s-8 border-s-[var(--border-light-blue)]">
+                            <div>
+                                <svg width="40" height="40" viewBox="0 0 40 40" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M0 20C0 8.954 8.954 0 20 0s20 8.954 20 20-8.954 20-20 20S0 31.046 0 20z"
+                                        fill="#EFF8FF" />
+                                    <path
+                                        d="m19.575 19.793-.207-.001a.625.625 0 0 1 0-1.25h.029c.17 0 .355 0 .511.02.183.025.417.088.613.285.197.196.26.43.284.613.021.156.021.34.021.511v4.196a.625.625 0 0 1-1.25 0v-4.374zM19.993 15.833a.833.833 0 0 0 0 1.667H20a.833.833 0 1 0 0-1.667h-.007z"
+                                        fill="#175CD3" />
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                        d="M11.041 20a8.958 8.958 0 1 0 17.917 0 8.958 8.958 0 0 0-17.917 0zm8.958 7.708a7.708 7.708 0 1 1 0-15.416 7.708 7.708 0 0 1 0 15.416z"
+                                        fill="#175CD3" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-[var(--color-charcoal)] mb-2 font-bold">ضوابط بيانات المشاركين
+                                    (المتحدثين)
+                                </h4>
+                                <ul class="text-[var(--text-color)]">
+                                    <li>
+                                        لا يتطلب ادخال معلومات الشخصيات الاعتبارية كالوزراء، رؤساء الدول الحاليين...
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6 items-end">
+                            <div class="lg:col-span-5">
+                                <label class="label" for="shiftName">
+                                    <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                                    رقم وثيقة المتحدث </label>
+
+                                <div class="relative input-container">
+                                    <input fluid="true" pInputText class="peer w-full pr-[55px]" type="text"
+                                        placeholder="رقم وثيقة المتحدث" />
+                                    <span
+                                        class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+                                </div>
+                            </div>
+                            <div class="lg:col-span-5">
+                                <label class="label" for="shiftName">
+                                    <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                                    رقم جوال المتحدث</label>
+
+                                <div class="relative input-container">
+                                    <input fluid="true" pInputText class="peer w-full pr-[55px]" type="text"
+                                        placeholder="رقم جوال المتحدث" />
+                                    <span
+                                        class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+                                </div>
+                            </div>
+                            <button class="black-btn btn lg:col-span-2 ms-auto">
+                                <i class="pi pi-plus"></i>
+                                اضافة
+                            </button>
+                        </div>
+                        <div class="flex-1 grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6 items-end">
+                            <div>
+                                <h4 class="text-[var(--color-onyx)] text-sm mb-1">
+                                    تمت تغطية 40 من اجمالي المتحدثين 80، المتبقي 40 شخص
+                                </h4>
+                                <div class="h-1 bg-[var(--bg-gray-light)] rounded relative">
+                                    <span
+                                        class="absolute bottom-0 start-0 w-[50%] h-full bg-[var(--bg-forest-green)] rounded"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+
+                            <p-table [value]="attendance">
+                                <ng-template #header>
+                                    <tr>
+                                        <th> الاسم رباعي</th>
+                                        <th>خيارات</th>
+                                    </tr>
+                                </ng-template>
+                                <ng-template #body let-attendance>
+                                    <tr>
+                                        <td>محمد أحمد طه محمود</td>
+                                        <td class="w-[36px]">
+                                            <button class="delete-btn">
+                                                <img src="/assets/icons/delete.svg" alt="" />
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </ng-template>
+                            </p-table>
+                        </div>
+                    </p-tabpanel>
+                    <p-tabpanel value="1">
+                        <div
+                            class="px-6 py-4 rounded-lg border border-[var(--bg-slate-light)] bg-white mb-6 flex flex-col sm:flex-row gap-3 border-s-8 border-s-[var(--border-orange)]">
+                            <div>
+                                <svg width="40" height="40" viewBox="0 0 40 40" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M0 20C0 8.954 8.954 0 20 0s20 8.954 20 20-8.954 20-20 20S0 31.046 0 20z"
+                                        fill="#FFFAEB" />
+                                    <path
+                                        d="M19.16 23.334c0-.46.373-.834.834-.834H20a.833.833 0 0 1 0 1.667h-.008a.833.833 0 0 1-.833-.834zM19.375 20.834a.625.625 0 1 0 1.25 0V17.5a.625.625 0 1 0-1.25 0v3.334z"
+                                        fill="#B54708" />
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                        d="M18.635 11.68a4.33 4.33 0 0 1 2.73 0c.883.293 1.577.988 2.274 1.965.694.974 1.462 2.332 2.45 4.082l.04.069c.989 1.75 1.756 3.108 2.235 4.21.48 1.106.72 2.061.528 2.98a4.507 4.507 0 0 1-1.356 2.399c-.69.633-1.627.9-2.808 1.03-1.174.127-2.71.127-4.687.127h-.082c-1.977 0-3.513 0-4.687-.128-1.181-.128-2.119-.396-2.808-1.03a4.506 4.506 0 0 1-1.357-2.399c-.19-.918.049-1.873.53-2.98.478-1.1 1.245-2.458 2.234-4.209l.04-.069c.988-1.75 1.756-3.108 2.45-4.082.697-.977 1.39-1.672 2.274-1.966zm2.336 1.186a3.079 3.079 0 0 0-1.942 0c-.497.165-.996.588-1.65 1.505-.652.914-1.387 2.214-2.4 4.006-1.013 1.792-1.747 3.093-2.196 4.127-.45 1.035-.563 1.694-.452 2.227.14.67.484 1.278.98 1.734.39.358.996.587 2.096.707 1.099.119 2.567.12 4.593.12s3.494-.001 4.593-.12c1.1-.12 1.707-.349 2.096-.707.496-.456.84-1.063.98-1.734.11-.533-.002-1.192-.452-2.228-.449-1.033-1.183-2.334-2.196-4.126-1.013-1.792-1.748-3.092-2.4-4.006-.654-.917-1.153-1.34-1.65-1.505z"
+                                        fill="#B54708" />
+                                </svg>
+
+                            </div>
+                            <div>
+                                <h4 class="text-[var(--color-charcoal)] mb-2 font-bold">تعذر استيراد البيانات بالكامل،
+                                    ملف
+                                    الاستيراد يحتوي على بيانات غير صحيحة
+                                </h4>
+                                <ul class="text-[var(--text-color)]">
+                                    <li>
+                                        تم استيراد البيانات الصالحة بنجاح، بينما وُجدت بعض السجلات تحتوي على أخطاء تحتاج
+                                        إلى
+                                        تصحيح قبل اعتمادها أو بيانات مكررة.
+                                        يمكنك تحميل ملف المراجعة للاطلاع على تفاصيل السجلات التي لم يتم استيرادها
+                                        وتصحيحها، ثم
+                                        إعادة رفع الملف بعد التعديل </li>
+                                </ul>
+                                <div class="flex items-center mt-4 gap-2">
+                                    <button class="btn gray-btn">
+                                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M10.625 4.167a.625.625 0 1 0-1.25 0v7.051l-.005-.006c-.176-.207-.348-.426-.508-.63l-.038-.048a7.867 7.867 0 0 0-.46-.553.625.625 0 1 0-.896.871c.074.076.196.228.373.454l.04.05c.158.202.344.439.535.665.205.242.435.493.665.689.115.098.244.194.384.269.134.072.32.146.535.146.215 0 .4-.074.535-.146.14-.075.27-.171.384-.27.23-.195.46-.446.665-.688.191-.226.377-.463.535-.665l.04-.05c.177-.226.299-.378.372-.454a.625.625 0 1 0-.896-.87c-.13.134-.3.348-.46.552l-.037.047c-.16.205-.332.424-.508.631l-.005.006V4.167zM4.167 15.208a.625.625 0 1 0 0 1.25h11.666a.625.625 0 1 0 0-1.25H4.167z"
+                                                fill="#161616" />
+                                        </svg>
+                                        تحميل النموذج
+                                    </button>
+                                    <button class="btn black-btn" (click)="openTermsAndConditionsModal()">
+                                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M10 13.125a3.125 3.125 0 1 1 0-6.25 3.125 3.125 0 0 1 0 6.25zM8.125 10a1.875 1.875 0 1 0 3.75 0 1.875 1.875 0 0 0-3.75 0z"
+                                                fill="#fff" />
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M10 3.542c-2.142 0-3.978.943-5.4 2.052-1.422 1.11-2.474 2.423-3.062 3.247l-.045.062c-.21.294-.451.629-.451 1.097 0 .469.24.804.451 1.097l.045.062c.588.825 1.64 2.136 3.062 3.247 1.422 1.11 3.258 2.052 5.4 2.052 2.142 0 3.978-.942 5.4-2.052 1.422-1.11 2.474-2.422 3.062-3.247l.044-.062c.212-.293.452-.628.452-1.097 0-.468-.24-.803-.451-1.097l-.045-.062c-.588-.824-1.64-2.136-3.062-3.247-1.422-1.11-3.258-2.052-5.4-2.052zM2.556 9.567c.55-.771 1.521-1.978 2.813-2.987C6.663 5.57 8.234 4.792 10 4.792c1.765 0 3.337.778 4.63 1.788 1.293 1.009 2.264 2.216 2.814 2.987.137.191.201.284.24.358.024.048.024.06.024.073v.004c0 .013 0 .026-.024.073a3.55 3.55 0 0 1-.24.358c-.55.771-1.521 1.979-2.813 2.988-1.294 1.01-2.866 1.787-4.631 1.787-1.766 0-3.337-.777-4.63-1.787-1.293-1.01-2.264-2.216-2.814-2.988-.137-.19-.201-.284-.24-.358-.024-.047-.024-.06-.024-.073v-.004c0-.013 0-.025.024-.073.039-.074.103-.167.24-.358z"
+                                                fill="#fff" />
+                                        </svg>
+                                        شروط وضوابط اضافة متحدثين
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex-1 grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6 items-end">
+                            <div>
+                                <label class="label" for="regionSelect">
+                                    رفع الملف </label>
+                                <p class="text-[var(--color-storm)] text-sm my-2 mb-4">
+                                    الحد الأقصى لحجم الملف المسموح به هو 2 ميجابايت، وتشمل الصيغ المدعومة .xlsx
+                                </p>
+                                <div
+                                    class="w-full bg-[var(--bg-gray-light)] border border-[var(--border-silver)] rounded flex justify-between p-2 mt-4">
+                                    <div class="flex gap-2 items-center">
+                                        <span class="text-[var(--color-onyx)] text-[14px] font-medium">
+                                            اسم الملف.CSV
+                                        </span>
+                                    </div>
+                                    <div class="flex gap-2 items-center">
+                                        <img src="/assets/icons/view.svg" alt="" class="cursor-pointer" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex-1 grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6 items-end">
+                            <div>
+                                <h4 class="text-[var(--color-onyx)] text-sm mb-1">
+                                    تمت تغطية 40 من اجمالي المتحدثين 80، المتبقي 40 شخص
+                                </h4>
+                                <div class="h-1 bg-[var(--bg-gray-light)] rounded relative">
+                                    <span
+                                        class="absolute bottom-0 start-0 w-[50%] h-full bg-[var(--bg-forest-green)] rounded"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <p-table [value]="attendance">
+                                <ng-template #header>
+                                    <tr>
+                                        <th> الاسم رباعي</th>
+                                        <th>نوع الوثيقة</th>
+                                        <th>رقم الوثيقة</th>
+                                        <th>الجنسية</th>
+                                        <th>بلد الإقامة</th>
+                                        <th>روز الدولة</th>
+                                        <th>رقم الجوال</th>
+                                        <th>البريد الالكتروني</th>
+                                        <th>خيارات</th>
+                                    </tr>
+                                </ng-template>
+                                <ng-template #body let-attendance>
+                                    <tr>
+                                        <td>محمد أحمد طه محمود</td>
+                                        <td>هوية وطنية</td>
+                                        <td>123456789</td>
+                                        <td>السعودية</td>
+                                        <td>بلد الإقامة</td>
+                                        <td>+966</td>
+                                        <td>123456789</td>
+                                        <td>mohamedgmail.com</td>
+                                        <td class="w-[36px]">
+                                            <button class="delete-btn">
+                                                <img src="/assets/icons/delete.svg" alt="" />
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </ng-template>
+                            </p-table>
+                        </div>
+                    </p-tabpanel>
+                </p-tabpanels>
+            </p-tabs>
+            }
+        </div>
+    </article>
+</section>

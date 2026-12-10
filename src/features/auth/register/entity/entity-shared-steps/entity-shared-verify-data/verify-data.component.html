@@ -1,0 +1,38 @@
+<form [formGroup]="form">
+
+<section class="mb-10">
+  <div class="flex-1 grid grid-cols-2 gap-4">
+    <div class="flex gap-2 items-end">
+      <div class="relative w-full">
+        <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+          البريد الإلكتروني
+        </label>
+        <input
+          pInputText
+          class="peer"
+          type="email"
+          formControlName="email"
+          placeholder="البريد الإلكتروني"
+          fluid="true"
+        />
+        <span
+          class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+        ></span>
+      </div>
+
+      <div>
+<button
+  class="black-btn btn"
+  [disabled]="this.form.get('isVerified')?.value == true"
+  (click)="openPhoneVerification()"
+  type="button"
+>
+  تحقق
+</button>
+</div>
+    </div>
+  </div>
+</section>
+</form>
+

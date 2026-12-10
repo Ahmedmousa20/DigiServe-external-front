@@ -1,0 +1,68 @@
+$item-height: 40px;
+$visible-items: 7; // Increased to 7 to match the image (3 above, 1 selected, 3 below)
+$container-height: $item-height * $visible-items;
+
+.time-picker-container {
+    user-select: none;
+}
+
+.picker-dropdown {
+    height: $container-height + 20px; // padding
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.columns-container {
+    height: $container-height;
+    align-items: center;
+}
+
+.highlight-bar {
+    top: 50%;
+    transform: translateY(-50%);
+    height: $item-height;
+    background: #f3fcf6; // Light green background from image
+    border: 1px solid #1b8354; // Green border
+    border-radius: 20px; // Rounded pills
+    margin: 0 10px; // spacing from edges
+    width: calc(100% - 20px);
+    z-index: 0;
+}
+
+.column {
+    height: $container-height;
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+    scrollbar-width: none; // Firefox
+
+    &::-webkit-scrollbar {
+        display: none; // Chrome/Safari
+    }
+
+    text-align: center;
+    flex: 1;
+    position: relative; // needed for z-index
+}
+
+.item {
+    height: $item-height;
+    line-height: $item-height;
+    scroll-snap-align: center;
+    font-size: 16px;
+    color: #16161699; // Lighter gray for non-selected items (Tailwind gray-300)
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &.selected {
+        color: #111927; // Dark text for selected
+        font-size: 18px;
+    }
+}
+
+// Calculate spacer height automatically
+// (Visible Items - 1) / 2 * Item Height
+// (7 - 1) / 2 * 40 = 3 * 40 = 120px
+.spacer {
+    height: ($visible-items - 1) * 0.5 * $item-height;
+}

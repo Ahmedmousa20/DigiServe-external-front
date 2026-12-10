@@ -1,0 +1,74 @@
+<form [formGroup]="form">
+<div class="modal-container">
+  <div class="p-6">
+    <button class="block ms-auto" (click)="onCancel()">
+      <i class="pi pi-times"></i>
+    </button>
+
+    <!-- TITLE -->
+    <h3 class="text-[var(--color-charcoal)] font-[600] mb-4 text-lg sm:text-xl">
+{{'VISA.CORRECT_CIVIL_DEFENSE_REQUIREMENTS' | translate}}
+    </h3>
+    <div>
+      @if(showNote){
+      <div class="px-6 py-4 rounded-lg border border-[var(--bg-slate-light)] bg-white mb-6 flex flex-col sm:flex-row gap-3 border-s-8 border-s-[var(--border-gray-light)]"
+      >
+        <div>
+          <img src="/assets/icons/gray-question-mark.png" alt="" />
+        </div>
+        <div>
+          <h4 class="text-[var(--color-charcoal)] mb-2 font-bold">
+ {{'VISA.REQUEST_RETURNED_FOR_CIVIL_DEFENSE_CORRECTION' | translate}}
+          </h4>
+          <ul class="text-[var(--text-color)]">
+            <li>
+             {{note}}
+            </li>
+          </ul>
+        </div>
+      </div>
+      }
+      <div
+        class="px-6 py-4 rounded-lg border border-[var(--bg-slate-light)] bg-white mb-6 flex flex-col sm:flex-row gap-3 border-s-8 border-s-[var(--border-orange)]"
+      >
+        <div>
+          <img src="/assets/icons/red-question-mark.png" alt="" />
+        </div>
+        <div>
+          <h4 class="text-[var(--color-charcoal)] mb-2 font-bold">
+{{'VISA.SAFETY_AND_CIVIL_DEFENSE_REQUIREMENTS' | translate}}
+          </h4>
+          <ul class="text-[var(--text-color)]">
+            <li>
+{{'VISA.SAFETY_AND_CIVIL_DEFENSE_REQUIREMENTS_DESC' | translate}}
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <label class="label" for="regionSelect">
+          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+{{'VISA.FIRE_SAFETY_CERTIFICATE' | translate}}
+        </label>
+         <app-file-upload
+              formControlName="civilDefenseDocId"
+              [autoUpload]="true"
+              [multiple]="false"
+              [enableDragDrop]="false"
+              [maxFileSize]="2097152"
+              [acceptedFileTypes]="['.jpg', '.png', '.pdf']"
+            [uploadZoneText]="'INFORMATIVE.BROWSE_FILES' | translate"
+              [uploadZoneSubText]="'INFORMATIVE.FILE_SIZE_LIMIT' | translate"
+            ></app-file-upload>
+                     <app-validation-messages
+              [control]="getControl('civilDefenseDocId')"
+            ></app-validation-messages>
+      </div>
+    </div>
+    <div class="actions mt-6 flex items-center justify-between gap-4">
+      <button class="btn cancel-btn" (click)="onCancel()">{{'COMMON.CANCEL' | translate}}</button>
+      <button class="btn green-btn" type="button" (click)="addCivilDefenseDocument()">{{'COMMON.SUBMIT' | translate}}</button>
+    </div>
+  </div>
+</div>
+</form>

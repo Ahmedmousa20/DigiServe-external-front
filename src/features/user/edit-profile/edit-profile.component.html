@@ -1,0 +1,180 @@
+<div class="bg-[var(--bg-white)]">
+  <div class="bg-[var(--bg-soft-gray)] p-3 sm:p-6">
+    <div class="header bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+      <p-breadcrumb [model]="breadcrumbs" class="max-w-full">
+        <ng-template let-item pTemplate="item">
+          <ng-container *ngIf="item.routerLink; else elseBlock">
+            <a [routerLink]="item.routerLink" class="cursor-pointer">
+              <span class="text-[var(--color-onyx)] font-medium">{{ item.label | translate }}</span>
+            </a>
+          </ng-container>
+          <ng-template #elseBlock>
+            <span class="text-[var(--color-silver)] font-medium">{{ item.label | translate }}</span>
+          </ng-template>
+        </ng-template>
+      </p-breadcrumb>
+      <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">
+        {{ 'PROFILE.EDIT_TITLE' | translate }}
+      </h3>
+    </div>
+
+    <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-8 border border-[var(--border-silver)]">
+      <!-- هنا نستخدم form بدل section -->
+      <form [formGroup]="editForm">
+        <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Username -->
+          <div class="relative w-full">
+            <label class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'PROFILE.USERNAME' | translate }}
+            </label>
+
+            <input
+              pInputText
+              class="peer"
+              type="text"
+              [value]="isEnglish ? userData.fullNameEn : userData.fullNameAr"
+              [disabled]="true"
+              fluid="true"
+            />
+
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+            ></span>
+          </div>
+
+          <!-- Email -->
+          <div class="relative w-full">
+            <label class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'PROFILE.EMAIL' | translate }}
+            </label>
+            <input
+              pInputText
+              class="peer"
+              type="email"
+              formControlName="email"
+              [placeholder]="'PROFILE.EMAIL' | translate"
+              fluid="true"
+              [disabled]="true"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+            ></span>
+          </div>
+
+          <!-- Phone Number -->
+          <div class="flex gap-2 items-end">
+            <div class="relative w-full">
+              <label class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'PROFILE.PHONE' | translate }}
+              </label>
+              <input
+                pInputText
+                class="peer"
+                type="text"
+                inputmode="tel"
+                maxlength="14"
+                formControlName="phoneNumber"
+                [placeholder]="'PROFILE.PHONE' | translate"
+                fluid="true"
+              />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+              ></span>
+              <app-validation-messages [control]="phoneNumberControl"></app-validation-messages>
+            </div>
+            <div>
+              <button
+                type="button"
+                class="btn black-btn"
+                [disabled]="
+                  editForm.get('phoneNumber')?.invalid ||
+                  phoneVerified() ||
+                  editForm.get('phoneNumber')?.value === userData.phoneNumber
+                "
+                (click)="verifyAndUpdatePhone()"
+              >
+                {{ 'PROFILE.VERIFY' | translate }}
+              </button>
+            </div>
+          </div>
+
+          <!-- Full Name -->
+          <!-- Arabic Full Name - shows only in Arabic mode -->
+          <div class="relative w-full" *ngIf="!isEnglish">
+            <label class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'PROFILE.FULL_NAME_AR' | translate }}
+            </label>
+
+            <input
+              pInputText
+              class="peer"
+              type="text"
+              formControlName="fullNameAr"
+              [placeholder]="'PROFILE.FULL_NAME_AR' | translate"
+              fluid="true"
+            />
+
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+            ></span>
+            <app-validation-messages [control]="fullNameArControl"></app-validation-messages>
+          </div>
+
+          <!-- English Full Name - shows only in English mode -->
+          <div class="relative w-full" *ngIf="isEnglish">
+            <label class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'PROFILE.FULL_NAME_EN' | translate }}
+            </label>
+
+            <input
+              pInputText
+              class="peer"
+              type="text"
+              formControlName="fullNameEn"
+              [placeholder]="'PROFILE.FULL_NAME_EN' | translate"
+              fluid="true"
+            />
+
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+            ></span>
+            <app-validation-messages [control]="fullNameEnControl"></app-validation-messages>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex items-center justify-between gap-4 mt-12">
+          <button type="button" class="btn cancel-btn" (click)="resetFormToOriginal()">
+            {{ 'PROFILE.CANCEL' | translate }}
+          </button>
+
+          <!-- مثال: زر يحسب disabled من الفورم أو من شرط hasChanges -->
+          <button
+            type="button"
+            class="btn green-btn"
+            [disabled]="
+              editForm.invalid ||
+              (editForm.get('phoneNumber')?.value !== userData.phoneNumber &&
+                !phoneVerified())
+            "
+            [class.dim]="
+              editForm.invalid ||
+              (editForm.get('phoneNumber')?.value !== userData.phoneNumber &&
+                !phoneVerified())
+            "
+            (click)="saveFullName()"
+          >
+            {{ 'PROFILE.SAVE' | translate }}
+          </button>
+
+          <!-- <button type="submit" class="btn green-btn" (click)="saveFullName()"  [disabled]="editForm.invalid ">{{ 'PROFILE.SAVE' | translate }}</button> -->
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

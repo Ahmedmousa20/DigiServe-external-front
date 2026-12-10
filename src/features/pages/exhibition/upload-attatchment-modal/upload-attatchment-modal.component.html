@@ -1,0 +1,64 @@
+<div class="modal-container">
+    <div class="p-6">
+        <button class="block ms-auto ">
+            <i class="pi pi-times"></i>
+        </button>
+        <h3 class="text-[var(--color-charcoal)] font-[600] mb-2 text-lg sm:text-xl mt-2">ارفاق الملفات المطلوبة</h3>
+        <div
+            class="px-6 py-4 rounded-lg border border-[var(--bg-slate-light)] bg-white mb-6 flex flex-col sm:flex-row gap-3 border-s-8 border-s-[var(--border-orange)]">
+            <div>
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0 20C0 8.954 8.954 0 20 0s20 8.954 20 20-8.954 20-20 20S0 31.046 0 20z" fill="#FFFAEB" />
+                    <path
+                        d="M19.16 23.334c0-.46.373-.834.834-.834H20a.833.833 0 0 1 0 1.667h-.008a.833.833 0 0 1-.833-.834zM19.375 20.834a.625.625 0 1 0 1.25 0V17.5a.625.625 0 1 0-1.25 0v3.334z"
+                        fill="#B54708" />
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M18.635 11.68a4.33 4.33 0 0 1 2.73 0c.883.293 1.577.988 2.274 1.965.694.974 1.462 2.332 2.45 4.082l.04.069c.989 1.75 1.756 3.108 2.235 4.21.48 1.106.72 2.061.528 2.98a4.507 4.507 0 0 1-1.356 2.399c-.69.633-1.627.9-2.808 1.03-1.174.127-2.71.127-4.687.127h-.082c-1.977 0-3.513 0-4.687-.128-1.181-.128-2.119-.396-2.808-1.03a4.506 4.506 0 0 1-1.357-2.399c-.19-.918.049-1.873.53-2.98.478-1.1 1.245-2.458 2.234-4.209l.04-.069c.988-1.75 1.756-3.108 2.45-4.082.697-.977 1.39-1.672 2.274-1.966zm2.336 1.186a3.079 3.079 0 0 0-1.942 0c-.497.165-.996.588-1.65 1.505-.652.914-1.387 2.214-2.4 4.006-1.013 1.792-1.747 3.093-2.196 4.127-.45 1.035-.563 1.694-.452 2.227.14.67.484 1.278.98 1.734.39.358.996.587 2.096.707 1.099.119 2.567.12 4.593.12s3.494-.001 4.593-.12c1.1-.12 1.707-.349 2.096-.707.496-.456.84-1.063.98-1.734.11-.533-.002-1.192-.452-2.228-.449-1.033-1.183-2.334-2.196-4.126-1.013-1.792-1.748-3.092-2.4-4.006-.654-.917-1.153-1.34-1.65-1.505z"
+                        fill="#B54708" />
+                </svg>
+
+            </div>
+            <div>
+                <h4 class="text-[var(--color-charcoal)] mb-2 font-bold">اشتراطات السلامة والدفاع المدني (متبقي يومان)
+                </h4>
+                <ul class="text-[var(--text-color)]">
+                    <li>
+                        بعد صدور الترخيص، يتطلب إرفاق شهادة السلامة والوقاية من الحريق أو ما يثبت مطابقة الفعالية
+                        لاشتراطات الدفاع المدني. وفي
+                        حال عدم استيفاء هذا المتطلب، لن يُتاح للمنظّم التقديم على فعاليات أخرى مستقبلًا.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+            <div>
+                <label class="label" for="regionSelect">
+                    شهادة السلامة و الوقاية من الحريق
+                </label>
+                <p class="text-[var(--color-storm)] text-sm my-2 mb-4">
+                    الحد الأقصى لحجم الملف المسموح به هو 2 ميجابايت، وتشمل الصيغ المدعومة .jpg و .png و
+                    .pdf.
+                </p>
+                <label for="file" class="btn black-btn w-fit">تصفح الملفات</label>
+                <input type="file" hidden id="file" />
+            </div>
+            <div>
+                <label class="label" for="regionSelect">
+                    موافقة الدفاع المدني </label>
+                <p class="text-[var(--color-storm)] text-sm my-2 mb-4">
+                    الحد الأقصى لحجم الملف المسموح به هو 2 ميجابايت، وتشمل الصيغ المدعومة .jpg و .png و
+                    .pdf.
+                </p>
+                <label for="file" class="btn black-btn w-fit">تصفح الملفات</label>
+                <input type="file" hidden id="file" />
+            </div>
+        </div>
+        <div class="actions mt-6 flex items-center justify-between gap-4">
+            <button class="cancel-btn">
+                الغاء
+            </button>
+            <button class="btn green-btn">
+                ارسال
+            </button>
+        </div>
+    </div>
+</div>

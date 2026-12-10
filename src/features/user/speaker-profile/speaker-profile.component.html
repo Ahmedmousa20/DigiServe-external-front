@@ -1,0 +1,506 @@
+<div class="home-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+    <p-breadcrumb [home]="home" [model]="breadcrumbs" class="max-w-full">
+      <ng-template let-item pTemplate="item">
+        <ng-container *ngIf="item.routerLink; else elseBlock">
+          <a [routerLink]="item.routerLink" class="cursor-pointer">
+            <span class="text-[var(--color-onyx)] font-medium">{{ item.label | translate }}</span>
+          </a>
+        </ng-container>
+        <ng-template #elseBlock>
+          <span class="text-[var(--color-silver)] font-medium">{{ item.label | translate }}</span>
+        </ng-template>
+      </ng-template>
+    </p-breadcrumb>
+    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">
+      {{ 'ENTITY_PROFILE.COMMON.TITLE' | translate }}
+    </h3>
+  </div>
+
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6">
+    <div
+      class="bg-[var(--bg-deep-emerald)] rounded-2xl p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6"
+    >
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'REQUEST_DEATAILS.REQUEST_NUMBER' | translate
+        }}</span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{ profileData?.requestNumber }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'ENTITY_PROFILE.COMMON.ACCOUNT_MANAGER_NAME' | translate
+        }}</span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{
+            IsCurrentLangEnglish()
+              ? profileData?.headerData?.accountManagerName
+              : profileData?.headerData?.accountManagerNameAr || '---------'
+          }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'ENTITY_PROFILE.COMMON.USER_NAME' | translate
+        }}</span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{ profileData?.headerData?.userName }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'ENTITY_PROFILE.COMMON.ACCOUNT_MANAGER_PHONE' | translate
+        }}</span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          <bdi>
+            {{ profileData?.headerData?.phoneNumber || '---------' }}
+          </bdi>
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'ENTITY_PROFILE.COMMON.ACCOUNT_MANAGER_EMAIL' | translate
+        }}</span>
+        <h5 class="text-[var(--color-mint-light)] text-base font-semibold mt-2 truncate">
+          {{ profileData?.headerData?.email || '---------' }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'ENTITY_PROFILE.COMMON.WEBSITE' | translate
+        }}</span>
+        <h5 class="text-[var(--color-mint-light)] text-base font-semibold mt-2 truncate">
+          {{ profileData?.headerData?.websiteUrl || '---------' }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'ENTITY_PROFILE.COMMON.REQUEST_STATUS' | translate
+        }}</span>
+        <div
+          class="flex items-center gap-2 bg-[var(--bg-cream-light)] rounded-full px-4 w-fit mt-2"
+        >
+          <span class="w-[10px] h-[10px] rounded-full bg-[var(--bg-rust-dark)]"></span>
+          <span class="text-[var(--color-rust)] font-semibold">{{
+            IsCurrentLangEnglish()
+              ? profileData?.headerData?.statusName
+              : profileData?.headerData?.statusNameAr || '---------'
+          }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="mb-10">
+      <p-accordion value="0" class="flex flex-col gap-10">
+        <p-accordion-panel value="0">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ENTITY_PROFILE.COMMON.BASIC_INFORMATION' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div
+              class="p-4 bg-[var(--bg-soft-gray)] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.SPEAKER.FULL_NAME_AR' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{ profileData?.speakerMainData?.speakerFullNameAr || '------------' }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.SPEAKER.FULL_NAME_EN' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{ profileData?.speakerMainData?.speakerFullNameEn || '---------' }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.SPEAKER.NATIONAL_ID_OR_RESIDENCE_OR_NATIONAL_NUMBER' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{ profileData?.speakerMainData?.speakerSSN || '---------' }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.SPEAKER.BIRTH_DATE' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{
+                    (profileData?.speakerMainData?.speakerBirthDate | date: 'yyyy-MM-dd') ||
+                      '---------'
+                  }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.SPEAKER.NATIONALITY' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{
+                    profileData?.speakerMainData?.speakerNationalityAr ||
+                      profileData?.speakerMainData?.speakerNationality ||
+                      '---------'
+                  }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.SPEAKER.GENDER' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{
+                    IsCurrentLangEnglish()
+                      ? profileData?.speakerMainData?.speakerGenderName
+                      : profileData?.speakerMainData?.speakerGenderNameAr || '---------'
+                  }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.SPEAKER.MOBILE_NUMBER' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  <bdi>{{ profileData?.speakerMainData?.speakerPhone || '---------' }}</bdi>
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.SPEAKER.EMAIL' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2 truncate">
+                  {{ profileData?.speakerMainData?.speakerEmail || '---------' }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.SPEAKER.REGION' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{
+                    IsCurrentLangEnglish()
+                      ? profileData?.speakerMainData?.speakerRegion
+                      : profileData?.speakerMainData?.speakerRegionAr || '---------'
+                  }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.SPEAKER.CITY' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{
+                    IsCurrentLangEnglish()
+                      ? profileData?.speakerMainData?.speakerCity
+                      : profileData?.speakerMainData?.speakerCityAr || '---------'
+                  }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.SPEAKER.COUNTRY_OF_RESIDENCE' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2 truncate">
+                  {{
+                    IsCurrentLangEnglish()
+                      ? profileData?.speakerMainData?.speakerCountryOfResidence
+                      : profileData?.speakerMainData?.speakerCountryOfResidenceAr || '---------'
+                  }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.SPEAKER.COUNTRY_CODE' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{ profileData?.speakerMainData?.speakerCountryCode || '--------' }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.SPEAKER.EDUCATION_LEVEL' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{
+                    IsCurrentLangEnglish()
+                      ? profileData?.speakerMainData?.speakerEducationLevel
+                      : profileData?.speakerMainData?.speakerEducationLevelAr || '---------'
+                  }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.SPEAKER.SPECIALITY' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{ profileData?.speakerMainData?.speakerSpeciality || '--------' }}
+                </h5>
+              </div>
+              <div *ngIf="profileData?.speakerMainData?.speakerPersonalPhotoId">
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.SPEAKER.PERSONAL_PHOTO' | translate
+                }}</span>
+                <app-attachment-one-file-preview
+                  [fileName]="profileData?.speakerMainData?.speakerPersonalPhotoId"
+                  [showView]="true"
+                  [fileUrl]="profileData?.speakerMainData?.speakerPersonalPhotoId"
+                >
+                </app-attachment-one-file-preview>
+              </div>
+              <div class="md:col-span-2 lg:col-span-3">
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.SPEAKER.BIO' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{ profileData?.speakerMainData?.speakerBio || '--------' }}
+                </h5>
+              </div>
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+        <p-accordion-panel value="1">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ENTITY_PROFILE.SPEAKER.REQUIRED_DOCUMENTS' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div
+              class="p-4 bg-[var(--bg-soft-gray)] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              <div *ngIf="profileData?.speakerMainData?.speakerLicenseDocId">
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.SPEAKER.LICENSE_DOCUMENT' | translate
+                }}</span>
+                <app-attachment-one-file-preview
+                  [fileName]="profileData?.speakerMainData?.speakerLicenseDocId"
+                  [showView]="true"
+                  [fileUrl]="profileData?.speakerMainData?.speakerLicenseDocId"
+                >
+                </app-attachment-one-file-preview>
+              </div>
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+        <p-accordion-panel value="2">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ENTITY_PROFILE.SPEAKER.ACCOUNT_DATA' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div
+              class="p-4 bg-[var(--bg-soft-gray)] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ENTITY_PROFILE.COMMON.ACCOUNT_MANAGER_NAME' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{
+                    IsCurrentLangEnglish()
+                      ? profileData?.headerData?.accountManagerName
+                      : profileData?.headerData?.accountManagerNameAr || '------------'
+                  }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.COMMON.ACCOUNT_MANAGER_PHONE' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  <bdi>{{ profileData?.headerData?.phoneNumber || '--------' }}</bdi>
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.COMMON.ACCOUNT_MANAGER_EMAIL' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2 truncate">
+                  {{ profileData?.headerData?.email || '--------' }}
+                </h5>
+              </div>
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+        <p-accordion-panel value="3">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ENTITY_PROFILE.SPEAKER.PAST_EVENTS_DATA' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div
+              class="p-4 bg-[var(--bg-soft-gray)] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ENTITY_PROFILE.SPEAKER.PAST_EVENTS_QUESTION' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{
+                    profileData?.speakerPastEvents?.length
+                      ? ('COMMON.YES' | translate)
+                      : ('COMMON.NO' | translate)
+                  }}
+                </h5>
+              </div>
+              <div class="md:col-span-2 lg:col-span-3">
+                <header>
+                  <div class="flex items-center gap-2 mb-4">
+                    <h2
+                      class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap"
+                    >
+                      {{ 'ENTITY_PROFILE.SPEAKER.PAST_EVENTS_TABLE_TITLE' | translate }}
+                    </h2>
+                    <div class="flex-1 border-b border-gray-300"></div>
+                  </div>
+                </header>
+                <article>
+                  <p-table [value]="profileData?.speakerPastEvents || []">
+                    <ng-template #header>
+                      <tr>
+                        <th>{{ 'ENTITY_PROFILE.SPEAKER.SECTION' | translate }}</th>
+                        <th>{{ 'ENTITY_PROFILE.SPEAKER.GROUP' | translate }}</th>
+                        <th>{{ 'ENTITY_PROFILE.SPEAKER.CATEGORY' | translate }}</th>
+                        <th>{{ 'ENTITY_PROFILE.SPEAKER.EVENT_NAME' | translate }}</th>
+                        <th>{{ 'ENTITY_PROFILE.SPEAKER.EVENT_TYPE' | translate }}</th>
+                        <th>{{ 'ENTITY_PROFILE.SPEAKER.EVENT_COUNTRY' | translate }}</th>
+                        <th>{{ 'ENTITY_PROFILE.SPEAKER.EVENT_DATE' | translate }}</th>
+                        <!-- <th>{{ 'ENTITY_PROFILE.COMMON.OPTIONS' | translate }}</th> -->
+                      </tr>
+                    </ng-template>
+                    <ng-template #body let-event>
+                      <tr>
+                        <td>
+                          {{
+                            IsCurrentLangEnglish()
+                              ? event?.economicSectionEn
+                              : event?.economicSectionAr || '---------'
+                          }}
+                        </td>
+                        <td>
+                          {{
+                            IsCurrentLangEnglish()
+                              ? event?.classificationGroupEn
+                              : event?.classificationGroupAr || '---------'
+                          }}
+                        </td>
+                        <td>
+                          {{
+                            IsCurrentLangEnglish()
+                              ? event?.categoryEn
+                              : event?.categoryAr || '---------'
+                          }}
+                        </td>
+                        <td>{{ event?.name || '---------' }}</td>
+                        <td>
+                          {{
+                            IsCurrentLangEnglish()
+                              ? event?.serviceEn
+                              : event?.serviceAr || '---------'
+                          }}
+                        </td>
+                        <td>
+                          {{
+                            IsCurrentLangEnglish()
+                              ? event?.countryEn
+                              : event?.countryAr || '---------'
+                          }}
+                        </td>
+                        <td>{{ (event?.issueDate | date: 'yyyy-MM-dd') || '---------' }}</td>
+                        <!-- <td class="w-[36px]">
+                                                    <div class="actions flex gap-2">
+                                                        <button class="table-action-gray-btn">
+                                                            <img src="assets/icons/view-action.svg"
+                                                                [attr.alt]="'ENTITY_PROFILE.COMMON.VIEW' | translate" />
+                                                        </button>
+                                                    </div>
+                                                </td> -->
+                      </tr>
+                    </ng-template>
+                    <ng-template #empty>
+                      <tr>
+                        <td colspan="8" class="text-center">
+                          {{ 'ENTITY_PROFILE.SPEAKER.NO_PAST_EVENTS' | translate }}
+                        </td>
+                      </tr>
+                    </ng-template>
+                  </p-table>
+                </article>
+              </div>
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+        <p-accordion-panel value="4">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ENTITY_PROFILE.COMMON.SADAD_INVOICE_DETAILS' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <app-pill-payment-tab [invoice]="profileData?.invoiceData"></app-pill-payment-tab>
+          </p-accordion-content>
+        </p-accordion-panel>
+        <p-accordion-panel value="5">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ENTITY_PROFILE.COMMON.ASSIGNED_PERMISSIONS' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div class="p-4 bg-[var(--bg-soft-gray)]">
+              <ul class="text-[var(--color-onyx)] list-disc ps-6">
+                <li *ngFor="let service of profileData?.availableServices">
+                  {{ IsCurrentLangEnglish() ? service?.name : service?.nameAr || '---------' }}
+                </li>
+              </ul>
+              <div
+                *ngIf="
+                  !profileData?.availableServices || profileData?.availableServices?.length === 0
+                "
+                class="text-sm text-[var(--color-smoke)]"
+              >
+                {{ 'ENTITY_PROFILE.COMMON.NO_ASSIGNED_PERMISSIONS' | translate }}
+              </div>
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+      </p-accordion>
+    </div>
+    <div class="actions flex justify-end">
+      <button class="btn green-btn" (click)="downloadFile()">
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M12.75 5a.75.75 0 0 0-1.5 0v8.462l-.006-.007c-.21-.249-.417-.512-.61-.757l-.045-.057a9.422 9.422 0 0 0-.551-.664.75.75 0 1 0-1.076 1.046c.089.091.235.273.448.544l.047.06c.19.242.413.526.643.797.246.291.521.593.797.828.138.117.293.233.46.323.162.086.385.175.643.175s.48-.089.642-.175c.168-.09.323-.206.461-.323.276-.235.551-.537.797-.828.23-.27.453-.555.643-.797l.047-.06c.213-.271.36-.453.448-.544a.75.75 0 1 0-1.076-1.046c-.157.162-.36.419-.551.664l-.045.057c-.193.245-.4.508-.61.757l-.006.007V5zM5 18.25a.75.75 0 0 0 0 1.5h14a.75.75 0 0 0 0-1.5H5z"
+            fill="#fff"
+          />
+        </svg>
+        {{ 'ENTITY_PROFILE.COMMON.DOWNLOAD_PROFILE_CERTIFICATE' | translate }}
+      </button>
+    </div>
+  </div>
+</div>

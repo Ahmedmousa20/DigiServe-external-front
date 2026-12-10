@@ -1,0 +1,106 @@
+<div class="modal-container">
+  <div class="p-6">
+    <button class="block ms-auto">
+      <i class="pi pi-times"></i>
+    </button>
+    <h3 class="text-[var(--color-charcoal)] font-[600] mb-4 text-lg sm:text-xl">
+      تعديل تفاصيل الفعالية
+    </h3>
+    <form action="">
+      <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <div class="relative w-full group">
+          <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            تاريخ البداية - ميلادي
+          </label>
+          <p-datepicker
+            inputId="startDate"
+            name="startDate"
+            placeholder="يوم/شهر/سنة"
+            [showIcon]="true"
+            iconDisplay="input"
+            inputStyleClass="w-full"
+            class="block"
+          >
+            <ng-template pTemplate="inputicon">
+              <img alt="" src="assets/icons/calender-icon.svg" />
+            </ng-template>
+          </p-datepicker>
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 group-focus-within:left-0 group-focus-within:w-full"
+          ></span>
+        </div>
+        <div class="relative w-full group">
+          <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            تاريخ البداية - هجري
+          </label>
+          <p-datepicker
+            inputId="startDate"
+            name="startDate"
+            placeholder="يوم/شهر/سنة"
+            [showIcon]="true"
+            iconDisplay="input"
+            inputStyleClass="w-full"
+            class="block"
+          >
+            <ng-template pTemplate="inputicon">
+              <img alt="" src="assets/icons/calender-icon.svg" />
+            </ng-template>
+          </p-datepicker>
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 group-focus-within:left-0 group-focus-within:w-full"
+          ></span>
+        </div>
+        <div class="relative w-full group">
+          <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            تاريخ الانتهاء - ميلادي
+          </label>
+          <p-datepicker
+            inputId="startDate"
+            name="startDate"
+            placeholder="يوم/شهر/سنة"
+            [showIcon]="true"
+            iconDisplay="input"
+            inputStyleClass="w-full"
+            class="block"
+          >
+            <ng-template pTemplate="inputicon">
+              <img alt="" src="assets/icons/calender-icon.svg" />
+            </ng-template>
+          </p-datepicker>
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 group-focus-within:left-0 group-focus-within:w-full"
+          ></span>
+        </div>
+        <div class="relative w-full group">
+          <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            تاريخ الانتهاء - هجري
+          </label>
+          <p-datepicker
+            inputId="startDate"
+            name="startDate"
+            placeholder="يوم/شهر/سنة"
+            [showIcon]="true"
+            iconDisplay="input"
+            inputStyleClass="w-full"
+            class="block"
+          >
+            <ng-template pTemplate="inputicon">
+              <img alt="" src="assets/icons/calender-icon.svg" />
+            </ng-template>
+          </p-datepicker>
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 group-focus-within:left-0 group-focus-within:w-full"
+          ></span>
+        </div>
+      </div>
+      <div class="actions mt-6 flex items-center justify-between gap-4">
+        <button class="btn cancel-btn">الغاء</button>
+        <button class="btn green-btn">تعديل</button>
+      </div>
+    </form>
+  </div>
+</div>

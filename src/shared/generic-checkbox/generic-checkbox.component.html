@@ -1,0 +1,51 @@
+@if (hLine) {
+  <div style="width: 100%; height: 1px; background-color: #d2d6db; margin: 20px 0"></div>
+}
+<!-- <div [formGroup]="form" class="relative flex space-x-2"> -->
+<!-- <label for="" >{{'COMMON.ACTIVE' | translate }}</label> -->
+<!-- <input
+    type="checkbox"
+    [formControlName]="controlName"
+    [checked]="isCreateMode ? true : form.get(controlName)?.value"
+    class="appearance-none w-6 h-6 border border-[var(--border-storm)] rounded-[2px] checked:bg-[var(--bg-deep-emerald)] checked:border-transparent focus:outline-none peer"
+  /> -->
+<!-- <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="3"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    class="absolute start-1 top-1 w-4 h-4 text-[var(--color-white)] pointer-events-none scale-0 peer-checked:scale-100 transition-transform"
+  >
+    <polyline points="20 6 9 17 4 12"></polyline>
+  </svg>
+
+  <div>
+    <label class="text-[var(--color-smoke)] text-sm font-semibold cursor-pointer">
+      {{ 'COMMON.ACTIVE' | translate }}
+    </label>
+  </div>
+</div> -->
+<label [formGroup]="form" class="flex items-center space-x-2 mb-4 cursor-pointer relative">
+  <input
+    type="checkbox"
+    [formControlName]="controlName"
+    [checked]="isCreateMode ? true : form.get(controlName)?.value"
+    class="appearance-none w-6 h-6 border border-[var(--border-storm)] rounded-[2px] checked:bg-[var(--bg-forest-green)] checked:border-transparent focus:outline-none peer"
+  />
+  <svg
+    class="absolute start-1 top-1 w-4 h-4 text-[var(--color-white)] pointer-events-none scale-0 peer-checked:scale-100 transition-transform"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="3"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="20 6 9 17 4 12" />
+  </svg>
+  <span class="text-base font-medium text-[var(--color-charcoal)]">
+    {{ 'COMMON.ACTIVE' | translate }}
+  </span>
+</label>

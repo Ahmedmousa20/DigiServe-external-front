@@ -1,0 +1,167 @@
+<form [formGroup]="form" (onSubmit)="onSubmit()">
+  <section class="mb-10">
+    <article>
+      <div class="flex-1 grid grid-cols-2 gap-4">
+        <div>
+          <div class="relative w-full">
+            <app-generic-astric
+              [labelKey]="'COMPANY_REGISTER_ENTITY.BUILDING_NUMBER'"
+            ></app-generic-astric>
+
+            <!-- <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              رقم المبنى
+            </label> -->
+            <input
+              class="peer"
+              pInputText
+              type="url"
+              placeholder=" {{ 'COMPANY_REGISTER_ENTITY.BUILDING_NUMBER' | translate }}"
+              fluid="true"
+              formControlName="buildingNumber"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+            ></span>
+          </div>
+          <app-validation-messages [control]="buildingNumberControl"> </app-validation-messages>
+        </div>
+        <div>
+          <div class="relative w-full">
+            <!-- <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+            الرمز البريدي
+          </label> -->
+            <app-generic-astric
+              [labelKey]="'COMPANY_REGISTER_ENTITY.POSTAL_CODE'"
+            ></app-generic-astric>
+
+            <input
+              class="peer"
+              pInputText
+              type="url"
+              placeholder="{{ 'COMPANY_REGISTER_ENTITY.POSTAL_CODE' | translate }}"
+              fluid="true"
+              formControlName="postNumber"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+            ></span>
+          </div>
+          <app-validation-messages [control]="postNumberControl"> </app-validation-messages>
+        </div>
+        <div>
+          <div class="relative w-full">
+            <!-- <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              الحي
+            </label> -->
+            <app-generic-astric
+              [labelKey]="'COMPANY_REGISTER_ENTITY.DISTRICT'"
+            ></app-generic-astric>
+
+            <input
+              class="peer"
+              pInputText
+              type="url"
+              placeholder="{{ 'COMPANY_REGISTER_ENTITY.DISTRICT' | translate }}"
+              fluid="true"
+              formControlName="district"
+              fluid="true"
+              formControlName="regionName"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+            ></span>
+          </div>
+          <app-validation-messages [control]="regionNameControl"> </app-validation-messages>
+        </div>
+
+        <div>
+          <div class="relative w-full">
+            <!-- <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+            الشارع
+          </label> -->
+            <app-generic-astric [labelKey]="'COMPANY_REGISTER_ENTITY.STREET'"></app-generic-astric>
+
+            <input
+              class="peer"
+              pInputText
+              type="url"
+              placeholder="{{ 'COMPANY_REGISTER_ENTITY.STREET' | translate }}"
+              fluid="true"
+              formControlName="street"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+            ></span>
+          </div>
+          <app-validation-messages [control]="streetControl"> </app-validation-messages>
+        </div>
+        <div>
+          <div class="relative w-full">
+            <!-- <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+            المدينة
+          </label> -->
+            <app-generic-astric [labelKey]="'COMPANY_REGISTER_ENTITY.CITY'"></app-generic-astric>
+
+            <input
+              class="peer"
+              pInputText
+              type="url"
+              placeholder="{{ 'COMPANY_REGISTER_ENTITY.CITY' | translate }}"
+              fluid="true"
+              formControlName="city"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+            ></span>
+          </div>
+          <app-validation-messages [control]="cityControl"> </app-validation-messages>
+        </div>
+        <div>
+          <div class="relative w-full">
+            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              {{ 'COMPANY_REGISTER_ENTITY.ADDITIONAL_NUMBER' | translate }}
+            </label>
+            <input
+              class="peer"
+              pInputText
+              type="url"
+              placeholder="{{ 'COMPANY_REGISTER_ENTITY.ADDITIONAL_NUMBER' | translate }}"
+              fluid="true"
+              formControlName="additionalNumber"
+              maxlength="20"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+            ></span>
+            <app-validation-messages [control]="additionalNumberControl"> </app-validation-messages>
+          </div>
+        </div>
+        <div>
+          <div class="relative w-full">
+            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              العنوان المختصر
+            </label>
+            <input class="peer" pInputText type="text" placeholder="العنوان المختصر" fluid="true" />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+            ></span>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+  <div class="flex pt-6 justify-between">
+    <button class="btn cancel-btn" (click)="openDialogOnCancel()">
+      {{ 'COMMON.CANCEL' | translate }}
+    </button>
+    <div class="flex gap-2">
+      <p-button
+        type="button"
+        label="{{ 'COMMON.PREVIOUS' | translate }}"
+        severity="secondary"
+        (onClick)="prevStep()"
+      />
+      <p-button type="submit" label="{{ 'COMMON.NEXT' | translate }}" (onClick)="nextStep()" />
+    </div>
+  </div>
+</form>

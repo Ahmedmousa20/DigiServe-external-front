@@ -1,0 +1,293 @@
+<!-- File Upload Component Template -->
+<div class="file-upload-container" [ngClass]="customClass">
+  <!-- #region Hidden File Input -->
+  <input
+    #fileInput
+    type="file"
+    [multiple]="multiple"
+    [accept]="acceptedFileTypes.join(',')"
+    (change)="onFileInputChange($event)"
+    (keydown)="onFileInputKeydown($event)"
+    class="hidden-file-input"
+    [disabled]="disabled"
+    [attr.aria-label]="
+      (multiple ? 'FILE_UPLOAD.UPLOAD_ZONE.SELECT_FILES' : 'FILE_UPLOAD.UPLOAD_ZONE.SELECT_FILE')
+        | translate
+    "
+  />
+  <!-- #endregion -->
+
+  <!-- #region Validation Error Messages -->
+  <div
+    class="error-messages"
+    *ngIf="errorMessages.length > 0"
+    role="alert"
+    aria-live="assertive"
+    aria-atomic="true"
+  >
+    <p-message
+      *ngFor="let error of errorMessages; trackBy: trackByErrorId"
+      [severity]="'error'"
+      [text]="error.message"
+      [closable]="true"
+      (onClose)="removeError(error.id)"
+      styleClass="validation-error-message"
+      [attr.aria-label]="
+        'FILE_UPLOAD.ARIA.VALIDATION_ERROR' | translate: { message: error.message }
+      "
+    >
+    </p-message>
+  </div>
+  <!-- #endregion -->
+
+  <!-- #region Upload Zone -->
+  <!-- Simple Button Mode (Drag-drop disabled) -->
+  <div *ngIf="!readonly && !enableDragDrop && files.length === 0" class="simple-upload-mode">
+    <!-- Arabic Single Mode Design -->
+    <div class="arabic-upload-design" *ngIf="!multiple">
+      @if (isUploadZoneText) {}
+      <div class="upload-description">
+        @for (line of uploadZoneSubTextLines; track $index) {
+          <p>{{ line }}</p>
+        }
+      </div>
+      <p-button
+        type="button"
+        [label]="uploadButtonLabelTranslated"
+        icon="pi pi-upload"
+        (onClick)="triggerFileSelect()"
+        [disabled]="disabled"
+        styleClass="p-button-outlined arabic-browse-button"
+        [attr.aria-label]=" getUploadZoneDescription()"
+      ></p-button>
+    </div>
+  </div>
+
+  <!-- Drag & Drop Zone (Drag-drop enabled) -->
+  <div
+    *ngIf="!readonly && enableDragDrop"
+    class="upload-zone"
+    role="button"
+    tabindex="0"
+    [attr.aria-label]="getUploadZoneDescription()"
+    [attr.aria-disabled]="disabled"
+    [attr.aria-describedby]="'upload-zone-description'"
+    (click)="triggerFileSelect()"
+    (keydown)="onUploadZoneKeydown($event)"
+    [class.disabled]="disabled"
+    [class.drag-over]="isDragOver"
+    [class.drag-enabled]="enableDragDrop"
+    (dragover)="enableDragDrop ? onDragOver($event) : null"
+    (dragleave)="enableDragDrop ? onDragLeave($event) : null"
+    (drop)="enableDragDrop ? onDrop($event) : null"
+  >
+    <!-- Upload Icon -->
+    <div class="flex justify-center mb-6">
+      <svg
+        class="dark:invert"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+          d="M13 1.25c3.16 0 4.903 0 6.23.935.381.268.72.588 1.01.951 1.011 1.271 1.011 2.898 1.011 6.137v2.545c0 3.055 0 4.588-.522 5.904-.834 2.105-2.59 3.762-4.818 4.544-1.201.42-2.586.475-5.058.482l-.037.003a.152.152 0 0 1-.042-.003l-1.092.001c-1.882 0-2.827 0-3.665-.294-1.361-.478-2.435-1.492-2.946-2.781-.321-.809-.321-1.706-.321-3.492V11.67a.75.75 0 0 1 1.5 0v4.513c0 1.596 0 2.397.215 2.94.351.885 1.098 1.585 2.048 1.919.597.21 1.456.21 3.168.21h1.078a2.587 2.587 0 0 0 2.324-2.57c0-.16-.008-.333-.016-.515l-.002-.04c-.025-.545-.053-1.162.1-1.738a2.425 2.425 0 0 1 1.71-1.71c.576-.153 1.19-.125 1.736-.1l.04.002c.183.008.356.016.516.016 1.4 0 2.543-1.12 2.582-2.51V9.274c0-2.891 0-4.342-.685-5.203a3.34 3.34 0 0 0-.7-.658c-.899-.633-2.377-.661-5.366-.661a.75.75 0 0 1 0-1.5L13 1.25zm6.694 13.967a4.063 4.063 0 0 1-2.527.88c-.19 0-.386-.01-.577-.018l-.042-.002h-.016c-.454-.021-.921-.043-1.269.051a.918.918 0 0 0-.648.648c-.094.352-.072.825-.051 1.282v.003c.01.204.019.414.019.62 0 .935-.317 1.799-.849 2.488.679-.057 1.212-.153 1.679-.317 1.817-.638 3.246-1.98 3.92-3.681.205-.516.309-1.126.361-1.954z"
+          fill="#161616"
+        />
+        <path
+          d="M5.59 4.36a9.453 9.453 0 0 1-.552.663.75.75 0 1 1-1.076-1.046c.089-.091.235-.273.448-.544l.047-.06c.19-.242.413-.526.643-.797.246-.291.521-.593.797-.827.138-.118.293-.234.46-.324A1.37 1.37 0 0 1 7 1.25c.258 0 .48.089.642.175.168.09.323.206.461.324.276.234.551.536.797.827.23.27.453.555.643.797l.047.06c.213.271.36.453.448.544a.75.75 0 1 1-1.076 1.046 9.454 9.454 0 0 1-.551-.664l-.045-.057c-.193-.245-.4-.508-.61-.757l-.006-.007V10a.75.75 0 0 1-1.5 0V3.538l-.006.007c-.21.249-.417.512-.61.757l-.045.057z"
+          fill="#161616"
+        />
+      </svg>
+    </div>
+
+    <!-- Upload Text -->
+    <div class="upload-text">
+        <p class="text-[var(--color-charcoal)] font-[500] mb-2">{{ uploadZoneTextTranslated }}</p>
+        <div class="text-[var(--color-slate)] text-xs leading-[1.125rem] mb-6 flex flex-col gap-3" id="upload-zone-description">
+          @for (line of uploadZoneSubTextLines; track $index) {
+            <p>{{ line }}</p>
+          }
+        </div>
+
+      <button class="font-[500]" type="button">
+        {{ 'FILE_UPLOAD.UPLOAD_ZONE.BROWSE_FILES' | translate }}
+      </button>
+    </div>
+  </div>
+  <!-- #endregion -->
+
+  <!-- #region File List Section -->
+  <div class="file-list-section" *ngIf="files.length > 0">
+    <div
+      class="file-list"
+      role="list"
+      [attr.aria-label]="'FILE_UPLOAD.ARIA.FILE_LIST' | translate: { count: files.length }"
+    >
+      <div
+        *ngFor="let file of files; trackBy: trackByFileId"
+        class="file-item"
+        role="listitem"
+        [ngClass]="[
+          'status-' + file.status,
+          readonly && file.attachmentId ? 'clickable-readonly' : '',
+        ]"
+        [attr.aria-label]="getFileAriaLabel(file)"
+        (click)="readonly && file.attachmentId ? viewFile(file) : null"
+      >
+        <!-- File Icon -->
+        <div class="file-icon" aria-hidden="true">
+          <i class="pi pi-file"></i>
+        </div>
+
+        <!-- File Info -->
+        <div class="file-info">
+          <div class="file-name" [title]="file.name">{{ file.name }}</div>
+          <div class="file-size">{{ file.sizeFormatted }}</div>
+          <!-- Under the name rather than in the status slot, which is too narrow for text -->
+          <div
+            class="file-error"
+            *ngIf="file.status === FileStatus.ERROR && file.error"
+            role="alert"
+          >
+            {{ file.error }}
+          </div>
+        </div>
+
+        <!-- File Status -->
+        <div class="file-status">
+          <!-- Pending Status -->
+          <ng-container *ngIf="file.status === FileStatus.PENDING">
+            <i
+              class="pi pi-clock status-icon status-pending"
+              [attr.aria-label]="'FILE_UPLOAD.STATUS.PENDING' | translate"
+              [title]="'FILE_UPLOAD.STATUS.PENDING' | translate"
+            ></i>
+          </ng-container>
+
+          <!-- Uploading Status with Progress Bar -->
+          <ng-container *ngIf="file.status === FileStatus.UPLOADING">
+            <div
+              class="upload-progress"
+              role="progressbar"
+              [attr.aria-valuenow]="file.progress"
+              [attr.aria-valuemin]="0"
+              [attr.aria-valuemax]="100"
+              [attr.aria-label]="
+                'FILE_UPLOAD.STATUS.UPLOADING_PROGRESS' | translate: { progress: file.progress }
+              "
+            >
+              <p-progressBar
+                [value]="file.progress"
+                [showValue]="true"
+                styleClass="upload-progress-bar"
+              >
+              </p-progressBar>
+            </div>
+          </ng-container>
+
+          <!-- Success Status -->
+          <ng-container *ngIf="file.status === FileStatus.SUCCESS">
+            <!-- <i class="pi pi-check-circle status-icon status-success"
+              [attr.aria-label]="'FILE_UPLOAD.STATUS.SUCCESS' | translate"
+              [title]="'FILE_UPLOAD.STATUS.SUCCESS' | translate"></i> -->
+            <svg
+              [attr.aria-label]="'FILE_UPLOAD.STATUS.SUCCESS' | translate"
+              [title]="'FILE_UPLOAD.STATUS.SUCCESS' | translate"
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M10 19.166A9.167 9.167 0 1 0 10 .833a9.167 9.167 0 0 0 0 18.333z"
+                fill="#fff"
+              />
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M10 19.166A9.167 9.167 0 1 0 10 .833a9.167 9.167 0 0 0 0 18.333zM5.875 9.267a.833.833 0 0 0 0 1.179l2.357 2.357a.833.833 0 0 0 1.179 0l4.714-4.714a.833.833 0 0 0-1.179-1.179l-4.125 4.125-1.767-1.768a.833.833 0 0 0-1.179 0z"
+                fill="#067647"
+              />
+            </svg>
+          </ng-container>
+
+          <!-- Error Status -->
+          <ng-container *ngIf="file.status === FileStatus.ERROR">
+            <i
+              class="pi pi-times-circle status-icon status-error"
+              [attr.aria-label]="'FILE_UPLOAD.STATUS.ERROR' | translate"
+              [title]="'FILE_UPLOAD.STATUS.ERROR' | translate"
+            ></i>
+          </ng-container>
+        </div>
+
+        <!-- File Actions -->
+        <div class="file-actions">
+          <!-- Download Button -->
+          <button
+            *ngIf="shouldShowDownload && file.attachmentId"
+            type="button"
+            class="download-button"
+            (click)="viewFile(file); $event.stopPropagation()"
+            [disabled]="file.isDownloading"
+            [attr.aria-label]="'FILE_UPLOAD.ACTIONS.DOWNLOAD' | translate"
+            [attr.aria-disabled]="file.isDownloading"
+            [title]="'FILE_UPLOAD.ACTIONS.DOWNLOAD' | translate"
+          >
+            <!-- <i *ngIf="!file.isDownloading" class="pi pi-download" aria-hidden="true"></i> -->
+            <img
+              *ngIf="!file.isDownloading"
+              [src]="isExcelFile(file) ? '/assets/icons/download.png' : '/assets/icons/view.svg'"
+              alt=""
+            />
+            <i *ngIf="file.isDownloading" class="pi pi-spin pi-spinner" aria-hidden="true"></i>
+          </button>
+
+          <!-- Delete Button -->
+          <button
+            *ngIf="!readonly"
+            type="button"
+            class="delete-button"
+            (click)="removeFile(file)"
+            (keydown)="onDeleteButtonKeydown($event, file)"
+            [disabled]="file.status === FileStatus.UPLOADING"
+            [attr.aria-label]="'FILE_UPLOAD.ACTIONS.DELETE' | translate"
+            [attr.aria-disabled]="file.status === FileStatus.UPLOADING"
+            [title]="'FILE_UPLOAD.ACTIONS.DELETE' | translate"
+          >
+            <!-- <i class="pi pi-times" aria-hidden="true"></i> -->
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M5.646 5.646a.5.5 0 0 1 .707 0L10 9.293l3.646-3.647a.5.5 0 1 1 .707.708L10.707 10l3.646 3.646a.5.5 0 0 1-.707.708L10 10.707l-3.647 3.647a.5.5 0 0 1-.707-.708L9.293 10 5.646 6.354a.5.5 0 0 1 0-.708z"
+                fill="#161616"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- #endregion -->
+
+  <!-- #region Accessibility -->
+  <!-- Screen Reader Announcements -->
+  <!-- <div class="sr-only" role="status" aria-live="polite" aria-atomic="true">
+    {{ screenReaderAnnouncement }}
+  </div> -->
+  <!-- #endregion -->
+</div>

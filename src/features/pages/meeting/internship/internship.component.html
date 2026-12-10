@@ -1,0 +1,45 @@
+<div class="bg-[var(--bg-white)]">
+  <div class="bg-[var(--bg-gray-light-main)] p-3 sm:p-6">
+    <div class="header bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 ">
+      <p-breadcrumb [model]="breadcrumbs" class="max-w-full">
+      </p-breadcrumb>
+      <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">{{ 'INTERNSHIP.TITLE' | translate }}</h3>
+    </div>
+
+    <div>
+      @if (isDataLoaded) {
+        <config-stepper
+          #stepper
+          [steps]="steps"
+          [linear]="true"
+          [orientation]="orientation"
+          [showBreadcrumb]="false"
+          [autoSaveKey]="autoSaveKey"
+          [debug]="false"
+          (stepChange)="onStepChange($event)"
+          (navigationBlocked)="onNavigationBlocked($event)"
+          (navigationError)="onNavigationError($event)"
+          (submit)="onSubmit($event)"
+        >
+          <!-- Reusable Footer -->
+          <stepper-footer
+            stepper-footer
+            [isFirstStep]="isFirstStep()"
+            [isLastStep]="isLastStep()"
+            [showSaveDraft]="!isLastStep()"
+            [nextLabel]="getNextButtonLabel()"
+            (cancel)="onCancel()"
+            (saveDraft)="onSaveDraft()"
+            (previous)="prev()"
+            (next)="onNextClick()"
+          >
+          </stepper-footer>
+        </config-stepper>
+      } @else {
+        <div class="loading-container p-6 text-center">
+          <p>{{ 'INTERNSHIP.LOADING_DATA' | translate }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,80 @@
+// Order summary step styles
+
+// Global checkbox styling for this component
+input[type="checkbox"] {
+  accent-color: var(--bg-forest-green) !important;
+
+  &:checked {
+    background-color: var(--bg-forest-green) !important;
+    border-color: var(--bg-forest-green) !important;
+  }
+
+  &:focus {
+    --tw-ring-color: var(--bg-forest-green) !important;
+  }
+}
+
+// Ensure checkboxes are visible in dark mode
+@media (prefers-color-scheme: dark) {
+  input[type="checkbox"] {
+    background-color: #374151 !important;
+    border-color: #6b7280 !important;
+    accent-color: var(--bg-forest-green) !important;
+
+    &:checked {
+      background-color: var(--bg-forest-green) !important;
+      border-color: var(--bg-forest-green) !important;
+    }
+
+    &:focus {
+      --tw-ring-color: var(--bg-forest-green) !important;
+      border-color: var(--bg-forest-green) !important;
+    }
+
+    &:hover {
+      border-color: #9ca3af !important;
+    }
+  }
+
+  // ... rest of the file
+
+
+  // Ensure all text elements are visible in dark mode
+  .text-gray-900 {
+    color: #f3f4f6 !important;
+  }
+
+  .text-gray-600 {
+    color: #9ca3af !important;
+  }
+
+  .text-gray-500 {
+    color: #6b7280 !important;
+  }
+
+  // Container styles for dark mode
+  .border-gray-200 {
+    border-color: #4b5563 !important;
+  }
+
+  .border-gray-300 {
+    border-color: #6b7280 !important;
+  }
+
+  .hover\:bg-gray-50:hover {
+    background-color: #374151 !important;
+  }
+
+  // Validation error styling for dark mode
+  .bg-red-50 {
+    background-color: rgba(127, 29, 29, 0.2) !important;
+  }
+
+  .border-red-200 {
+    border-color: #991b1b !important;
+  }
+
+  .text-red-700 {
+    color: #fca5a5 !important;
+  }
+}

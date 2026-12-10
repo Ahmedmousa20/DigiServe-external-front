@@ -1,0 +1,265 @@
+<div class="p-4 bg-[var(--bg-soft-gray)]">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+    <!-- NEW: label translated, h5 NOT translated -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.HAS_ACCOMPANYING_EXHIBITION' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{
+          data?.HasAssociatedLecturesOrWorkshops
+            ? ('REQUEST_DEATAILS.YES' | translate)
+            : ('REQUEST_DEATAILS.NO' | translate)
+        }}
+      </h5>
+    </div>
+
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.EVENT_TYPE' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ isConferenceService ? ('REQUEST_DEATAILS.CONFERENCE' | translate) : ('REQUEST_DEATAILS.SEMINAR' | translate) }}
+      </h5>
+    </div>
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.CLASSIFICATION' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{
+          data?.isLocalEvent
+            ? ('REQUEST_DEATAILS.LOCAL' | translate)
+            : ('REQUEST_DEATAILS.INTERNATIONAL' | translate)
+        }}
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.SECTION' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ getName(data?.economicSection) }}
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.GROUP' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ classificationGroupName }}
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.CATEGORY' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ getName(data?.category) }}
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.NAME_ARABIC' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{ data?.nameAr }}</h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.NAME_ENGLISH' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{ data?.nameEn }}</h5>
+    </div>
+
+    <div class="lg:col-span-3 md:col-span-2">
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.DESCRIPTION_ARABIC' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ data?.descriptionAr }}
+      </h5>
+    </div>
+
+    <div class="lg:col-span-3 md:col-span-2">
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.DESCRIPTION_ENGLISH' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ data?.description }}
+      </h5>
+    </div>
+
+    <div class="lg:col-span-3 md:col-span-2">
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.GOALS' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ data?.goals }}
+      </h5>
+    </div>
+
+    <div class="lg:col-span-3 md:col-span-2">
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.VISION' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ data?.vision }}
+      </h5>
+    </div>
+
+    <div class="lg:col-span-3 md:col-span-2">
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.MISSION' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ data?.message ?? '-' }}
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.SHORT_NAME' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{ data?.shortName }}</h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.WEBSITE' | translate }}
+      </span>
+      <h5 class="text-[var(--color-emerald)] text-base font-semibold mt-2 truncate">
+        {{ data?.website ?? '-' }}
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.MEDIA_COVERAGE_LEVEL' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ mediaCoverageText }}
+      </h5>
+    </div>
+  </div>
+  <header class="mt-6">
+    <div class="flex items-center gap-2 mb-4 mt-4">
+      <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+        {{ 'SUMMIT.TOPIC_DESCRIPTION_PLACEHOLDER' | translate }}
+      </h2>
+      <div class="flex-1 border-b border-gray-300"></div>
+    </div>
+  </header>
+
+  <div class="mb-6">
+    <span class="text-[var(--color-smoke)] text-sm">
+      {{ 'SUMMIT.TOPIC_DESCRIPTION' | translate }}
+    </span>
+    <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+      {{ data?.topicDescription }}
+    </h5>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.IS_REPEATED_QUESTION' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{
+          data?.isRepeated
+            ? ('REQUEST_DEATAILS.YES' | translate)
+            : ('REQUEST_DEATAILS.NO' | translate)
+        }}
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.LOCAL_OCCURRENCES_PER_YEAR' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ data?.eventLocalOccurrencesPerYear ?? 0 }}
+      </h5>
+    </div>
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'SUMMIT.INTERNATIONAL_OCCURRENCES_LABEL' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ data?.eventUInternationalOccurrencesPerYear ?? 0 }}
+      </h5>
+    </div>
+  </div>
+
+  <p-tabs value="0">
+    <p-tablist>
+      <p-tab value="0">{{ 'REQUEST_DEATAILS.LOCAL_TAB' | translate }}</p-tab>
+      <p-tab value="1">{{ 'REQUEST_DEATAILS.INTERNATIONAL_TAB' | translate }}</p-tab>
+    </p-tablist>
+
+    <p-tabpanels>
+      <p-tabpanel value="0">
+        <div class="pt-4 !bg-[var(--bg-soft-gray)]">
+          <p-table [value]="data.summitLocalPreviousEventLocation">
+            <ng-template #header>
+              <tr>
+                <th>{{ 'REQUEST_DEATAILS.CITY' | translate }}</th>
+                <th>{{ 'REQUEST_DEATAILS.EVENT_DATE_GREGORIAN2' | translate }}</th>
+                <th>{{ 'REQUEST_DEATAILS.EVENT_DATE_HIJRI2' | translate }}</th>
+                <th>{{ 'REQUEST_DEATAILS.VERSION_NUMBER' | translate }}</th>
+              </tr>
+            </ng-template>
+
+            <ng-template #body let-item>
+              <tr>
+                <td class="pt-4 !bg-[var(--bg-soft-gray)]">{{ cityName(item) }}</td>
+                <td class="pt-4 !bg-[var(--bg-soft-gray)]">
+                  {{ item?.localEventDateGregorian | date: 'dd/MM/yyyy' }}
+                </td>
+                <td class="pt-4 !bg-[var(--bg-soft-gray)]">
+                  {{ item?.localEventDateHijri | date: 'dd/MM/yyyy' }}
+                </td>
+                <td class="pt-4 !bg-[var(--bg-soft-gray)]">{{ item?.localVersionNumber }}</td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+      </p-tabpanel>
+
+      <p-tabpanel value="1">
+        <div class="pt-4 !bg-[var(--bg-soft-gray)]">
+          <p-table [value]="data.summitInternationalPreviousEventLocation">
+            <ng-template #header>
+              <tr>
+                <th>{{ 'REQUEST_DEATAILS.COUNTRY_NAME' | translate }}</th>
+                <th>{{ 'REQUEST_DEATAILS.EVENT_DATE_GREGORIAN2' | translate }}</th>
+                <th>{{ 'REQUEST_DEATAILS.EVENT_DATE_HIJRI2' | translate }}</th>
+                <th>{{ 'REQUEST_DEATAILS.VERSION_NUMBER' | translate }}</th>
+              </tr>
+            </ng-template>
+
+            <ng-template #body let-item>
+              <tr>
+                <td class="pt-4 !bg-[var(--bg-soft-gray)]">{{ countryName(item) }}</td>
+                <td class="pt-4 !bg-[var(--bg-soft-gray)]">
+                  {{ item?.internationalEventDateGregorian | date: 'dd/MM/yyyy' }}
+                </td>
+                <td class="pt-4 !bg-[var(--bg-soft-gray)]">
+                  {{ item?.internationalEventDateHijri | date: 'dd/MM/yyyy' }}
+                </td>
+                <td class="pt-4 !bg-[var(--bg-soft-gray)]">
+                  {{ item?.internationalVersionNumber }}
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+      </p-tabpanel>
+    </p-tabpanels>
+  </p-tabs>
+</div>

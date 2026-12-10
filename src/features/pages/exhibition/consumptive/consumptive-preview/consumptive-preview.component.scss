@@ -1,0 +1,43 @@
+.cosumptive-request-details {
+  .border-orange {
+    border-inline-start: 8px solid #dc6803;
+  }
+
+  .border-blue {
+    border-inline-start: 8px solid #1570ef;
+  }
+
+  ::ng-deep {
+    .main-tabs {
+      .p-tablist-tab-list {
+        margin-top: 40px;
+        margin-bottom: 20px;
+        border: unset;
+        background-color: #f3f4f6;
+        border-radius: 4px;
+        width: fit-content;
+      }
+    }
+    .p-tabpanels {
+      padding: 0;
+    }
+  }
+
+  .card-item-step {
+    position: relative;
+    &:last-child {
+      &::after {
+        all: unset;
+      }
+    }
+    &::after {
+      content: '';
+      height: 90%;
+      width: 1px;
+      background-color: #1b8354;
+      position: absolute;
+      top: 27px;
+      inset-inline-start: 12px;
+    }
+  }
+}

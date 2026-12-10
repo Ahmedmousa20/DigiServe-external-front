@@ -1,0 +1,165 @@
+<section class="px-6 pt-6">
+  <header>
+    <h4
+      class="text-[#1f2a37] dark:text-gray-100 pb-[18px] font-bold text-2xl mb-6 border-b border-[var(--border-silver)] dark:border-gray-600">
+      {{ 'INTERNSHIP.ORDER_SUMMARY.TITLE' | translate }}
+    </h4>
+  </header>
+
+  <article>
+    <app-request-action-logs *ngIf="isPendingCompletionOfRequirements"></app-request-action-logs>
+    <!-- #region Summary Grid -->
+    <div class="p-6 rounded-lg mb-8 bg-[var(--bg-soft-gray)]">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- #region Event Name Arabic -->
+        <div>
+          <div class="text-[var(--color-smoke)] text-sm mb-2">
+            {{ 'INTERNSHIP.ORDER_SUMMARY.EVENT_NAME_AR' | translate }}
+          </div>
+          <div class="text-[var(--color-oynx)] font-[600]">
+            {{ eventDetails?.nameAr || ('INTERNSHIP.ORDER_SUMMARY.NOT_SPECIFIED' | translate) }}
+          </div>
+        </div>
+        <!-- #endregion -->
+
+        <!-- #region Event Name English -->
+        <div>
+          <div class="text-[var(--color-smoke)] text-sm mb-2">{{ 'INTERNSHIP.ORDER_SUMMARY.EVENT_NAME_EN' | translate }}
+          </div>
+          <div class="text-[var(--color-oynx)] font-[600]">
+            {{ eventDetails?.nameEn || ('INTERNSHIP.ORDER_SUMMARY.NOT_SPECIFIED' | translate) }}
+          </div>
+        </div>
+        <!-- #endregion -->
+
+        <!-- #region Start Date -->
+        <div>
+          <div class="text-[var(--color-smoke)] text-sm mb-2">
+            {{ 'INTERNSHIP.ORDER_SUMMARY.START_DATE' | translate }}
+          </div>
+          <div class="text-[var(--color-oynx)] font-[600]">
+            {{ getStartDate() }}
+          </div>
+        </div>
+        <!-- #endregion -->
+
+        <!-- #region End Date -->
+        <div>
+          <div class="text-[var(--color-smoke)] text-sm mb-2">
+            {{ 'INTERNSHIP.ORDER_SUMMARY.END_DATE' | translate }}
+          </div>
+          <div class="text-[var(--color-oynx)] font-[600]">
+            {{ getEndDate() }}
+          </div>
+        </div>
+        <!-- #endregion -->
+
+        <!-- #region Expected Attendance -->
+        <div>
+          <div class="text-[var(--color-smoke)] text-sm mb-2">
+            {{ 'INTERNSHIP.ORDER_SUMMARY.EXPECTED_ATTENDANCE' | translate }}
+          </div>
+          <div class="text-[var(--color-oynx)] font-[600]">
+            {{ getTotalAttendance() }}
+          </div>
+        </div>
+        <!-- #endregion -->
+
+        <!-- #region City Province -->
+        <div>
+          <div class="text-[var(--color-smoke)] text-sm mb-2">
+            {{ 'INTERNSHIP.ORDER_SUMMARY.CITY_PROVINCE' | translate }}
+          </div>
+          <div class="text-[var(--color-oynx)] font-[600]">{{ getCityName() }}</div>
+        </div>
+        <!-- #endregion -->
+
+        <!-- #region Event Location -->
+        <div>
+          <div class="text-[var(--color-smoke)] text-sm mb-2">
+            {{ 'INTERNSHIP.ORDER_SUMMARY.EVENT_LOCATION' | translate }}
+          </div>
+          <div class="text-[var(--color-oynx)] font-[600]">{{ getLocationName() }}</div>
+        </div>
+        <!-- #endregion -->
+
+        <!-- #region Financial Amount -->
+        <div>
+          <div class="text-[var(--color-smoke)] text-sm mb-2">
+            {{ 'INTERNSHIP.ORDER_SUMMARY.SERVICE_FINANCIAL_AMOUNT' | translate }}
+          </div>
+          <div
+            class="border border-[var(--border-sky)] bg-[var(--bg-ice-blue)] text-[var(--color-royal)] font-[500] w-fit rounded-full px-3">
+            {{ financialAmount }} {{ 'INTERNSHIP.ORDER_SUMMARY.SAR' | translate }}
+          </div>
+        </div>
+        <!-- #endregion -->
+      </div>
+    </div>
+    <!-- #endregion -->
+
+    <!-- #region Approval Checkboxes -->
+    <form [formGroup]="form">
+      <div class="flex flex-col gap-4 mb-12">
+        <!-- Required declarations -->
+        <div class="flex flex-col gap-4 pt-2 border-t border-[var(--border-silver)]">
+          <p class="text-sm text-[var(--color-smoke)]">{{ 'DECLARATIONS_SECTION.REQUIRED_HINT' | translate }}</p>
+          <!-- #region Financial Fees Approval -->
+          <div class="flex gap-4">
+            <input type="checkbox" id="financialFeesApproval" formControlName="financialFeesApproval"
+              class="mt-1 w-5 h-5 text-[var(--bg-forest-green)] border-gray-300 dark:border-gray-500 dark:bg-gray-700 rounded focus:ring-[var(--bg-forest-green)]" />
+            <label for="financialFeesApproval" class="flex-1 cursor-pointer">
+              <div class="font-medium text-gray-900 dark:text-gray-100">
+                {{ 'INTERNSHIP.ORDER_SUMMARY.FINANCIAL_FEES_APPROVAL' | translate }}
+              </div>
+            </label>
+          </div>
+          <!-- #endregion -->
+
+          <!-- #region Information Correctness Approval -->
+          <div class="flex gap-4">
+            <input type="checkbox" id="informationCorrectApproval" formControlName="informationCorrectApproval"
+              class="mt-1 w-5 h-5 text-[var(--bg-forest-green)] border-gray-300 dark:border-gray-500 dark:bg-gray-700 rounded focus:ring-[var(--bg-forest-green)]" />
+            <label for="informationCorrectApproval" class="flex-1 cursor-pointer">
+              <div class="font-medium text-gray-900 dark:text-gray-100">
+                {{ 'INTERNSHIP.ORDER_SUMMARY.INFORMATION_CORRECTNESS_APPROVAL' | translate }}
+              </div>
+            </label>
+          </div>
+          <!-- #endregion -->
+
+          <!-- #region Terms and Conditions Link -->
+          <div class="flex gap-4">
+            <input type="checkbox" id="conditionsAndTermsApproval" formControlName="conditionsAndTermsApproval"
+              class="mt-1 w-5 h-5 text-[var(--bg-forest-green)] border-gray-300 dark:border-gray-500 dark:bg-gray-700 rounded focus:ring-[var(--bg-forest-green)]" />
+            <label for="conditionsAndTermsApproval" class="flex-1 cursor-pointer">
+              <div class="font-medium text-gray-900 dark:text-gray-100">
+                {{ 'INTERNSHIP.ORDER_SUMMARY.TERMS_COMMITMENT' | translate }}
+                <a href="#" (click)="openTermsAndConditions($event)"
+                  class="text-[var(--color-emerald)] underline cursor-pointer">{{
+                  'INTERNSHIP.ORDER_SUMMARY.TERMS_AND_CONDITIONS' | translate }}</a>
+              </div>
+            </label>
+          </div>
+          <!-- #endregion -->
+        </div>
+        <!-- Optional: show event on the portal calendar -->
+        <div class="flex flex-col gap-4 pt-2 border-t border-[var(--border-silver)]">
+          <p class="text-sm text-[var(--color-smoke)]">{{ 'DECLARATIONS_SECTION.OPTIONAL_CALENDAR_HINT' | translate }}</p>
+          <!-- #region Electronic Portal Approval -->
+          <div class="flex gap-4">
+            <input type="checkbox" id="electronicPortalApproval" formControlName="electronicPortalApproval"
+              class="mt-1 w-5 h-5 text-[var(--bg-forest-green)] border-gray-300 dark:border-gray-500 dark:bg-gray-700 rounded focus:ring-[var(--bg-forest-green)]" />
+            <label for="electronicPortalApproval" class="flex-1 cursor-pointer">
+              <div class="font-medium text-gray-900 dark:text-gray-100">
+                {{ 'INTERNSHIP.ORDER_SUMMARY.ADD_TO_PORTAL_CALENDAR' | translate }}
+              </div>
+            </label>
+          </div>
+          <!-- #endregion -->
+        </div>
+      </div>
+    </form>
+    <!-- #endregion -->
+  </article>
+</section>

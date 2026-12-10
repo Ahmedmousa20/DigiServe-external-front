@@ -1,0 +1,310 @@
+<app-returned-request-note />
+
+<form [formGroup]="governmentalForm">
+  <section>
+    <div class="mb-8 bg-[var(--bg-soft-gray)] rounded-lg p-6 w-fit">
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'ACCOUNTS.GOVERNMENTAL.REGISTER.ACCOUNT_TYPE' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] font-bold mt-2">
+        {{ 'ACCOUNTS.GOVERNMENTAL.REGISTER.GOVERNMENTAL_ENTITIES' | translate }}
+      </h5>
+    </div>
+
+    <header>
+      <div class="flex items-center gap-2 mb-2">
+        <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+          {{ 'ACCOUNTS.GOVERNMENTAL.REGISTER.MAIN_INFORMATIONS' | translate }}
+        </h2>
+        <div class="flex-1 border-b border-gray-300"></div>
+      </div>
+    </header>
+
+    <section class="mb-6">
+      <article>
+        <div class="flex-1 grid md:grid-cols-2 gap-6">
+          <div>
+            <div class="relative w-full">
+              <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'ACCOUNTS.GOVERNMENTAL.REGISTER.ORGANIZATION_CATEGORY' | translate }}
+              </label>
+              <input class="peer" pInputText placeholder="{{ translate('تصنيف الجهة', 'Entity Category') }}"
+                fluid="true" formControlName="organizationCategory" />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+            </div>
+          </div>
+
+          <div>
+            <div class="relative w-full">
+              <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'ACCOUNTS.GOVERNMENTAL.REGISTER.ENTITY_NAME' | translate }}
+              </label>
+              <input class="peer" pInputText placeholder="{{ translate('اسم الجهة', 'Entity Name') }}" fluid="true"
+                formControlName="name" />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+            </div>
+          </div>
+
+          <div>
+            <div class="relative w-full">
+              <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'ACCOUNTS.GOVERNMENTAL.REGISTER.MAILBOX' | translate }}
+              </label>
+              <input class="peer" pInputText placeholder="{{ translate('صندوق البريد', 'P.O. Box') }}" fluid="true"
+                formControlName="mailbox" />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+            </div>
+          </div>
+
+          <div>
+            <div class="relative w-full">
+              <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'ACCOUNTS.GOVERNMENTAL.REGISTER.PHONE' | translate }}
+              </label>
+              <input class="peer" pInputText placeholder="{{ translate('هاتف الجهة', 'Entity Phone') }}" fluid="true"
+                formControlName="phone" />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+            </div>
+          </div>
+
+          <div>
+            <div class="relative w-full">
+              <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'ACCOUNTS.GOVERNMENTAL.REGISTER.FAX' | translate }}
+              </label>
+              <input class="peer" pInputText placeholder="{{ translate('الفاكس', 'Fax') }}" fluid="true"
+                formControlName="faxCode" />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+            </div>
+          </div>
+
+          <div>
+            <div class="relative w-full">
+              <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'ACCOUNTS.GOVERNMENTAL.REGISTER.ENTITY_EMAIL' | translate }}
+              </label>
+              <input class="peer" pInputText placeholder="{{ translate('البريد الالكتروني للجهة', 'Entity Email') }}"
+                fluid="true" formControlName="email" />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+            </div>
+          </div>
+          <div class="md:col-span-2">
+            <label class="label" for="regionSelect">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'ACCOUNTS.GOVERNMENTAL.REGISTER.AUTHORIZATION_ATTACHMENT' | translate }}
+            </label>
+            <app-file-upload formControlName="authorizationLetterAttachmentDocId" [autoUpload]="true" [multiple]="false"
+              [enableDragDrop]="false" [maxFileSize]="2097152" [acceptedFileTypes]="['.jpg', '.png', '.pdf']"
+              [uploadZoneText]="'INFORMATIVE.BROWSE_FILES' | translate"
+              [uploadZoneSubText]="'INFORMATIVE.FILE_SIZE_LIMIT' | translate"></app-file-upload>
+            <app-validation-messages
+              [control]="getControl('authorizationLetterAttachmentDocId')"></app-validation-messages>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <header>
+      <div class="flex items-center gap-2 mb-2">
+        <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+          {{ 'ACCOUNTS.GOVERNMENTAL.REGISTER.NATIONAL_ADDRESS' | translate }}
+        </h2>
+        <div class="flex-1 border-b border-gray-300"></div>
+      </div>
+    </header>
+
+    <section class="mb-6">
+      <article>
+        <div class="flex-1 grid md:grid-cols-2 gap-6">
+          <div>
+            <div class="relative w-full">
+              <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'ACCOUNTS.GOVERNMENTAL.REGISTER.BUILDING_NUMBER' | translate }}
+              </label>
+              <input class="peer" pInputText placeholder="{{ translate('رقم المبنى', 'Building Number') }}"
+                formControlName="buildingNumber" fluid="true" />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+            </div>
+          </div>
+
+          <div>
+            <div class="relative w-full">
+              <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'ACCOUNTS.GOVERNMENTAL.REGISTER.POSTAL_CODE' | translate }}
+              </label>
+              <input class="peer" pInputText placeholder="{{ translate('رمز البريد', 'Postal Code') }}" fluid="true"
+                formControlName="mailboxCode" />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+            </div>
+          </div>
+
+          <div>
+            <div class="relative w-full">
+              <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'ACCOUNTS.GOVERNMENTAL.REGISTER.DISTRICT' | translate }}
+              </label>
+              <input class="peer" pInputText placeholder="{{ translate('الحي', 'District') }}" fluid="true"
+                formControlName="destrict" />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+            </div>
+          </div>
+
+          <div>
+            <div class="relative w-full">
+              <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'ACCOUNTS.GOVERNMENTAL.REGISTER.STREET' | translate }}
+              </label>
+              <input class="peer" pInputText placeholder="{{ translate('الشارع', 'Street') }}" fluid="true"
+                formControlName="street" />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+            </div>
+          </div>
+
+          <div>
+            <div class="relative w-full">
+              <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'ACCOUNTS.GOVERNMENTAL.REGISTER.CITY' | translate }}
+              </label>
+              <input class="peer" pInputText placeholder="{{ translate('المدينة', 'City') }}" fluid="true"
+                formControlName="city" />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+            </div>
+          </div>
+
+          <div>
+            <div class="relative w-full">
+              <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'ACCOUNTS.GOVERNMENTAL.REGISTER.SUB_NUMBER' | translate }}
+              </label>
+              <input class="peer" pInputText placeholder="{{ translate('الرقم الفرعي', 'Sub Number') }}" fluid="true"
+                formControlName="subNumber" />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+            </div>
+          </div>
+
+          <div>
+            <div class="relative w-full">
+              <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'ACCOUNTS.GOVERNMENTAL.REGISTER.SHORT_ADDRESS' | translate }}
+              </label>
+              <input class="peer" pInputText formControlName="shortAddress"
+                placeholder="{{ translate('العنوان المختصر', 'Short Address') }}" fluid="true" />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <header>
+      <div class="flex items-center gap-2 mb-2">
+        <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+          {{ 'ACCOUNTS.GOVERNMENTAL.REGISTER.ACCOUNT_DATA' | translate }}
+        </h2>
+        <div class="flex-1 border-b border-gray-300"></div>
+      </div>
+    </header>
+
+    <section class="mb-6">
+      <article>
+        <div class="flex-1 grid md:grid-cols-2 lg:grid-cols-3 gap-6 items-end">
+          <div>
+            <span class="text-[var(--color-smoke)] text-sm">
+              {{ 'ACCOUNTS.GOVERNMENTAL.REGISTER.ACCOUNT_MANAGER_NAME' | translate }}
+            </span>
+            <h5 class="text-[var(--color-onyx)] font-bold mt-2">
+              {{ getArAndEnProprety(userData, 'fullName') }}
+            </h5>
+          </div>
+
+          <div>
+            <span class="text-[var(--color-smoke)] text-sm">
+              {{ 'ACCOUNTS.GOVERNMENTAL.REGISTER.Phone_Number' | translate }}
+            </span>
+            <h5 class="text-[var(--color-onyx)] font-bold mt-2">
+              <bdi>{{ userData?.phoneNumber }}</bdi>
+            </h5>
+          </div>
+
+          <button class="btn green-btn disabled w-fit ms-auto" disabled>
+            {{ 'ACCOUNTS.GOVERNMENTAL.REGISTER.ACCOUNT_MANAGER_PHONE_EDIT' | translate }}
+          </button>
+
+          <div>
+            <span class="text-[var(--color-smoke)] text-sm">
+              {{ 'ACCOUNTS.GOVERNMENTAL.REGISTER.ACCOUNT_MANAGER_EMAIL' | translate }}
+            </span>
+            <h5 class="text-[var(--color-onyx)] font-bold mt-2 truncate">{{ userData?.email }}</h5>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <header>
+      <div class="flex items-center gap-2 mb-2">
+        <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+          {{ 'ACCOUNTS.GOVERNMENTAL.REGISTER.ENTITY_DATA' | translate }}
+        </h2>
+        <div class="flex-1 border-b border-gray-300"></div>
+      </div>
+    </header>
+
+    <div class="flex-1 grid md:grid-cols-2 gap-6">
+      <div class="relative w-full">
+        <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+          {{ 'ACCOUNTS.GOVERNMENTAL.REGISTER.WEBSITE_URL' | translate }}
+        </label>
+
+        <div class="relative">
+          <input class="text-left !pl-[90px] peer" pInputText type="url"
+            placeholder="{{ translate('https://www.www', 'https://www.www') }}" fluid="true"
+            formControlName="websiteUrl" />
+          <span
+            class="absolute bottom-0.5 end-0.5 !bg-[var(--bg-gray-light)] inline-flex rounded h-[calc(100%-3px)] min-w-[80px] items-center justify-center">
+            {{ 'ACCOUNTS.GOVERNMENTAL.REGISTER.LINK' | translate }}
+          </span>
+        </div>
+
+        <span
+          class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="flex pt-10 justify-between">
+    <button class="btn cancel-btn" type="button" (click)="cancel()">
+      {{ 'ACCOUNTS.GOVERNMENTAL.REGISTER.CANCEL' | translate }}
+    </button>
+
+    <div class="flex items-center gap-4">
+      <p-button label="{{ 'ACCOUNTS.GOVERNMENTAL.REGISTER.PREVIOUS' | translate }}" severity="secondary" />
+      <p-button label="{{ 'ACCOUNTS.GOVERNMENTAL.REGISTER.NEXT' | translate }}" (click)="nextStep()" />
+    </div>
+  </div>
+</form>

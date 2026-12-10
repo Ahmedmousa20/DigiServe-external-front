@@ -1,0 +1,53 @@
+import { ServicesCalendarDoc } from '@shared/models/Services/services-calendar';
+import { Invoice } from "@features/payment/invoice";
+import { InformativeDateModel } from "../../exhibition/informative-modification/informative-date-model";
+import { userProfile } from "../../Login/Profile";
+import { Service } from "../../workshop/workshop-details";
+
+export class SummitModificationPreview {
+  declare id: number;
+  declare informativeId: number;
+  declare nameAr: string;
+  declare nameEn: string;
+  declare shortName: string;
+  declare serviceNameEn: string;
+  declare serviceNameAr: string;
+  declare statusNameEn: string;
+  declare statusNameAr: string;
+  declare requestNumber: string;
+  declare fkServiceId: number;
+  declare service: Service;
+  declare creationUser: userProfile;
+  declare durationDays: number;
+  declare assigneeName: string;
+  declare assigneeNameAr: string;
+  declare invoice: Invoice | null;
+  declare creationDate: string;
+  declare isFeesNonRefundable: string;
+  declare isCorrectInfo: string;
+  declare isTermsAndConditions: string;
+  declare isDateChanged: boolean;
+  declare isPlaceChanged: boolean;
+  summitDate!: InformativeDateModel;
+  summitPlace!: any;
+  summitDetails!: any;
+  summitModifyToggle!: any;
+  summitModificationPlace !:any;
+  inbox!: any;
+  /** True when the request already has rows in `Services.ServicesCalender` */
+  hasCalenderRequest?: boolean;
+  calenderDocs?: ServicesCalendarDoc[];
+  summitModifyReason!: any;
+  requestActionLogs!: any;
+  regionObject!: any;
+  cityObject!: any;
+  locationCategory!: any;
+  eventVenueSpace!: any;
+  numberRegions!: any;
+  amountOfRentedSpace!: any;
+  locationDescription!: any;
+  halls!: any;
+  bokkEventLocationDocId!: string;
+  workplanDocId!: string;
+  parentApplicationNumber!: string;
+}

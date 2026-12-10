@@ -1,0 +1,317 @@
+<section class="mb-10">
+  <form [formGroup]="personalForm" (ngSubmit)="onSubmit()">
+    <!-- بيانات شخصية -->
+    <section class="mt-10">
+      <header>
+        <div class="flex items-center gap-2 mb-4">
+          <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+            {{ 'INDIVIDUAL_REGISTER.TITLE' | translate }}
+          </h2>
+          <div class="flex-1 border-b border-gray-300"></div>
+        </div>
+      </header>
+
+      <article>
+        <div class="grid grid-cols-2 gap-6 mb-4">
+          <div>
+            <label for="nationalId" class="label">
+              {{ 'INDIVIDUAL_REGISTER.NATIONAL_ID' | translate }}</label
+            >
+            <div class="relative">
+              <input
+                [maxlength]="defaultLengths.QID_MAX"
+                formControlName="nationalId"
+                id="nationalId"
+                pInputText
+                class="peer"
+                placeholder="{{ 'INDIVIDUAL_REGISTER.NATIONAL_ID' | translate }}"
+                fluid="true"
+              />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+              ></span>
+            </div>
+            <app-validation-messages [control]="nationalIdControl"></app-validation-messages>
+          </div>
+
+          <div>
+            <label for="fullNameAr" class="label">
+              {{ 'INDIVIDUAL_REGISTER.FULL_NAME_AR' | translate }}</label
+            >
+            <div class="relative">
+              <input
+                pInputText
+                formControlName="fullNameAr"
+                placeholder="{{ 'INDIVIDUAL_REGISTER.FULL_NAME_AR' | translate }}"
+                class="peer"
+                fluid="true"
+                id="fullNameAr"
+              />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+              ></span>
+            </div>
+            <app-validation-messages [control]="fullNameArControl"></app-validation-messages>
+          </div>
+
+          <div>
+            <label for="fullNameEn" class="label">
+              {{ 'INDIVIDUAL_REGISTER.FULL_NAME_EN' | translate }}</label
+            >
+            <div class="relative">
+              <input
+                pInputText
+                formControlName="fullNameEn"
+                placeholder="{{ 'INDIVIDUAL_REGISTER.FULL_NAME_EN' | translate }}"
+                class="peer"
+                id="fullNameEn"
+                fluid="true"
+              />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+              ></span>
+            </div>
+            <app-validation-messages [control]="fullNameEnControl"></app-validation-messages>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-6">
+          <div>
+            <div class="relative w-full group">
+              <label
+                for="birthDate"
+                class="text-sm font-normal text-[var(--color-onyx)] block mb-2 label"
+              >
+                {{ 'INDIVIDUAL_REGISTER.BIRTH_DATE' | translate }}
+              </label>
+              <div class="relative">
+                <p-datepicker
+                  appendTo="body"
+                  formControlName="birthDate"
+                  placeholder="{{ 'INDIVIDUAL_REGISTER.BIRTH_DATE' | translate }}"
+                  [showIcon]="true"
+                  iconDisplay="input"
+                  inputStyleClass="w-full"
+                  [maxDate]="maxDate"
+                  [defaultDate]="maxDate"
+                  class="block"
+                  [readonlyInput]="true"
+                  id="birthDate"
+                  [showClear]="true"
+                >
+                  <ng-template pTemplate="inputicon">
+                    <img alt="" src="assets/icons/calender-icon.svg" />
+                  </ng-template>
+                </p-datepicker>
+
+                <!-- underline reacts when anything inside the .group is focused -->
+                <span
+                  class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 group-focus-within:left-0 group-focus-within:w-full"
+                ></span>
+              </div>
+            </div>
+            <app-validation-messages [control]="birthDateControl"></app-validation-messages>
+          </div>
+
+          <!-- الجنسية -->
+          <div class="relative w-full group">
+            <label for="nationalitySelect" class="label">
+              {{ 'INDIVIDUAL_REGISTER.NATIONALITY' | translate }}</label
+            >
+            <div class="relative">
+              <p-select
+                [showClear]="true"
+                [optionLabel]="getPropertyName()"
+                [options]="NationalityActivation ? nationalities : []"
+                formControlName="nationalityId"
+                id="nationalitySelect"
+                name="nationalitySelect"
+                optionValue="id"
+                placeholder="{{ 'INDIVIDUAL_REGISTER.NATIONALITY' | translate }}"
+                class="w-full"
+                [disabled]="!NationalityActivation"
+              ></p-select>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 group-focus-within:left-0 group-focus-within:w-full"
+              ></span>
+            </div>
+            <app-validation-messages [control]="nationalityIdControl"></app-validation-messages>
+          </div>
+
+          <div class="relative w-full group">
+            <label for="genderSelect" class="label">{{
+              'INDIVIDUAL_REGISTER.GENDER' | translate
+            }}</label>
+            <div class="relative">
+              <p-select
+                [showClear]="true"
+                [optionLabel]="getPropertyName()"
+                [options]="GenderActivation ? genders : []"
+                formControlName="genderId"
+                id="genderSelect"
+                name="genderSelect"
+                optionValue="id"
+                placeholder="{{ 'INDIVIDUAL_REGISTER.GENDER' | translate }}"
+                class="w-full"
+                [disabled]="!GenderActivation"
+              ></p-select>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 group-focus-within:left-0 group-focus-within:w-full"
+              ></span>
+            </div>
+            <app-validation-messages [control]="genderIdControl"></app-validation-messages>
+          </div>
+
+          <div class="relative w-full group">
+            <label for="educationLevelSelect" class="label">{{
+              'INDIVIDUAL_REGISTER.EDUCATION_LEVEL' | translate
+            }}</label>
+            <p-select
+              [showClear]="true"
+              [optionLabel]="getPropertyName()"
+              [options]="EducationActivation ? educationLevels : []"
+              formControlName="educationLevelId"
+              id="educationLevelSelect"
+              name="educationLevelSelect"
+              optionValue="id"
+              placeholder="{{ 'INDIVIDUAL_REGISTER.EDUCATION_LEVEL' | translate }}"
+              class="w-full"
+              [disabled]="!EducationActivation"
+            ></p-select>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 group-focus-within:left-0 group-focus-within:w-full"
+            ></span>
+            <app-validation-messages [control]="educationLevelIdControl"></app-validation-messages>
+          </div>
+
+          <!-- كلمة المرور -->
+          <div>
+            <div class="relative w-full group">
+              <label for="password" class="label">{{
+                'INDIVIDUAL_REGISTER.PASSWORD' | translate
+              }}</label>
+              <p-password
+                formControlName="password"
+                [feedback]="false"
+                toggleMask="true"
+                placeholder="{{ 'INDIVIDUAL_REGISTER.PASSWORD' | translate }}"
+                class="w-full peer"
+                fluid="true"
+                id="password"
+              ></p-password>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 group-focus-within:left-0 group-focus-within:w-full"
+              ></span>
+            </div>
+            <app-validation-messages [control]="passwordControl"></app-validation-messages>
+          </div>
+
+          <!-- تأكيد كلمة المرور -->
+          <div>
+            <div class="relative w-full group">
+              <label for="confirmPassword" class="label">{{
+                'INDIVIDUAL_REGISTER.CONFIRM_PASSWORD' | translate
+              }}</label>
+              <p-password
+                formControlName="confirmPassword"
+                [feedback]="false"
+                toggleMask="true"
+                placeholder="{{ 'INDIVIDUAL_REGISTER.CONFIRM_PASSWORD' | translate }}"
+                class="w-full peer"
+                fluid="true"
+                id="confirmPassword"
+              ></p-password>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 group-focus-within:left-0 group-focus-within:w-full"
+              ></span>
+            </div>
+
+            <app-validation-messages [control]="confirmPasswordControl"></app-validation-messages>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- بيانات الاتصال -->
+    <section class="mt-10">
+      <header>
+        <div class="flex items-center gap-2 mb-4">
+          <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+            {{ 'INDIVIDUAL_REGISTER.CONTACT_INFORMATION' | translate }}
+          </h2>
+          <div class="flex-1 border-b border-gray-300"></div>
+        </div>
+      </header>
+
+      <article>
+        <div class="grid grid-cols-2 gap-6">
+          <div class="relative w-full group">
+            <label for="regionSelect" class="label">{{
+              'INDIVIDUAL_REGISTER.REGION' | translate
+            }}</label>
+            <div class="relative">
+              <!-- <p-select
+                formControlName="regionId"
+                [optionLabel]="getPropertyName()"
+                [options]="RegionActivation ? regions : []"
+                class="w-full"
+                id="regionSelect"
+                name="regionSelect"
+                optionValue="id"
+                placeholder="{{ 'INDIVIDUAL_REGISTER.REGION' | translate }}"
+                [disabled]="!RegionActivation"
+                (onChange)="onRegionChange($event.value)"
+              ></p-select> -->
+
+              <app-generic-select
+                controlName="regionId"
+                [valueProp]="'id'"
+                [options]="regions"
+                [labelProp]="getPropertyName()"
+              ></app-generic-select>
+
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 group-focus-within:left-0 group-focus-within:w-full"
+              ></span>
+            </div>
+            <app-validation-messages [control]="regionIdControl"></app-validation-messages>
+          </div>
+
+          <div class="relative w-full group">
+            <label for="citySelect" class="label">{{
+              'INDIVIDUAL_REGISTER.CITY' | translate
+            }}</label>
+            <div class="relative">
+              <!-- <p-select
+                formControlName="cityId"
+                [optionLabel]="getPropertyNameForCity()"
+                [options]="CityActivation ? cities : []"
+                formControlName="cityId"
+                id="citySelect"
+                name="citySelect"
+                optionValue="id"
+                placeholder="{{ 'INDIVIDUAL_REGISTER.CITY' | translate }}"
+                class="w-full"
+                [disabled]="!CityActivation"
+              ></p-select> -->
+
+              <app-generic-select
+                controlName="cityId"
+                [dependsOn]="'regionId'"
+                [valueProp]="'id'"
+                [options]="cities"
+                [labelProp]="getPropertyNameForCity()"
+                [fetchOptionsFn]="getCitiesByRegionId"
+              ></app-generic-select>
+
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 group-focus-within:left-0 group-focus-within:w-full"
+              ></span>
+            </div>
+            <app-validation-messages [control]="cityIdControl"></app-validation-messages>
+          </div>
+        </div>
+      </article>
+    </section>
+  </form>
+</section>

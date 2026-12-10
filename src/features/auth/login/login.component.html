@@ -1,0 +1,105 @@
+<section
+  class="my-20 max-w-[600px] rounded-2xl shadow-[0_8px_8px_-4px_rgba(16,24,40,0.03),_0_20px_24px_-4px_rgba(16,24,40,0.08)] bg-[var(--bg-white)] overflow-hidden mx-auto"
+>
+  <div
+    class="form-title py-4 px-6 flex justify-center flex-col items-center sm:py-6 sm:px-8 md:py-8 md:px-12 lg:py-10 lg:px-16"
+  >
+    <img class="h-[91.2px]" src="/assets/shared/login-logo.png" alt="" />
+    <h1 class="text-[24px] font-bold text-[var(--color-white)] mt-2">
+      {{ 'LOGIN_PAGE.LOGIN_LBL' | translate }}
+    </h1>
+  </div>
+  <form
+    class="py-[24px] px-[24px] sm:py-[32px] sm:px-[40px] md:py-[48px] md:px-[64px] lg:py-[48px] lg:px-[80px]"
+    [formGroup]="loginForm"
+    (ngSubmit)="onSubmit()"
+  >
+    <div class="mb-6 relative w-full">
+      <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+        {{ 'LOGIN_PAGE.USERNAME_LBL' | translate }}</label
+      >
+      <input
+        formControlName="username"
+        id="userName"
+        pInputText
+        class="peer"
+        type="email"
+        placeholder="{{ 'LOGIN_PAGE.USERNAME_LBL' | translate }}"
+        fluid="true"
+      />
+      <span
+        class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+      ></span>
+    </div>
+    <div class="relative w-full group">
+      <label class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+        {{ 'LOGIN_PAGE.PASSWORD_LBL' | translate }}
+      </label>
+
+      <p-password
+        formControlName="password"
+        id="password"
+        type="password"
+        placeholder="{{ 'LOGIN_PAGE.PASSWORD_LBL' | translate }}"
+        fluid="true"
+        feedback="false"
+        [toggleMask]="true"
+      ></p-password>
+
+      <span
+        class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 group-focus-within:left-0 group-focus-within:w-full"
+      ></span>
+    </div>
+    <div class="flex items-center justify-between mt-4 pt-4 border-t border-[var(--border-silver)]">
+      <div class="relative flex space-x-2">
+        <input
+          type="checkbox"
+          class="appearance-none w-6 h-6 border border-[var(--border-storm)] rounded-[2px] checked:bg-[var(--bg-deep-emerald)] checked:border-transparent focus:outline-none peer"
+        />
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="absolute start-1 top-1 w-4 h-4 text-[var(--color-white)] pointer-events-none scale-0 peer-checked:scale-100 transition-transform"
+        >
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+
+        <div>
+          <label class="text-[var(--color-charcoal)] font-semibold cursor-pointer">
+            {{ 'LOGIN_PAGE.REMEMBER' | translate }}
+          </label>
+        </div>
+      </div>
+      <button type="button" class="btn gray-btn-transparent" (click)="navigateToForgotPassword()">
+        {{ 'LOGIN_PAGE.FORGET_PASSEWORD' | translate }}
+      </button>
+    </div>
+
+    <div class="mt-10 flex items-center flex-wrap gap-4 justify-center">
+      <button type="submit" class="btn justify-center green-btn w-full" (click)="login()">
+        {{ 'LOGIN_PAGE.LOGIN_BTN' | translate }}
+      </button>
+      <div class="text-[var(--color-charcoal)] font-semibold">
+        <span>{{ 'LOGIN_PAGE.NO_ACCOUNT' | translate }} </span
+        ><a
+          href="/register-complete-data/step/1"
+          class="text-[var(--color-emerald)] hover:text-[var(--color-mint-light)] hover:underline"
+        >
+          {{ 'LOGIN_PAGE.SIGN_UP' | translate }}</a
+        >
+      </div>
+    </div>
+    <!-- <div class="mt-14 pt-8 border-t border-[var(--border-silver)]">
+      <p class="text-[var(--color-charcoal)] font-semibold text-center mb-3">
+        {{ 'LOGIN_PAGE.ABSHER_SIGN_UP_DESC' | translate }}
+      </p>
+      <button class="btn justify-center green-btn w-full" type="button" (click)="loginViaNafath()">
+        {{ 'LOGIN_PAGE.SIGN_UP_WITH_ABSHER' | translate }}
+      </button>
+    </div> -->
+  </form>
+</section>

@@ -1,0 +1,13 @@
+.card-item-step:not(:last-child) {
+    position: relative;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 5px;
+        inset-inline-start: 12px;
+        width: 2px;
+        height: 100%;
+        background-color: #1b8354;
+    }
+}

@@ -1,0 +1,266 @@
+<section class="p-6 rounded-2xl bg-[var(--bg-white)] mb-12">
+  <header>
+    <h4
+      class="text-[var(--color-charcoal)] pb-[18px] font-bold text-2xl mb-8 border-b border-[var(--border-silver)]"
+    >
+      المكان المستضيف
+    </h4>
+  </header>
+  <article>
+    <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+      <div>
+        <label class="label" for="regionSelect"
+          >تصنيف الموقع
+          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+        </label>
+        <div class="relative">
+          <p-select
+            class="w-full peer"
+            [options]="types"
+            [(ngModel)]="selectedType"
+            placeholder="تصنيف الموقع"
+            optionLabel="name"
+          >
+          </p-select>
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+          ></span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <div>
+          <label class="label" for="regionSelect"
+            >المنطقة
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+          </label>
+          <div class="relative">
+            <p-select
+              class="w-full peer"
+              id="regionSelect"
+              name="regionSelect"
+              optionValue="id"
+              placeholder="المنطقة"
+            >
+            </p-select>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+        </div>
+        <div>
+          <label class="label" for="regionSelect"
+            >المدينة / المحافظة
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+          </label>
+          <div class="relative">
+            <p-select
+              class="w-full peer"
+              id="regionSelect"
+              name="regionSelect"
+              optionValue="id"
+              placeholder="المدينة / المحافظة"
+            >
+            </p-select>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+      <div>
+        <label class="label" for="regionSelect"
+          >اسم الموقع
+          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+        </label>
+        <div class="relative">
+          <p-select
+            class="w-full peer"
+            id="regionSelect"
+            name="regionSelect"
+            optionValue="id"
+            placeholder="اسم الموقع"
+          >
+          </p-select>
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+          ></span>
+        </div>
+      </div>
+      <div class="relative">
+        <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+          عدد القاعات المخصصة للعرض
+        </label>
+        <p-inputnumber
+          class="peer w-full"
+          [showButtons]="true"
+          buttonLayout="horizontal"
+          spinnerMode="vertical"
+          inputId="vertical"
+        >
+          <ng-template #incrementbuttonicon>
+            <span class="pi pi-plus"></span>
+          </ng-template>
+          <ng-template #decrementbuttonicon>
+            <span class="pi pi-minus"></span>
+          </ng-template>
+        </p-inputnumber>
+        <span
+          class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+        ></span>
+      </div>
+      <div class="">
+        <div class="bg-[var(--bg-soft-gray)] px-6 py-4 rounded-lg flex flex-col ms-0 sm:ms-auto">
+          <span class="text-[var(--color-smoke)] text-sm">مساحة موقع الفعالية بالمتر المربع</span>
+          <strong class="text-[var( --bg-soft-gray)] font-bold">2500 م2</strong>
+        </div>
+      </div>
+      <div class="area-input">
+        <label class="label" for="shiftName">
+          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+          مقدار المساحة المستأجرة
+        </label>
+
+        <div class="relative input-container">
+          <input
+            fluid="true"
+            pInputText
+            class="peer w-full pr-[55px]"
+            type="text"
+            placeholder="مقدار المساحة المستأجرة"
+          />
+
+          <!-- Instead of ::after, we use a span -->
+          <span
+            class="absolute top-1/2 -translate-y-1/2 end-[2px] w-[47px] h-[calc(100%-2px)] bg-[var(--bg-gray-light)] text-[var(--color-silver)] flex justify-center items-center rounded-[4px] pointer-events-none"
+          >
+            م2
+          </span>
+
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+          ></span>
+        </div>
+      </div>
+    </div>
+    <div class="mb-12">
+      <header>
+        <div class="flex items-center gap-2 mb-2">
+          <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+            القاعات المخصصة للعرض
+          </h2>
+          <div class="flex-1 border-b border-gray-300"></div>
+        </div>
+      </header>
+
+      <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6 items-end">
+        <div class="lg:col-span-5">
+          <label class="label" for="regionSelect"
+            >اسم القاعة
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+          </label>
+          <div class="relative">
+            <p-select
+              class="w-full peer"
+              id="regionSelect"
+              name="regionSelect"
+              optionValue="id"
+              placeholder="اسم القاعة"
+            >
+            </p-select>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 me-auto">
+          <div
+            class="bg-[var(--bg-soft-gray)] px-6 py-2 rounded-lg flex flex-col w-fit ms-0 sm:ms-auto"
+          >
+            <span class="text-[var(--color-smoke)] text-sm">الطاقة الاستيعابية</span>
+            <strong class="text-[var( --bg-soft-gray)] font-bold">50</strong>
+          </div>
+        </div>
+        <div class="lg:col-span-2 ms-auto">
+          <button class="black-btn btn ms-auto">
+            <i class="pi pi-plus"></i>
+            اضافة
+          </button>
+        </div>
+      </div>
+      <div class="flex-1 grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6 items-end">
+        <div>
+          <h4 class="text-[var(--color-onyx)] text-sm mb-1">
+            تمت تغطية 40 من اجمالي الحضور 80، المتبقي 40 شخص
+          </h4>
+          <div class="h-1 bg-[var(--bg-gray-light)] rounded relative">
+            <span
+              class="absolute bottom-0 start-0 w-[50%] h-full bg-[var(--bg-forest-green)] rounded"
+            ></span>
+          </div>
+        </div>
+      </div>
+
+      <p-table [value]="attendance">
+        <ng-template #header>
+          <tr>
+            <th>م</th>
+            <th>الطاقة الاستيعابية</th>
+            <th>خيارات</th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-attendance>
+          <tr>
+            <td>1</td>
+            <td>40</td>
+            <td class="w-[36px]">
+              <button class="delete-btn">
+                <img src="/assets/icons/delete.svg" alt="" />
+              </button>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+    <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+      <div>
+        <label class="label" for="regionSelect">
+          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+          خطة العمل
+        </label>
+        <p class="text-[var(--color-storm)] text-sm my-2 mb-4">
+          الحد الأقصى لحجم الملف المسموح به هو 2 ميجابايت، وتشمل الصيغ المدعومة .jpg و .png و .pdf.
+        </p>
+        <label for="file" class="btn black-btn w-fit">تصفح الملفات</label>
+        <input type="file" hidden id="file" />
+      </div>
+      <div>
+        <label class="label" for="regionSelect">
+          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+          المخطط العام للفعالية
+        </label>
+        <p class="text-[var(--color-storm)] text-sm my-2 mb-4">
+          الحد الأقصى لحجم الملف المسموح به هو 2 ميجابايت، وتشمل الصيغ المدعومة .jpg و .png و .pdf.
+        </p>
+        <label for="file" class="btn black-btn w-fit">تصفح الملفات</label>
+        <input type="file" hidden id="file" />
+      </div>
+      <div>
+        <label class="label" for="regionSelect">
+          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+          حجز موقع الفعالية
+        </label>
+        <p class="text-[var(--color-storm)] text-sm my-2 mb-4">
+          الحد الأقصى لحجم الملف المسموح به هو 2 ميجابايت، وتشمل الصيغ المدعومة .jpg و .png و .pdf.
+        </p>
+        <label for="file" class="btn black-btn w-fit">تصفح الملفات</label>
+        <input type="file" hidden id="file" />
+      </div>
+    </div>
+  </article>
+</section>

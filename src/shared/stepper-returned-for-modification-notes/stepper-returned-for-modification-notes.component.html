@@ -1,0 +1,24 @@
+<div
+    class="px-6 py-4 rounded-lg border border-[var(--bg-slate-light)] bg-[var(--bg-white)]  mb-8 flex flex-col sm:flex-row gap-3 border-s-8 border-s-[var(--border-orange)]">
+    <div>
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 20C0 8.954 8.954 0 20 0s20 8.954 20 20-8.954 20-20 20S0 31.046 0 20z" fill="#FFFAEB" />
+            <path
+                d="m19.577 19.792-.207-.001a.625.625 0 1 1 0-1.25h.028c.171 0 .356 0 .512.02.183.025.416.089.613.285.197.197.26.43.284.613.021.156.021.34.021.512v4.195a.625.625 0 1 1-1.25 0v-4.374zM19.995 15.833a.833.833 0 0 0 0 1.666h.007a.833.833 0 1 0 0-1.666h-.007z"
+                fill="#B54708" />
+            <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M11.043 20a8.958 8.958 0 1 0 17.917 0 8.958 8.958 0 0 0-17.917 0zm8.958 7.708a7.708 7.708 0 1 1 0-15.417 7.708 7.708 0 0 1 0 15.417z"
+                fill="#B54708" />
+        </svg>
+    </div>
+    <div>
+        <h4 class="text-[var(--color-charcoal)] mb-2 font-bold">
+            تم إعادة الطلب لاستكمال المتطلبات الموضحة أدناه
+        </h4>
+        <ul class="text-[var(--text-color)]">
+            <li>
+             {{ lastActionLog?.externalMessage || 'لا توجد ملاحظات' }}
+            </li>
+        </ul>
+    </div>
+</div>

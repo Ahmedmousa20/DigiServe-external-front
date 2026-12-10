@@ -1,0 +1,219 @@
+<div class="modal-container">
+  <div class="p-6">
+    <button class="block ms-auto" (click)="close()">
+      <i class="pi pi-times"></i>
+    </button>
+
+    <h3 class="text-[var(--color-charcoal)] font-[600] mb-4 text-lg sm:text-xl">
+      اضافة متحدث جديد
+    </h3>
+    <form [formGroup]="form" >
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="label" for="fullNameAr">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            الاسم الرباعي
+          </label>
+          <div class="relative">
+            <input
+              class="peer"
+              fluid="true"
+              pInputText
+              placeholder="الاسم الرباعي"
+              type="text"
+              id="fullNameAr"
+              formControlName="fullNameAr"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <app-validation-messages [control]="getControl('fullNameAr')"></app-validation-messages>
+        </div>
+
+            <div>
+          <label class="label" for="documentTypeSelect">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'INFORMATIVE.DOCUMENT_TYPE' | translate }}
+          </label>
+          <div>
+            <div class="relative">
+              <p-select
+                class="w-full peer"
+                [options]="documentTypeData"
+                optionValue="id"
+                optionLabel="lookupAr"
+                id="documentTypeSelect"
+                placeholder="{{ 'INFORMATIVE.DOCUMENT_TYPE' | translate }}"
+                formControlName="fkDocumentTypeId"
+                [disabled]="isDocumentTypeDisabled"
+                (onChange)="onDocumentTypeChange($event)"
+              >
+              </p-select>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+              ></span>
+            </div>
+            <app-validation-messages
+              [control]="getControl('fkDocumentTypeId')"
+            ></app-validation-messages>
+          </div>
+        </div>
+
+        <div>
+          <label class="label" for="documentNumberInput">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            رقم الوثيقة
+          </label>
+          <div class="relative">
+            <input
+              class="peer"
+              fluid="true"
+              id="documentNumberInput"
+              pInputText
+              placeholder="رقم الوثيقة"
+              type="text"
+              formControlName="documentNumber"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <app-validation-messages
+            [control]="getControl('documentNumber')"
+          ></app-validation-messages>
+        </div>
+        <div>
+          <label class="label" for="nationalitySelect">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span> الجنسية
+          </label>
+          <div>
+            <div class="relative">
+              <p-select
+                class="w-full peer"
+                [options]="nationalityData"
+                optionValue="id"
+                optionLabel="lookupAr"
+                id="regionSelect"
+                placeholder="{{ 'INFORMATIVE.NATIONALITY' | translate }}"
+                formControlName="fkNationalityId"
+                (onChange)="onNationalityChange($event)"
+              >
+              </p-select>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+              ></span>
+            </div>
+          </div>
+          <app-validation-messages
+            [control]="getControl('fkNationalityId')"
+          ></app-validation-messages>
+        </div>
+
+        <div>
+          <label class="label" for="countryNameSelect">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span> بلد الإقامة
+          </label>
+          <div>
+            <div class="relative">
+              <p-select
+                class="w-full peer"
+                [options]="countriesData"
+                optionValue="id"
+                optionLabel="lookupAr"
+                id="regionSelect"
+                placeholder="{{ 'INFORMATIVE.NATIONALITY' | translate }}"
+                formControlName="fkCountryId"
+                                (onChange)="onCountryChange($event)"
+
+              >
+              </p-select>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+              ></span>
+            </div>
+          </div>
+          <app-validation-messages [control]="getControl('countryName')"></app-validation-messages>
+        </div>
+
+
+
+        <div>
+          <label class="label" for="countryCodeSelect">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span> رمز الدولة
+          </label>
+          <div class="relative">
+            <p-select
+              class="w-full peer"
+              id="countryCodeSelect"
+              placeholder="رمز الدولة"
+              formControlName="countryCodeNumber"
+              [options]="countryCodeNumber"
+              optionLabel="label"
+              optionValue="value"
+            >
+            </p-select>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <app-validation-messages
+            [control]="getControl('countryCodeNumber')"
+          ></app-validation-messages>
+        </div>
+
+        <div>
+          <label class="label" for="phoneNumberInput">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            رقم الجوال
+          </label>
+          <div class="relative">
+            <input
+              class="peer"
+              fluid="true"
+              pInputText
+              placeholder="رقم الجوال"
+              type="text"
+              id="phoneNumberInput"
+              formControlName="phoneNumber"
+              [maxlength]="15"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <app-validation-messages [control]="getControl('phoneNumber')"></app-validation-messages>
+        </div>
+
+        <div>
+          <label class="label" for="emailInput">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            البريد الالكتروني
+          </label>
+          <div class="relative">
+            <input
+              class="peer"
+              fluid="true"
+              pInputText
+              placeholder="البريد الالكتروني"
+              type="email"
+              id="emailInput"
+              formControlName="email"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <app-validation-messages [control]="getControl('email')"></app-validation-messages>
+        </div>
+      </div>
+
+      <div class="actions mt-6 flex items-center justify-between gap-4">
+        <button type="button" class="btn cancel-btn" (click)="close()">الغاء</button>
+        <button type="button" class="btn green-btn"   (click)="addSpeaker()"
+>{{ 'COMMON.ADD' | translate }}
+</button>
+      </div>
+    </form>
+  </div>
+</div>

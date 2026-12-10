@@ -1,0 +1,67 @@
+.workshop {
+  background-image: url('/assets/imgs/workshop-bg.png');
+  background-size: cover;
+  border-radius: 8px;
+}
+
+.input-cont:has(input:checked)+.input-box {
+  background-color: red !important;
+}
+
+.services {
+  background-image: url('/assets/imgs/progress-indecator.png');
+  background-size: cover;
+  border-radius: 16px;
+  position: relative;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  // &::after {
+  //   content: '';
+  //   position: absolute;
+  //   top: 50px;
+  //   left: 100%;
+  //   border-width: 15px;
+  //   border-style: solid;
+  //   border-color: transparent transparent transparent var(--bg-deep-emerald);
+  // }
+}
+
+.input-container:has(input:checked)+.input-img {
+  background-color: var(--bg-emerald-green);
+
+  // img {
+  //   filter: brightness(0) invert(1);
+  // }
+}
+
+.service {
+  cursor: pointer;
+  position: relative;
+
+  &:after {
+    content: '';
+    position: absolute;
+    top: 50px;
+    inset-inline-end: -48px;
+    border-width: 15px;
+    border-style: solid;
+    border-color: transparent transparent transparent var(--bg-deep-emerald);
+    display: none;
+    transform: scale(-1);
+  }
+
+  &:has(input:checked) {
+    &:after {
+      display: block;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    &:after {
+      display: none !important;
+    }
+  }
+}

@@ -1,0 +1,216 @@
+<form [formGroup]="form">
+  <section class="px-6 pt-6">
+    <header>
+      @if (!isDateChanged()) {
+        <h4
+          class="text-[var(--color-charcoal)] pb-[18px] font-bold text-2xl mb-8 border-b border-[var(--border-silver)]"
+        >
+          {{ 'INFORMATIVE.EVENT_DAYS' | translate }}
+        </h4>
+      }
+    </header>
+    <article>
+      <div
+        class="px-6 py-4 rounded-lg border border-[var(--bg-slate-light)] bg-[var(--bg-white)] mb-12 flex flex-col sm:flex-row gap-3 border-s-8 border-s-[var(--border-light-blue)]"
+      >
+        <div>
+          <svg
+            width="40"
+            height="40"
+            viewBox="0 0 40 40"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M0 20C0 8.954 8.954 0 20 0s20 8.954 20 20-8.954 20-20 20S0 31.046 0 20z"
+              fill="#EFF8FF"
+            />
+            <path
+              d="m19.575 19.793-.207-.001a.625.625 0 0 1 0-1.25h.029c.17 0 .355 0 .511.02.183.025.417.088.613.285.197.196.26.43.284.613.021.156.021.34.021.511v4.196a.625.625 0 0 1-1.25 0v-4.374zM19.993 15.833a.833.833 0 0 0 0 1.667H20a.833.833 0 1 0 0-1.667h-.007z"
+              fill="#175CD3"
+            />
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M11.041 20a8.958 8.958 0 1 0 17.917 0 8.958 8.958 0 0 0-17.917 0zm8.958 7.708a7.708 7.708 0 1 1 0-15.416 7.708 7.708 0 0 1 0 15.416z"
+              fill="#175CD3"
+            />
+          </svg>
+        </div>
+        <div>
+          <h4 class="text-[var(--color-charcoal)] mb-2 font-bold">
+            {{ 'INFORMATIVE.EVENT_CREATION_REGULATIONS' | translate }}
+          </h4>
+          <ul class="text-[var(--text-color)]">
+            <li>
+              {{ 'INFORMATIVE.EVENT_CREATION_REGULATION_DESC' | translate : {
+                          daysBefore:
+                            seTtingOfNumberOfDates.beforeYouPick,
+                          eventDuration:
+                            seTtingOfNumberOfDates.maxEndDateCanChoose,
+                        }
+                        }}
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div>
+          <div class="relative date">
+            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'INFORMATIVE.START_DATE_GREGORIAN' | translate }}
+            </label>
+            <p-datepicker
+              [hourFormat]="'12'"
+              [iconDisplay]="'input'"
+              [placeholder]="'INFORMATIVE.START_DATE_GREGORIAN' | translate"
+              [showIcon]="true"
+              class="peer block w-full"
+              id="date"
+              inputId="icondisplay"
+              formControlName="issueDateGregorian"
+              [minDate]="minStartDate"
+              appendTo="body"
+            >
+              <ng-template pTemplate="inputicon">
+                <img alt="" src="assets/icons/calender-icon.svg" />
+              </ng-template>
+            </p-datepicker>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <app-validation-messages
+            [control]="getControl('issueDateGregorian')"
+          ></app-validation-messages>
+        </div>
+        <div class="relative date higri">
+          <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'INFORMATIVE.START_DATE_HIJRI' | translate }}
+          </label>
+          <div>
+            <img alt="" src="assets/icons/calender-icon.svg" />
+            <input
+              pInputText
+              type="text"
+              class="peer block w-full"
+              readonly
+              [placeholder]="'INFORMATIVE.PLACE_HOLDER_HIGRI' | translate"
+              formControlName="issueDateHijri"
+              value="{{ form.value.issueDateHijri ? ' ' + form.value.issueDateHijri + '' : '' }}"
+            />
+          </div>
+        </div>
+        <div>
+          <div class="relative date">
+            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'INFORMATIVE.END_DATE_GREGORIAN' | translate }}
+            </label>
+            <p-datepicker
+              [hourFormat]="'12'"
+              [iconDisplay]="'input'"
+              [placeholder]="'INFORMATIVE.END_DATE_GREGORIAN' | translate"
+              [showIcon]="true"
+              class="peer block w-full"
+              id="date"
+              inputId="icondisplay"
+              formControlName="dueDateGregorian"
+              [minDate]="minEndDate"
+              [maxDate]="maxEndDate"
+              appendTo="body"
+            >
+              <ng-template pTemplate="inputicon">
+                <img alt="" src="assets/icons/calender-icon.svg" />
+              </ng-template>
+            </p-datepicker>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <app-validation-messages
+            [control]="getControl('dueDateGregorian')"
+          ></app-validation-messages>
+        </div>
+        <div class="relative date higri">
+          <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'INFORMATIVE.END_DATE_HIJRI' | translate }}
+          </label>
+          <div>
+            <img alt="" src="assets/icons/calender-icon.svg" />
+            <input
+              pInputText
+              type="text"
+              class="peer block w-full"
+              readonly
+              formControlName="dueDateHijri"
+              value="{{ form.value.dueDateGregorian ? ' ' + form.value.dueDateHijri + '' : '' }}"
+              [placeholder]="'INFORMATIVE.PLACE_HOLDER_HIGRI' | translate"
+            />
+          </div>
+        </div>
+        <div>
+          <div class="relative time">
+            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'INFORMATIVE.TIME_FROM' | translate }}
+            </label>
+            <p-datepicker
+              [hourFormat]="'12'"
+              [iconDisplay]="'input'"
+              [placeholder]="'INFORMATIVE.TIME_FROM' | translate"
+              [showIcon]="true"
+              [timeOnly]="true"
+              class="peer block w-full"
+              id="time-pick-from"
+              inputId="icondisplay"
+              name="time-pick-from"
+              formControlName="timeFrom"
+              appendTo="body"
+            >
+              <ng-template pTemplate="inputicon">
+                <img alt="" src="assets/icons/time-icon.svg" />
+              </ng-template>
+            </p-datepicker>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <app-validation-messages [control]="getControl('timeFrom')"></app-validation-messages>
+        </div>
+        <div>
+          <div class="relative time">
+            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'INFORMATIVE.TIME_TO' | translate }}
+            </label>
+            <p-datepicker
+              [hourFormat]="'12'"
+              [iconDisplay]="'input'"
+              [placeholder]="'INFORMATIVE.TIME_TO' | translate"
+              [showIcon]="true"
+              [timeOnly]="true"
+              class="peer block w-full"
+              id="time-pick-from"
+              inputId="icondisplay"
+              name="time-pick-from"
+              formControlName="timeTo"
+              appendTo="body"
+            >
+              <ng-template pTemplate="inputicon">
+                <img alt="" src="assets/icons/time-icon.svg" />
+              </ng-template>
+            </p-datepicker>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <app-validation-messages [control]="getControl('timeTo')"></app-validation-messages>
+        </div>
+      </div>
+    </article>
+  </section>
+</form>

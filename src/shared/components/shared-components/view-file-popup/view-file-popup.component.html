@@ -1,0 +1,31 @@
+<div class="modal-container">
+  <div class="p-6">
+    <div class="popup-header">
+      <button type="button" class="block ms-auto" (click)="close()">
+        <i class="pi pi-times"></i>
+      </button>
+      <h3 class="text-[#1f2a37] font-[600] mb-4 text-lg sm:text-xl truncate">{{ data.header }}</h3>
+    </div>
+
+    <div class="popup-body">
+      <iframe *ngIf="!data.isImage && !data.isVideo" [src]="data.url" frameborder="0" class="file-viewer"></iframe>
+
+      <img *ngIf="data.isImage" [src]="data.url" class="file-viewer" alt="image" />
+
+      <video *ngIf="data.isVideo" [src]="data.url" class="file-viewer" controls autoplay playsinline></video>
+    </div>
+
+    <div class="actions mt-6 flex items-center justify-between gap-4">
+      <button class="btn cancel-btn" (click)="close()">{{ 'COMMON.CANCEL' | translate }}</button>
+      <button class="btn green-btn" (click)="downloadFile(data)">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M10.625 4.167a.625.625 0 1 0-1.25 0v7.051l-.005-.006a21.817 21.817 0 0 1-.508-.63l-.037-.048a7.882 7.882 0 0 0-.46-.553.625.625 0 0 0-.896.871c.074.076.195.228.373.454l.039.05c.158.202.344.438.536.664.205.243.434.494.664.69.115.098.245.194.384.269.135.072.32.146.535.146.216 0 .4-.074.536-.146.139-.075.269-.171.384-.27.23-.195.459-.446.664-.689.191-.226.377-.462.536-.664l.039-.05a7.21 7.21 0 0 1 .373-.454.625.625 0 1 0-.896-.87c-.131.134-.3.348-.46.552l-.037.047c-.161.205-.333.424-.509.631l-.005.006V4.167zM4.167 15.208a.625.625 0 1 0 0 1.25h11.667a.625.625 0 0 0 0-1.25H4.167z"
+            fill="#fff" />
+        </svg>
+
+    {{ 'COMMON.DOWNLOAD' | translate }}
+      </button>
+    </div>
+  </div>
+</div>

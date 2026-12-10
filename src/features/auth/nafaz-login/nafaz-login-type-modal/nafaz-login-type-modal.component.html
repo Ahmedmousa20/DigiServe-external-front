@@ -1,0 +1,42 @@
+<div class="modal-container !rounded-[60px] !overflow-hidden ">
+  <div class="p-6 rounded-2xl">
+    <div>
+      <button class="block ms-auto">
+        <i class="pi pi-times" (click)="onCancel()"></i>
+      </button>
+    </div>
+    <h3 class="text-[var(--color-charcoal)] font-[600] mb-4 text-lg sm:text-xl mt-6">
+      {{ 'USER_PROFILE.CHOOSE_LINKED_ACCOUNT' | translate }}
+    </h3>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <label *ngFor="let account of linkedAccounts" [for]="account.id" (click)="onSelectAccount(account.id)"
+        class="service">
+        <div class="border border-[var(--border-silver)] rounded-2xl p-4 flex items-center justify-between">
+          <div>
+            <h5 class="text-[var(--color-charcoal)] font-bold text-lg mb-2">
+              {{localizationService.getLocalizedValueArAndEn(account.entityType,'name')}}
+            </h5>
+            <span
+              class="text-[var(--color-charcoal)]">{{localizationService.getLocalizedValueArAndEn(account,'name')}}</span>
+          </div>
+          <div class="flex items-start justify-between gap-4">
+            <div class="relative w-6 h-6 order-2 input-container">
+              <input type="radio"
+                class="peer h-6 w-6 cursor-pointer appearance-none rounded-full border border-[var(--border-silver)] checked:border-[var(--bg-forest-green)] transition-all"
+                [id]="account.id" name="service" />
+              <span
+                class="absolute bg-[var(--bg-forest-green)] w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2">
+              </span>
+            </div>
+          </div>
+        </div>
+      </label>
+    </div>
+
+    <div class="actions mt-6 flex items-center justify-between gap-4">
+      <button class="btn cancel-btn" (click)="onCancel()">{{ 'USER_PROFILE.CANCEL' | translate }}</button>
+      <button class="btn green-btn" type="button" (click)="onConfirm()">{{ 'USER_PROFILE.LOGIN' | translate }}</button>
+    </div>
+  </div>
+</div>

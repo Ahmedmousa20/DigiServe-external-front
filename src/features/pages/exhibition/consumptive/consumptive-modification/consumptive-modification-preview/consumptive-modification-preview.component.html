@@ -1,0 +1,689 @@
+<div class="edit-request-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+    <p-breadcrumb class="max-w-full" [model]="items" [home]="home" />
+    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">
+      {{ 'REQUEST_DEATAILS.REQUEST_DETAILS_TITLE' | translate }}
+    </h3>
+  </div>
+
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6">
+    <app-request-info [userProfile]="userProfile" [requestInfo]="requestInfo"></app-request-info>
+
+    <!-- <section class="bg-[#1f2a37] rounded-2xl p-4 sm:p-6 mb-6">
+      <header>
+        <h3 class="text-white mb-4 font-semibold">{{ 'INFORMATIVE.SUMMARY_TITLE' | translate }}</h3>
+      </header>
+      <article class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div>
+          <span class="text-[var(--color-white)] text-sm">{{
+            'REQUEST_DEATAILS.REQUEST_NUMBER' | translate
+          }}</span>
+          <h5
+            class="text-[#88d8ad] text-base font-semibold mt-2 cursor-pointer"
+            (click)="navigateToParent()"
+          >
+            {{ Cmodification?.parentApplicationNumber || '-' }}
+          </h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-white)] text-sm">{{
+            'REQUEST_DEATAILS.CREATION_DATE' | translate
+          }}</span>
+          <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+            {{ consumptive?.creationDate | date: 'dd/MM/yyyy' }}
+          </h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-white)] text-sm">{{
+            'REQUEST_DEATAILS.NAME_ARABIC' | translate
+          }}</span>
+          <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+            {{ consumptive?.nameAr || '-' }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-white)] text-sm">{{
+            'REQUEST_DEATAILS.NAME_ENGLISH' | translate
+          }}</span>
+          <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+            {{ consumptive?.nameEn || '-' }}
+          </h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-white)] text-sm">{{
+            'REQUEST_DEATAILS.START_DATE' | translate
+          }}</span>
+          <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+            {{
+              consumptive.issueDateGregorian ?? consumptive.issueDateGregorian
+                | date: 'dd/MM/yyyy' : '-'
+            }}
+          </h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-white)] text-sm">{{
+            'REQUEST_DEATAILS.END_DATE' | translate
+          }}</span>
+          <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+            {{
+              consumptive.dueDateGregorian ?? consumptive.dueDateGregorian
+                | date: 'dd/MM/yyyy' : '-'
+            }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-white)] text-sm">{{
+            'REQUEST_DEATAILS.STATUS' | translate
+          }}</span>
+          <div class="flex items-center gap-2 bg-[#067647] rounded-full px-4 w-fit mt-2">
+            <span class="w-[10px] h-[10px] rounded-full bg-[#ffffff99]"></span>
+            <span class="text-white font-semibold">
+              {{ getArAndEnProprety(consumptive, 'statusName') }}
+            </span>
+          </div>
+        </div>
+        <div>
+          <span class="text-[var(--color-white)] text-sm">{{
+            'REQUEST_DEATAILS.SUBMITTED_LICENSE_TYPE' | translate
+          }}</span>
+          <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+            {{ 'REQUEST_DEATAILS.CONSUMPTIVE_SERVICE' | translate }}
+          </h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-white)] text-sm">{{
+            'REQUEST_DEATAILS.CITY_GOVERNORATE' | translate
+          }}</span>
+          <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+            {{ getArAndEnProprety(consumptive, 'cityName') || '-' }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-white)] text-sm">{{
+            'REQUEST_DEATAILS.EVENT_LOCATION' | translate
+          }}</span>
+          <h5 class="text-[#88d8ad] text-base font-semibold mt-2 cursor-pointer">
+            {{ getArAndEnProprety(consumptive?.location, 'name') || '-' }}
+          </h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-white)] text-sm">{{
+            'REQUEST_DEATAILS.ENTITY_NAME' | translate
+          }}</span>
+          <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+            {{ consumptive?.ownerEntityName || '-' }}
+          </h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-white)] text-sm">{{
+            'REQUEST_DEATAILS.TOTAL_EXPECTED_ATTENDANCE' | translate
+          }}</span>
+          <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+            {{ consumptive.attendeesNumber || '-' }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-white)] text-sm">{{
+            'REQUEST_DEATAILS.OWNING_ENTITY_NAME' | translate
+          }}</span>
+          <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+            {{ consumptive?.owningEntityName || '-' }}
+          </h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-white)] text-sm">{{
+            'REQUEST_DEATAILS.CURRENT_LICENSE_NUMBER' | translate
+          }}</span>
+          <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+            {{ '-' }}
+          </h5>
+        </div>
+        <div></div>
+      </article>
+    </section> -->
+
+    <div class="mb-6">
+      <p-accordion value="0" class="flex flex-col gap-10">
+        <p-accordion-panel value="0">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'INFORMATIVE.EVENT_NAME' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div class="p-4 bg-[var(--bg-soft-gray)]">
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'COMMON.NAME_AR' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    {{ Cmodification?.nameAr || '-' }}
+                  </h5>
+                </div>
+
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'COMMON.NAME_En' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    {{ Cmodification.nameEn || '-' }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'REQUEST_DEATAILS.SHORT_NAME' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    {{ Cmodification.shortName || '-' }}
+                  </h5>
+                </div>
+              </div>
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+      </p-accordion>
+
+      <p-tabs [(value)]="tabValue">
+        <p-tablist class="my-2">
+          <p-tab value="0">{{ 'REQUEST_DEATAILS.REQUEST_DATA' | translate }}</p-tab>
+          <p-tab value="1">{{ 'REQUEST_DEATAILS.DECISIONS_HISTORY' | translate }}</p-tab>
+          <p-tab value="2">{{ 'REQUEST_DEATAILS.SADAD_INVOICE_DETAILS' | translate }}</p-tab>
+          <!-- <p-tab value="3">{{ 'REQUEST_DEATAILS.AUDIT_ARCHIVES' | translate }}</p-tab> -->
+          <!-- <p-tab value="4">{{ 'CALENDAR_DISPLAY.TITLE' | translate }}</p-tab> -->
+        </p-tablist>
+        <p-tabpanels>
+          <p-tabpanel value="0">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.MODIFICATION_TYPE_AND_REASON_TITLE' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <div class="p-4 bg-[var(--bg-soft-gray)]">
+                    <div class="grid grid-cols-1 gap-6">
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">{{
+                          'REQUEST_DEATAILS.MODIFICATION_REQUEST_TYPE' | translate
+                        }}</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{
+                            Cmodification?.consumptiveModifyToggle?.isDateChanged &&
+                            Cmodification?.consumptiveModifyToggle?.isPlaceChanged
+                              ? ('WORKSHOP_MOD.MOD_TYPE_TIME_AND_PLACE' | translate)
+                              : Cmodification?.consumptiveModifyToggle?.isDateChanged
+                                ? ('WORKSHOP_MOD.MOD_TYPE_TIME' | translate)
+                                : Cmodification?.consumptiveModifyToggle?.isPlaceChanged
+                                  ? ('WORKSHOP_MOD.MOD_TYPE_PLACE' | translate)
+                                  : '-'
+                          }}
+                        </h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">{{
+                          'REQUEST_DEATAILS.MODIFICATION_REASON' | translate
+                        }}</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{ Cmodification?.consumptiveModifyReason?.editReason }}
+                        </h5>
+                      </div>
+                    </div>
+                  </div>
+                </p-accordion-content>
+              </p-accordion-panel>
+
+              <p-accordion-panel
+                value="2"
+                *ngIf="Cmodification?.consumptiveModifyToggle?.isDateChanged"
+              >
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.DATE' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-consumptive-preview-date
+                    [data]="Cmodification.consumptiveDate"
+                  ></app-consumptive-preview-date>
+                </p-accordion-content>
+              </p-accordion-panel>
+
+              <p-accordion-panel
+                value="3"
+                *ngIf="Cmodification?.consumptiveModifyToggle?.isPlaceChanged"
+              >
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.VENUE_LOCATION' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <div class="p-4 bg-[var(--bg-soft-gray)]">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">{{
+                          'REQUEST_DEATAILS.SITE_CLASSIFICATION' | translate
+                        }}</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{
+                            getPropretyArAndEnDynamic(Cmodification?.locationCategory, 'name') ||
+                              '-'
+                          }}
+                        </h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">{{
+                          'REQUEST_DEATAILS.REGION' | translate
+                        }}</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{ getArAndEnProprety(Cmodification.regionObject, 'lookup') || '-' }}
+                        </h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">{{
+                          'REQUEST_DEATAILS.CITY_GOVERNORATE' | translate
+                        }}</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{ getArAndEnProprety(Cmodification.cityObject, 'subLookup') || '-' }}
+                        </h5>
+                      </div>
+
+                      <div *ngIf="Cmodification.consumptivePlace.isLocationCategoryPermenant">
+                        <span class="text-[var(--color-smoke)] text-sm">{{
+                          'REQUEST_DEATAILS.LOCATION_NAME' | translate
+                        }}</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{ getArAndEnProprety(Cmodification, 'locationName') || '-' }}
+                        </h5>
+                      </div>
+
+                      <div *ngIf="Cmodification.consumptivePlace.isLocationCategoryPermenant">
+                        <span class="text-[var(--color-smoke)] text-sm">{{
+                          'REQUEST_DEATAILS.DISPLAY_AREAS_COUNT' | translate
+                        }}</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{ Cmodification?.numberRegions || '-' }}
+                        </h5>
+                      </div>
+
+                      <div *ngIf="Cmodification.consumptivePlace.isLocationCategoryPermenant">
+                        <span class="text-[var(--color-smoke)] text-sm">{{
+                          'REQUEST_DEATAILS.VENUE_SPACE' | translate
+                        }}</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{ Cmodification?.eventVenueSpace || '0' }}
+                          {{ 'INFORMATIVE.SQUARE_METERS' | translate }}
+                        </h5>
+                      </div>
+                      <div *ngIf="Cmodification.consumptivePlace.isLocationCategoryPermenant">
+                        <span class="text-[var(--color-smoke)] text-sm">{{
+                          'REQUEST_DEATAILS.RENTED_SPACE' | translate
+                        }}</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{ Cmodification?.amountOfRentedSpace || '0' }}
+                          {{ 'INFORMATIVE.SQUARE_METERS' | translate }}
+                        </h5>
+                      </div>
+                      <div *ngIf="!Cmodification.consumptivePlace.isLocationCategoryPermenant">
+                        <span class="text-[var(--color-smoke)] text-sm">{{
+                          'REQUEST_DEATAILS.STREET' | translate
+                        }}</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{ Cmodification?.consumptivePlace?.street || '-' }}
+                        </h5>
+                      </div>
+                      <div *ngIf="!Cmodification.consumptivePlace?.isLocationCategoryPermenant">
+                        <span class="text-[var(--color-smoke)] text-sm">{{
+                          'REQUEST_DEATAILS.DISTRICT' | translate
+                        }}</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{ Cmodification?.consumptivePlace?.neighborhood || '-' }}
+                        </h5>
+                      </div>
+                      <div *ngIf="!Cmodification.consumptivePlace.isLocationCategoryPermenant">
+                        <span class="text-[var(--color-smoke)] text-sm">{{
+                          'REQUEST_DEATAILS.LOCATION_DESCRIPTION' | translate
+                        }}</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{ Cmodification?.consumptivePlace?.locationDescription || '-' }}
+                        </h5>
+                      </div>
+                      <div *ngIf="!Cmodification.consumptivePlace.isLocationCategoryPermenant">
+                        <span class="text-[var(--color-smoke)] text-sm">{{
+                          'REQUEST_DEATAILS.EVENT_LOCATION_URL' | translate
+                        }}</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{ Cmodification?.consumptivePlace?.locationLink || '-' }}
+                        </h5>
+                      </div>
+                    </div>
+
+                    <header *ngIf="Cmodification.consumptivePlace.isLocationCategoryPermenant">
+                      <div class="flex items-center gap-2 mt-6 mb-2">
+                        <h2
+                          class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap"
+                        >
+                          {{ 'REQUEST_DEATAILS.DISPLAY_HALLS' | translate }}
+                        </h2>
+                        <div class="flex-1 border-b border-gray-300"></div>
+                      </div>
+                    </header>
+
+                    <p-table
+                      [value]="Cmodification?.halls || []"
+                      *ngIf="Cmodification.consumptivePlace.isLocationCategoryPermenant"
+                    >
+                      <ng-template #header>
+                        <tr>
+                          <th class="w-[50%]">
+                            {{ 'WORKSHOP_MOD.HOST_HALLS_INDEX_HEADER' | translate }}
+                          </th>
+                          <th class="w-[50%]">
+                            {{ 'REQUEST_DEATAILS.HALL_CAPACITY' | translate }}
+                          </th>
+                        </tr>
+                      </ng-template>
+                      <ng-template #body let-item>
+                        <tr>
+                          <td class="!bg-[#f9fafb]">
+                            {{ getPropretyArAndEnDynamic(item?.hall, 'name') }}
+                          </td>
+                          <td class="!bg-[#f9fafb]">{{ item?.hall?.capacity }}</td>
+                        </tr>
+                      </ng-template>
+                    </p-table>
+                  </div>
+                </p-accordion-content>
+              </p-accordion-panel>
+
+              <p-accordion-panel value="6">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.ATTACHMENTS' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+                    <div *ngIf="!Cmodification?.consumptivePlace?.isLocationCategoryPermenant">
+                      <span class="text-[var(--color-smoke)] text-sm">
+                        {{ 'INFORMATIVE.MUNICIPAL_APPROVAL' | translate }}
+                      </span>
+                      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                        <app-attachment-one-file-preview
+                          [fileName]="Cmodification?.consumptivePlace?.municipalLicenseDocId"
+                          [showView]="true"
+                          [fileUrl]="Cmodification?.consumptivePlace?.municipalLicenseDocId"
+                        >
+                        </app-attachment-one-file-preview>
+                      </h5>
+                    </div>
+
+                    <div *ngIf="!Cmodification?.consumptivePlace?.isLocationCategoryPermenant">
+                      <span class="text-[var(--color-smoke)] text-sm">
+                        {{ 'INFORMATIVE.EVENT_ENGINEERING_PLAN' | translate }}
+                      </span>
+                      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                        <app-attachment-one-file-preview
+                          [fileName]="Cmodification?.consumptivePlace?.eventLayoutDocId"
+                          [showView]="true"
+                          [fileUrl]="Cmodification?.consumptivePlace?.eventLayoutDocId"
+                        >
+                        </app-attachment-one-file-preview>
+                      </h5>
+                    </div>
+                    <div *ngIf="Cmodification?.consumptivePlace?.isLocationCategoryPermenant">
+                      <span class="text-[var(--color-smoke)] text-sm">
+                        {{ 'INFORMATIVE.EVENT_LOCATION_BOOKING' | translate }}
+                      </span>
+                      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                        <app-attachment-one-file-preview
+                          [fileName]="Cmodification?.consumptivePlace?.bokkEventLocationDocId"
+                          [showView]="true"
+                          [fileUrl]="Cmodification?.consumptivePlace?.bokkEventLocationDocId"
+                        >
+                        </app-attachment-one-file-preview>
+                      </h5>
+                    </div>
+                    <div *ngIf="Cmodification?.consumptivePlace?.isLocationCategoryPermenant">
+                      <span class="text-[var(--color-smoke)] text-sm">
+                        {{ 'INFORMATIVE.EVENT_GENERAL_PLAN' | translate }}
+                      </span>
+                      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                        <app-attachment-one-file-preview
+                          [fileName]="Cmodification?.consumptivePlace?.generalEventPlanDocId"
+                          [showView]="true"
+                          [fileUrl]="Cmodification?.consumptivePlace?.generalEventPlanDocId"
+                        >
+                        </app-attachment-one-file-preview>
+                      </h5>
+                    </div>
+                  </div>
+                </p-accordion-content>
+              </p-accordion-panel>
+
+              <p-accordion-panel value="4">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.DECLARATIONS_AND_APPROVALS' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-exhibition-modification-decision-and-agreement
+                    [data]="Cmodification"
+                  ></app-exhibition-modification-decision-and-agreement>
+                </p-accordion-content>
+              </p-accordion-panel>
+
+              <!-- <p-accordion-panel value="5">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.LATEST_DECISIONS_ON_REQUEST' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-latest-request-decisions
+                    [requestNumber]="Cmodification?.requestNumber"
+                  ></app-latest-request-decisions>
+                </p-accordion-content>
+              </p-accordion-panel> -->
+            </p-accordion>
+          </p-tabpanel>
+
+          <p-tabpanel value="1">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.DECISIONS_HISTORY' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-decision-log-tab
+                    [logs]="Cmodification?.requestActionLogs ?? []"
+                  ></app-decision-log-tab>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+
+          <p-tabpanel value="2">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'INFORMATIVE.ACC_INVOICE_DETAILS_TITLE' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-pill-payment-tab [invoice]="Cmodification?.invoice"></app-pill-payment-tab>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+
+          <p-tabpanel value="3">
+            <p-accordion value="1" class="flex flex-col gap-10">
+              <p-accordion-panel value="1">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.AUDIT_ARCHIVES' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <div class="p-4 bg-[var(--bg-soft-gray)]">
+                    <section class="p-8 rounded-[8px] bg-[#e5e7eb] mb-5">
+                      <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-8">
+                        <div class="relative">
+                          <label class="label" for="nationalityAr">{{
+                            'REQUEST_DEATAILS.SEARCH' | translate
+                          }}</label>
+                          <input
+                            placeholder="{{ 'REQUEST_DEATAILS.SEARCH' | translate }}"
+                            class="peer"
+                            fluid="true"
+                            id="nationalityAr"
+                            pInputText
+                            type="text"
+                          />
+                          <span
+                            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+                          ></span>
+                        </div>
+
+                        <div class="relative">
+                          <label class="label" for="nationalityAr">{{
+                            'REQUEST_DEATAILS.MODIFICATION_DATE_FROM' | translate
+                          }}</label>
+                          <p-datepicker
+                            [iconDisplay]="'input'"
+                            [showIcon]="true"
+                            class="peer block w-full"
+                            id="joinDate-popup"
+                            inputId="joinDate"
+                            name="joinDate"
+                            placeholder="{{
+                              'REQUEST_DEATAILS.MODIFICATION_DATE_FROM' | translate
+                            }}"
+                          >
+                            <ng-template pTemplate="inputicon">
+                              <img alt="" src="assets/icons/calender-icon.svg" />
+                            </ng-template>
+                          </p-datepicker>
+                          <span
+                            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+                          ></span>
+                        </div>
+
+                        <div class="relative">
+                          <label class="label" for="nationalityAr">{{
+                            'REQUEST_DEATAILS.MODIFICATION_DATE_TO' | translate
+                          }}</label>
+                          <p-datepicker
+                            [iconDisplay]="'input'"
+                            [showIcon]="true"
+                            class="peer block w-full"
+                            id="joinDate-popup"
+                            inputId="joinDate"
+                            name="joinDate"
+                            placeholder="{{ 'REQUEST_DEATAILS.MODIFICATION_DATE_TO' | translate }}"
+                          >
+                            <ng-template pTemplate="inputicon">
+                              <img alt="" src="assets/icons/calender-icon.svg" />
+                            </ng-template>
+                          </p-datepicker>
+                          <span
+                            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+                          ></span>
+                        </div>
+
+                        <div>
+                          <label class="label" for="regionSelect">{{
+                            'REQUEST_DEATAILS.MODIFIED_BY' | translate
+                          }}</label>
+                          <div class="relative">
+                            <p-select
+                              class="w-full peer"
+                              id="regionSelect"
+                              placeholder="{{ 'REQUEST_DEATAILS.MODIFIED_BY' | translate }}"
+                            >
+                            </p-select>
+                            <span
+                              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+                            ></span>
+                          </div>
+                        </div>
+
+                        <div class="actions flex items-center gap-4">
+                          <button class="btn black-btn">
+                            {{ 'REQUEST_DEATAILS.SEARCH' | translate }}
+                          </button>
+                          <button class="btn gray-btn border bg border-[var(--border-silver)]">
+                            {{ 'REQUEST_DEATAILS.RESET' | translate }}
+                          </button>
+                        </div>
+                      </div>
+                    </section>
+
+                    <div class="mb-6">
+                      <p-table [value]="attendance">
+                        <ng-template #header>
+                          <tr>
+                            <th>{{ 'REQUEST_DEATAILS.ITEM_NAME' | translate }}</th>
+                            <th>{{ 'REQUEST_DEATAILS.PREVIOUS_VALUE' | translate }}</th>
+                            <th>{{ 'REQUEST_DEATAILS.CURRENT_VALUE' | translate }}</th>
+                            <th>{{ 'REQUEST_DEATAILS.MODIFICATION_DATE' | translate }}</th>
+                            <th>{{ 'REQUEST_DEATAILS.MODIFIED_BY' | translate }}</th>
+                          </tr>
+                        </ng-template>
+                        <ng-template #body let-attendance>
+                          <tr>
+                            <td class="!bg-[#f9fafb]">---------</td>
+                            <td class="!bg-[#f9fafb]">---------</td>
+                            <td class="!bg-[#f9fafb]">---------</td>
+                            <td class="!bg-[#f9fafb]">---------</td>
+                            <td class="!bg-[#f9fafb]">
+                              <div>
+                                <strong class="block text-[#161616]">أيمن طه محمد سلمان</strong>
+                                <span class="text-[#64748b]">مسئول التراخيص</span>
+                              </div>
+                            </td>
+                          </tr>
+                        </ng-template>
+                      </p-table>
+                    </div>
+                  </div>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+          <!-- <p-tabpanel value="4">
+            <app-calendar-display-tab
+              #calendarTab
+              (calendarRequestChanged)="calendarRequestState = $event"
+              [request]="calendarRequest"
+              [editable]="canEditCalendar"
+            ></app-calendar-display-tab>
+          </p-tabpanel> -->
+        </p-tabpanels>
+      </p-tabs>
+    </div>
+    <app-action-buttons
+      [config]="actionButtonsConfig"
+      [primaryActionLabel]="calendarPrimaryActionLabel"
+      [primaryActionDisabled]="!!calendarTab?.submitBlocked"
+      (primaryActionClicked)="calendarTab?.requestShowOnCalendar()"
+      [dangerActionLabel]="calendarDangerActionLabel"
+      (dangerActionClicked)="calendarTab?.removeFromCalendar()"
+    >
+    </app-action-buttons>
+  </div>
+</div>

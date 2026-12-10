@@ -1,0 +1,46 @@
+<div class="bg-[var(--bg-white)] custom-container py-4 lg:py-10 rounded-2xl">
+  <div class="header mb-6">
+    <!-- <p-breadcrumb [home]="home" [model]="breadcrumbs" class="max-w-full">
+        <ng-template let-item pTemplate="item">
+          <a class="cursor-pointer">
+            <span>{{ item.label | translate }}</span>
+          </a>
+
+        </ng-template>
+      </p-breadcrumb> -->
+    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">
+      {{ 'HOST_VENUE.COMPLETE_REGISTRATION_DATA' | translate }}
+    </h3>
+  </div>
+
+  <div>
+    <config-stepper
+      #stepperRef
+      #stepper
+      [steps]="steps"
+      [linear]="true"
+      [orientation]="orientation"
+      [showBreadcrumb]="false"
+      [autoSaveKey]="autoSaveKey"
+      [debug]="false"
+      (stepChange)="onStepChange($event)"
+      (navigationBlocked)="onNavigationBlocked($event)"
+      (navigationError)="onNavigationError($event)"
+      (submit)="onSubmit($event)"
+      (beforeNext)="onBeforeNext($event)"
+    >
+      <!-- Reusable Footer -->
+      <stepper-footer
+        stepper-footer
+        [isFirstStep]="isFirstStep()"
+        [isLastStep]="isLastStep()"
+        [nextLabel]="getNextButtonLabel()"
+        (cancel)="onCancel()"
+        (previous)="prev()"
+        (next)="next()"
+        [showSaveDraft]="false"
+      >
+      </stepper-footer>
+    </config-stepper>
+  </div>
+</div>

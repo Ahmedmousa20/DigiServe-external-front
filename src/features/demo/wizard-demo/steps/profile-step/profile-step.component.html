@@ -1,0 +1,57 @@
+<section class="step">
+  <header>
+    <div class="flex items-center gap-2 mb-4">
+      <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+        البيانات الشخصية لمدير الحساب
+      </h2>
+      <div class="flex-1 border-b border-gray-300"></div>
+    </div>
+  </header>
+  <h3 class="step-title">Profile</h3>
+
+  <form [formGroup]="form" class="grid">
+    <label class="field">
+      <span class="label">Name</span>
+      <input formControlName="name" placeholder="Your name" />
+      <small class="error" *ngIf="form.controls['name'].touched && form.controls['name'].invalid">
+        Name is required (min 2 chars).
+      </small>
+    </label>
+
+    <div class="relative w-full">
+      <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+        البريد الإلكتروني
+      </label>
+      <input
+        id="userName"
+        pInputText
+        class="peer w-full"
+        type="email"
+        placeholder="البريد الإلكتروني"
+        fluid="true"
+      />
+      <span
+        class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+      ></span>
+    </div>
+
+    <label class="field">
+      <span class="label">Email</span>
+      <input formControlName="email" placeholder="you@example.com" type="email" />
+      <small class="error" *ngIf="form.controls['email'].touched && form.controls['email'].invalid">
+        Enter a valid email.
+      </small>
+    </label>
+
+    <label class="field row">
+      <input type="checkbox" formControlName="needDocs" />
+      <span>Require attachments step</span>
+    </label>
+
+    <label class="field row">
+      <input type="checkbox" formControlName="fastTrack" />
+      <span>Fast-track directly to Review</span>
+    </label>
+  </form>
+</section>

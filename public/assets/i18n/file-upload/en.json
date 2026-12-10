@@ -1,0 +1,66 @@
+{
+  "FILE_UPLOAD": {
+    "UPLOAD_ZONE": {
+      "TITLE": "Other files for the event (Optional)",
+      "BUTTON_LABEL": "Choose File",
+      "SUBTITLE": "Maximum {{maxFileCount}} files, maximum file size {{maxFileSize}} MB, accepted formats",
+      "DOC_IMAGE_UPLOAD_FORMATES": "{{acceptedFormats}}",
+      "SUPPORTED_FORMATS": "Supported formats: {{acceptedFormats}}",
+      "CLICK_OR_DRAG": "Click or drag files here",
+      "CLICK_TO_SELECT": "Click to select files",
+      "SELECT_FILE": "Select a file to upload",
+      "SELECT_FILES": "Select files to upload",
+      "BROWSE_FILES": "Browse files"
+    },
+    "STATUS": {
+      "PENDING": "Pending upload",
+      "UPLOADING": "Uploading",
+      "UPLOADING_PROGRESS": "Uploading {{progress}}%",
+      "SUCCESS": "Upload successful",
+      "ERROR": "Upload failed",
+      "DOWNLOADING": "Downloading",
+      "DOWNLOADABLE": "Downloadable"
+    },
+    "ACTIONS": {
+      "DOWNLOAD": "Download file",
+      "DELETE": "Delete file",
+      "UPLOAD": "Upload"
+    },
+    "VALIDATION": {
+      "FILE_SIZE_EXCEEDED": "File {{fileName}} exceeds maximum allowed size ({{maxSize}} MB)",
+      "INVALID_FILE_TYPE": "File type {{fileName}} is not allowed. Accepted types: {{acceptedTypes}}",
+      "MAX_FILES_EXCEEDED": "Maximum file limit reached ({{maxFileCount}}). Cannot add more files",
+      "MAX_FILES_EXCEEDED_WITH_REMAINING": "Only {{remainingSlots}} file(s) can be added. Maximum: {{maxFileCount}}",
+      "FILE_ALREADY_EXISTS": "A file already exists. Please delete the current file before adding a new one",
+      "CANNOT_DOWNLOAD_NO_ID": "Cannot download file {{fileName}}: attachment ID not found"
+    },
+    "ERRORS": {
+      "UPLOAD_FAILED": "File upload failed",
+      "DOWNLOAD_FAILED": "Failed to download file {{fileName}}",
+      "DELETE_FAILED": "Failed to delete file from server",
+      "LOAD_EXISTING_FAILED": "Failed to load existing files"
+    },
+    "ANNOUNCEMENTS": {
+      "FILE_REMOVED": "File {{fileName}} removed",
+      "FILE_SELECTED_SINGLE": "One file selected",
+      "FILE_SELECTED_MULTIPLE": "{{count}} files selected",
+      "FILE_UPLOADED_SINGLE": "One file uploaded",
+      "FILE_UPLOADED_MULTIPLE": "{{count}} files uploaded",
+      "FILE_UPLOADING": "Uploading {{fileName}}",
+      "FILE_UPLOAD_SUCCESS": "{{fileName}} uploaded successfully",
+      "FILE_UPLOAD_ERROR": "Failed to upload {{fileName}}",
+      "FILE_DOWNLOADING": "Downloading {{fileName}}",
+      "FILE_DOWNLOAD_SUCCESS": "{{fileName}} downloaded successfully",
+      "FILE_DOWNLOAD_ERROR": "Failed to download {{fileName}}"
+    },
+    "ARIA": {
+      "VALIDATION_ERROR": "Validation error: {{message}}",
+      "FILE_LIST": "Uploaded files list. File count: {{count}}",
+      "UPLOAD_ZONE_DESCRIPTION": "File upload area. Mode: {{mode}}. Maximum file size: {{maxSize}} MB. Maximum file count: {{maxCount}}. Accepted types: {{types}}. {{dragDropText}}",
+      "MODE_SINGLE": "single",
+      "MODE_MULTIPLE": "multiple",
+      "SUPPORTING_ATTACHMENTS": "Supporting event attachments",
+      "REQUIRED_FILES": "Required files"
+    }
+  }
+}

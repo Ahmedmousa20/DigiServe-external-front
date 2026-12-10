@@ -1,0 +1,169 @@
+<form [formGroup]="form">
+<div>
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div>
+      <label for="buildingNumber" class="label">
+        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+        اسم القاعة باللغة العربية
+      </label>
+      <div class="relative w-full">
+        <input
+          id="buildingNumber"
+          pInputText
+          class="peer"
+          type="text"
+          formControlName="nameAr"
+          placeholder=" اسم القاعة باللغة العربية "
+          fluid="true"
+        />
+        <span
+          class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+        ></span>
+
+      </div>
+    </div>
+
+    <div>
+      <label for="postalCode" class="label">
+        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+        اسم القاعة باللغة الانجليزية
+      </label>
+      <div class="relative w-full">
+        <input
+          id="postalCode"
+          pInputText
+          class="peer"
+          type="text"
+          formControlName="nameEn"
+          placeholder="اسم القاعة باللغة الانجليزية"
+          fluid="true"
+        />
+        <span
+          class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+        ></span>
+      </div>
+    </div>
+
+    <div class="area-input">
+      <label class="label" for="shiftName">
+        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+        المساحة الاجمالية
+      </label>
+
+      <div class="relative input-container">
+        <input
+          fluid="true"
+          pInputText
+          class="peer w-full pr-[55px]"
+          type="text"
+          placeholder="المساحة الكلية للمنشأة"
+          formControlName="totalArea"
+        />
+
+        <!-- Instead of ::after, we use a span -->
+        <span
+          class="absolute top-1/2 -translate-y-1/2 end-[2px] w-[47px] h-[calc(100%-2px)] bg-[var(--bg-gray-light)] text-[var(--color-silver)] flex justify-center items-center rounded-[4px] pointer-events-none"
+        >
+          م2
+        </span>
+
+        <span
+          class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+        ></span>
+      </div>
+    </div>
+    <div class="relative">
+      <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+        الطاقة الاستيعابية للاشخاص
+      </label>
+      <p-inputnumber
+        class="peer w-full"
+        [showButtons]="true"
+        buttonLayout="horizontal"
+        spinnerMode="vertical"
+        inputId="vertical"
+        formControlName="capacity"
+        [min]="1"
+      >
+        <ng-template #incrementbuttonicon>
+          <span class="pi pi-plus"></span>
+        </ng-template>
+        <ng-template #decrementbuttonicon>
+          <span class="pi pi-minus"></span>
+        </ng-template>
+      </p-inputnumber>
+      <span
+        class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+      ></span>
+    </div>
+  </div>
+
+  <!-- Drop area -->
+  <app-file-upload
+  #hallUploader
+    formControlName="hallPhotoIds"
+    [autoUpload]="true"
+    [multiple]="true"
+    [maxFileCount]="10"
+    [maxFileSize]="10485760"
+    [enableDownload]="false"
+    [uploadZoneText]="'HOSTING_VENUES_REG.HALL_PHOTOS' | translate"
+    [acceptedFileTypes]="['.png', '.jpg', '.jpeg']"
+    [acceptedFormats]="'.png, .jpg, .jpeg'"
+  ></app-file-upload>
+
+  <!-- Form Validation Error -->
+  <div
+    *ngIf="form.get('hallPhotoIds')?.invalid && form.get('hallPhotoIds')?.touched"
+    class="text-red-500 text-sm mt-2"
+  >
+    <span *ngIf="form.get('hallPhotoIds')?.errors?.['required']">
+      {{ 'WORKSHOP.ATTACHMENTS.AT_LEAST_ONE_REQUIRED' | translate }}
+    </span>
+  </div>
+
+  <button class="btn black-btn flex items-center gap-2 my-6" (click)="addHall()" type="button">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M12.75 4a.75.75 0 0 0-1.5 0v7.25H4a.75.75 0 0 0 0 1.5h7.25V20a.75.75 0 0 0 1.5 0v-7.25H20a.75.75 0 0 0 0-1.5h-7.25V4z"
+        fill="#fff"
+      />
+    </svg>
+    اضافة المقر
+  </button>
+
+ <p-table [value]="halls">
+  <ng-template #header>
+    <tr>
+      <th>اسم القاعة باللغة العربية</th>
+      <th>اسم القاعة باللغة الانجليزية</th>
+      <th>المساحة الاجمالية</th>
+      <th>الطاقة الاستيعابية للاشخاص</th>
+      <th>خيارات</th>
+    </tr>
+  </ng-template>
+
+  <ng-template #body let-hall let-i="rowIndex">
+    <tr>
+      <td>{{ hall.nameAr }}</td>
+      <td>{{ hall.nameEn }}</td>
+      <td>{{ hall.totalArea }}</td>
+      <td>{{ hall.capacity }}</td>
+
+      <td class="w-[36px]">
+        <div>
+          <button
+            type="button"
+            class="table-action-red-btn"
+            (click)="deleteHall(i)"
+          >
+            <img src="/assets/icons/delete-action.svg" alt="حذف" />
+          </button>
+        </div>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>
+</div>
+</form>

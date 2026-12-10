@@ -1,0 +1,73 @@
+<div class="home-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+    <p-breadcrumb class="max-w-full" [model]="items" [home]="home" />
+    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">
+      التواصل مع خدمة العملاء
+    </h3>
+  </div>
+
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6">
+    <div
+      class="bg-[var(--bg-soft-gray)] rounded-2xl p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6"
+    >
+      <div>
+        <span class="text-[var(--color-smoke)] text-sm">الاسم</span>
+        <h5 class="text-[var(--color-onyx)] text-base font-medium">الاسم يكتب هنا</h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-smoke)] text-sm">البريد الالكتروني</span>
+        <h5 class="text-[var(--color-onyx)] text-base font-medium">portal scega.gov.sa</h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-smoke)] text-sm">الهاتف</span>
+        <h5 class="text-[var(--color-onyx)] text-base font-medium">+966 124563987</h5>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
+      <div>
+        <label class="label" for="regionSelect">
+          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+          نوع التواصل
+        </label>
+        <div class="relative peer">
+          <p-select placeholder="نوع التواصل" class="w-full peer"> </p-select>
+
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+          ></span>
+        </div>
+      </div>
+      <div>
+        <label class="label" for="regionSelect">
+          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+          سبب التواصل
+        </label>
+        <div class="relative peer">
+          <p-select placeholder="سبب التواصل" class="w-full peer"> </p-select>
+
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+          ></span>
+        </div>
+      </div>
+      <div class="relative w-full lg:col-span-2">
+        <label class="label" for="regionSelect"> الرسالة </label>
+        <textarea
+          formControlName="discriptionAr"
+          class="h-24 block overflow-auto mt-4 w-full rounded border border-[var(--border-smoke)] px-4 py-2 px-4 py-3 focus:outline-none resize-none peer"
+          cols="30"
+          pTextarea
+          placeholder="الرسالة"
+          rows="5"
+        ></textarea>
+        <span
+          class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+        ></span>
+      </div>
+    </div>
+    <div class="actions flex justify-between gap-4">
+      <button class="btn cancel-btn">{{ 'COMMON.CANCEL' | translate }}</button>
+      <button class="btn green-btn">{{ 'COMMON.SEND_MESSAGE' | translate }}</button>
+    </div>
+  </div>
+</div>

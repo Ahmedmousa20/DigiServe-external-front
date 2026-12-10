@@ -1,0 +1,69 @@
+<section class="px-6 pt-6 rounded-2xl bg-[var(--bg-white)] ">
+  <header>
+    <h4 class="text-[var(--color-charcoal)] pb-[18px] font-bold text-2xl mb-8 border-b border-[var(--border-silver)]">
+      {{ 'WORKSHOP_MODIFICATION.REASON' | translate }}
+    </h4>
+  </header>
+  <article>
+    <div
+      class="px-6 py-4 rounded-lg border border-[var(--bg-slate-light)] bg-[var(--bg-white)] mb-12 flex flex-col sm:flex-row gap-3 border-s-8 border-s-[var(--border-light-blue)]">
+      <div>
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 20C0 8.954 8.954 0 20 0s20 8.954 20 20-8.954 20-20 20S0 31.046 0 20z" fill="#EFF8FF" />
+          <path
+            d="m19.575 19.793-.207-.001a.625.625 0 0 1 0-1.25h.029c.17 0 .355 0 .511.02.183.025.417.088.613.285.197.196.26.43.284.613.021.156.021.34.021.511v4.196a.625.625 0 0 1-1.25 0v-4.374zM19.993 15.833a.833.833 0 0 0 0 1.667H20a.833.833 0 1 0 0-1.667h-.007z"
+            fill="#175CD3" />
+          <path fill-rule="evenodd" clip-rule="evenodd"
+            d="M11.041 20a8.958 8.958 0 1 0 17.917 0 8.958 8.958 0 0 0-17.917 0zm8.958 7.708a7.708 7.708 0 1 1 0-15.416 7.708 7.708 0 0 1 0 15.416z"
+            fill="#175CD3" />
+        </svg>
+      </div>
+      <div>
+        <h4 class="text-[var(--color-charcoal)] mb-2 font-bold">
+          {{ 'WORKSHOP_MODIFICATION.MODIFICATION_POLICY' | translate }}
+        </h4>
+        <ul class="text-[var(--text-color)]">
+          <li>
+            {{ 'WORKSHOP_MODIFICATION.MODIFICATION_POLICY_ITEM' | translate }}
+          </li>
+        </ul>
+      </div>
+    </div>
+    <form [formGroup]="form">
+
+
+      <div class="relative w-full mb-12">
+        <label class="label block mb-2 text-sm font-medium text-[var(--color-charcoal)]">
+          <span class="text-[var(--color-crimson)] font-semibold">*</span>
+          {{ 'WORKSHOP_MODIFICATION.REASON' | translate }}
+        </label>
+        <textarea formControlName="editReason"
+          class="h-28 block w-full rounded border border-[#9da4ae] px-4 py-3 focus:outline-none resize-none peer"
+          [placeholder]="'WORKSHOP_MODIFICATION.REASON' | translate"></textarea>
+        <app-validation-messages [control]="getControl('editReason')"></app-validation-messages>
+
+        <span
+          class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+      </div>
+      <!-- <div class="relative w-full mb-12">
+      <label class="label" for="regionSelect">
+        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+        ملاحظات
+      </label>
+      <textarea
+      formControlName="note"
+        class="h-24 block overflow-auto w-full rounded border border-[#9da4ae] px-4 py-2 px-4 py-3 focus:outline-none resize-none peer"
+        cols="30"
+        pTextarea
+        placeholder=" ملاحظات"
+        rows="5"
+      ></textarea>
+                                <app-validation-messages [control]="getControl('note')"></app-validation-messages>
+
+      <span
+        class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+      ></span>
+    </div> -->
+    </form>
+  </article>
+</section>

@@ -1,0 +1,49 @@
+<section
+  class="my-20 rounded-2xl shadow-[0_8px_8px_-4px_rgba(16,24,40,0.03),_0_20px_24px_-4px_rgba(16,24,40,0.08)] bg-[var(--bg-white)] px-6 py-8 sm:px-10 sm:py-12 md:px-16 md:py-12 lg:px-20 lg:py-12">
+  <header>
+    <h1 class="text-[var(--color-onyx)] text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
+      {{'ACCOUNTS.SPEAKERS.REGISTER.REGISTER_DATA' | translate}}
+    </h1>
+  </header>
+  <article>
+    <div>
+      <p-stepper [value]="currentStep()" [linear]="true" class="basis-[50rem]">
+        <p-step-list>
+          <p-step [value]="1">
+            <p class="flex flex-col justify-start items-start gap-1">
+              <strong class="text-base font-medium">
+                {{'ACCOUNTS.SPEAKERS.REGISTER.FIRST_STEP' | translate}}
+              </strong>
+              <span class="text-[var(--color-smoke)] text-[14px] font-normal">
+                {{'ACCOUNTS.SPEAKERS.REGISTER.REGISTER_DATA' | translate}}
+              </span>
+            </p>
+          </p-step>
+          <p-step [value]="2">
+            <p class="flex flex-col justify-start items-start gap-1">
+              <strong class="text-base font-medium">
+                {{'ACCOUNTS.SPEAKERS.REGISTER.SECOND_STEP' | translate}}
+              </strong>
+              <span class="text-[var(--color-smoke)] text-[14px] font-normal">
+                {{'ACCOUNTS.SPEAKERS.REGISTER.CONTRACTS_AND_CONDITIONS' | translate}}
+              </span>
+            </p>
+          </p-step>
+        </p-step-list>
+        <p-step-panels>
+          <p-step-panel [value]="1">
+            <ng-template #content let-activateCallback="activateCallback">
+              <app-registeration-details></app-registeration-details>
+            </ng-template>
+          </p-step-panel>
+
+          <p-step-panel [value]="2">
+            <ng-template #content let-activateCallback="activateCallback">
+              <app-terms-conditions></app-terms-conditions>
+            </ng-template>
+          </p-step-panel>
+        </p-step-panels>
+      </p-stepper>
+    </div>
+  </article>
+</section>

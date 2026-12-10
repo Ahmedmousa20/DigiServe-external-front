@@ -1,0 +1,256 @@
+<section class="px-6 pt-6 mb-6">
+  <!-- #region Header -->
+  <header>
+    <h4 class="text-var[--color-charcoal)] pb-[18px] font-bold text-2xl mb-6 border-b border-[var(--border-silver)]">
+      {{ 'INTERNSHIP.EVENT_OWNER.TITLE' | translate }}
+    </h4>
+  </header>
+  <!-- #endregion -->
+
+  <article>
+    <form [formGroup]="form">
+      <app-request-action-logs *ngIf="isPendingCompletionOfRequirements"></app-request-action-logs>
+      <!-- #region Is Government Agency -->
+      <div class="mb-6">
+        <label class="text-[var(--color-smoke)] text-sm block mb-2">
+          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+          {{ 'INTERNSHIP.EVENT_OWNER.IS_GOVERNMENT' | translate }}
+        </label>
+        <div class="flex flex-wrap gap-4">
+          <label class="relative flex flex-row-reverse items-center cursor-pointer gap-2 justify-between">
+            {{ 'INTERNSHIP.EVENT_OWNER.YES' | translate }}
+            <div class="relative w-5 h-5">
+              <input type="radio" [value]="true" formControlName="isGovernmentAgency"
+                class="peer appearance-none h-5 w-5 cursor-pointer rounded-full border border-[var(--border-storm)] checked:border-[var(--border-forest)] transition-all" />
+              <span
+                class="absolute bg-[var(--bg-forest-green)] w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transform top-[50%] left-[50%] -translate-y-1/2 -translate-x-1/2"></span>
+            </div>
+          </label>
+          <label class="relative flex flex-row-reverse items-center cursor-pointer gap-2 justify-between">
+            {{ 'INTERNSHIP.EVENT_OWNER.NO' | translate }}
+            <div class="relative w-5 h-5">
+              <input type="radio" [value]="false" formControlName="isGovernmentAgency"
+                class="peer appearance-none h-5 w-5 cursor-pointer rounded-full border border-[var(--border-storm)] checked:border-[var(--border-forest)] transition-all" />
+              <span
+                class="absolute bg-[var(--bg-forest-green)] w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transform top-[50%] left-[50%] -translate-y-1/2 -translate-x-1/2"></span>
+            </div>
+          </label>
+        </div>
+      </div>
+      <!-- #endregion -->
+
+      <!-- #region Inside Kingdom - Only shown when isGovernmentAgency is true -->
+      <div class="mb-6" *ngIf="form.get('isGovernmentAgency')?.value === true">
+        <label class="text-[var(--color-smoke)] text-sm block mb-2">
+          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+          {{ 'INTERNSHIP.EVENT_OWNER.LOCATION' | translate }}
+        </label>
+        <div class="flex flex-wrap gap-4">
+          <label class="relative flex flex-row-reverse items-center cursor-pointer gap-2 justify-between">
+            {{ 'INTERNSHIP.EVENT_OWNER.INSIDE_KINGDOM' | translate }}
+            <div class="relative w-5 h-5">
+              <input type="radio" [value]="true" formControlName="insideTheKingdom"
+                class="peer appearance-none h-5 w-5 cursor-pointer rounded-full border border-[var(--border-storm)] checked:border-[var(--border-forest)] transition-all" />
+              <span
+                class="absolute bg-[var(--bg-forest-green)] w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transform top-[50%] left-[50%] -translate-y-1/2 -translate-x-1/2"></span>
+            </div>
+          </label>
+          <label class="relative flex flex-row-reverse items-center cursor-pointer gap-2 justify-between">
+            {{ 'INTERNSHIP.EVENT_OWNER.OUTSIDE_KINGDOM' | translate }}
+            <div class="relative w-5 h-5">
+              <input type="radio" [value]="false" formControlName="insideTheKingdom"
+                class="peer appearance-none h-5 w-5 cursor-pointer rounded-full border border-[var(--border-storm)] checked:border-[var(--border-forest)] transition-all" />
+              <span
+                class="absolute bg-[var(--bg-forest-green)] w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transform top-[50%] left-[50%] -translate-y-1/2 -translate-x-1/2"></span>
+            </div>
+          </label>
+        </div>
+      </div>
+      <!-- #endregion -->
+
+      <!-- #region Fields for Inside Kingdom -->
+      <div *ngIf="form.get('isGovernmentAgency')?.value === true && form.get('insideTheKingdom')?.value === true">
+        <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6 items-end">
+          <!-- #region Unified Number - NOT required -->
+          <div class="relative">
+            <div>
+              <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                {{ 'INTERNSHIP.EVENT_OWNER.UNIFIED_NUMBER' | translate }}
+              </label>
+              <input pInputText class="peer" type="text"
+                [placeholder]="'INTERNSHIP.EVENT_OWNER.UNIFIED_NUMBER' | translate" fluid="true"
+                formControlName="unifiedNumber" maxlength="10" (input)="onUnifiedNumberInput($event)" />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+
+            </div>
+            <!-- Error Messages -->
+            <div *ngIf="form.get('unifiedNumber')?.invalid && form.get('unifiedNumber')?.touched">
+              <small *ngIf="form.get('unifiedNumber')?.errors?.['ksaUnifiedNumber']" class="text-red-500">
+                {{ 'INTERNSHIP.EVENT_OWNER.UNIFIED_NUMBER_INVALID' | translate }}
+              </small>
+            </div>
+          </div>
+          <div *ngIf="form.get('isGovernmentAgency')?.value === true && form.get('insideTheKingdom')?.value !== null">
+            <label class="label">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'INTERNSHIP.EVENT_OWNER.ATTACHMENT_LABEL' | translate }}
+            </label>
+            <app-file-upload formControlName="attachmentUrl" [autoUpload]="true" [multiple]="false"
+              [enableDragDrop]="false" [maxFileSize]="2097152" [acceptedFileTypes]="['.jpg', '.png', '.pdf']"
+              [uploadZoneText]="'INTERNSHIP.EVENT_OWNER.UPLOAD_ZONE_TEXT' | translate"
+              [uploadZoneSubText]="'INTERNSHIP.EVENT_OWNER.ATTACHMENT_NOTE' | translate"></app-file-upload>
+          </div>
+          <!-- #endregion -->
+        </div>
+      </div>
+      <!-- #endregion -->
+
+      <!-- #region Attachment - Shown when isGovernmentAgency is true AND insideTheKingdom is selected -->
+     
+       
+      
+      <!-- #endregion -->
+
+      <!-- #region Fields for Outside Kingdom -->
+      <div *ngIf="form.get('isGovernmentAgency')?.value === true && form.get('insideTheKingdom')?.value === false">
+        <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+          <!-- #region Owner Name -->
+          <div>
+            <div class="relative w-full">
+              <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'INTERNSHIP.EVENT_OWNER.OWNER_NAME' | translate }}
+              </label>
+              <input pInputText class="peer" type="text" [placeholder]="'INTERNSHIP.EVENT_OWNER.OWNER_NAME' | translate"
+                fluid="true" formControlName="ownerName" />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+            </div>
+            <small *ngIf="form.get('ownerName')?.invalid && form.get('ownerName')?.touched" class="text-red-500">
+              {{ 'INTERNSHIP.EVENT_OWNER.OWNER_NAME_REQUIRED' | translate }}
+            </small>
+          </div>
+          <!-- #endregion -->
+
+          <!-- #region Commercial Activity Name -->
+          <div>
+            <div class="relative w-full">
+              <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'INTERNSHIP.EVENT_OWNER.COMMERCIAL_ACTIVITY' | translate }}
+              </label>
+              <input pInputText class="peer" type="text"
+                [placeholder]="'INTERNSHIP.EVENT_OWNER.COMMERCIAL_ACTIVITY' | translate" fluid="true"
+                formControlName="commercialActivityName" />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+            </div>
+            <small *ngIf="
+                form.get('commercialActivityName')?.invalid &&
+                form.get('commercialActivityName')?.touched
+              " class="text-red-500">
+              {{ 'INTERNSHIP.EVENT_OWNER.COMMERCIAL_ACTIVITY_REQUIRED' | translate }}
+            </small>
+          </div>
+          <!-- #endregion -->
+
+          <!-- #region Official Assignee Name -->
+          <div>
+            <div class="relative w-full">
+              <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'INTERNSHIP.EVENT_OWNER.OFFICIAL_ASSIGNEE' | translate }}
+              </label>
+              <input pInputText class="peer" type="text"
+                [placeholder]="'INTERNSHIP.EVENT_OWNER.OFFICIAL_ASSIGNEE' | translate" fluid="true"
+                formControlName="officialAssigneeName" />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+            </div>
+            <small *ngIf="
+                form.get('officialAssigneeName')?.invalid &&
+                form.get('officialAssigneeName')?.touched
+              " class="text-red-500">
+              {{ 'INTERNSHIP.EVENT_OWNER.OFFICIAL_ASSIGNEE_REQUIRED' | translate }}
+            </small>
+          </div>
+          <!-- #endregion -->
+
+          <!-- #region Phone Number -->
+          <div>
+            <div class="relative w-full">
+              <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'INTERNSHIP.EVENT_OWNER.PHONE' | translate }}
+              </label>
+              <input pInputText class="peer" type="tel" [placeholder]="'INTERNSHIP.EVENT_OWNER.PHONE' | translate"
+                fluid="true" formControlName="phoneNumber" />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+            </div>
+            <small *ngIf="form.get('phoneNumber')?.invalid && form.get('phoneNumber')?.touched" class="text-red-500">
+              {{ 'INTERNSHIP.EVENT_OWNER.PHONE_REQUIRED' | translate }}
+            </small>
+          </div>
+          <!-- #endregion -->
+           
+          <!-- #region Email -->
+          <div>
+            <div class="relative w-full">
+              <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'INTERNSHIP.EVENT_OWNER.EMAIL' | translate }}
+              </label>
+              <input pInputText class="peer" type="email" [placeholder]="'INTERNSHIP.EVENT_OWNER.EMAIL' | translate"
+                fluid="true" formControlName="email" />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+            </div>
+            <small *ngIf="form.get('email')?.invalid && form.get('email')?.touched" class="text-red-500">
+              {{ 'INTERNSHIP.EVENT_OWNER.EMAIL_REQUIRED' | translate }}
+            </small>
+          </div>
+          <!-- #endregion -->
+
+          <div *ngIf="form.get('isGovernmentAgency')?.value === true && form.get('insideTheKingdom')?.value !== null">
+            <label class="label">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'INTERNSHIP.EVENT_OWNER.ATTACHMENT_LABEL' | translate }}
+            </label>
+            <app-file-upload formControlName="attachmentUrl" [autoUpload]="true" [multiple]="false"
+              [enableDragDrop]="false" [maxFileSize]="2097152" [acceptedFileTypes]="['.jpg', '.png', '.pdf']"
+              [uploadZoneText]="'INTERNSHIP.EVENT_OWNER.UPLOAD_ZONE_TEXT' | translate"
+              [uploadZoneSubText]="'INTERNSHIP.EVENT_OWNER.ATTACHMENT_NOTE' | translate"></app-file-upload>
+          </div>
+        </div>
+      </div>
+      <!-- #endregion -->
+
+      <!-- #region Event Manager Section -->
+      <div class="mb-12">
+        <header>
+          <div class="flex items-center gap-2 mb-4 mt-8">
+            <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+              {{ 'INTERNSHIP.EVENT_OWNER.EVENT_MANAGER_SECTION' | translate }}
+            </h2>
+            <div class="flex-1 border-b border-gray-300"></div>
+          </div>
+        </header>
+
+        <!-- Event Manager Component - Single selection mode -->
+        <app-event-manager formControlName="fkEventManagerId"
+          [label]="'INTERNSHIP.EVENT_OWNER.EVENT_MANAGER' | translate"
+          [placeholder]="'INTERNSHIP.EVENT_OWNER.EVENT_MANAGER_PLACEHOLDER' | translate" [required]="true"
+          [multiple]="false"></app-event-manager>
+
+        <!-- Validation Message -->
+        <small *ngIf="form.get('fkEventManagerId')?.invalid && form.get('fkEventManagerId')?.touched"
+          class="text-red-500 block">
+          {{ 'INTERNSHIP.EVENT_OWNER.EVENT_MANAGER_REQUIRED' | translate }}
+        </small>
+      </div>
+      <!-- #endregion -->
+    </form>
+  </article>
+</section>

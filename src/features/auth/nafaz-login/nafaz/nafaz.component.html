@@ -1,0 +1,64 @@
+<section
+  class="my-20 max-w-[600px] rounded-2xl shadow-[0_8px_8px_-4px_rgba(16,24,40,0.03),_0_20px_24px_-4px_rgba(16,24,40,0.08)] bg-[var(--bg-white)] overflow-hidden mx-auto"
+>
+  <div
+    class="form-title py-4 px-6 flex justify-center flex-col items-center sm:py-6 sm:px-8 md:py-8 md:px-12 lg:py-10 lg:px-16"
+  >
+    <img class="h-[91.2px]" src="/assets/shared/login-logo.png" alt="" />
+    <h1 class="text-[24px] font-bold text-[var(--color-white)] mt-2">
+      {{ 'AUTH.NAFAZ_LOGIN.TITLE' | translate }}
+    </h1>
+  </div>
+
+  <form
+    class="py-[24px] px-[24px] sm:py-[32px] sm:px-[40px] md:py-[48px] md:px-[64px] lg:py-[48px] lg:px-[80px]"
+    [formGroup]="loginForm"
+    (ngSubmit)="onSubmit()"
+  >
+    <div class="mb-12 relative w-full">
+      <label class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+        {{ 'AUTH.NAFAZ_LOGIN.NATIONAL_ID_LABEL' | translate }}
+      </label>
+
+      <input
+        formControlName="nationalId"
+        id="nationalId"
+        pInputText
+        class="peer"
+        type="text"
+        [placeholder]="'AUTH.NAFAZ_LOGIN.NATIONAL_ID_PLACEHOLDER' | translate"
+        inputmode="numeric"
+        fluid="true"
+        pattern="[0-9]*"
+        maxlength="10"
+        (input)="onNationalIdInput($event)"
+      />
+
+      <span
+        class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+      ></span>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <button class="btn gray-btn" type="button" (click)="goToLogin()">
+        {{ 'COMMON.BACK' | translate }}
+      </button>
+
+      <button class="btn green-btn w-full" type="button" (click)="onSubmit()">
+        {{ 'AUTH.NAFAZ_LOGIN.SUBMIT' | translate }}
+      </button>
+    </div>
+
+    <div class="mt-6 pt-8 border-t border-[var(--border-silver)]">
+      <p class="text-[var(--color-charcoal)] font-semibold text-center mb-3">
+        {{ 'AUTH.NAFAZ_LOGIN.DOWNLOAD_APP' | translate }}
+      </p>
+
+      <div class="flex items-center justify-center gap-4">
+        <img src="/assets/shared/huawei-appgallery.png" alt="Huawei AppGallery" />
+        <img src="/assets/shared/google-play.png" alt="Google Play" />
+        <img src="/assets/shared/app-store.png" alt="App Store" />
+      </div>
+    </div>
+  </form>
+</section>

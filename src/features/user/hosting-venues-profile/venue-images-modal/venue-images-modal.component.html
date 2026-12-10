@@ -1,0 +1,59 @@
+<div class="venue-images-modal">
+    <div class="modal-header">
+        <button class="block ms-auto" (click)="closeDialog()">
+            <i class="pi pi-times"></i>
+        </button>
+        <h3 class="text-[var(--color-charcoal)] font-[600]  text-lg sm:text-xl m-0">صور القاعة</h3>
+    </div>
+    <div class="modal-body-wrapper">
+        <div class="modal-body">
+            <!-- Main Image Display -->
+            <div class="main-image-container">
+                <button class="nav-btn prev-btn" (click)="previousImage()" [disabled]="currentImageIndex === 0">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M8.91 20.67c-.19 0-.38-.07-.53-.22a.754.754 0 0 1 0-1.06l6.52-6.52c.48-.48.48-1.26 0-1.74L8.38 4.61a.754.754 0 0 1 0-1.06c.29-.29.77-.29 1.06 0l6.52 6.52c.51.51.8 1.2.8 1.93s-.28 1.42-.8 1.93l-6.52 6.52c-.15.14-.34.22-.53.22z"
+                            fill="#fff" />
+                    </svg>
+
+                </button>
+
+                <div class="main-image-wrapper">
+                    <img [src]="venueImages[currentImageIndex]" [alt]="'صورة القاعة ' + (currentImageIndex + 1)"
+                        class="main-image">
+                </div>
+
+                <button class="nav-btn next-btn" (click)="nextImage()"
+                    [disabled]="currentImageIndex === venueImages.length - 1">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M15 20.67c-.19 0-.38-.07-.53-.22l-6.52-6.52a2.74 2.74 0 0 1 0-3.86l6.52-6.52c.29-.29.77-.29 1.06 0 .29.29.29.77 0 1.06l-6.52 6.52c-.48.48-.48 1.26 0 1.74l6.52 6.52c.29.29.29.77 0 1.06-.15.14-.34.22-.53.22z"
+                            fill="#fff" />
+                    </svg>
+
+                </button>
+            </div>
+
+            <!-- Thumbnail Gallery -->
+            <div class="thumbnails-container">
+                <div class="thumbnails-wrapper ">
+                    <div *ngFor="let image of venueImages; let i = index" class="thumbnail-item"
+                        [class.active]="i === currentImageIndex" (click)="selectImage(i)">
+                        <img [src]="image" [alt]="'صورة مصغرة ' + (i + 1)">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination Dots -->
+            <div class="pagination-dots">
+                <span *ngFor="let image of venueImages; let i = index" class="dot"
+                    [class.active]="i === currentImageIndex" (click)="selectImage(i)">
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button class="btn cancel-btn" (click)="closeDialog()">إغلاق</button>
+    </div>
+</div>

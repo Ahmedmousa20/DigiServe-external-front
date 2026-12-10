@@ -1,0 +1,115 @@
+<div class="readonly-mode-example">
+  <h2>Readonly Mode Example</h2>
+  
+  <p class="description">
+    This example demonstrates the FileUploadComponent in readonly mode. 
+    Files are displayed for viewing and downloading only, without the ability 
+    to upload new files or remove existing ones.
+  </p>
+
+  <!-- 
+    FileUploadComponent in readonly mode
+    
+    Key configuration:
+    - [readonly]="true" - Enables readonly mode (no upload zone, no remove buttons)
+    - [enableDownload]="true" - Shows download buttons for each file (optional, defaults to true in readonly mode)
+    - [showFileSizeInReadonly]="true" - Displays file size information (optional, defaults to true)
+    - [(files)]="existingFiles" - Two-way binding for the file list
+    
+    The component will automatically load files from attachment IDs when they are provided
+    through the files array with attachmentId properties set.
+  -->
+  <app-file-upload
+    [readonly]="true"
+    [enableDownload]="true"
+    [showFileSizeInReadonly]="true"
+    [(files)]="existingFiles"
+    (downloadStarted)="onDownloadStarted($event)"
+    (downloadComplete)="onDownloadComplete($event)"
+    (downloadError)="onDownloadError($event)">
+  </app-file-upload>
+
+  <!-- Download Statistics -->
+  <div class="download-stats" *ngIf="downloadStats.total > 0">
+    <h3>Download Statistics</h3>
+    <div class="stats-grid">
+      <div class="stat-item">
+        <span class="stat-label">Total Downloads:</span>
+        <span class="stat-value">{{ downloadStats.total }}</span>
+      </div>
+      <div class="stat-item success">
+        <span class="stat-label">Successful:</span>
+        <span class="stat-value">{{ downloadStats.successful }}</span>
+      </div>
+      <div class="stat-item error" *ngIf="downloadStats.failed > 0">
+        <span class="stat-label">Failed:</span>
+        <span class="stat-value">{{ downloadStats.failed }}</span>
+      </div>
+      <div class="stat-item progress" *ngIf="downloadStats.inProgress > 0">
+        <span class="stat-label">In Progress:</span>
+        <span class="stat-value">{{ downloadStats.inProgress }}</span>
+      </div>
+      <div class="stat-item" *ngIf="downloadStats.total > 0">
+        <span class="stat-label">Success Rate:</span>
+        <span class="stat-value">{{ getDownloadSuccessRate() }}%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Download Error Messages -->
+  <div class="download-errors" *ngIf="downloadErrors.length > 0">
+    <h3>Download Errors</h3>
+    <div class="error-list">
+      <div class="error-item" *ngFor="let error of downloadErrors">
+        <div class="error-content">
+          <strong>{{ error.fileName }}</strong>
+          <p>{{ error.message }}</p>
+        </div>
+        <button 
+          class="dismiss-button" 
+          (click)="dismissError(error.fileName)"
+          aria-label="Dismiss error">
+          ×
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Information Panel -->
+  <div class="info-panel">
+    <h3>About Readonly Mode</h3>
+    <ul>
+      <li>
+        <strong>No Upload Zone:</strong> The drag-and-drop upload zone is hidden in readonly mode.
+      </li>
+      <li>
+        <strong>No Remove Buttons:</strong> Users cannot remove files from the list.
+      </li>
+      <li>
+        <strong>Download Enabled:</strong> Each file has a download button that fetches the file from the server.
+      </li>
+      <li>
+        <strong>File Information:</strong> File name, size, and type are displayed for each file.
+      </li>
+      <li>
+        <strong>Loading State:</strong> Download buttons show a loading spinner while downloading.
+      </li>
+      <li>
+        <strong>Error Handling:</strong> Failed downloads are reported through the downloadError event.
+      </li>
+    </ul>
+  </div>
+
+  <!-- Usage Notes -->
+  <div class="usage-notes">
+    <h3>Common Use Cases</h3>
+    <ul>
+      <li>Viewing attachments in a completed form or record</li>
+      <li>Displaying files in a read-only document viewer</li>
+      <li>Showing uploaded files to users without edit permissions</li>
+      <li>Audit trails where files should not be modified</li>
+      <li>Archive or historical record views</li>
+      <li>Public file galleries or document libraries</li>
+    </ul>
+  </div>
+</div>

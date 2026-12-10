@@ -1,0 +1,258 @@
+<div class="modal-container">
+  <div class="p-6">
+    <button class="block ms-auto" type="button" (click)="cancel()">
+      <i class="pi pi-times"></i>
+    </button>
+
+    <h3 class="text-[var(--color-charcoal)] font-[600] mb-4 text-lg sm:text-xl">
+      {{ 'REQUEST_DEATAILS.EDIT_EVENT_DETAILS' | translate }}
+    </h3>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div>
+        <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          <div class="relative">
+            <label class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'REQUEST_DEATAILS.REGION' | translate }}
+            </label>
+            <input
+              [placeholder]="'REQUEST_DEATAILS.REGION' | translate"
+              class="peer w-full"
+              id="region"
+              pInputText
+              type="text"
+              formControlName="region"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+
+          <div class="relative">
+            <label class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'REQUEST_DEATAILS.CITY_GOVERNORATE' | translate }}
+            </label>
+            <input
+              [placeholder]="'REQUEST_DEATAILS.CITY_GOVERNORATE' | translate"
+              class="peer w-full"
+              id="city"
+              pInputText
+              type="text"
+              formControlName="city"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+
+          <div class="relative">
+            <label class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'REQUEST_DEATAILS.DISTRICT' | translate }}
+            </label>
+            <input
+              [placeholder]="'REQUEST_DEATAILS.DISTRICT' | translate"
+              class="peer w-full"
+              id="neighborhood"
+              pInputText
+              type="text"
+              formControlName="neighborhood"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+
+          <div class="relative">
+            <label class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'REQUEST_DEATAILS.STREET' | translate }}
+            </label>
+            <input
+              [placeholder]="'REQUEST_DEATAILS.STREET' | translate"
+              class="peer w-full"
+              id="street"
+              pInputText
+              type="text"
+              formControlName="street"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+
+          <div class="relative w-full md:col-span-2">
+            <label class="label" for="locationDescription">
+              {{ 'REQUEST_DEATAILS.LOCATION_DESCRIPTION' | translate }}</label
+            >
+            <textarea
+              class="h-24 block overflow-auto mt-4 w-full rounded border border-[var(--border-smoke)] px-4 py-2 px-4 py-3 focus:outline-none resize-none peer"
+              cols="30"
+              pTextarea
+              [placeholder]="'REQUEST_DEATAILS.LOCATION_DESCRIPTION' | translate"
+              rows="5"
+              id="locationDescription"
+              formControlName="locationDescription"
+            ></textarea>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+            ></span>
+          </div>
+
+          <div class="area-input">
+            <label class="label" for="locationLink">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'REQUEST_DEATAILS.EVENT_LOCATION_URL' | translate }}
+            </label>
+
+            <div class="relative input-container">
+              <input
+                pInputText
+                class="peer w-full pr-[55px]"
+                type="text"
+                id="locationLink"
+                placeholder="https://www.google.com/maps"
+                formControlName="locationLink"
+              />
+              <span
+                class="absolute top-1/2 -translate-y-1/2 end-[2px] w-[57px] h-[calc(100%-2px)] !bg-[var(--bg-gray-light)] text-[var(--color-silver)] flex justify-center items-center rounded-[4px] pointer-events-none"
+              >
+                {{ 'REQUEST_DEATAILS.LINK' | translate }}
+              </span>
+
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+              ></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Upload 4 docs -->
+        <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          <!-- Workplan -->
+          <div>
+            <label class="label" for="fileWorkplan">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'REQUEST_DEATAILS.BUSINESS_PLAN' | translate }}
+            </label>
+            <p class="text-[var(--color-storm)] text-sm my-2 mb-4">
+              {{ 'COMMON.DOC_IMAGE_UPLOAD_REQUIREMENTS' | translate }}
+            </p>
+
+            <div class="flex items-center gap-3">
+              <label for="fileWorkplan" class="btn black-btn w-fit"
+                >{{ 'COMMON.EXPLORE_FILES' | translate }}
+              </label>
+              <span class="text-sm text-[var(--color-storm)] truncate max-w-[220px]">
+                {{ workplanFileName || '—' }}
+              </span>
+            </div>
+
+            <input
+              type="file"
+              hidden
+              id="fileWorkplan"
+              accept=".jpg,.jpeg,.png,.gif,.webp,.pdf"
+              (change)="UploadImageBase($event, 'workplanDocId', 1, 'image+pdf')"
+            />
+          </div>
+
+          <!-- Ownership -->
+          <div>
+            <label class="label" for="fileOwnership">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'REQUEST_DEATAILS.PRODUCT_AGENCY_OWNERSHIP_PROOF' | translate }}
+            </label>
+            <p class="text-[var(--color-storm)] text-sm my-2 mb-4">
+              {{ 'COMMON.DOC_IMAGE_UPLOAD_REQUIREMENTS' | translate }}
+            </p>
+
+            <div class="flex items-center gap-3">
+              <label for="fileOwnership" class="btn black-btn w-fit"
+                >{{ 'COMMON.EXPLORE_FILES' | translate }}
+              </label>
+              <span class="text-sm text-[var(--color-storm)] truncate max-w-[220px]">
+                {{ ownershipFileName || '—' }}
+              </span>
+            </div>
+
+            <input
+              type="file"
+              hidden
+              id="fileOwnership"
+              accept=".jpg,.jpeg,.png,.gif,.webp,.pdf"
+              (change)="UploadImageBase($event, 'productOwnershipDocId', 2, 'image+pdf')"
+            />
+          </div>
+
+          <!-- Municipal -->
+          <div>
+            <label class="label" for="fileMunicipal">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'REQUEST_DEATAILS.MUNICIPAL_NO_OBJECTION_OR_LICENSE' | translate }}
+            </label>
+            <p class="text-[var(--color-storm)] text-sm my-2 mb-4">
+              {{ 'COMMON.DOC_IMAGE_UPLOAD_REQUIREMENTS' | translate }}
+            </p>
+
+            <div class="flex items-center gap-3">
+              <label for="fileMunicipal" class="btn black-btn w-fit"
+                >{{ 'COMMON.EXPLORE_FILES' | translate }}
+              </label>
+              <span class="text-sm text-[var(--color-storm)] truncate max-w-[220px]">
+                {{ municipalFileName || '—' }}
+              </span>
+            </div>
+
+            <input
+              type="file"
+              hidden
+              id="fileMunicipal"
+              accept=".jpg,.jpeg,.png,.gif,.webp,.pdf"
+              (change)="UploadImageBase($event, 'municipalLicenseDocId', 1, 'image+pdf')"
+            />
+          </div>
+
+          <!-- Layout -->
+          <div>
+            <label class="label" for="fileLayout">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'REQUEST_DEATAILS.EVENT_ENGINEERING_PLAN' | translate }}
+            </label>
+            <p class="text-[var(--color-storm)] text-sm my-2 mb-4">
+              {{ 'COMMON.DOC_IMAGE_UPLOAD_REQUIREMENTS' | translate }}
+            </p>
+
+            <div class="flex items-center gap-3">
+              <label for="fileLayout" class="btn black-btn w-fit"
+                >{{ 'COMMON.EXPLORE_FILES' | translate }}
+              </label>
+              <span class="text-sm text-[var(--color-storm)] truncate max-w-[220px]">
+                {{ layoutFileName || '—' }}
+              </span>
+            </div>
+
+            <input
+              type="file"
+              hidden
+              id="fileLayout"
+              accept=".jpg,.jpeg,.png,.gif,.webp,.pdf"
+              (change)="UploadImageBase($event, 'eventLayoutDocId', 2, 'image+pdf')"
+            />
+          </div>
+        </div>
+
+        <div class="actions mt-6 flex items-center justify-between gap-4">
+          <button class="btn cancel-btn" type="button" (click)="cancel()">
+            {{ 'COMMON.CANCEL' | translate }}
+          </button>
+          <button class="btn green-btn" type="submit" [disabled]="form.invalid">
+            {{ 'COMMON.EDIT' | translate }}
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

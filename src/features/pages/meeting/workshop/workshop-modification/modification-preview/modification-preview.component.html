@@ -1,0 +1,368 @@
+<div class="edit-request-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+    <p-breadcrumb class="max-w-full" [model]="items">
+      <ng-template pTemplate="item" let-item>
+        <span>{{ item.label | translate }}</span>
+      </ng-template>
+    </p-breadcrumb>
+
+    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">
+      {{ 'WORKSHOP_MOD.PAGE_TITLE' | translate }}
+    </h3>
+  </div>
+
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6">
+    <div
+      class="bg-[var(--bg-deep-emerald)] rounded-2xl p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6"
+    >
+      <div>
+        <span class="text-white text-sm">
+          {{ 'WORKSHOP_MOD.SUMMARY_APPLICATION_NUMBER_LABEL' | translate }}
+        </span>
+        <h5 class="text-white text-base font-semibold mt-2">
+          {{ summary?.modification?.applicationNumber ?? '-' }}
+        </h5>
+      </div>
+
+      <div>
+        <span class="text-[var(--color-white)] text-sm">
+          {{ 'WORKSHOP_MOD.SUMMARY_REQUEST_TYPE_LABEL' | translate }}
+        </span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{ getArAndEnProprety(summary?.modification, 'serviceName') ?? '-' }}
+        </h5>
+      </div>
+
+      <div>
+        <span class="text-[var(--color-white)] text-sm block">
+          {{ 'WORKSHOP_MOD.SUMMARY_APPLICANT_NAME_LABEL' | translate }}
+        </span>
+        <button
+          type="button"
+          class="text-[var(--color-mint-light)] text-base font-semibold mt-2 cursor-pointer"
+          (click)="viewDetailsModal()"
+        >
+          {{ getArAndEnProprety(summary?.baseRequest, 'applicantName') ?? '-' }}
+        </button>
+      </div>
+
+      <div>
+        <span class="text-[var(--color-white)] text-sm">
+          {{ 'WORKSHOP_MOD.SUMMARY_STATUS_LABEL' | translate }}
+        </span>
+
+        <div
+          class="flex items-center gap-2 rounded-full px-4 w-fit mt-2"
+          [ngClass]="
+            getStatusStyle(summary?.modification?.statusId ?? 0)?.badge ||
+            'bg-[var(--bg-cream-light)]'
+          "
+        >
+          <span
+            class="w-[10px] h-[10px] rounded-full"
+            [ngClass]="
+              getStatusStyle(summary?.modification?.statusId ?? 0)?.dot ||
+              'bg-[var(--bg-rust-dark)]'
+            "
+          ></span>
+
+          <span
+            class="font-semibold"
+            [ngClass]="
+              getStatusStyle(summary?.modification?.statusId ?? 0) || 'text-[var(--color-rust)]'
+            "
+          >
+            {{ getArAndEnProprety(summary?.modification, 'statusName') ?? '-' }}
+          </span>
+        </div>
+      </div>
+
+      <div>
+        <span class="text-[var(--color-white)] text-sm">
+          {{ 'WORKSHOP_MOD.SUMMARY_CREATION_DATE_LABEL' | translate }}
+        </span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{
+            summary?.modification?.creationDate
+              ? (summary?.modification?.creationDate | date: 'dd/MM/yyyy')
+              : '-'
+          }}
+        </h5>
+      </div>
+
+      <!-- <div>
+        <span class="text-[var(--color-white)] text-sm">
+          {{ 'WORKSHOP_MOD.SUMMARY_OWNER_LABEL' | translate }}
+        </span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{ getArAndEnProprety(summary?.modification, 'employeeName') ?? '-' }}
+        </h5>
+      </div> -->
+
+      <div>
+        <span class="text-[var(--color-white)] text-sm">
+          {{ 'workshopRequest.info.fee' | translate }}
+        </span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{ serviceFees }} {{ 'COMMON.SAUDI_RIYAL' | translate }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-white text-sm">
+          {{ 'REQUEST_DEATAILS.BASE_REQUEST_NUMBER' | translate }}
+        </span>
+        <h5
+          (click)="navigateToOriginalWorkshop()"
+          class="!text-green-600 cursor-pointer text-base font-semibold mt-2"
+        >
+          {{ summary?.baseRequest?.applicationNumber ?? '-' }}
+        </h5>
+      </div>
+    </div>
+
+    <app-returned-for-modification-notes
+      [requestNumber]="summary?.modification?.requestNumber"
+      [statusId]="summary?.modification?.statusId"
+    ></app-returned-for-modification-notes>
+
+    <div class="mb-6">
+      <p-accordion value="0" class="flex flex-col gap-10">
+        <p-accordion-panel value="0">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'WORKSHOP_MOD.ACC_NAME_PANEL_TITLE' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <app-meeting-modification-title
+              [data]="summary?.modification"
+            ></app-meeting-modification-title>
+          </p-accordion-content>
+        </p-accordion-panel>
+      </p-accordion>
+      <p-tabs [(value)]="tabValue">
+        <p-tablist class="my-2">
+          <p-tab value="0">{{ 'WORKSHOP_MOD.TAB_REQUEST_DATA' | translate }}</p-tab>
+          <p-tab value="1">{{ 'WORKSHOP_MOD.TAB_DECISIONS_LOG' | translate }}</p-tab>
+          <p-tab value="2">{{ 'WORKSHOP_MOD.TAB_INVOICE_DETAILS' | translate }}</p-tab>
+        </p-tablist>
+
+        <p-tabpanels>
+          <!-- TAB 0 -->
+          <p-tabpanel value="0">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <!-- PANEL 1: نوع و سبب التعديل -->
+              <p-accordion-panel value="1">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'WORKSHOP_MOD.ACC_EDIT_TYPE_TITLE' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-meeting-modification-edit-reason-type
+                    [data]="summary?.modification"
+                  ></app-meeting-modification-edit-reason-type>
+                </p-accordion-content>
+              </p-accordion-panel>
+
+              <!-- PANEL 2: ايام انعقاد الفعالية -->
+              @if (summary?.modification?.isDateChanged) {
+                <p-accordion-panel *ngIf="summary?.modification?.isDateChanged" value="2">
+                  <p-accordion-header>
+                    <h4 class="text-[var(--color-onyx)] font-semibold">
+                      {{ 'WORKSHOP_MOD.ACC_EVENT_DAYS_TITLE' | translate }}
+                    </h4>
+                  </p-accordion-header>
+                  <p-accordion-content>
+                    <app-metting-modification-date
+                      [data]="summary?.modification"
+                    ></app-metting-modification-date>
+                  </p-accordion-content>
+                </p-accordion-panel>
+              }
+              @if (true) {
+                <!-- PANEL 3: المكان المستضيف -->
+                <p-accordion-panel *ngIf="summary?.modification?.isPlaceChanged" value="3">
+                  <p-accordion-header>
+                    <h4 class="text-[var(--color-onyx)] font-semibold">
+                      {{ 'WORKSHOP_MOD.ACC_HOST_LOCATION_TITLE' | translate }}
+                    </h4>
+                  </p-accordion-header>
+
+                  <p-accordion-content>
+                    <app-metting-modification-place
+                      [data]="summary?.modification"
+                    ></app-metting-modification-place>
+                  </p-accordion-content>
+                </p-accordion-panel>
+              }
+
+              <p-accordion-panel value="4">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.DECLARATIONS_AND_APPROVALS' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-meeting-modification-terms-approval
+                    [data]="summary?.modification"
+                  ></app-meeting-modification-terms-approval>
+                </p-accordion-content>
+              </p-accordion-panel>
+              <app-action-buttons
+                [config]="actionButtonsConfig"
+                (actionPerformed)="onActionPerformed($event)"
+              >
+              </app-action-buttons>
+            </p-accordion>
+          </p-tabpanel>
+
+          <!-- TAB 1 -->
+          <p-tabpanel value="1">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'WORKSHOP_MOD.ACC_DECISIONS_LOG_TITLE' | translate }}
+                  </h4>
+                </p-accordion-header>
+
+                <p-accordion-content>
+                  <app-decision-log-tab
+                    [logs]="summary?.requestActionLogs ?? []"
+                  ></app-decision-log-tab>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+
+          <!-- TAB 2 -->
+          <p-tabpanel value="2">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'WORKSHOP_MOD.ACC_INVOICE_DETAILS_TITLE' | translate }}
+                  </h4>
+                </p-accordion-header>
+
+                <p-accordion-content>
+                  <!-- <div class="p-4 bg-[var(--bg-soft-gray)]">
+                    <ng-container *ngIf="summary?.baseRequest?.invoice?.length; else noInvoice">
+                      <ng-container *ngIf="summary?.baseRequest?.invoice?.[0] as inv">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                          <div>
+                            <span class="text-[var(--color-smoke)] text-sm">
+                              {{ 'WORKSHOP_MOD.BILL_NUMBER_LABEL' | translate }}
+                            </span>
+                            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                              {{ inv?.invoiceNumber ?? '-' }}
+                            </h5>
+                          </div>
+
+                          <div>
+                            <span class="text-[var(--color-smoke)] text-sm">
+                              {{ 'WORKSHOP_MOD.BILL_IS_PAID_LABEL' | translate }}
+                            </span>
+                            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                              {{
+                                inv.isPaid ? ('COMMON.YES' | translate) : ('COMMON.NO' | translate)
+                              }}
+                            </h5>
+                          </div>
+
+                          <div>
+                            <span class="text-[var(--color-smoke)] text-sm">
+                              {{ 'WORKSHOP_MOD.BILL_AMOUNT_LABEL' | translate }}
+                            </span>
+                            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                              {{ inv?.amount ?? 0 | number: '1.2-2' }}
+                            </h5>
+                          </div>
+
+                          <div>
+                            <span class="text-[var(--color-smoke)] text-sm">
+                              {{ 'WORKSHOP_MOD.BILL_PAYMENT_DATE_LABEL' | translate }}
+                            </span>
+                            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                              {{ inv.paymentDate ? (inv.paymentDate | date: 'yyyy-MM-dd') : '-' }}
+                            </h5>
+                          </div>
+
+                          <div>
+                            <span class="text-[var(--color-smoke)] text-sm">
+                              {{ 'WORKSHOP_MOD.BILL_DUE_AMOUNT_LABEL' | translate }}
+                            </span>
+                            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                              {{ inv?.amountDue ?? 0 | number: '1.2-2' }}
+                            </h5>
+                          </div>
+
+                          <div>
+                            <span class="text-[var(--color-smoke)] text-sm">
+                              {{ 'WORKSHOP_MOD.BILL_BANK_LABEL' | translate }}
+                            </span>
+                            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                              {{ inv?.fkBankId ?? '-' }}
+                            </h5>
+                          </div>
+
+                          <div>
+                            <span class="text-[var(--color-smoke)] text-sm">
+                              {{ 'WORKSHOP_MOD.BILL_ACCOUNT_LABEL' | translate }}
+                            </span>
+                            <h5
+                              class="text-[var(--color-onyx)] text-base font-semibold mt-2 break-all"
+                            >
+                              {{ inv?.invoiceAccount ?? '-' }}
+                            </h5>
+                          </div>
+
+                          <div>
+                            <span class="text-[var(--color-smoke)] text-sm">
+                              {{ 'WORKSHOP_MOD.BILL_DUE_DATE_LABEL' | translate }}
+                            </span>
+                            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                              {{ inv.dueDate ? (inv.dueDate | date: 'yyyy-MM-dd') : '-' }}
+                            </h5>
+                          </div>
+
+                          <div>
+                            <span class="text-[var(--color-smoke)] text-sm">
+                              {{ 'WORKSHOP_MOD.BILL_EXPIRY_DATE_LABEL' | translate }}
+                            </span>
+                            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                              {{ inv.expiryDate ? (inv.expiryDate | date: 'yyyy-MM-dd') : '-' }}
+                            </h5>
+                          </div>
+
+                          <div class="md:col-span-2 lg:col-span-3">
+                            <span class="text-[var(--color-smoke)] text-sm">
+                              {{ 'WORKSHOP_MOD.BILL_NOTES_LABEL' | translate }}
+                            </span>
+                            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                              {{ inv.note ?? '-' }}
+                            </h5>
+                          </div>
+                        </div>
+                      </ng-container>
+                    </ng-container>
+
+                    <ng-template #noInvoice>
+                      <div class="text-[var(--color-smoke)] text-sm">
+                        {{ 'WORKSHOP_MOD.NO_INVOICE_FOUND' | translate }}
+                      </div>
+                    </ng-template>
+                  </div> -->
+                  <app-pill-payment-tab
+                    [invoice]="summary?.modification?.invoice?.[0]"
+                  ></app-pill-payment-tab>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+        </p-tabpanels>
+      </p-tabs>
+    </div>
+  </div>
+</div>

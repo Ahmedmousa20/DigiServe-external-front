@@ -1,0 +1,471 @@
+<div class="commercial-request-details custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+    <p-breadcrumb class="max-w-full" [model]="items" [home]="home" />
+    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">تفاصيل الطلب</h3>
+  </div>
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6">
+    <app-request-info></app-request-info>
+    <div class="mb-6">
+      <p-tabs [(value)]="tabValue">
+        <p-tablist class="my-2 main-tabs">
+          <p-tab value="0">بيانات الطلب</p-tab>
+          <p-tab value="1">سجل القرارات</p-tab>
+          <p-tab value="2">تفاصيل فاتورة سداد</p-tab>
+          <p-tab value="3">طلبات التعديل و الطلبات ذات الصلة</p-tab>
+        </p-tablist>
+        <p-tabpanels>
+          <p-tabpanel value="0">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">التصنيف و العنوان</h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <div class="p-4 bg-[var(--bg-soft-gray)]">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >هل يوجد معرض تجاري او استهلاكي مصاحب للفعالية؟</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">نعم</h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >نوع المعرض المصاحب للفعالية</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">تجاري</h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">نوع الفعالية</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          ملتقى مصاحب بمعرض تجاري
+                        </h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">القسم</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">القسم</h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">المجموعة</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          المجموعة
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">الفئة</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">الفئة</h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">الاسم باللغة العربية</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          اسم الفعالية
+                        </h5>
+                      </div>
+                      <div class="lg:col-span-2">
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >الاسم باللغة الإنجليزية</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          Event Name
+                        </h5>
+                      </div>
+                      <div class="lg:col-span-3 md:col-span-2">
+                        <span class="text-[var(--color-smoke)] text-sm">الوصف باللغة العربية</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          هنا يكون وصف الفعالية هنا يكون وصف الفعالية هنا يكون وصف الفعالية هنا يكون
+                          وصف الفعالية هنا يكون وصف الفعالية هنا يكون وصف الفعالية هنا يكون وصف
+                          الفعالية هنا يكون وصف الفعالية
+                        </h5>
+                      </div>
+                      <div class="lg:col-span-3 md:col-span-2">
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >الوصف باللغة الانجليزية</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          Here’s Event Description Here’s Event Description Here’s Event Description
+                          Here’s Event Description Here’s Event Description Here’s Event Description
+                          Here’s Event Description
+                        </h5>
+                      </div>
+
+                      <div class="lg:col-span-3 md:col-span-2">
+                        <span class="text-[var(--color-smoke)] text-sm">الأهداف</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          هنا يكون أهداف الفعالية هنا يكون أهداف الفعالية هنا يكون أهداف الفعاليه
+                          هنا يكون أهداف الفعالية
+                        </h5>
+                      </div>
+                      <div class="lg:col-span-3 md:col-span-2">
+                        <span class="text-[var(--color-smoke)] text-sm">الرؤية</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          هنا يكون رؤية الفعالية هنا يكون رؤية الفعالية هنا يكون رؤية الفعالية هنا
+                          يكون رؤية الفعالية
+                        </h5>
+                      </div>
+                      <div class="lg:col-span-3 md:col-span-2">
+                        <span class="text-[var(--color-smoke)] text-sm">الرسالة</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          هنا يكون رساله الفعالية هنا يكون رساله الفعالية هنا يكون رساله الفعالية
+                          هنا يكون رساله الفعالية
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">الاسم المختصر</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">الاسم</h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">الموقع الالكتروني</span>
+                        <h5 class="text-[var(--color-emerald)] text-base font-semibold mt-2">
+                          https://www.scega.gov.sa/
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >مستوى التغطية الإعلامية</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          مستوى مواقع التواصل الاجتماعي + التلفاز + البث المباشر
+                        </h5>
+                      </div>
+                    </div>
+                    <div>
+                      <header>
+                        <div class="flex items-center gap-2 mb-2">
+                          <h2
+                            class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap"
+                          >
+                            برنامج الدورة التدريبية
+                          </h2>
+                          <div class="flex-1 border-b border-gray-300"></div>
+                        </div>
+                      </header>
+                      <div class="mb-6">
+                        <span class="text-[var(--color-smoke)] text-sm">وصف الموضوع</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          هنا يكون وصف الموضوع هنا يكون وصف الموضوع هنا يكون وصف الموضوع هنا يكون
+                          وصف الموضوع
+                        </h5>
+                      </div>
+                      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+                        <div>
+                          <span class="text-[var(--color-smoke)] text-sm"
+                            >هل الفعالية مكررة (سبق و أقيمت الفعالية من قبل)؟</span
+                          >
+                          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">نعم</h5>
+                        </div>
+                        <div>
+                          <span class="text-[var(--color-smoke)] text-sm"
+                            >عدد تكرار إقامة الفعالية محلياً في السنة</span
+                          >
+                          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">2</h5>
+                        </div>
+                        <div>
+                          <span class="text-[var(--color-smoke)] text-sm"
+                            >عدد تكرار إقامة الفعالية دولياً في السنة</span
+                          >
+                          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">2</h5>
+                        </div>
+                      </div>
+                    </div>
+                    <p-tabs value="0">
+                      <p-tablist>
+                        <p-tab value="0"> محليا</p-tab>
+                        <p-tab value="1">دوليا </p-tab>
+                      </p-tablist>
+                      <p-tabpanels class="!bg-[var(--bg-soft-gray)]">
+                        <p-tabpanel value="0">
+                          <div class="pt-4 !bg-[var(--bg-soft-gray)]">
+                            <p-table [value]="attendance">
+                              <ng-template #header>
+                                <tr>
+                                  <th>المدينة</th>
+                                  <th>تاريخ انعقاد الفعالية - ميلادي</th>
+                                  <th>تاريخ انعقاد الفعالية - هجري</th>
+                                  <th>رقم النسخة</th>
+                                </tr>
+                              </ng-template>
+                              <ng-template #body let-attendance>
+                                <tr>
+                                  <td class="!bg-[var(--bg-soft-gray)]">مكة المكرمة</td>
+                                  <td class="!bg-[var(--bg-soft-gray)]">07/07/2025</td>
+                                  <td class="!bg-[var(--bg-soft-gray)]">07/07/1446</td>
+                                  <td class="!bg-[var(--bg-soft-gray)]">18</td>
+                                </tr>
+                              </ng-template>
+                            </p-table>
+                          </div>
+                        </p-tabpanel>
+                        <p-tabpanel value="1">
+                          <div class="pt-4 !bg-[var(--bg-soft-gray)]">
+                            <p-table [value]="attendance">
+                              <ng-template #header>
+                                <tr>
+                                  <th>اسم الدولة</th>
+                                  <th>تاريخ انعقاد الفعالية - ميلادي</th>
+                                  <th>تاريخ انعقاد الفعالية - هجري</th>
+                                  <th>رقم النسخة</th>
+                                </tr>
+                              </ng-template>
+                              <ng-template #body let-attendance>
+                                <tr>
+                                  <td class="!bg-[var(--bg-soft-gray)]">مصر</td>
+                                  <td class="!bg-[var(--bg-soft-gray)]">07/07/2025</td>
+                                  <td class="!bg-[var(--bg-soft-gray)]">07/07/1446</td>
+                                  <td class="!bg-[var(--bg-soft-gray)]">18</td>
+                                </tr>
+                              </ng-template>
+                            </p-table>
+                          </div>
+                        </p-tabpanel>
+                      </p-tabpanels>
+                    </p-tabs>
+                  </div>
+                </p-accordion-content>
+              </p-accordion-panel>
+              <p-accordion-panel value="1">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">الحضور (الزوار)</h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-attendance-accordion></app-attendance-accordion>
+                </p-accordion-content>
+              </p-accordion-panel>
+              <p-accordion-panel value="2">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">موعد إقامة الفعالية</h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-date-accordion></app-date-accordion>
+                </p-accordion-content>
+              </p-accordion-panel>
+              <p-accordion-panel value="3">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">المالك و العاملين</h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-owner-accordion />
+                </p-accordion-content>
+              </p-accordion-panel>
+              <p-accordion-panel value="4">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">المكان المستضيف</h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-host-venue-accordion />
+                </p-accordion-content>
+              </p-accordion-panel>
+              <p-accordion-panel value="5">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">بيانات المشاركات في المعرض</h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <div class="p-4 bg-[var(--bg-soft-gray)]">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >عدد المشاركين الدوليين (العارضين)</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">25</h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >عدد المشاركين المحليين (العارضين)</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">10</h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >اجمالي عدد المشاركين (العارضين)</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">35</h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >المساحة الاجمالية المخطط تأجيرها للمعرض التجاري بالمتر المربع
+                        </span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">35</h5>
+                      </div>
+                    </div>
+                    <header>
+                      <div class="flex items-center gap-2 mt-6 mb-2">
+                        <h2
+                          class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap"
+                        >
+                          المنتجات
+                        </h2>
+                        <div class="flex-1 border-b border-gray-300"></div>
+                      </div>
+                    </header>
+                    <p-table [value]="attendance">
+                      <ng-template #header>
+                        <tr>
+                          <th class="w-[50%]">نوع المنتج</th>
+                          <th class="w-[50%]">نسبة المشاركة(%)</th>
+                        </tr>
+                      </ng-template>
+                      <ng-template #body let-attendance>
+                        <tr>
+                          <td class="!bg-[var(--bg-soft-gray)]">النوع</td>
+                          <td class="!bg-[var(--bg-soft-gray)]">40</td>
+                        </tr>
+                      </ng-template>
+                    </p-table>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+                      <div class="lg:col-span-3 md:col-span-2">
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >هل يوجد معرض مصاحب للفعالية خاص بالرعاة و المشاركين و الداعمين فقط؟</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">نعم</h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >عدد الجهات العارضة داخل المملكة</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">نعم</h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >عدد الجهات العارضة خارج المملكة</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">10</h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >المساحة الاجمالية المخطط تأجيرها للرعاة و المشاركين و الداعمين</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">13</h5>
+                      </div>
+                    </div>
+                    <div class="my-6">
+                      <span class="text-[var(--color-smoke)] text-sm">هل يوجد رعاة؟</span>
+                      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">نعم</h5>
+                    </div>
+                    <p-table [value]="attendance">
+                      <ng-template #header>
+                        <tr>
+                          <th class="w-[50%]">اسم الراعي</th>
+                          <th class="w-[50%]">فئة الرعاية</th>
+                        </tr>
+                      </ng-template>
+                      <ng-template #body let-attendance>
+                        <tr>
+                          <td class="!bg-[var(--bg-soft-gray)]">اسم الراعي</td>
+                          <td class="!bg-[var(--bg-soft-gray)]">الفئة</td>
+                        </tr>
+                      </ng-template>
+                    </p-table>
+                    <div class="my-6">
+                      <span class="text-[var(--color-smoke)] text-sm"
+                        >هل يوجد فعاليات مصاحبة للمعرض (عروض للازياء، ترفيهيه، عزف
+                        موسيقى..الخ)</span
+                      >
+                      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">نعم</h5>
+                    </div>
+                    <p-table [value]="attendance">
+                      <ng-template #header>
+                        <tr>
+                          <th class="w-[50%]">اسم الفعالية</th>
+                          <th class="w-[50%]">مرفق التصريح</th>
+                          <th>وصف الفعالية</th>
+                        </tr>
+                      </ng-template>
+                      <ng-template #body let-attendance>
+                        <tr>
+                          <td class="!bg-[var(--bg-soft-gray)]">اسم الفعالية</td>
+                          <td class="!bg-[var(--bg-soft-gray)]">اسم المرفق</td>
+                          <td class="!bg-[var(--bg-soft-gray)]">الوصف للفعالية يكون هنا...</td>
+                        </tr>
+                      </ng-template>
+                    </p-table>
+                    <div class="my-6">
+                      <span class="text-[var(--color-smoke)] text-sm">
+                        الجهات المستهدفة للمشاركة في المعرض
+                      </span>
+                      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                        جمعيات خيرية + قطاع خاص + قطاع حكومي
+                      </h5>
+                    </div>
+                  </div>
+                </p-accordion-content>
+              </p-accordion-panel>
+              <p-accordion-panel value="6">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    بيانات المشاركين (المتحدثين)
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-participants-speaker-data />
+                </p-accordion-content>
+              </p-accordion-panel>
+
+              <p-accordion-panel value="7">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">المرفقات الداعمة للفعالية</h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-support-attatchment-accordion />
+                </p-accordion-content>
+              </p-accordion-panel>
+              <p-accordion-panel value="8">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">الإقرارات والموافقات</h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-decision-and-agreement></app-decision-and-agreement>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+          <p-tabpanel value="1">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">سجل القرارات</h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-decision-log-tab></app-decision-log-tab>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+          <p-tabpanel value="2">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">تفاصيل فاتورة سداد</h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-pill-payment-tab></app-pill-payment-tab>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+          <p-tabpanel value="3">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    طلبات التعديل و الطلبات ذات الصلة
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-requests-modification-and-related-requests-tab></app-requests-modification-and-related-requests-tab>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+        </p-tabpanels>
+      </p-tabs>
+    </div>
+    <div class="actions flex flex-wrap gap-6 justify-between items-center">
+      <button class="btn cancel-btn h-[40px]">
+        {{ 'COMMON.BACK_TO_REQUESTS' | translate }}
+      </button>
+      <div class="flex gap-6 items-center flex-wrap">
+        <p-splitbutton label="خيارات على الطلب" [model]="actions" />
+      </div>
+    </div>
+  </div>
+</div>

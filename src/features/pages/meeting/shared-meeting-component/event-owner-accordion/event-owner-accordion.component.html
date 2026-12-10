@@ -1,0 +1,228 @@
+<div class="p-4 bg-[var(--bg-soft-gray)]">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'workshopRequest.owner.isGovernmentAgencyQuestion' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{
+          ownerData?.isGovernmentAgency === true
+            ? ('common.yes' | translate)
+            : ownerData?.isGovernmentAgency === false
+              ? ('common.no' | translate)
+              : '-------'
+        }}
+      </h5>
+    </div>
+
+    <div class="lg:col-span-2" *ngIf="ownerData?.isGovernmentAgency === true">
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'workshopRequest.owner.selectEntity' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{
+          ownerData?.insideTheKingdom
+            ? ('workshopRequest.owner.insideKingdom' | translate)
+            : ('workshopRequest.owner.outsideKingdom' | translate)
+        }}
+      </h5>
+    </div>
+
+    <div *ngIf="ownerData?.insideTheKingdom && ownerData?.isGovernmentAgency === true">
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'workshopRequest.owner.unified700Number' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ ownerData?.unifiedNumber ?? '-------' }}
+      </h5>
+    </div>
+
+    <div *ngIf="!ownerData?.insideTheKingdom">
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'workshopRequest.owner.ownerEntityName' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ ownerData?.ownerName ?? '-------' }}
+      </h5>
+    </div>
+
+    <div *ngIf="!ownerData?.insideTheKingdom">
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'workshopRequest.owner.commercialActivity' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ ownerData?.commercialActivityName ?? '-------' }}
+      </h5>
+    </div>
+
+    <div *ngIf="!ownerData?.insideTheKingdom">
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'workshopRequest.owner.ownerOrResponsibleName' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ ownerData?.officialAssigneeName ?? '-------' }}
+      </h5>
+    </div>
+
+    <div *ngIf="!ownerData?.insideTheKingdom">
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'workshopRequest.owner.mobileNumber' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        <bdi> {{ ownerData?.phoneNumber ?? '-------' }}</bdi>
+      </h5>
+    </div>
+
+    <div *ngIf="!ownerData?.insideTheKingdom">
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'workshopRequest.owner.email' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2 truncate">
+        {{ ownerData?.email ?? '-------' }}
+      </h5>
+    </div>
+
+    <!-- <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'workshopRequest.owner.authorizationLetterAttachment' | translate }}
+      </span>
+
+      <div>
+        <form [formGroup]="workplanForm">
+          <div>
+            <div class="file-input-like mt-2">
+              <app-attachment-one-file-preview
+                *ngIf="ownerData?.insideTheKingdom === true; else emptyState"
+                [fileName]="workplanForm.get('attachementUrl')?.value"
+                [showView]="true"
+                [fileUrl]="workplanForm.get('attachementUrl')?.value">
+              </app-attachment-one-file-preview>
+              <ng-template #emptyState>
+                -------
+              </ng-template>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div> -->
+    <div *ngIf="ownerData?.isGovernmentAgency === true">
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'workshopRequest.owner.authorizationLetterAttachment' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        <!-- <app-file-upload #attachmentUploader [readonly]="true" [enableDragDrop]="false" [multiple]="false"
+          [autoUpload]="false" [files]="attachmentFile" [enableDownload]="true"></app-file-upload> -->
+        <app-attachment-one-file-preview
+          [fileName]="ownerData.attachmentUrl"
+          [showView]="true"
+          [fileUrl]="ownerData.attachmentUrl"
+        >
+        </app-attachment-one-file-preview>
+      </h5>
+    </div>
+  </div>
+  <header>
+    <div class="flex items-center gap-2 mt-6 mb-2">
+      <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+        {{ 'workshopRequest.owner.eventManagerSection' | translate }}
+      </h2>
+      <div class="flex-1 border-b border-gray-300"></div>
+    </div>
+  </header>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'workshopRequest.owner.eventManager.documentType' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ getLocalizedArAndEn(ownerData?.eventManager?.documentType, 'lookup') ?? '-------' }}
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'workshopRequest.owner.eventManager.documentNumber' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ ownerData?.eventManager?.documentNumber ?? '-------' }}
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'workshopRequest.owner.eventManager.fullNameAr' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ ownerData?.eventManager?.fullNameAr ?? '-------' }}
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'workshopRequest.owner.eventManager.fullNameEn' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ ownerData?.eventManager?.fullNameEn ?? '-------' }}
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'workshopRequest.owner.eventManager.nationality' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ getLocalizedArAndEn(ownerData?.eventManager?.nationality, 'lookup') }}
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'workshopRequest.owner.eventManager.gender' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ getLocalizedValueArAndName(ownerData?.eventManager?.gander, 'name') ?? '-------' }}
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'workshopRequest.owner.eventManager.mobileNumber' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        <bdi>{{ ownerData?.eventManager?.phoneNumber ?? '-------' }}</bdi>
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'workshopRequest.owner.eventManager.alternativeMobileNumber' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        <bdi>{{ ownerData?.eventManager?.replacementPhoneNumber ?? '-------' }}</bdi>
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'workshopRequest.owner.eventManager.educationLevel' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{
+          getLocalizedArAndEn(ownerData?.eventManager?.educationLevel, 'lookup') ??
+            ownerData?.eventManager?.fkEducationLevelId ??
+            '-------'
+        }}
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'workshopRequest.owner.eventManager.email' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2 truncate">
+        {{ ownerData?.eventManager?.email ?? '-------' }}
+      </h5>
+    </div>
+  </div>
+</div>

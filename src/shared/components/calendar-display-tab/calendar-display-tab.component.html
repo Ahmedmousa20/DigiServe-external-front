@@ -1,0 +1,294 @@
+<div class="flex flex-col gap-10">
+  <!-- #region Calendar switch -->
+  <div class="relative flex flex-wrap items-center gap-4">
+    <input
+      type="checkbox"
+      id="calendar-display-enabled"
+      [checked]="enabled"
+      [disabled]="isReadonly || submitting"
+      (change)="onEnabledChange($any($event.target).checked)"
+      class="calendar-display-switch appearance-none shrink-0 w-6 h-6 border border-[var(--border-storm)] rounded-[2px] checked:bg-[var(--bg-deep-emerald)] checked:border-transparent focus:outline-none cursor-pointer peer"
+    />
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="3"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="absolute start-1 top-1 w-4 h-4 text-[var(--color-white)] pointer-events-none scale-0 peer-checked:scale-100 transition-transform"
+    >
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <label
+      for="calendar-display-enabled"
+      class="calendar-display-switch__label min-w-0 flex flex-wrap items-center gap-2 cursor-pointer"
+    >
+      <span class="calendar-display-switch__text font-medium">
+        {{ 'CALENDAR_DISPLAY.ADD_TO_CALENDAR' | translate }}
+      </span>
+      @if (!hasCalendarRequest) {
+        <span class="text-[var(--color-smoke)] text-sm">
+          ({{ 'CALENDAR_DISPLAY.DESCRIPTION' | translate }})
+        </span>
+      }
+    </label>
+
+    <!-- Shown only once the request actually has a calendar submission -->
+    @if (hasCalendarRequest) {
+      <span class="calendar-request-badge">
+        <span class="calendar-request-badge__dot"></span>
+        {{ 'CALENDAR_DISPLAY.REQUEST_SUBMITTED_BADGE' | translate }}
+      </span>
+    }
+  </div>
+  <!-- #endregion -->
+
+  @if (enabled) {
+    <p-accordion [multiple]="true" [(value)]="expandedSections" class="flex flex-col gap-10">
+      <!-- #region Poster -->
+      <p-accordion-panel value="poster">
+        <p-accordion-header>
+          <h4 class="text-[var(--color-onyx)] font-semibold">
+            {{ 'CALENDAR_DISPLAY.POSTER' | translate }}
+          </h4>
+        </p-accordion-header>
+        <p-accordion-content>
+          <div class="px-4 pb-4">
+            <p class="text-[var(--color-onyx)] text-base leading-6 font-normal mb-2">
+              {{ 'CALENDAR_DISPLAY.UPLOAD_POSTER' | translate }}
+            </p>
+
+            @if (isReadonly) {
+              @if (storedPosterId) {
+                <app-file-upload
+                  #storedPosterUpload
+                  [readonly]="true"
+                  [multiple]="false"
+                  [enableDragDrop]="false"
+                ></app-file-upload>
+              } @else {
+                <p class="text-sm text-[var(--color-smoke)]">
+                  {{ 'CALENDAR_DISPLAY.NO_DATA' | translate }}
+                </p>
+              }
+            } @else {
+              <app-file-upload
+                [files]="posterFiles"
+                (filesChange)="onFilesChange('poster', $event)"
+                [autoUpload]="true"
+                [multiple]="false"
+                [enableDragDrop]="false"
+                [maxFileCount]="sectionConfig.poster.maxFileCount"
+                [maxFileSize]="sectionConfig.poster.maxFileSize"
+                [acceptedFileTypes]="sectionConfig.poster.acceptedFileTypes"
+                [acceptedFormats]="sectionConfig.poster.acceptedFormats"
+                [uploadZoneText]="'CALENDAR_DISPLAY.UPLOAD_POSTER' | translate"
+                [uploadZoneHint]="'CALENDAR_DISPLAY.POSTER_HINT' | translate"
+              ></app-file-upload>
+
+              @if (posterErrorMessage) {
+                <p class="mt-2 text-sm font-medium text-[var(--color-red-600)]">
+                  {{ posterErrorMessage }}
+                </p>
+              }
+            }
+
+            <ng-container
+              *ngTemplateOutlet="
+                infoAlert;
+                context: { $implicit: 'CALENDAR_MODAL.ALERTS.POSTER' | translate }
+              "
+            ></ng-container>
+          </div>
+        </p-accordion-content>
+      </p-accordion-panel>
+      <!-- #endregion -->
+
+      <!-- #region Images -->
+      <p-accordion-panel value="images">
+        <p-accordion-header>
+          <h4 class="text-[var(--color-onyx)] font-semibold">
+            {{ 'CALENDAR_DISPLAY.IMAGES' | translate }}
+          </h4>
+        </p-accordion-header>
+        <p-accordion-content>
+          <div class="px-4 pb-4">
+            @if (isReadonly) {
+              @if (storedImageIds.length) {
+                <app-file-upload
+                  #storedImagesUpload
+                  [readonly]="true"
+                  [multiple]="true"
+                  [enableDragDrop]="false"
+                ></app-file-upload>
+              } @else {
+                <p class="text-sm text-[var(--color-smoke)]">
+                  {{ 'CALENDAR_DISPLAY.NO_DATA' | translate }}
+                </p>
+              }
+            } @else {
+              <app-file-upload
+                [files]="imageFiles"
+                (filesChange)="onFilesChange('images', $event)"
+                [autoUpload]="true"
+                [multiple]="true"
+                [enableDragDrop]="true"
+                [rejectExcessFilesAtomically]="true"
+                [maxFileCount]="sectionConfig.images.maxFileCount"
+                [maxFileSize]="sectionConfig.images.maxFileSize"
+                [acceptedFileTypes]="sectionConfig.images.acceptedFileTypes"
+                [acceptedFormats]="sectionConfig.images.acceptedFormats"
+                [uploadZoneText]="'CALENDAR_DISPLAY.IMAGES' | translate"
+                [uploadZoneHint]="'CALENDAR_DISPLAY.IMAGES_HINT' | translate"
+              ></app-file-upload>
+            }
+
+            <ng-container
+              *ngTemplateOutlet="
+                infoAlert;
+                context: { $implicit: 'CALENDAR_MODAL.ALERTS.IMAGES' | translate }
+              "
+            ></ng-container>
+          </div>
+        </p-accordion-content>
+      </p-accordion-panel>
+      <!-- #endregion -->
+
+      <!-- #region Video -->
+      <p-accordion-panel value="video">
+        <p-accordion-header>
+          <h4 class="text-[var(--color-onyx)] font-semibold">
+            {{ 'CALENDAR_DISPLAY.VIDEO' | translate }}
+          </h4>
+        </p-accordion-header>
+        <p-accordion-content>
+          <div class="px-4 pb-4">
+            <p class="text-[var(--color-onyx)] text-base leading-6 font-normal mb-2">
+              {{ 'CALENDAR_DISPLAY.UPLOAD_VIDEO' | translate }}
+            </p>
+
+            @if (isReadonly) {
+              @if (storedVideoId) {
+                <app-file-upload
+                  #storedVideoUpload
+                  [readonly]="true"
+                  [multiple]="false"
+                  [enableDragDrop]="false"
+                ></app-file-upload>
+              } @else {
+                <p class="text-sm text-[var(--color-smoke)]">
+                  {{ 'CALENDAR_DISPLAY.NO_DATA' | translate }}
+                </p>
+              }
+            } @else {
+              <app-file-upload
+                [files]="videoFiles"
+                (filesChange)="onFilesChange('video', $event)"
+                [autoUpload]="true"
+                [multiple]="false"
+                [enableDragDrop]="false"
+                [maxFileCount]="sectionConfig.video.maxFileCount"
+                [maxFileSize]="sectionConfig.video.maxFileSize"
+                [fileSizeExceededMessage]="'CALENDAR_DISPLAY.VIDEO_SIZE_EXCEEDED' | translate"
+                [acceptedFileTypes]="sectionConfig.video.acceptedFileTypes"
+                [acceptedFormats]="sectionConfig.video.acceptedFormats"
+                [uploadZoneText]="'CALENDAR_DISPLAY.UPLOAD_VIDEO' | translate"
+                [uploadZoneHint]="'CALENDAR_DISPLAY.VIDEO_HINT' | translate"
+              ></app-file-upload>
+            }
+
+            <ng-container
+              *ngTemplateOutlet="
+                infoAlert;
+                context: { $implicit: 'CALENDAR_MODAL.ALERTS.VIDEO' | translate }
+              "
+            ></ng-container>
+          </div>
+        </p-accordion-content>
+      </p-accordion-panel>
+      <!-- #endregion -->
+
+      <!-- #region Declarations: upload terms + the acceptance required before submitting -->
+      <p-accordion-panel value="declarations">
+        <p-accordion-header>
+          <h4 class="text-[var(--color-onyx)] font-semibold">
+            {{ 'CALENDAR_MODAL.TABS.DECLARATIONS' | translate }}
+          </h4>
+        </p-accordion-header>
+        <p-accordion-content>
+          <div class="px-4 pb-4">
+            <div
+              class="border-b border-[var(--border-silver)] pb-4 text-sm leading-5 text-[var(--color-charcoal)]"
+            >
+              <p class="mb-3.5 font-semibold">
+                {{ 'CALENDAR_MODAL.DECLARATIONS.TITLE' | translate }}
+              </p>
+              <p class="mb-3.5">{{ 'CALENDAR_MODAL.DECLARATIONS.INTRO' | translate }}</p>
+              @for (term of declarationTerms; track $index) {
+                <p class="mb-3.5 last:mb-0">{{ term }}</p>
+              }
+            </div>
+
+            <div class="relative flex items-start gap-4 pt-4">
+              <input
+                type="checkbox"
+                id="calendar-display-declarations"
+                [checked]="declarationsAccepted"
+                [disabled]="isReadonly || submitting"
+                (change)="declarationsAccepted = $any($event.target).checked"
+                class="appearance-none shrink-0 w-6 h-6 border border-[var(--border-storm)] rounded-[2px] checked:bg-[var(--bg-deep-emerald)] checked:border-transparent focus:outline-none cursor-pointer disabled:cursor-not-allowed peer"
+              />
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="absolute start-1 top-5 w-4 h-4 text-[var(--color-white)] pointer-events-none scale-0 peer-checked:scale-100 transition-transform"
+              >
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <label
+                for="calendar-display-declarations"
+                class="flex-1 text-base font-medium leading-6 text-[var(--color-charcoal)] cursor-pointer"
+              >
+                {{ 'CALENDAR_MODAL.DECLARATIONS.ACCEPT' | translate }}
+                <span class="text-[var(--color-red-600)]">*</span>
+              </label>
+            </div>
+          </div>
+        </p-accordion-content>
+      </p-accordion-panel>
+      <!-- #endregion -->
+    </p-accordion>
+  }
+</div>
+
+<!-- Info inline alert (same as the Add-to-Calendar modal): explains where each asset is shown.
+     Always visible, whether or not the section has an uploaded file. -->
+<ng-template #infoAlert let-message>
+  <div
+    role="note"
+    class="relative mt-4 flex items-start gap-3 overflow-hidden rounded-lg border border-[var(--border-silver)] bg-[var(--color-white)] px-6 py-4"
+  >
+    <span
+      class="absolute -top-px -bottom-px -start-px w-2 bg-[var(--bg-light-blue)] opacity-70"
+      aria-hidden="true"
+    ></span>
+    <span
+      class="flex size-10 shrink-0 items-center justify-center rounded-full bg-[var(--bg-ice-blue)]"
+      aria-hidden="true"
+    >
+      <span class="flex size-5 items-center justify-center">
+        <img src="/assets/icons/calendar-modal/help-circle.svg" alt="" />
+      </span>
+    </span>
+    <p
+      class="flex min-h-10 flex-1 items-center text-base font-semibold leading-6 text-[var(--color-charcoal)]"
+    >
+      {{ message }}
+    </p>
+  </div>
+</ng-template>

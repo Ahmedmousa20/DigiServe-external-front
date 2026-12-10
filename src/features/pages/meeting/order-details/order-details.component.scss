@@ -1,0 +1,13 @@
+:ng-deep {
+  .details-page {
+    .p-tieredmenu-root-list {
+      .p-tieredmenu-item.menu-right {
+        grid-column: 2 !important;
+        margin-inline-start: 24px;
+      }
+      .p-tieredmenu-item.menu-left {
+        grid-column: 1 !important;
+      }
+    }
+  }
+}

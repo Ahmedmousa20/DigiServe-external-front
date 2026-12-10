@@ -1,0 +1,133 @@
+<section class="bg-[#1f2a37] rounded-2xl p-4 sm:p-6 mb-6">
+  <header>
+    <h3 class="text-white mb-4 font-semibold">{{ 'REQUEST_DEATAILS.SUMMARY_TITLE' | translate }}</h3>
+  </header>
+  <article class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div>
+      <span class="text-[var(--color-white)] text-sm">{{
+        'REQUEST_DEATAILS.REQUEST_NUMBER' | translate
+      }}</span>
+      <h5
+        class="text-[#88d8ad] text-base font-semibold mt-2 cursor-pointer"
+        (click)="navigateToParent()"
+      >
+        {{ parentApplicationNumber || '-' }}
+      </h5>
+    </div>
+    <div>
+      <span class="text-[var(--color-white)] text-sm">{{
+        'REQUEST_DEATAILS.CREATION_DATE' | translate
+      }}</span>
+      <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+        {{ data?.creationDate | date: 'dd/MM/yyyy' }}
+      </h5>
+    </div>
+    <div>
+      <span class="text-[var(--color-white)] text-sm">{{
+        'REQUEST_DEATAILS.NAME_ARABIC' | translate
+      }}</span>
+      <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+        {{ data?.nameAr || '-' }}
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-white)] text-sm">{{
+        'REQUEST_DEATAILS.NAME_ENGLISH' | translate
+      }}</span>
+      <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+        {{ data?.nameEn || '-' }}
+      </h5>
+    </div>
+    <div>
+      <span class="text-[var(--color-white)] text-sm">{{
+        'REQUEST_DEATAILS.START_DATE' | translate
+      }}</span>
+      <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+        {{ data?.issueDateGregorian | date: 'dd/MM/yyyy' }}
+      </h5>
+    </div>
+    <div>
+      <span class="text-[var(--color-white)] text-sm">{{
+        'REQUEST_DEATAILS.END_DATE' | translate
+      }}</span>
+      <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+        {{ data?.dueDateGregorian | date: 'dd/MM/yyyy' }}
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-white)] text-sm">{{
+        'REQUEST_DEATAILS.STATUS' | translate
+      }}</span>
+      <div class="flex items-center gap-2 bg-[#067647] rounded-full px-4 w-fit mt-2">
+        <span class="w-[10px] h-[10px] rounded-full bg-[#ffffff99]"></span>
+        <span class="text-white font-semibold">
+          {{ getArAndEnProprety(data, 'statusName') }}
+        </span>
+      </div>
+    </div>
+    <div>
+      <span class="text-[var(--color-white)] text-sm">{{
+        'REQUEST_DEATAILS.SUBMITTED_LICENSE_TYPE' | translate
+      }}</span>
+      <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+        {{ getArAndEnProprety(data, 'serviceName') || '-' }}
+      </h5>
+    </div>
+    <div>
+      <span class="text-[var(--color-white)] text-sm">{{
+        'REQUEST_DEATAILS.CITY_GOVERNORATE' | translate
+      }}</span>
+      <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+        {{ getArAndEnProprety(data, 'cityName') || '-' }}
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-white)] text-sm">{{
+        'REQUEST_DEATAILS.EVENT_LOCATION' | translate
+      }}</span>
+      <h5 class="text-[#88d8ad] text-base font-semibold mt-2 cursor-pointer">
+        {{  getArAndEnProprety(data, 'locationName') || '-' }}
+      </h5>
+    </div>
+    <div>
+      <span class="text-[var(--color-white)] text-sm">{{
+        'REQUEST_DEATAILS.ENTITY_NAME' | translate
+      }}</span>
+      <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+        {{ data?.ownerEntityName || '-' }}
+      </h5>
+    </div>
+    <div>
+      <span class="text-[var(--color-white)] text-sm">{{
+        'REQUEST_DEATAILS.TOTAL_EXPECTED_ATTENDANCE' | translate
+      }}</span>
+      <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+        {{
+          data.internationalAttendeesNumber +
+            data.localAttendeesNumber || '-'
+        }}
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-white)] text-sm">{{
+        'REQUEST_DEATAILS.OWNING_ENTITY_NAME' | translate
+      }}</span>
+      <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+        {{ data?.ownerEntityName || '-' }}
+      </h5>
+    </div>
+    <div>
+      <span class="text-[var(--color-white)] text-sm">{{
+        'REQUEST_DEATAILS.CURRENT_LICENSE_NUMBER' | translate
+      }}</span>
+      <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+        {{ '-' }}
+      </h5>
+    </div>
+    <div></div>
+  </article>
+</section>

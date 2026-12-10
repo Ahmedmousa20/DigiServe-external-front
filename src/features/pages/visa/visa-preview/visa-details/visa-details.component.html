@@ -1,0 +1,107 @@
+<div class="custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+    <p-breadcrumb class="max-w-full" [model]="items" [home]="home" />
+
+    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">
+      {{ 'REQUEST_DEATAILS.REQUEST_DETAILS_TITLE' | translate }}
+    </h3>
+  </div>
+
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6">
+    <app-request-info [userProfile]="userProfile" [requestInfo]="requestInfo"></app-request-info>
+
+    <div class="mb-6">
+      <p-tabs [(value)]="tabValue">
+        <p-tablist class="my-2 main-tabs">
+          <p-tab value="0">
+            {{ 'REQUEST_DEATAILS.REQUEST_DATA' | translate }}
+          </p-tab>
+
+          <p-tab value="1">
+            {{ 'REQUEST_DEATAILS.DECISIONS_HISTORY' | translate }}
+          </p-tab>
+        </p-tablist>
+
+        <p-tabpanels>
+          <p-tabpanel value="0">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.REQUEST_DATA' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <div class="p-4 bg-[var(--bg-soft-gray)]">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">{{
+                          'REQUEST_DEATAILS.MINISTRY_OF_FOREIGN_AFFAIRS_REQUEST_NUMBER' | translate
+                        }}</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{
+                            visaData.visaAttestationReadModel?.ministryOfForeignAffairsRequestNumber
+                          }}
+                        </h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"> {{ 'REQUEST_DEATAILS.VISAS_COUNT' | translate }}</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{ visaData.visaAttestationReadModel?.visasCount }}
+                        </h5>
+                      </div>
+
+                      <div class="md:col-span-2">
+                        <span class="text-[var(--color-smoke)] text-sm">{{ 'REQUEST_DEATAILS.NOTES' | translate }}</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{ visaData.visaAttestationReadModel?.notes }}
+                        </h5>
+                      </div>
+                    </div>
+                  </div>
+                </p-accordion-content>
+              </p-accordion-panel>
+              <p-accordion-panel value="1">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.DECLARATIONS_AND_APPROVALS' | translate }}
+                  </h4>
+                </p-accordion-header>
+
+                <p-accordion-content>
+                  <app-decision-and-agreement
+                    [data]="visaData.visaAttestationReadModel"
+                  ></app-decision-and-agreement>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+
+          <p-tabpanel value="1">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.DECISIONS_HISTORY' | translate }}
+                  </h4>
+                </p-accordion-header>
+
+                <p-accordion-content>
+                  <app-decision-log-tab
+                    [logs]="visaData?.visaAttestationReadModel?.requestActionLogs ?? []"
+                  ></app-decision-log-tab>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+        </p-tabpanels>
+      </p-tabs>
+    </div>
+
+    <app-action-buttons
+      [config]="actionButtonsConfig"
+      (actionPerformed)="onActionPerformed($event)"
+    ></app-action-buttons>
+  </div>
+</div>

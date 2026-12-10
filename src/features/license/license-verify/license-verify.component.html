@@ -1,0 +1,11 @@
+<app-license-verified [request]="request"
+  *ngIf="status === LicenseStatusEnum.Verified">
+</app-license-verified>
+
+<app-license-not-valid
+  *ngIf="status === LicenseStatusEnum.NotValid">
+</app-license-not-valid>
+
+<app-license-unauthenticated
+  *ngIf="status === LicenseStatusEnum.NotAuthenticated">
+</app-license-unauthenticated>

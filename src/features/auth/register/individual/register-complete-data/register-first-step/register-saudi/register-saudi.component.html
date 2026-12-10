@@ -1,0 +1,198 @@
+<section class="mb-10">
+  <section class="mt-10">
+    <header>
+      <div class="flex items-center gap-2 mb-4">
+        <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+          البيانات الشخصية لمدير الحساب
+        </h2>
+        <div class="flex-1 border-b border-gray-300"></div>
+      </div>
+    </header>
+    <article>
+      <div class="fflex-1 grid grid-cols-2 gap-4">
+        <div>
+          <p class="text-[var(--color-smoke)] mb-2 text-sm">رقم الهوية</p>
+          <p class="font-bold text-[var(--color-onyx)]">1234567890</p>
+        </div>
+
+        <div>
+          <p class="text-[var(--color-smoke)] mb-2 text-sm">الجنسية</p>
+          <p class="font-bold text-[var(--color-onyx)]">سعودي</p>
+        </div>
+
+        <div>
+          <p class="text-[var(--color-smoke)] mb-2 text-sm">الاسم بالعربية</p>
+          <p class="font-bold text-[var(--color-onyx)]">محمد أحمد طه</p>
+        </div>
+
+        <div>
+          <p class="text-[var(--color-smoke)] mb-2 text-sm">الاسم بالإنجليزية</p>
+          <p class="font-bold text-[var(--color-onyx)]">Mohamed Ahmed Taha</p>
+        </div>
+
+        <div>
+          <p class="text-[var(--color-smoke)] mb-2 text-sm">تاريخ الميلاد</p>
+          <p class="font-bold text-[var(--color-onyx)]">12/12/1996</p>
+        </div>
+
+        <div>
+          <p class="text-[var(--color-smoke)] mb-2 text-sm">الجنس</p>
+          <p class="font-bold text-[var(--color-onyx)]">ذكر</p>
+        </div>
+
+        <div>
+          <label class="label" for="regionSelect">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            المستوي التعليمي
+          </label>
+          <div class="relative peer">
+            <p-select
+              [options]="cities"
+              optionLabel="name"
+              optionValue="code"
+              placeholder="المستوي التعليمي"
+              class="w-full peer"
+            >
+            </p-select>
+
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+  <section class="mt-10">
+    <header>
+      <div class="flex items-center gap-2 mb-4">
+        <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+          بيانات الاتصال
+        </h2>
+        <div class="flex-1 border-b border-gray-300"></div>
+      </div>
+    </header>
+    <article>
+      <div class="flex-1 grid grid-cols-2 gap-4">
+        <div>
+          <p class="text-[var(--color-smoke)] mb-2 text-sm">المنطقة</p>
+          <p class="font-bold text-[var(--color-onyx)]">اسم المنطقة</p>
+        </div>
+
+        <div>
+          <p class="text-[var(--color-smoke)] mb-2 text-sm">المدينة</p>
+          <p class="font-bold text-[var(--color-onyx)]">اسم المدينة</p>
+        </div>
+      </div>
+    </article>
+  </section>
+  <section class="mt-10">
+    <header>
+      <div class="flex items-center gap-2 mb-4">
+        <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+          بيانات الدخول
+        </h2>
+        <div class="flex-1 border-b border-gray-300"></div>
+      </div>
+    </header>
+    <article>
+      <div class="flex-1 grid grid-cols-2 gap-4 mb-4">
+        <div>
+          <p class="text-[var(--color-smoke)] mb-2 text-sm">اسم المستخدم</p>
+          <p class="font-bold text-[var(--color-onyx)]">1234567890</p>
+        </div>
+      </div>
+      <div class="flex-1 grid grid-cols-2 gap-4">
+        <div>
+          <div class="relative w-full group">
+            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              كلمة المرور
+            </label>
+
+            <p-password
+              type="password"
+              [placeholder]="'ادخل كلمة المرور'"
+              fluid="true"
+              feedback="false"
+              toggleMask="true"
+            />
+
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 group-focus-within:left-0 group-focus-within:w-full"
+            ></span>
+          </div>
+          <p class="flex items-flex-start gap-[10px] mt-4 text-[var(--text-color)]">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 16 16"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g clip-path="url(#dbj6m9a66a)">
+                <path
+                  d="M6.06 6a2 2 0 0 1 3.887.666c0 1.334-2 2-2 2M8 11.333h.007M14.667 8A6.667 6.667 0 1 1 1.333 8a6.667 6.667 0 0 1 13.334 0z"
+                  stroke="var(--text-color)"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </g>
+              <defs>
+                <clipPath id="dbj6m9a66a">
+                  <path fill="#fff" d="M0 0h16v16H0z" />
+                </clipPath>
+              </defs>
+            </svg>
+            يجب أن تتكون كلمة المرور من 8 إلى 20 حرفًا، وتحتوي على حرف صغير واحد، وحرف كبير واحد،
+            ورقم واحد، ورمز خاص واحد على الأقل، وألا تتضمن أي مسافات
+          </p>
+        </div>
+        <div>
+          <div class="relative w-full group">
+            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              تأكيد كلمة المرور
+            </label>
+
+            <p-password
+              type="password"
+              [placeholder]="'تأكيد كلمة المرور'"
+              fluid="true"
+              feedback="false"
+              toggleMask="true"
+            />
+
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 group-focus-within:left-0 group-focus-within:w-full"
+            ></span>
+          </div>
+          <p class="flex items-flex-start gap-[10px] mt-4 text-[var(--text-color)]">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g clip-path="url(#dbj6m9a66a)">
+                <path
+                  d="M6.06 6a2 2 0 0 1 3.887.666c0 1.334-2 2-2 2M8 11.333h.007M14.667 8A6.667 6.667 0 1 1 1.333 8a6.667 6.667 0 0 1 13.334 0z"
+                  stroke="var(--text-color)"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </g>
+              <defs>
+                <clipPath id="dbj6m9a66a">
+                  <path fill="#fff" d="M0 0h16v16H0z" />
+                </clipPath>
+              </defs>
+            </svg>
+            يجب أن تتطابق مع حقل كلمة المرور
+          </p>
+        </div>
+      </div>
+    </article>
+  </section>
+</section>

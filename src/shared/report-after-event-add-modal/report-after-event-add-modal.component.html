@@ -1,0 +1,489 @@
+<div class="modal-container after-event-modal">
+  <div class="p-6">
+    <button class="block ms-auto" type="button" (click)="close()">
+      <i class="pi pi-times"></i>
+    </button>
+    <h3 class="text-[var(--color-charcoal)] font-[600] mb-4 text-lg sm:text-xl">
+      {{ 'REPORT_AFTER_EVENT_MODAL.TITLE' | translate }}
+    </h3>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="mb-6">
+        <p-accordion [value]="'0'">
+          <p-accordion-panel value="0">
+            <p-accordion-header>
+              <div
+                class="flex items-center gap-4 justify-between flex-wrap bg-[#074d31] flex-1 me-4"
+              >
+                <div>
+                  <span class="text-[var(--color-white)] text-sm font-normal">{{
+                    'REPORT_AFTER_EVENT_MODAL.REQUEST_NUMBER' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-white)] font-[600] mt-2">
+                    {{ reportData?.applicationNumber || '---' }}
+                  </h5>
+                </div>
+              </div>
+            </p-accordion-header>
+            <p-accordion-content>
+              <div class="bg-[var(--bg-deep-emerald)] pt-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  <div class="lg:col-span-3 md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                      <span class="text-[var(--color-white)] text-sm">{{
+                        'REPORT_AFTER_EVENT_MODAL.NAME_AR' | translate
+                      }}</span>
+                      <h5 class="text-[var(--color-white)] font-[600] mt-2">
+                        {{ reportData?.nameAr || '---' }}
+                      </h5>
+                    </div>
+                    <div>
+                      <span class="text-[var(--color-white)] text-sm">{{
+                        'REPORT_AFTER_EVENT_MODAL.NAME_EN' | translate
+                      }}</span>
+                      <h5 class="text-[var(--color-white)] font-[600] mt-2">
+                        {{ reportData?.nameEn || '---' }}
+                      </h5>
+                    </div>
+                  </div>
+                  <div>
+                    <span class="text-[var(--color-white)] text-sm">{{
+                      'REPORT_AFTER_EVENT_MODAL.ORGANIZER_NAME' | translate
+                    }}</span>
+                    <h5 class="text-[var(--color-white)] font-[600] mt-2">
+                      {{
+                        (IsCurrentLangEnglish()
+                          ? reportData?.organizerNameEn
+                          : reportData?.organizerNameAr) || '---'
+                      }}
+                    </h5>
+                  </div>
+                  <div>
+                    <span class="text-[var(--color-white)] text-sm">{{
+                      'REPORT_AFTER_EVENT_MODAL.MANAGER_NAME' | translate
+                    }}</span>
+                    <h5 class="text-[var(--color-white)] font-[600] mt-2">
+                      {{
+                        (IsCurrentLangEnglish()
+                          ? reportData?.managerNameEn
+                          : reportData?.managerNameAr) || '---'
+                      }}
+                    </h5>
+                  </div>
+                  <div>
+                    <span class="text-[var(--color-white)] text-sm">{{
+                      'REPORT_AFTER_EVENT_MODAL.MOBILE_NUMBER' | translate
+                    }}</span>
+                    <h5 class="text-[var(--color-white)] font-[600] mt-2" dir="ltr">
+                      {{ reportData?.mobileNumber || '---' }}
+                    </h5>
+                  </div>
+                  <div>
+                    <span class="text-[var(--color-white)] text-sm">{{
+                      'REPORT_AFTER_EVENT_MODAL.CITY' | translate
+                    }}</span>
+                    <h5 class="text-[var(--color-white)] font-[600] mt-2">
+                      {{
+                        (IsCurrentLangEnglish() ? reportData?.cityEn : reportData?.cityAr) || '---'
+                      }}
+                    </h5>
+                  </div>
+                  <div>
+                    <span class="text-[var(--color-white)] text-sm">{{
+                      'REPORT_AFTER_EVENT_MODAL.REGION' | translate
+                    }}</span>
+                    <h5 class="text-[var(--color-white)] font-[600] mt-2">
+                      {{
+                        (IsCurrentLangEnglish() ? reportData?.regionEn : reportData?.regionAr) ||
+                          '---'
+                      }}
+                    </h5>
+                  </div>
+                  <div>
+                    <span class="text-[var(--color-white)] text-sm">{{
+                      'REPORT_AFTER_EVENT_MODAL.EVENT_TYPE' | translate
+                    }}</span>
+                    <h5 class="text-[var(--color-white)] font-[600] mt-2">
+                      {{
+                        (IsCurrentLangEnglish()
+                          ? reportData?.eventTypeNameEn
+                          : reportData?.eventTypeNameAr) || '---'
+                      }}
+                    </h5>
+                  </div>
+                  <div *ngIf="fkServiceId != SERVICES_ENUM.INFORMATIVE">
+                    <span class="text-[var(--color-white)] text-sm">{{
+                      'REPORT_AFTER_EVENT_MODAL.ECONOMIC_ACTIVITY_SECTION' | translate
+                    }}</span>
+                    <h5 class="text-[var(--color-white)] font-[600] mt-2">
+                      {{
+                        (IsCurrentLangEnglish() ? reportData?.sectionEn : reportData?.sectionAr) ||
+                          '---'
+                      }}
+                    </h5>
+                  </div>
+                  <div *ngIf="fkServiceId != SERVICES_ENUM.INFORMATIVE">
+                    <span class="text-[var(--color-white)] text-sm">{{
+                      'REPORT_AFTER_EVENT_MODAL.ECONOMIC_ACTIVITY_GROUP' | translate
+                    }}</span>
+                    <h5 class="text-[var(--color-white)] font-[600] mt-2">
+                      {{
+                        (IsCurrentLangEnglish() ? reportData?.groupEn : reportData?.groupAr) ||
+                          '---'
+                      }}
+                    </h5>
+                  </div>
+                  <div *ngIf="fkServiceId != SERVICES_ENUM.INFORMATIVE">
+                    <span class="text-[var(--color-white)] text-sm">{{
+                      'REPORT_AFTER_EVENT_MODAL.ECONOMIC_ACTIVITY_CATEGORY' | translate
+                    }}</span>
+                    <h5 class="text-[var(--color-white)] font-[600] mt-2">
+                      {{
+                        (IsCurrentLangEnglish()
+                          ? reportData?.categoryEn
+                          : reportData?.categoryAr) || '---'
+                      }}
+                    </h5>
+                  </div>
+                  <div>
+                    <span class="text-[var(--color-white)] text-sm">{{
+                      'REPORT_AFTER_EVENT_MODAL.START_DATE' | translate
+                    }}</span>
+                    <h5 class="text-[var(--color-white)] font-[600] mt-2">
+                      {{ (reportData?.issueDateGregorian | date: 'dd/MM/yyyy') || '---' }}
+                    </h5>
+                  </div>
+                  <div>
+                    <span class="text-[var(--color-white)] text-sm">{{
+                      'REPORT_AFTER_EVENT_MODAL.END_DATE' | translate
+                    }}</span>
+                    <h5 class="text-[var(--color-white)] font-[600] mt-2">
+                      {{ (reportData?.dueDateGregorian | date: 'dd/MM/yyyy') || '---' }}
+                    </h5>
+                  </div>
+                  <div *ngIf="reportData?.eventLocationAr || reportData?.eventLocationEn">
+                    <span class="text-[var(--color-white)] text-sm">{{
+                      'REPORT_AFTER_EVENT_MODAL.EVENT_LOCATION' | translate
+                    }}</span>
+                    <h5 class="text-[var(--color-mint-light)] font-[600] mt-2">
+                      {{
+                        (IsCurrentLangEnglish()
+                          ? reportData?.eventLocationEn
+                          : reportData?.eventLocationAr) || '---'
+                      }}
+                    </h5>
+                  </div>
+                  <div *ngIf="reportData?.eventLocationAreaInSquareMeters">
+                    <span class="text-[var(--color-white)] text-sm">{{
+                      'REPORT_AFTER_EVENT_MODAL.EVENT_LOCATION_AREA' | translate
+                    }}</span>
+                    <h5 class="text-[var(--color-white)] font-[600] mt-2">
+                      {{ reportData?.eventLocationAreaInSquareMeters || '---' }}
+                    </h5>
+                  </div>
+                  <div
+                    *ngIf="
+                      reportData?.rentedAreaInSquareMeters &&
+                      reportData?.eventLocationAreaInSquareMeters
+                    "
+                  >
+                    <span class="text-[var(--color-white)] text-sm">{{
+                      'REPORT_AFTER_EVENT_MODAL.RENTED_AREA' | translate
+                    }}</span>
+                    <h5 class="text-[var(--color-white)] font-[600] mt-2">
+                      {{ reportData?.rentedAreaInSquareMeters || '---' }}
+                    </h5>
+                  </div>
+                </div>
+              </div>
+            </p-accordion-content>
+          </p-accordion-panel>
+        </p-accordion>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+          <div>
+            <div class="relative">
+              <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'REPORT_AFTER_EVENT_MODAL.LOCAL_ATTENDEES' | translate }}
+              </label>
+              <p-inputnumber
+                class="peer w-full"
+                [showButtons]="true"
+                buttonLayout="horizontal"
+                spinnerMode="vertical"
+                inputId="vertical"
+                [min]="0"
+                formControlName="localAttendees"
+              >
+                <ng-template #incrementbuttonicon>
+                  <span class="pi pi-plus"></span>
+                </ng-template>
+                <ng-template #decrementbuttonicon>
+                  <span class="pi pi-minus"></span>
+                </ng-template>
+              </p-inputnumber>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+              ></span>
+            </div>
+            <app-validation-messages
+              [control]="getControl('localAttendees')"
+            ></app-validation-messages>
+          </div>
+
+          <div>
+            <div class="relative">
+              <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'REPORT_AFTER_EVENT_MODAL.INTERNATIONAL_ATTENDEES' | translate }}
+              </label>
+              <p-inputnumber
+                class="peer w-full"
+                [showButtons]="true"
+                buttonLayout="horizontal"
+                spinnerMode="vertical"
+                inputId="vertical"
+                [min]="0"
+                formControlName="internationalAttendees"
+              >
+                <ng-template #incrementbuttonicon>
+                  <span class="pi pi-plus"></span>
+                </ng-template>
+                <ng-template #decrementbuttonicon>
+                  <span class="pi pi-minus"></span>
+                </ng-template>
+              </p-inputnumber>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+              ></span>
+            </div>
+            <app-validation-messages
+              [control]="getControl('internationalAttendees')"
+            ></app-validation-messages>
+          </div>
+
+          <div>
+            <div class="relative">
+              <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'REPORT_AFTER_EVENT_MODAL.PARTICIPATING_COUNTRIES' | translate }}
+              </label>
+              <p-inputnumber
+                class="peer w-full"
+                [showButtons]="true"
+                buttonLayout="horizontal"
+                spinnerMode="vertical"
+                inputId="vertical"
+                [min]="0"
+                formControlName="participatingCountries"
+              >
+                <ng-template #incrementbuttonicon>
+                  <span class="pi pi-plus"></span>
+                </ng-template>
+                <ng-template #decrementbuttonicon>
+                  <span class="pi pi-minus"></span>
+                </ng-template>
+              </p-inputnumber>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+              ></span>
+            </div>
+            <app-validation-messages
+              [control]="getControl('participatingCountries')"
+            ></app-validation-messages>
+          </div>
+          <div class="w-full lg:col-span-3">
+            <div class="relative w-full">
+              <label class="label" for="">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'REPORT_AFTER_EVENT_MODAL.ACTIVITIES' | translate }}
+              </label>
+              <div class="relative w-full">
+                <textarea
+                  class="h-24 block overflow-auto w-full rounded border border-[#9da4ae] px-4 py-2 px-4 py-3 focus:outline-none resize-none peer"
+                  cols="30"
+                  pTextarea
+                  placeholder="{{ 'REPORT_AFTER_EVENT_MODAL.ACTIVITIES' | translate }}"
+                  rows="5"
+                  formControlName="activities"
+                ></textarea>
+
+                <span
+                  class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+                ></span>
+              </div>
+            </div>
+            <app-validation-messages [control]="getControl('activities')"></app-validation-messages>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+          <div class="w-full">
+            <div class="relative w-full">
+              <label class="label" for="">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'REPORT_AFTER_EVENT_MODAL.NOTES' | translate }}
+              </label>
+              <div class="relative w-full">
+                <textarea
+                  class="h-24 block overflow-auto w-full rounded border border-[#9da4ae] px-4 py-2 px-4 py-3 focus:outline-none resize-none peer"
+                  cols="30"
+                  pTextarea
+                  placeholder="{{ 'REPORT_AFTER_EVENT_MODAL.NOTES' | translate }}"
+                  rows="5"
+                  formControlName="notes"
+                ></textarea>
+
+                <span
+                  class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+                ></span>
+              </div>
+            </div>
+            <app-validation-messages [control]="getControl('notes')"></app-validation-messages>
+          </div>
+          <div class="w-full">
+            <div class="relative w-full">
+              <label class="label" for="">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'REPORT_AFTER_EVENT_MODAL.CHALLENGES' | translate }}
+              </label>
+              <div class="relative w-full">
+                <textarea
+                  class="h-24 block overflow-auto w-full rounded border border-[#9da4ae] px-4 py-2 px-4 py-3 focus:outline-none resize-none peer"
+                  cols="30"
+                  pTextarea
+                  placeholder="{{ 'REPORT_AFTER_EVENT_MODAL.CHALLENGES' | translate }}"
+                  rows="5"
+                  formControlName="challenges"
+                ></textarea>
+
+                <span
+                  class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+                ></span>
+              </div>
+            </div>
+            <app-validation-messages [control]="getControl('challenges')"></app-validation-messages>
+          </div>
+          <div>
+            <label class="label" for="shiftName">
+              {{ 'REPORT_AFTER_EVENT_MODAL.FACEBOOK_LINK' | translate }}
+            </label>
+            <div>
+              <div class="relative input-container" dir="rtl">
+                <input
+                  fluid="true"
+                  pInputText
+                  class="peer w-full !pe-16 text-end"
+                  type="text"
+                  placeholder="https://www."
+                  formControlName="facebookAccountLink"
+                />
+                <span
+                  class="absolute top-1/2 -translate-y-1/2 end-[2px] w-[57px] h-[calc(100%-2px)] !bg-[var(--bg-gray-light)] text-[var(--color-smoke)] flex justify-center items-center rounded-[4px] pointer-events-none"
+                >
+                  {{ 'REPORT_AFTER_EVENT_MODAL.LINK_BADGE' | translate }}
+                </span>
+                <span
+                  class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+                ></span>
+              </div>
+            </div>
+            <app-validation-messages
+              [control]="getControl('facebookAccountLink')"
+            ></app-validation-messages>
+          </div>
+          <div>
+            <label class="label" for="shiftName">
+              {{ 'REPORT_AFTER_EVENT_MODAL.X_LINK' | translate }}
+            </label>
+            <div>
+              <div class="relative input-container" dir="rtl">
+                <input
+                  fluid="true"
+                  pInputText
+                  class="peer w-full !pe-16 text-end"
+                  type="text"
+                  placeholder="https://www."
+                  formControlName="xAccountLink"
+                />
+                <span
+                  class="absolute top-1/2 -translate-y-1/2 end-[2px] w-[57px] h-[calc(100%-2px)] !bg-[var(--bg-gray-light)] text-[var(--color-smoke)] flex justify-center items-center rounded-[4px] pointer-events-none"
+                >
+                  {{ 'REPORT_AFTER_EVENT_MODAL.LINK_BADGE' | translate }}
+                </span>
+                <span
+                  class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+                ></span>
+              </div>
+            </div>
+            <app-validation-messages
+              [control]="getControl('xAccountLink')"
+            ></app-validation-messages>
+          </div>
+          <div>
+            <label class="label" for="shiftName">
+              {{ 'REPORT_AFTER_EVENT_MODAL.LINKEDIN_LINK' | translate }}
+            </label>
+            <div>
+              <div class="relative input-container" dir="rtl">
+                <input
+                  fluid="true"
+                  pInputText
+                  class="peer w-full !pe-16 text-end"
+                  type="text"
+                  placeholder="https://www."
+                  formControlName="linkedenAccountLink"
+                />
+                <span
+                  class="absolute top-1/2 -translate-y-1/2 end-[2px] w-[57px] h-[calc(100%-2px)] !bg-[var(--bg-gray-light)] text-[var(--color-smoke)] flex justify-center items-center rounded-[4px] pointer-events-none"
+                >
+                  {{ 'REPORT_AFTER_EVENT_MODAL.LINK_BADGE' | translate }}
+                </span>
+                <span
+                  class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+                ></span>
+              </div>
+            </div>
+            <app-validation-messages
+              [control]="getControl('linkedenAccountLink')"
+            ></app-validation-messages>
+          </div>
+          <div>
+            <label class="label" for="shiftName">
+              {{ 'REPORT_AFTER_EVENT_MODAL.YOUTUBE_LINK' | translate }}
+            </label>
+            <div>
+              <div class="relative input-container" dir="rtl">
+                <input
+                  fluid="true"
+                  pInputText
+                  class="peer w-full !pe-16 text-end"
+                  type="text"
+                  placeholder="https://www."
+                  formControlName="youtubeAccountLink"
+                />
+                <span
+                  class="absolute top-1/2 -translate-y-1/2 end-[2px] w-[57px] h-[calc(100%-2px)] !bg-[var(--bg-gray-light)] text-[var(--color-smoke)] flex justify-center items-center rounded-[4px] pointer-events-none"
+                >
+                  {{ 'REPORT_AFTER_EVENT_MODAL.LINK_BADGE' | translate }}
+                </span>
+                <span
+                  class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+                ></span>
+              </div>
+            </div>
+            <app-validation-messages
+              [control]="getControl('youtubeAccountLink')"
+            ></app-validation-messages>
+          </div>
+        </div>
+        <div class="actions mt-6 flex items-center justify-between gap-4">
+          <button type="button" class="btn cancel-btn" (click)="close()">
+            {{ 'COMMON.CANCEL' | translate }}
+          </button>
+          <button class="btn green-btn" type="submit" [disabled]="isSubmitting">
+            {{ 'REPORT_AFTER_EVENT_MODAL.SUBMIT' | translate }}
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

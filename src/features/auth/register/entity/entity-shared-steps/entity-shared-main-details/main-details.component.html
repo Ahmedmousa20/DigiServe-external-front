@@ -1,0 +1,307 @@
+<form [formGroup]="form">
+  <app-returned-request-note />
+  <div>
+    <div class="bg-[var(--bg-soft-gray)] p-6 rounded-lg mb-6 w-fit">
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'ACCOUNTS.ACCOUNT_TYPE' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] font-[600] mt-2">
+        {{ getAccountTitleTranslationKey() | translate }}
+      </h5>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- Union Number -->
+      <div class="relative w-full">
+        <label class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+          {{ 'ACCOUNTS.UNION_NUMBER' | translate }}
+        </label>
+
+        <input
+          class="peer"
+          type="text"
+          pInputText
+          [placeholder]="'ACCOUNTS.UNION_NUMBER' | translate"
+          fluid="true"
+          formControlName="unionNumber"
+        />
+
+        <app-validation-messages [control]="getControl('unionNumber')"></app-validation-messages>
+
+        <span
+          class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+        ></span>
+      </div>
+
+      <!-- Commercial Activity -->
+      <div class="relative w-full">
+        <label class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+          {{ 'ACCOUNTS.COMMERCIAL_ACTIVITY_TYPE' | translate }}
+        </label>
+
+        <input
+          class="peer"
+          type="text"
+          pInputText
+          [placeholder]="'ACCOUNTS.COMMERCIAL_ACTIVITY_TYPE' | translate"
+          fluid="true"
+          formControlName="commercialActivityType"
+        />
+
+        <app-validation-messages
+          [control]="getControl('commercialActivityType')"
+        ></app-validation-messages>
+
+        <span
+          class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+        ></span>
+      </div>
+
+      <!-- Source License -->
+      <div class="relative w-full">
+        <label class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+          {{ 'ACCOUNTS.SOURCE_OF_COMMERCIAL_LICENSE' | translate }}
+        </label>
+
+        <input
+          class="peer"
+          type="text"
+          pInputText
+          [placeholder]="'ACCOUNTS.SOURCE_OF_COMMERCIAL_LICENSE' | translate"
+          fluid="true"
+          formControlName="sourceOfCommercialLicense"
+        />
+
+        <app-validation-messages
+          [control]="getControl('sourceOfCommercialLicense')"
+        ></app-validation-messages>
+
+        <span
+          class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+        ></span>
+      </div>
+
+      <!-- Association Name -->
+      <div class="relative w-full">
+        <label class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+          {{ 'ACCOUNTS.ASSOCIATION_NAME' | translate }}</label
+        >
+
+        <input
+          class="peer"
+          type="text"
+          pInputText
+          [placeholder]="'ACCOUNTS.ASSOCIATION_NAME' | translate"
+          fluid="true"
+          formControlName="associationName"
+        />
+
+        <app-validation-messages
+          [control]="getControl('associationName')"
+        ></app-validation-messages>
+
+        <span
+          class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+        ></span>
+      </div>
+
+      <!-- Registry Start Date -->
+      <div class="relative date">
+        <label class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+          {{ 'ACCOUNTS.REGISTRY_START_DATE' | translate }}
+        </label>
+
+        <p-datepicker
+          [hourFormat]="'12'"
+          [iconDisplay]="'input'"
+          [placeholder]="'ACCOUNTS.REGISTRY_START_DATE' | translate"
+          [showIcon]="true"
+          class="peer block w-full"
+          formControlName="registryStartDate"
+          appendTo="body"
+        >
+          <ng-template pTemplate="inputicon">
+            <img alt="" src="assets/icons/calender-icon.svg" />
+          </ng-template>
+        </p-datepicker>
+
+        <app-validation-messages
+          [control]="getControl('registryStartDate')"
+        ></app-validation-messages>
+      </div>
+
+      <!-- Registry End Date -->
+      <div class="relative date">
+        <label class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+          {{ 'ACCOUNTS.REGISTRY_END_DATE' | translate }}
+        </label>
+
+        <p-datepicker
+          [hourFormat]="'12'"
+          [iconDisplay]="'input'"
+          [placeholder]="'ACCOUNTS.REGISTRY_END_DATE' | translate"
+          [showIcon]="true"
+          class="peer block w-full"
+          formControlName="registryEndDate"
+          appendTo="body"
+        >
+          <ng-template pTemplate="inputicon">
+            <img alt="" src="assets/icons/calender-icon.svg" />
+          </ng-template>
+        </p-datepicker>
+
+        <app-validation-messages
+          [control]="getControl('registryEndDate')"
+        ></app-validation-messages>
+      </div>
+
+      <!-- Association Type -->
+      <div class="relative w-full">
+        <label class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+          {{ 'ACCOUNTS.ASSOCIATION_TYPE' | translate }}
+        </label>
+
+        <input
+          class="peer"
+          type="text"
+          pInputText
+          [placeholder]="'ACCOUNTS.ASSOCIATION_TYPE' | translate"
+          fluid="true"
+          formControlName="associationType"
+        />
+
+        <app-validation-messages
+          [control]="getControl('associationType')"
+        ></app-validation-messages>
+
+        <span
+          class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+        ></span>
+      </div>
+
+      <!-- Owner -->
+      <div class="relative w-full">
+        <label class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+          {{ 'ACCOUNTS.OWNER_OR_EXECUTIVE_MANAGER_NAME' | translate }}
+        </label>
+
+        <input
+          class="peer"
+          type="text"
+          pInputText
+          [placeholder]="'ACCOUNTS.OWNER_OR_EXECUTIVE_MANAGER_NAME' | translate"
+          fluid="true"
+          formControlName="ownerOrExecutiveManagerName"
+        />
+
+        <app-validation-messages
+          [control]="getControl('ownerOrExecutiveManagerName')"
+        ></app-validation-messages>
+
+        <span
+          class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+        ></span>
+      </div>
+
+      <!-- Identity -->
+      <div class="relative w-full">
+        <label class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+          {{ 'ACCOUNTS.IDENTITY_NUMBER' | translate }}</label
+        >
+
+        <input
+          class="peer"
+          type="text"
+          pInputText
+          [placeholder]="'ACCOUNTS.IDENTITY_NUMBER' | translate"
+          fluid="true"
+          formControlName="identityNumber"
+        />
+
+        <app-validation-messages [control]="getControl('identityNumber')"></app-validation-messages>
+      </div>
+
+      <!-- Promotional -->
+      <div class="relative w-full">
+        <label class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+          {{ 'ACCOUNTS.PROMOTIONAL_NAME' | translate }}
+        </label>
+
+        <input
+          class="peer"
+          type="text"
+          pInputText
+          [placeholder]="'ACCOUNTS.PROMOTIONAL_NAME' | translate"
+          fluid="true"
+          formControlName="promotionalName"
+        />
+
+        <app-validation-messages
+          [control]="getControl('promotionalName')"
+        ></app-validation-messages>
+      </div>
+
+      <!-- Balady -->
+      <div class="relative w-full">
+        <label class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+          {{ 'ACCOUNTS.BALADY_LICENSE_NUMBER' | translate }}
+        </label>
+
+        <input
+          class="peer"
+          type="text"
+          pInputText
+          [placeholder]="'ACCOUNTS.BALADY_LICENSE_NUMBER' | translate"
+          fluid="true"
+          formControlName="baladyLicenseNumber"
+        />
+
+        <app-validation-messages
+          [control]="getControl('baladyLicenseNumber')"
+        ></app-validation-messages>
+      </div>
+
+      <!-- License -->
+      <div class="relative w-full">
+        <label class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+          {{ getLicenseNumberTranslationKey() | translate }}
+        </label>
+
+        <input
+          class="peer"
+          type="text"
+          pInputText
+         [placeholder]="getLicenseNumberTranslationKey() | translate"
+          fluid="true"
+          formControlName="licenseNumber"
+        />
+
+        <app-validation-messages [control]="getControl('licenseNumber')"></app-validation-messages>
+      </div>
+
+      <!-- Attachment -->
+      <div>
+        <label class="label" for="regionSelect">
+          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+          {{ getLicenseAttachmentTranslationKey() | translate }}
+        </label>
+
+        <app-file-upload
+          formControlName="licenseAttachmentDocId"
+          [autoUpload]="true"
+          [multiple]="false"
+          [enableDragDrop]="false"
+          [maxFileSize]="2097152"
+          [acceptedFileTypes]="['.jpg', '.png', '.pdf']"
+          [uploadZoneText]="'INFORMATIVE.BROWSE_FILES' | translate"
+          [uploadZoneSubText]="'INFORMATIVE.FILE_SIZE_LIMIT' | translate"
+        ></app-file-upload>
+        <app-validation-messages
+          [control]="getControl('licenseAttachmentDocId')"
+        ></app-validation-messages>
+      </div>
+    </div>
+  </div>
+</form>

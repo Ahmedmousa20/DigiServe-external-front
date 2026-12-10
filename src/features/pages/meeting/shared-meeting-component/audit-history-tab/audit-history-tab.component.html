@@ -1,0 +1,108 @@
+<div class="p-4 bg-[var(--bg-soft-gray)]">
+                    <section class="p-8 rounded-[8px] bg-[#e5e7eb] mb-5">
+                      <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-8">
+                        <div class="relative">
+                          <label class="label" for="nationalityAr">بحث</label>
+                          <input
+                            placeholder="بحث"
+                            class="peer"
+                            fluid="true"
+                            id="nationalityAr"
+                            pInputText
+                            type="text"
+                          />
+                          <span
+                            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+                          ></span>
+                        </div>
+
+                        
+                        <div class="relative">
+                          <label class="label" for="nationalityAr">تاريخ التعديل - من</label>
+                          <p-datepicker
+                            [iconDisplay]="'input'"
+                            [showIcon]="true"
+                            class="peer block w-full"
+                            id="joinDate-popup"
+                            inputId="joinDate"
+                            name="joinDate"
+                            placeholder="تاريخ التعديل - من"
+                          >
+                            <ng-template pTemplate="inputicon">
+                              <img alt="" src="assets/icons/calender-icon.svg" />
+                            </ng-template>
+                          </p-datepicker>
+                          <span
+                            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+                          ></span>
+                        </div>
+                        <div class="relative">
+                          <label class="label" for="nationalityAr">تاريخ التعديل - الى</label>
+                          <p-datepicker
+                            [iconDisplay]="'input'"
+                            [showIcon]="true"
+                            class="peer block w-full"
+                            id="joinDate-popup"
+                            inputId="joinDate"
+                            name="joinDate"
+                            placeholder="تاريخ التعديل - الى"
+                          >
+                            <ng-template pTemplate="inputicon">
+                              <img alt="" src="assets/icons/calender-icon.svg" />
+                            </ng-template>
+                          </p-datepicker>
+                          <span
+                            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+                          ></span>
+                        </div>
+                        <div>
+                          <label class="label" for="regionSelect">تم التعديل بواسطة</label>
+                          <div class="relative">
+                            <p-select
+                              class="w-full peer"
+                              id="regionSelect"
+                              placeholder="تم التعديل بواسطة"
+                            >
+                            </p-select>
+                            <span
+                              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+                            ></span>
+                          </div>
+                        </div>
+
+                        <div class="actions flex items-center gap-4">
+                          <button class="btn black-btn">بحث</button>
+                          <button class="btn gray-btn border bg border-[var(--border-silver)]">
+                            إعادة تعيين
+                          </button>
+                        </div>
+                      </div>
+                    </section>
+                    <div class="mb-6">
+                      <p-table [value]="attendance">
+                        <ng-template #header>
+                          <tr>
+                            <th>اسم العنصر</th>
+                            <th>القيمة السابقة</th>
+                            <th>القيمة الحالية</th>
+                            <th>تاريخ التعديل</th>
+                            <th>تم التعديل بواسطة</th>
+                          </tr>
+                        </ng-template>
+                        <ng-template #body let-attendance>
+                          <tr>
+                            <td class="!bg-[#f9fafb]">الاسم باللغة العربية</td>
+                            <td class="!bg-[#f9fafb]">فعالية الرياض للتسويق و ال...</td>
+                            <td class="!bg-[#f9fafb]">فعالية جدة للمؤتمرات</td>
+                            <td class="!bg-[#f9fafb]">27/05/2025</td>
+                            <td class="!bg-[#f9fafb]">
+                              <div>
+                                <strong class="block text-[#161616]">أيمن طه محمد سلمان</strong>
+                                <span class="text-[#64748b]">مسئول التراخيص</span>
+                              </div>
+                            </td>
+                          </tr>
+                        </ng-template>
+                      </p-table>
+                    </div>
+                  </div>

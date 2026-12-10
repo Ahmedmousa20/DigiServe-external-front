@@ -1,0 +1,155 @@
+<form [formGroup]="form">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div>
+      <label for="buildingNumber" class="label">
+        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+        رقم المبنى
+      </label>
+      <div class="relative w-full">
+        <input
+          id="buildingNumber"
+          pInputText
+          class="peer"
+          type="text"
+          formControlName="buildingNumber"
+          placeholder="رقم المبنى"
+          fluid="true"
+        />
+        <span
+          class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+        ></span>
+        <app-validation-messages [control]="getControl('buildingNumber')"></app-validation-messages>
+      </div>
+    </div>
+
+    <div>
+      <label for="postalCode" class="label">
+        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+        الرمز البريدي
+      </label>
+      <div class="relative w-full">
+        <input
+          id="postalCode"
+          pInputText
+          class="peer"
+          type="text"
+          formControlName="postalCode"
+          placeholder="الرمز البريدي"
+          fluid="true"
+        />
+        <span
+          class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+        ></span>
+        <app-validation-messages [control]="getControl('postalCode')"></app-validation-messages>
+      </div>
+    </div>
+
+    <div>
+      <label for="district" class="label">
+        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+        الحي
+      </label>
+      <div class="relative w-full">
+        <input
+          id="destrict"
+          pInputText
+          class="peer"
+          type="text"
+          formControlName="destrict"
+          placeholder="الحي"
+          fluid="true"
+        />
+        <span
+          class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+        ></span>
+        <app-validation-messages [control]="getControl('destrict')"></app-validation-messages>
+      </div>
+    </div>
+
+    <div>
+      <label for="street" class="label">
+        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+        الشارع
+      </label>
+      <div class="relative w-full">
+        <input
+          id="street"
+          pInputText
+          class="peer"
+          type="text"
+          formControlName="street"
+          placeholder="الشارع"
+          fluid="true"
+        />
+        <span
+          class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+        ></span>
+        <app-validation-messages [control]="getControl('street')"></app-validation-messages>
+      </div>
+    </div>
+
+    <div>
+      <label for="city" class="label">
+        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+        المدينة
+      </label>
+      <div class="relative w-full">
+        <p-select
+              placeholder="المدينة"
+              class="w-full peer"
+              formControlName="fkCityId"
+              [options]="cityData"
+              optionValue="id"
+              optionLabel="subLookupAr"
+            >
+            </p-select>
+
+        <span
+          class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+        ></span>
+        <app-validation-messages [control]="getControl('city')"></app-validation-messages>
+      </div>
+    </div>
+
+    <div>
+      <label for="subNumber" class="label"> الرقم الفرعي </label>
+      <div class="relative w-full">
+        <input
+          id="subNumber"
+          pInputText
+          class="peer"
+          type="text"
+          formControlName="subNumber"
+          placeholder="الرقم الفرعي"
+          fluid="true"
+        />
+        <span
+          class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+        ></span>
+        <app-validation-messages [control]="getControl('subNumber')"></app-validation-messages>
+      </div>
+    </div>
+
+    <div>
+      <label for="shortAddress" class="label">
+        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+        العنوان المختصر
+      </label>
+      <div class="relative w-full">
+        <input
+          id="shortAddress"
+          pInputText
+          class="peer"
+          type="text"
+          formControlName="shortAddress"
+          placeholder="العنوان المختصر"
+          fluid="true"
+        />
+        <span
+          class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+        ></span>
+        <app-validation-messages [control]="getControl('shortAddress')"></app-validation-messages>
+      </div>
+    </div>
+  </div>
+</form>

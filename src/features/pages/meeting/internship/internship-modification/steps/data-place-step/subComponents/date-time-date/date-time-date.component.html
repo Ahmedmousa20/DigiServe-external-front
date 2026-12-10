@@ -1,0 +1,91 @@
+<div [formGroup]="form">
+  <div class="bg-[var(--bg-soft-gray)] p-4">
+    <div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <!-- START_DATE_GREGORIAN -->
+        <div class="relative w-full group">
+          <label class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'INTERNSHIP.START_DATE_GREGORIAN' | translate }}
+          </label>
+          <p-datepicker appendTo="body" [hourFormat]="'12'" inputId="issueDateGregorian"
+            formControlName="issueDateGregorian" placeholder="{{ 'INTERNSHIP.DATE_PLACEHOLDER' | translate }}"
+            [showIcon]="true" iconDisplay="input" inputStyleClass="w-full" class="peer block w-full" id="date"
+            inputId="icondisplay" [minDate]="minStartDate" appendTo="body">
+            <ng-template pTemplate="inputicon"><img alt="" src="assets/icons/calender-icon.svg" /></ng-template>
+          </p-datepicker>
+          <app-validation-messages [control]="getControl('issueDateGregorian')"></app-validation-messages>
+        </div>
+
+        <!-- START_DATE_HIJRI (readonly) -->
+        <div class="relative date higri">
+          <label class="text-sm font-normal text-[var(--color-onyx)] block mb-app-data-place-step2">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'INFORMATIVE.START_DATE_HIJRI' | translate }}
+          </label>
+          <div class="relative">
+            <input pInputText type="text" class="peer block w-full" disabled
+              value="{{ form.value.issueDateHijri ? ' ' + form.value.issueDateHijri + '' : '' }}" />
+            <img src="assets/icons/calender-icon.svg" alt="">
+          </div>
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+          <app-validation-messages [control]="getControl('issueDateHijri')"></app-validation-messages>
+        </div>
+
+        <!-- END_DATE_GREGORIAN -->
+        <div class="relative w-full group">
+          <label class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'INTERNSHIP.END_DATE_GREGORIAN' | translate }}
+          </label>
+          <p-datepicker appendTo="body" [hourFormat]="'12'" inputId="dueDateGregorian"
+            formControlName="dueDateGregorian" placeholder="{{ 'INTERNSHIP.DATE_PLACEHOLDER' | translate }}"
+            [showIcon]="true" iconDisplay="input" inputStyleClass="w-full" class="block" [minDate]="minEndDate"
+            [maxDate]="maxEndDate">
+            <ng-template pTemplate="inputicon"><img alt="" src="assets/icons/calender-icon.svg" /></ng-template>
+          </p-datepicker>
+          <app-validation-messages [control]="getControl('dueDateGregorian')"></app-validation-messages>
+        </div>
+
+        <!-- END_DATE_HIJRI (readonly) -->
+        <div class="relative higri date">
+          <label class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'INFORMATIVE.END_DATE_HIJRI' | translate }}
+          </label>
+          <div class="relative">
+            <input pInputText type="text" class="peer block w-full" readonly disabled
+              value="{{ form.value.dueDateHijri ? ' ' + form.value.dueDateHijri + '' : '' }}" />
+            <img src="assets/icons/calender-icon.svg" alt="">
+          </div>
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+          <app-validation-messages [control]="getControl('dueDateHijri')"></app-validation-messages>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+        <!-- TIME_FROM -->
+        <div class="relative time">
+          <label class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'INTERNSHIP.TIME_FROM' | translate }}
+          </label>
+          <app-time-picker formControlName="issueAppointment"></app-time-picker>
+          <app-validation-messages [control]="getControl('issueAppointment')"></app-validation-messages>
+        </div>
+
+        <!-- TIME_TO -->
+        <div class="relative time">
+          <label class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'INTERNSHIP.TIME_TO' | translate }}
+          </label>
+          <app-time-picker formControlName="dueAppointment"></app-time-picker>
+          <app-validation-messages [control]="getControl('dueAppointment')"></app-validation-messages>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

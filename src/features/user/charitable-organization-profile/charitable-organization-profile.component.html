@@ -1,0 +1,435 @@
+<div class="home-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+    <p-breadcrumb [home]="home" [model]="breadcrumbs" class="max-w-full">
+      <ng-template let-item pTemplate="item">
+        <ng-container *ngIf="item.routerLink; else elseBlock">
+          <a [routerLink]="item.routerLink" class="cursor-pointer">
+            <span class="text-[var(--color-onyx)] font-medium">{{ item.label | translate }}</span>
+          </a>
+        </ng-container>
+        <ng-template #elseBlock>
+          <span class="text-[var(--color-silver)] font-medium">{{ item.label | translate }}</span>
+        </ng-template>
+      </ng-template>
+    </p-breadcrumb>
+    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">
+      {{ 'ENTITY_PROFILE.COMMON.TITLE' | translate }}
+    </h3>
+  </div>
+
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6">
+    <div
+      class="bg-[var(--bg-deep-emerald)] rounded-2xl p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6"
+    >
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'REQUEST_DEATAILS.REGESTRATION_NUMBER' | translate
+        }}</span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{ profileData?.requestNumber }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'ENTITY_PROFILE.COMMON.USER_NAME' | translate
+        }}</span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{ profileData?.headerData?.userName }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'ENTITY_PROFILE.COMMON.REQUEST_STATUS' | translate
+        }}</span>
+        <div
+          class="flex items-center gap-2 bg-[var(--bg-cream-light)] rounded-full px-4 w-fit mt-2"
+        >
+          <span class="w-[10px] h-[10px] rounded-full bg-[var(--bg-rust-dark)]"></span>
+          <span class="text-[var(--color-rust)] font-semibold">{{
+            IsCurrentLangEnglish()
+              ? profileData?.headerData?.statusName
+              : profileData?.headerData?.statusNameAr || '---------'
+          }}</span>
+        </div>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'ENTITY_PROFILE.COMMON.ACCOUNT_MANAGER_NAME' | translate
+        }}</span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{
+            IsCurrentLangEnglish()
+              ? profileData?.headerData?.accountManagerName
+              : profileData?.headerData?.accountManagerNameAr || '---------'
+          }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'ENTITY_PROFILE.COMMON.ACCOUNT_MANAGER_PHONE' | translate
+        }}</span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          <bdi>
+            {{ profileData?.headerData?.phoneNumber || '---------' }}
+          </bdi>
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'ENTITY_PROFILE.COMMON.ACCOUNT_MANAGER_EMAIL' | translate
+        }}</span>
+        <h5 class="text-[var(--color-mint-light)] text-base font-semibold mt-2 truncate">
+          {{ profileData?.headerData?.email || '---------' }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'ENTITY_PROFILE.COMMON.WEBSITE' | translate
+        }}</span>
+        <h5 class="text-[var(--color-mint-light)] text-base font-semibold mt-2 truncate">
+          {{ profileData?.headerData?.websiteUrl || '---------' }}
+        </h5>
+      </div>
+    </div>
+    <div class="mb-10">
+      <p-accordion value="0" class="flex flex-col gap-10">
+        <p-accordion-panel value="0">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ENTITY_PROFILE.COMMON.BASIC_INFORMATION' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div
+              class="p-4 bg-[var(--bg-soft-gray)] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              <div class="md:col-span-2 lg:col-span-3">
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.COMPANY.ACCOUNT_TYPE' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{
+                    IsCurrentLangEnglish()
+                      ? profileData?.charitableOrganizationMainData?.charitableOrganizationType
+                      : profileData?.charitableOrganizationMainData?.charitableOrganizationTypeAr ||
+                        '---------'
+                  }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.COMPANY.UNIFIED_ENTITY_NUMBER' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{
+                    profileData?.charitableOrganizationMainData
+                      ?.charitableOrganizationUnionNumber || '---------'
+                  }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.COMPANY.BUSINESS_ACTIVITY_TYPE' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{
+                    IsCurrentLangEnglish()
+                      ? profileData?.charitableOrganizationMainData
+                          ?.charitableOrganizationActivityCommercialType
+                      : profileData?.charitableOrganizationMainData
+                          ?.charitableOrganizationActivityCommercialTypeAr || '---------'
+                  }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.COMPANY.COMMERCIAL_REGISTER_SOURCE' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{
+                    profileData?.charitableOrganizationMainData
+                      ?.charitableOrganizationSourceCommercialName || '---------'
+                  }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ENTITY_PROFILE.COMPANY.ASSOCIATION_NAME' | translate }}</span
+                >
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{
+                    IsCurrentLangEnglish()
+                      ? profileData?.charitableOrganizationMainData?.charitableOrganizationName
+                      : profileData?.charitableOrganizationMainData?.charitableOrganizationNameAr ||
+                        '---------'
+                  }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.COMPANY.REGISTER_START_DATE' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{
+                    (profileData?.charitableOrganizationMainData
+                      ?.charitableOrganizationStartLicanceDate | date: 'yyyy-MM-dd') || '---------'
+                  }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.COMPANY.REGISTER_END_DATE' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{
+                    (profileData?.charitableOrganizationMainData
+                      ?.charitableOrganizationAnnualConfirmationDate | date: 'yyyy-MM-dd') ||
+                      '---------'
+                  }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ENTITY_PROFILE.COMPANY.ASSOCIATION_TYPE' | translate }}</span
+                >
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{
+                    profileData?.charitableOrganizationMainData?.charitableOrganizationType ||
+                      '---------'
+                  }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.COMPANY.OWNER_OR_REGISTERED_CEO_NAME' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{
+                    profileData?.charitableOrganizationMainData?.charitableOrganizationOwnerName ||
+                      '---------'
+                  }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.COMPANY.IDENTITY_NUMBER' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{
+                    profileData?.charitableOrganizationMainData?.charitableOrganizationSSN ||
+                      '---------'
+                  }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.COMPANY.TRADE_NAME' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{
+                    profileData?.charitableOrganizationMainData?.charitableOrganizationPublicName ||
+                      '---------'
+                  }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.COMPANY.BALADY_LICENSE_NUMBER' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{
+                    profileData?.charitableOrganizationMainData
+                      ?.charitableOrganizationLicanceCountryNumber || '---------'
+                  }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm"
+                  >{{ 'ENTITY_PROFILE.COMPANY.NON_PROFIT_LICENSE_NUMBER' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{ profileData?.charitableOrganizationMainData?.licenseNumber || '---------' }}
+                </h5>
+              </div>
+              @if (profileData?.charitableOrganizationMainData?.licenseAttachmentDocId) {
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'ENTITY_PROFILE.COMPANY.NON_PROFIT_LICENSE_FILE' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    <app-attachment-one-file-preview
+                      [fileName]="
+                        profileData?.charitableOrganizationMainData?.licenseAttachmentDocId
+                      "
+                      [showView]="true"
+                      [fileUrl]="
+                        profileData?.charitableOrganizationMainData?.licenseAttachmentDocId
+                      "
+                    >
+                    </app-attachment-one-file-preview>
+                  </h5>
+                </div>
+              }
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.COMPANY.ENTITY_EMAIL' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2 truncate">
+                  {{
+                    profileData?.charitableOrganizationMainData?.charitableOrganizationEmail ||
+                      '---------'
+                  }}
+                </h5>
+              </div>
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+        <p-accordion-panel value="1">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ENTITY_PROFILE.COMMON.ADDRESS_INFORMATION' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div
+              class="p-4 bg-[var(--bg-soft-gray)] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.COMPANY.BUILDING_NUMBER' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{ profileData?.addressData?.buildingNumber || '---------' }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.COMPANY.POSTAL_CODE' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{ profileData?.addressData?.postNumber || '---------' }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.COMPANY.DISTRICT' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{
+                    IsCurrentLangEnglish()
+                      ? profileData?.addressData?.regionName
+                      : profileData?.addressData?.regionNameAr || '---------'
+                  }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.COMPANY.STREET' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{ profileData?.addressData?.street || '---------' }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.COMPANY.CITY' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{
+                    IsCurrentLangEnglish()
+                      ? profileData?.addressData?.city
+                      : profileData?.addressData?.cityAr || '---------'
+                  }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.COMPANY.SUB_NUMBER' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{ profileData?.addressData?.subNumber || '---------' }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.COMPANY.SHORT_ADDRESS' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{ profileData?.addressData?.shortAddress || '---------' }}
+                </h5>
+              </div>
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+        <p-accordion-panel value="2">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ENTITY_PROFILE.COMMON.SADAD_INVOICE_DETAILS' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <app-pill-payment-tab [invoice]="profileData?.invoiceData"></app-pill-payment-tab>
+          </p-accordion-content>
+        </p-accordion-panel>
+        <p-accordion-panel value="3">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ENTITY_PROFILE.COMMON.ASSIGNED_PERMISSIONS' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div class="p-4 bg-[var(--bg-soft-gray)]">
+              <ul class="text-[var(--color-onyx)] list-disc ps-6">
+                <li *ngFor="let service of profileData?.availableServices">
+                  {{ IsCurrentLangEnglish() ? service?.name : service?.nameAr || '---------' }}
+                </li>
+              </ul>
+              <div
+                *ngIf="!profileData?.availableServices?.length"
+                class="text-sm text-[var(--color-smoke)]"
+              >
+                {{ 'ENTITY_PROFILE.COMMON.NO_ASSIGNED_PERMISSIONS' | translate }}
+              </div>
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+      </p-accordion>
+    </div>
+    <div class="actions flex justify-end">
+      <button
+        class="btn green-btn"
+        (click)="generateLinkedAccountTemplate(currentLinkedAccount!.id)"
+      >
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M12.75 5a.75.75 0 0 0-1.5 0v8.462l-.006-.007c-.21-.249-.417-.512-.61-.757l-.045-.057a9.422 9.422 0 0 0-.551-.664.75.75 0 1 0-1.076 1.046c.089.091.235.273.448.544l.047.06c.19.242.413.526.643.797.246.291.521.593.797.828.138.117.293.233.46.323.162.086.385.175.643.175s.48-.089.642-.175c.168-.09.323-.206.461-.323.276-.235.551-.537.797-.828.23-.27.453-.555.643-.797l.047-.06c.213-.271.36-.453.448-.544a.75.75 0 1 0-1.076-1.046c-.157.162-.36.419-.551.664l-.045.057c-.193.245-.4.508-.61.757l-.006.007V5zM5 18.25a.75.75 0 0 0 0 1.5h14a.75.75 0 0 0 0-1.5H5z"
+            fill="#fff"
+          />
+        </svg>
+        {{ 'ENTITY_PROFILE.COMMON.DOWNLOAD_PROFILE_CERTIFICATE' | translate }}
+      </button>
+    </div>
+  </div>
+</div>

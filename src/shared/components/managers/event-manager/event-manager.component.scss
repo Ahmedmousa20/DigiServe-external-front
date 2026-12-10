@@ -1,0 +1,323 @@
+.event-manager-component {
+  .label {
+    color: var(--color-charcoal);
+    font-weight: 600;
+    font-size: 0.875rem;
+    display: flex;
+    gap: 0.25rem;
+    align-items: center;
+    margin-bottom: 0.5rem;
+  }
+
+  // Disabled state styling
+  &.disabled {
+    opacity: 0.6;
+    pointer-events: none;
+    cursor: not-allowed;
+    
+    .label {
+      color: #9ca3af;
+    }
+
+    .selection-controls {
+      opacity: 0.7;
+    }
+
+    .manager-item {
+      background-color: #f9fafb;
+    }
+
+    * {
+      cursor: not-allowed !important;
+    }
+  }
+
+  .error-banner {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 0.375rem;
+    color: #dc2626;
+    font-size: 0.875rem;
+
+    i {
+      font-size: 1rem;
+    }
+  }
+
+  .loading-state {
+    padding: 1rem;
+    text-align: center;
+    color: var(--color-charcoal);
+
+    i {
+      font-size: 1.25rem;
+    }
+  }
+
+  .loading-dropdown {
+    padding: 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.375rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #6b7280;
+    background-color: #f9fafb;
+
+    i {
+      font-size: 1rem;
+    }
+  }
+
+  .selection-controls {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+
+    .btn {
+      white-space: nowrap;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+
+      &:hover:not(:disabled) {
+        transform: translateY(-1px);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      &:active:not(:disabled) {
+        transform: translateY(0);
+      }
+
+      &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        pointer-events: none;
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--bg-forest-green);
+        outline-offset: 2px;
+      }
+    }
+
+    ::ng-deep p-select {
+      &[aria-disabled="true"] {
+        opacity: 0.7;
+        pointer-events: none;
+      }
+
+      .p-select {
+        transition: all 0.2s ease;
+
+        &:focus-within {
+          box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.2);
+        }
+      }
+    }
+  }
+
+  .selected-managers {
+    .empty-state {
+      padding: 2rem 1rem;
+      text-align: center;
+      color: #6b7280;
+      border: 2px dashed #d1d5db;
+      border-radius: 0.375rem;
+      background-color: #fafafa;
+      transition: all 0.3s ease;
+
+      &:hover {
+        border-color: #9ca3af;
+        background-color: #f5f5f5;
+      }
+
+      i {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+        display: block;
+        opacity: 0.5;
+      }
+
+      p {
+        margin: 0;
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+    }
+
+    .managers-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+
+      .manager-item {
+        padding: 0.75rem;
+        border: 1px solid #e5e7eb;
+        border-radius: 0.375rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        transition: all 0.3s ease;
+        background-color: white;
+
+        &:hover {
+          background-color: #f9fafb;
+          border-color: #d1d5db;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+          transform: translateX(-2px);
+        }
+
+        &:focus-within {
+          outline: 2px solid var(--bg-forest-green);
+          outline-offset: 2px;
+        }
+
+        .manager-info {
+          flex: 1;
+
+          .manager-name {
+            font-weight: 600;
+            color: var(--color-charcoal);
+            margin-bottom: 0.25rem;
+          }
+
+          .manager-details {
+            font-size: 0.875rem;
+            color: #6b7280;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+
+            span {
+              display: inline-flex;
+              align-items: center;
+              gap: 0.25rem;
+
+              i {
+                font-size: 0.75rem;
+              }
+            }
+          }
+        }
+
+        .remove-btn {
+          padding: 0.5rem;
+          color: #dc2626;
+          background: transparent;
+          border: none;
+          border-radius: 0.375rem;
+          cursor: pointer;
+          transition: all 0.2s ease;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+
+          &:hover:not(:disabled) {
+            background-color: #fef2f2;
+            transform: scale(1.1);
+          }
+
+          &:active:not(:disabled) {
+            transform: scale(0.95);
+          }
+
+          &:focus-visible {
+            outline: 2px solid #dc2626;
+            outline-offset: 2px;
+          }
+
+          &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+          }
+
+          i {
+            font-size: 1rem;
+          }
+        }
+      }
+    }
+  }
+
+  // Responsive adjustments
+  @media (max-width: 768px) {
+    .selection-controls {
+      flex-direction: column;
+
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    .manager-item {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+
+      .manager-info {
+        width: 100%;
+      }
+
+      .manager-details {
+        flex-direction: column;
+        gap: 0.25rem !important;
+      }
+
+      .remove-btn {
+        align-self: flex-end;
+      }
+    }
+  }
+
+  // RTL Support
+  [dir='rtl'] & {
+    .manager-item {
+      &:hover {
+        transform: translateX(2px);
+      }
+    }
+
+    .selection-controls {
+      .btn {
+        i {
+          order: 2;
+        }
+      }
+    }
+  }
+
+  // Loading spinner animation
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .pi-spin {
+    animation: spin 1s linear infinite;
+  }
+
+  // Screen reader only class for accessibility
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+}

@@ -1,0 +1,146 @@
+<div class="commercial-request-details custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+    <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+        <p-breadcrumb class="max-w-full" [model]="items" [home]="home" />
+        <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">تفاصيل الطلب</h3>
+    </div>
+    <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6">
+        <app-request-info></app-request-info>
+        <div class="mb-6">
+            <p-tabs [(value)]="tabValue">
+                <p-tablist class="my-2 main-tabs">
+                    <p-tab value="0">بيانات الطلب</p-tab>
+                    <p-tab value="1">سجل القرارات</p-tab>
+                    <p-tab value="2">تفاصيل فاتورة سداد</p-tab>
+                    <p-tab value="3">طلبات التعديل و الطلبات ذات الصلة</p-tab>
+                </p-tablist>
+                <p-tabpanels>
+                    <p-tabpanel value="0">
+                        <p-accordion value="0" class="flex flex-col gap-10">
+                            <p-accordion-panel value="0">
+                                <p-accordion-header>
+                                    <h4 class="text-[var(--color-onyx)] font-semibold">التصنيف و العنوان</h4>
+                                </p-accordion-header>
+                                <p-accordion-content>
+                                    <app-address-and-type-accordion />
+                                </p-accordion-content>
+                            </p-accordion-panel>
+                            <p-accordion-panel value="1">
+                                <p-accordion-header>
+                                    <h4 class="text-[var(--color-onyx)] font-semibold">الحضور (الزوار)</h4>
+                                </p-accordion-header>
+                                <p-accordion-content>
+                                    <app-attendance-accordion></app-attendance-accordion>
+                                </p-accordion-content>
+                            </p-accordion-panel>
+                            <p-accordion-panel value="2">
+                                <p-accordion-header>
+                                    <h4 class="text-[var(--color-onyx)] font-semibold">موعد إقامة الفعالية </h4>
+                                </p-accordion-header>
+                                <p-accordion-content>
+                                    <app-date-accordion></app-date-accordion>
+                                </p-accordion-content>
+                            </p-accordion-panel>
+                            <p-accordion-panel value="3">
+                                <p-accordion-header>
+                                    <h4 class="text-[var(--color-onyx)] font-semibold">المالك و العاملين</h4>
+                                </p-accordion-header>
+                                <p-accordion-content>
+                                    <app-owner-accordion />
+                                </p-accordion-content>
+                            </p-accordion-panel>
+                            <p-accordion-panel value="4">
+                                <p-accordion-header>
+                                    <h4 class="text-[var(--color-onyx)] font-semibold">المكان المستضيف</h4>
+                                </p-accordion-header>
+                                <p-accordion-content>
+                                    <app-host-venue-accordion />
+                                </p-accordion-content>
+                            </p-accordion-panel>
+                            <p-accordion-panel value="5">
+                                <p-accordion-header>
+                                    <h4 class="text-[var(--color-onyx)] font-semibold">بيانات المشاركات في المؤتمر</h4>
+                                </p-accordion-header>
+                                <p-accordion-content>
+                                    <app-participants-data />
+                                </p-accordion-content>
+                            </p-accordion-panel>
+                            <p-accordion-panel value="6">
+                                <p-accordion-header>
+                                    <h4 class="text-[var(--color-onyx)] font-semibold">بيانات المشاركين (المتحدثين)</h4>
+                                </p-accordion-header>
+                                <p-accordion-content>
+                                    <app-participants-speaker-data />
+                                </p-accordion-content>
+                            </p-accordion-panel>
+
+
+                            <p-accordion-panel value="7">
+                                <p-accordion-header>
+                                    <h4 class="text-[var(--color-onyx)] font-semibold">المرفقات الداعمة للفعالية</h4>
+                                </p-accordion-header>
+                                <p-accordion-content>
+                                    <app-support-attatchment-accordion />
+                                </p-accordion-content>
+                            </p-accordion-panel>
+                            <p-accordion-panel value="8">
+                                <p-accordion-header>
+                                    <h4 class="text-[var(--color-onyx)] font-semibold">الإقرارات والموافقات</h4>
+                                </p-accordion-header>
+                                <p-accordion-content>
+                                    <app-decision-and-agreement></app-decision-and-agreement>
+                                </p-accordion-content>
+                            </p-accordion-panel>
+                        </p-accordion>
+                    </p-tabpanel>
+                    <p-tabpanel value="1">
+                        <p-accordion value="0" class="flex flex-col gap-10">
+                            <p-accordion-panel value="0">
+                                <p-accordion-header>
+                                    <h4 class="text-[var(--color-onyx)] font-semibold">سجل القرارات</h4>
+                                </p-accordion-header>
+                                <p-accordion-content>
+                                    <app-decision-log-tab></app-decision-log-tab>
+                                </p-accordion-content>
+                            </p-accordion-panel>
+                        </p-accordion>
+                    </p-tabpanel>
+                    <p-tabpanel value="2">
+                        <p-accordion value="0" class="flex flex-col gap-10">
+                            <p-accordion-panel value="0">
+                                <p-accordion-header>
+                                    <h4 class="text-[var(--color-onyx)] font-semibold">تفاصيل فاتورة سداد</h4>
+                                </p-accordion-header>
+                                <p-accordion-content>
+                                    <app-pill-payment-tab></app-pill-payment-tab>
+                                </p-accordion-content>
+                            </p-accordion-panel>
+                        </p-accordion>
+                    </p-tabpanel>
+                    <p-tabpanel value="3">
+                        <p-accordion value="0" class="flex flex-col gap-10">
+                            <p-accordion-panel value="0">
+                                <p-accordion-header>
+                                    <h4 class="text-[var(--color-onyx)] font-semibold">
+                                        طلبات التعديل و الطلبات ذات الصلة
+                                    </h4>
+                                </p-accordion-header>
+                                <p-accordion-content>
+                                    <app-requests-modification-and-related-requests-tab></app-requests-modification-and-related-requests-tab>
+                                </p-accordion-content>
+                            </p-accordion-panel>
+                        </p-accordion>
+                    </p-tabpanel>
+
+                </p-tabpanels>
+            </p-tabs>
+        </div>
+        <div class="actions flex flex-wrap gap-6 justify-between items-center">
+            <button class="btn cancel-btn h-[40px]">
+                الرجوع للطلبات
+            </button>
+            <div class="flex gap-6 items-center flex-wrap">
+                <p-splitbutton label="خيارات على الطلب" [model]="actions" />
+            </div>
+        </div>
+    </div>
+</div>

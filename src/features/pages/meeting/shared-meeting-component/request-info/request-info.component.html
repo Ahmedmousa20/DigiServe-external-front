@@ -1,0 +1,81 @@
+<div
+  class="bg-[var(--bg-deep-emerald)] rounded-2xl p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+  <div>
+    <span class="text-[var(--color-white)] text-sm">
+      {{ 'workshopRequest.info.requestNumber' | translate }}
+    </span>
+    <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+      {{ meeetingRequestModel?.applicationNumber ?? '-------' }}
+    </h5>
+  </div>
+
+  <div>
+    <span class="text-[var(--color-white)] text-sm">
+      {{ 'workshopRequest.info.requestType' | translate }}
+    </span>
+    <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+      {{
+      getArAndEnProprety(
+      meeetingRequestModel?.meetingRequestCategoryAndAddressModel?.service,
+      'name'
+      ) ?? '-------'
+      }}
+    </h5>
+  </div>
+
+  <div>
+    <span class="text-[var(--color-white)] text-sm block">
+      {{ 'REQUEST_DEATAILS.APPLICANT' | translate }}
+    </span>
+    <button class="text-[var(--color-mint-light)] text-base font-semibold mt-2" (click)="openUserDetailsModal()">
+      {{ getArAndEnProprety(meeetingRequestModel?.applicationInboxRequest, 'entity') ?? '-------' }}
+    </button>
+  </div>
+
+  <div>
+    <span class="text-[var(--color-white)] text-sm">
+      {{ 'workshopRequest.info.requestStatus' | translate }}
+    </span>
+    <div class="flex items-center gap-2 bg-[var(--bg-mint-light)] rounded-full px-4 w-fit mt-2">
+      <span class="w-[10px] h-[10px] rounded-full bg-[var(--bg-pine-dark)]"></span>
+      <span class="font-semibold text-[var(--color-forest)]">
+        {{
+        getArAndEnProprety(meeetingRequestModel?.applicationInboxRequest, 'statusName') ??
+        '-------'
+        }}
+      </span>
+    </div>
+  </div>
+
+  <div>
+    <span class="text-[var(--color-white)] text-sm">
+      {{ 'workshopRequest.info.submissionDate' | translate }}
+    </span>
+    <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+      {{
+      meeetingRequestModel?.applicationInboxRequest?.creationDate
+      | date: 'dd/MM/yyyy'
+      }}
+    </h5>
+  </div>
+
+  <div>
+    <span class="text-[var(--color-white)] text-sm">
+      {{ 'workshopRequest.info.fee' | translate }}
+    </span>
+    <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+      {{ serviceFees ?? '0' }} {{ 'JOB.CURRENCY_SAR' | translate }}
+    </h5>
+  </div>
+  @if(licenseDocId){
+  <button (click)="previewLicense()" class="btn gray-btn w-fit">
+    <img src="/assets/icons/view.svg" alt="" />
+    <span class="ml-2">{{ 'workshopRequest.info.viewLicenseImage' | translate }}</span>
+  </button>
+  }
+
+</div>
+<app-returned-for-modification-notes
+  [requestNumber]="meeetingRequestModel?.requestNumber"
+  [statusId]="meeetingRequestModel?.applicationInboxRequest?.fkStatusId"
+></app-returned-for-modification-notes>

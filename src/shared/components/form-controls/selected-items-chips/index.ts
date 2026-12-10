@@ -1,0 +1,1 @@
+export * from './selected-items-chips.component';

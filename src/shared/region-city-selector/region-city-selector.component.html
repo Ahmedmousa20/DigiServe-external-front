@@ -1,0 +1,62 @@
+<div class="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6">
+  <!-- Region Select -->
+  <div>
+    @if (showLabels) {
+      <label class="label" for="regionSelect">
+        @if (useTranslation) {
+          {{ regionLabel | translate }}
+        } @else {
+          {{ regionLabel }}
+        }
+        @if (required) {
+          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+        }
+      </label>
+    }
+    <div class="relative">
+      <app-generic-select
+        [controlName]="regionControlName"
+        [label]="regionLabel"
+        [options]="regionOptions"
+        [valueProp]="'id'"
+        [labelProp]="'lookupAr'"
+        [placeholder]="'INFORMATIVE.REGION' | translate"
+      ></app-generic-select>
+      <span
+        class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+      ></span>
+    </div>
+  </div>
+
+  <!-- City Select -->
+  <div>
+    @if (showLabels) {
+      <label class="label" for="citySelect">
+        @if (useTranslation) {
+          {{ cityLabel | translate }}
+        } @else {
+          {{ cityLabel }}
+        }
+        @if (required) {
+          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+        }
+      </label>
+    }
+    <div class="relative">
+      <app-generic-select
+        [controlName]="cityControlName"
+        label="City"
+        [dependsOn]="regionControlName"
+        [valueProp]="'id'"
+        [labelProp]="'subLookupAr'"       
+        [fetchOptionsFn]="getCitiesByRegion"
+        [placeholder]="'INFORMATIVE.CITY_PROVINCE' | translate"
+         (optionsLoaded)="setOptionsData(OptionsTarget.Cities, $event)"
+
+      ></app-generic-select>
+      <span
+        class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+      ></span>
+    </div>
+  </div>
+</div>

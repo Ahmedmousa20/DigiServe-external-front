@@ -1,0 +1,30 @@
+<div class="p-4 bg-[var(--bg-soft-gray)]">
+  <p-table [value]="serviceAttachments">
+    <ng-template #header>
+      <tr>
+        <th>{{'COMMON.FILE_NAME' | translate}}</th>
+        <th class="!w-[36px]">{{'COMMON.OPTIONS' | translate}}</th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-serviceAttachment>
+      <tr>
+        <td class="!bg-[var(--bg-soft-gray)]">{{ serviceAttachment.attachmentUrl }}</td>
+        <td class="!bg-[var(--bg-soft-gray)]">
+          <div class="flex items-center gap-1">
+            <button class="table-action-gray-btn" (click)="viewFile(serviceAttachment)">
+              <img src="/assets/icons/view.svg" alt="" />
+            </button>
+            <button class="table-action-black-btn" (click)="downloadFile(serviceAttachment)"
+              [disabled]="downloadingIds.has(serviceAttachment.attachmentId)">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M10.625 4.167a.625.625 0 1 0-1.25 0v7.051l-.005-.006c-.175-.207-.347-.426-.508-.63l-.037-.048a7.89 7.89 0 0 0-.46-.553.625.625 0 1 0-.896.871c.074.076.195.228.373.454l.039.05c.158.202.344.438.536.664.205.242.434.494.664.69.115.097.245.194.384.269.135.072.32.146.535.146.216 0 .4-.074.536-.146.139-.075.269-.171.384-.27.23-.195.459-.447.664-.689.191-.226.377-.462.536-.664l.039-.05c.178-.226.299-.378.373-.454a.625.625 0 0 0-.896-.871c-.131.135-.3.349-.46.553l-.037.047c-.161.205-.333.424-.509.631l-.005.006V4.167zM4.167 15.208a.625.625 0 1 0 0 1.25h11.667a.625.625 0 1 0 0-1.25H4.167z"
+                  fill="#fff" />
+              </svg>
+            </button>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

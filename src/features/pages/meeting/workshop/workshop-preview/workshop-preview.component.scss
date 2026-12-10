@@ -1,0 +1,19 @@
+::ng-deep {
+  .cdk-overlay-pane.mat-mdc-dialog-panel {
+    width: 100%;
+    max-width: 800px;
+  }
+  .main-tabs {
+    .p-tablist-tab-list {
+      margin-top: 40px;
+      margin-bottom: 20px;
+      border: unset;
+      background-color: #f3f4f6;
+      border-radius: 4px;
+      width: fit-content;
+    }
+  }
+  .p-tabpanels {
+    padding: 0;
+  }
+}

@@ -1,0 +1,116 @@
+<div class="p-4 bg-[var(--bg-soft-gray)]">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.LOCAL_ATTENDANCE_COUNT' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ data?.localAttendeesNumber }}
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.INTERNATIONAL_ATTENDANCE_COUNT' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ data?.internationalAttendeesNumber }}
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.TOTAL_ATTENDANCE_COUNT' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ data?.localAttendeesNumber + data?.internationalAttendeesNumber }}
+      </h5>
+    </div>
+
+    <!-- رجال -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.LOCAL_MAN_ATTENDANCE_COUNT' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ data?.localMenAttendeesNumber }}
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.INTERNATIONAL_MAN_ATTENDANCE_COUNT' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ data?.internationalMenAttendeesNumber }}
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.TOTAL_MAN_ATTENDANCE_COUNT' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ data?.localMenAttendeesNumber + data?.internationalMenAttendeesNumber }}
+      </h5>
+    </div>
+
+    <!-- نساء -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.LOCAL_WOMAN_ATTENDANCE_COUNT' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ data?.localWomenAttendeesNumber }}
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.INTERNATIONAL_WOMAN_ATTENDANCE_COUNT' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ data?.internationalWomenAttendeesNumber }}
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.TOTAL_WOMAN_ATTENDANCE_COUNT' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ data?.localWomenAttendeesNumber + data?.internationalWomenAttendeesNumber }}
+      </h5>
+    </div>
+
+    <!-- باقي الداتا -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.TARGET_GROUPS' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ targetGroupsText }}
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.HAS_ENTRY_FEES' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ data?.hasFees ? 'نعم' : 'لا' }}
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.AMOUNT' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ data?.hasFees ? data?.paymentValue : '0' }}
+      </h5>
+    </div>
+
+  </div>
+</div>

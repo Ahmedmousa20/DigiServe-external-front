@@ -1,0 +1,102 @@
+{
+  "MANAGER": {
+    "EVENT_MANAGER": {
+      "LOADING": "جاري التحميل...",
+      "ADD_BUTTON": "إضافة مدير فعالية",
+      "ADD_BUTTON_ARIA": "إضافة مدير فعالية جديد",
+      "EMPTY_STATE": "لم يتم اختيار مديرين بعد",
+      "SELECTED_MANAGERS_ARIA": "قائمة {{label}} المختارين",
+      "MANAGER_ITEM_ARIA": "مدير {{index}}: {{name}}",
+      "REMOVE_BUTTON_ARIA": "حذف {{name}}",
+      "REMOVE_BUTTON_TITLE": "حذف",
+      "PHONE_LABEL": "رقم الجوال:",
+      "EMAIL_LABEL": "البريد الإلكتروني:",
+      "MANAGER_NAME_LABEL": "اسم مدير الفعالية",
+      "PHONE_NUMBER_LABEL": "رقم الجوال",
+      "ALTERNATE_PHONE_LABEL": "رقم جوال البديل",
+      "EMAIL_ADDRESS_LABEL": "البريد الإلكتروني"
+    },
+    "MANAGER_LIST": {
+      "ACTIONS_HEADER": "الإجراءات",
+      "VIEW_BUTTON": "عرض",
+      "EDIT_BUTTON": "تعديل",
+      "DELETE_BUTTON": "حذف",
+      "EMPTY_MESSAGE": "لا توجد بيانات"
+    },
+    "MANAGER_SELECTOR": {
+      "LOADING": "جاري تحميل المديرين...",
+      "EMPTY_STATE": "لا يوجد مديرين متاحين حالياً."
+    },
+    "ADD_MANAGER_MODAL": {
+      "TITLE": "اضافة مدير جديد",
+      "LOADING": "جاري تحميل البيانات...",
+      "FIELDS": {
+        "PROOF_TYPE": {
+          "LABEL": "نوع الوثيقة",
+          "PLACEHOLDER": "نوع الوثيقة"
+        },
+        "ID_NUMBER": {
+          "LABEL": "رقم الوثيقة",
+          "PLACEHOLDER": "رقم الهوية | الجواز | الاقامة"
+        },
+        "NAME_AR": {
+          "LABEL": "الاسم باللغة العربية",
+          "PLACEHOLDER": "الاسم باللغة العربية"
+        },
+        "NAME_EN": {
+          "LABEL": "الاسم باللغة الإنجليزية",
+          "PLACEHOLDER": "الاسم باللغة الإنجليزية"
+        },
+        "NATIONALITY": {
+          "LABEL": "الجنسية",
+          "PLACEHOLDER": "الجنسية"
+        },
+        "GENDER": {
+          "LABEL": "النوع",
+          "PLACEHOLDER": "النوع"
+        },
+        "PHONE_NUMBER": {
+          "LABEL": "رقم الجوال",
+          "PLACEHOLDER": "رقم الجوال"
+        },
+        "ALTERNATE_PHONE": {
+          "LABEL": "رقم جوال بديل",
+          "PLACEHOLDER": "رقم جوال بديل"
+        },
+        "EMAIL": {
+          "LABEL": "البريد الالكتروني",
+          "PLACEHOLDER": "البريد الالكتروني"
+        },
+        "EDUCATION_LEVEL": {
+          "LABEL": "مستوي التعليم",
+          "PLACEHOLDER": "مستوي التعليم"
+        }
+      },
+      "BUTTONS": {
+        "CANCEL": "الغاء",
+        "ADD": "اضافة",
+        "SAVING": "جاري الحفظ..."
+      },
+      "ERRORS": {
+        "LOADING_FAILED": "فشل تحميل البيانات. يرجى المحاولة مرة أخرى.",
+        "CONNECTION_FAILED": "فشل الاتصال بالخادم. يرجى التحقق من اتصال الإنترنت.",
+        "INVALID_DATA": "البيانات المدخلة غير صحيحة. يرجى التحقق من جميع الحقول.",
+        "SAVE_FAILED": "حدث خطأ أثناء حفظ البيانات. يرجى المحاولة مرة أخرى."
+      },
+      "SUCCESS": {
+        "MANAGER_ADDED": "تم إضافة المدير بنجاح",
+        "MANAGER_ADDED_DETAIL": "تم إضافة المدير الجديد وهو متاح الآن للاختيار."
+      },
+      "ARIA": {
+        "CLOSE_MODAL": "إغلاق النافذة",
+        "CLOSE_TITLE": "إغلاق",
+        "CANCEL_AND_CLOSE": "إلغاء وإغلاق النافذة"
+      }
+    },
+    "PROOF_TYPES": {
+      "NATIONAL_ID": "هوية وطنية",
+      "PASSPORT": "جواز سفر",
+      "RESIDENCE": "إقامة"
+    }
+  }
+}

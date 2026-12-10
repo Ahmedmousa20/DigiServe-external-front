@@ -1,0 +1,63 @@
+{
+  "ACCOUNTS": {
+    "GOVERNMENTAL": {
+      "REGISTER": {
+        "ACCOUNT_TYPE": "Account Type",
+        "GOVERNMENTAL_ENTITIES": "Governmental Entities",
+
+        "MAIN_INFORMATIONS": "Main Information",
+        "ORGANIZATION_CATEGORY": "Entity Category",
+        "ENTITY_NAME": "Entity Name",
+        "MAILBOX": "P.O. Box",
+        "PHONE": "Phone",
+        "ENTITY_PHONE": "Entity Phone",
+        "FAX": "Fax",
+        "ENTITY_EMAIL": "Entity Email",
+
+        "NATIONAL_ADDRESS": "National Address",
+        "BUILDING_NUMBER": "Building Number",
+        "POSTAL_CODE": "Postal Code",
+        "DISTRICT": "District",
+        "STREET": "Street",
+        "CITY": "City",
+        "SUB_NUMBER": "Sub Number",
+        "SHORT_ADDRESS": "Short Address",
+
+        "ACCOUNT_DATA": "Account Information",
+        "ACCOUNT_MANAGER_NAME": "Account Manager Name",
+        "ACCOUNT_MANAGER_PHONE": "Account Manager Phone",
+        "Phone_Number": "Phone Number",
+        "ACCOUNT_MANAGER_EMAIL": "Account Manager Email",
+        "ACCOUNT_MANAGER_PHONE_EDIT": "Edit to Another Mobile Number",
+
+        "ENTITY_DATA": "Entity Information",
+        "WEBSITE_URL": "Website",
+        "LINK": "Link",
+        "WEBSITE_PLACEHOLDER": "https://www.www",
+
+        "CANCEL": "Cancel",
+        "PREVIOUS": "Previous",
+        "NEXT": "Next",
+        "VERIFY": "Verify",
+        "EMAIL_VERIFIED": "Email verified successfully",
+        "TERMS_AND_CONDITIONS": "Please read the following terms and conditions carefully before using this website or registering for any of our events. Acceptance: By using this website, you agree to comply with these terms and conditions and the applicable privacy policies in the Kingdom of Saudi Arabia. Registration and Participation: Registering for exhibitions or conferences through the website requires providing accurate and up-to-date information. The website administration reserves the right to reject or cancel any non-compliant registration. Intellectual Property: All content displayed on the website (texts, images, logos, etc.) is owned by [Organizer Name] and may not be reused without prior permission. General Conduct: The website may not be used for any unlawful purposes or in a way that violates public morals or harms users or the organizing entity. Amendments: The website administration reserves the right to modify these terms at any time without prior notice. Continued use of the website constitutes acceptance of the modifications. For more information, please contact us through the Contact Us page.",
+        "TERMS_AND_CONDITIONS_ACCEPTANCE": "I acknowledge that I have read all rules and procedures before registering.",
+        "REQUEST_NOTES": "Request Notes",
+        "REQUEST_NOTES_PLACEHOLDER": "Enter request notes",
+        "LINK_ACCOUNT": "Link Account",
+
+        "COMPLETE_REGISTRATION_DATA": "Complete Registration Data",
+
+        "FIRST_STEP": "First Step",
+        "REGISTER_DATA": "Registration Data",
+
+        "SECOND_STEP": "Second Step",
+        "VERIFY_DATA": "Data Verification",
+
+        "THIRD_STEP": "Third Step",
+        "UNDERTAKING_AND_CONDITIONS": "Undertaking and Conditions",
+        "AUTHORIZATION_ATTACHMENT":"Authorization Attachment"
+      }
+    }
+  }
+}

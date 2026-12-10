@@ -1,0 +1,120 @@
+<div class="p-4 bg-[var(--bg-soft-gray)]">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+        <div>
+            <span class="text-[var(--color-smoke)] text-sm">عدد المشاركين الرجال
+                المحليين (المتحدثين)</span>
+            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">25
+            </h5>
+        </div>
+        <div>
+            <span class="text-[var(--color-smoke)] text-sm">عدد المشاركين الرجال
+                الدوليين (المتحدثين)</span>
+            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">25
+            </h5>
+        </div>
+        <div>
+            <span class="text-[var(--color-smoke)] text-sm">عدد المشاركين النساء
+                المحليين (المتحدثين)</span>
+            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">25
+            </h5>
+        </div>
+        <div>
+            <span class="text-[var(--color-smoke)] text-sm">عدد المشاركين النساء
+                الدوليين (المتحدثين)</span>
+            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">25
+            </h5>
+        </div>
+        <div>
+            <span class="text-[var(--color-smoke)] text-sm">عدد الدول المشاركة
+                بالفعالية لكلَا من العارض | المتحدث | الراعي</span>
+            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">25
+            </h5>
+        </div>
+    </div>
+    <p-table [value]="attendance">
+        <ng-template #header>
+            <tr>
+                <th class="w-[50%]">اسم الدولة</th>
+            </tr>
+        </ng-template>
+        <ng-template #body let-attendance>
+            <tr>
+                <td class="!bg-[var(--bg-soft-gray)]">مصر</td>
+            </tr>
+        </ng-template>
+    </p-table>
+    <div class="my-6">
+        <span class="text-[var(--color-smoke)] text-sm">
+            اضافة متحدثين للفعالية </span>
+        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            متحدثين من المسجلين بالهيئة + متحدثين خارجيين </h5>
+    </div>
+    <p-tabs value="0">
+        <p-tablist>
+            <p-tab value="0"> متحدثين من المسجلين بالهيئة</p-tab>
+            <p-tab value="1">متحدثين خارجيين </p-tab>
+        </p-tablist>
+        <p-tabpanels class="!bg-[var(--bg-soft-gray)]">
+            <p-tabpanel value="0">
+                <div class="pt-4 !bg-[var(--bg-soft-gray)]">
+                    <p-table [value]="attendance">
+                        <ng-template #header>
+                            <tr>
+                                <th>الاسم رباعي</th>
+                                <th>رقم وثيقة المتحدث</th>
+                                <th>رقم جوال المتحدث</th>
+                            </tr>
+                        </ng-template>
+                        <ng-template #body let-attendance>
+                            <tr>
+                                <td class="!bg-[var(--bg-soft-gray)]">محمد أحمد طه
+                                    محمود
+                                </td>
+                                <td class="!bg-[var(--bg-soft-gray)]">123456789
+                                </td>
+                                <td class="!bg-[var(--bg-soft-gray)]">123456789
+                                </td>
+
+                            </tr>
+                        </ng-template>
+                    </p-table>
+                </div>
+            </p-tabpanel>
+            <p-tabpanel value="1">
+                <div class="pt-4 !bg-[var(--bg-soft-gray)]">
+                    <p-table [value]="attendance">
+                        <ng-template #header>
+                            <tr>
+                                <th>الاسم رباعي</th>
+                                <th>نوع الوثيقة</th>
+                                <th>رقم الوثيقة</th>
+                                <th>الجنسية</th>
+                                <th>بلد الاقامة</th>
+                                <th>رمز الدولة</th>
+                                <th>رقم الجوال</th>
+                            </tr>
+                        </ng-template>
+                        <ng-template #body let-attendance>
+                            <tr>
+                                <td class="!bg-[var(--bg-soft-gray)]">محمد أحمد طه
+                                    محمود</td>
+                                <td class="!bg-[var(--bg-soft-gray)]">
+                                    هوية وطنية
+                                </td>
+                                <td class="!bg-[var(--bg-soft-gray)]">
+                                    123456789
+                                </td>
+                                <td class="!bg-[var(--bg-soft-gray)]">الجنسية</td>
+                                <td class="!bg-[var(--bg-soft-gray)]">بلد الاقامة
+                                </td>
+                                <td class="!bg-[var(--bg-soft-gray)]">+699</td>
+                                <td class="!bg-[var(--bg-soft-gray)]">+699123456789
+                                </td>
+                            </tr>
+                        </ng-template>
+                    </p-table>
+                </div>
+            </p-tabpanel>
+        </p-tabpanels>
+    </p-tabs>
+</div>

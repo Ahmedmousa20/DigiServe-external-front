@@ -1,0 +1,85 @@
+<div class="p-4 bg-[var(--bg-soft-gray)]">
+  <ul class="ps-6">
+    <!-- ConditionsAndTermsApproval -->
+    <li class="flex gap-2 items-center" *ngIf="value?.conditionsAndTermsApproval === true">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M11.035 6.338a.5.5 0 1 0-.737-.676L6.984 9.277 5.687 7.98a.5.5 0 1 0-.708.707l1.667 1.667a.5.5 0 0 0 .722-.016l3.667-4z"
+          fill="#161616"
+        />
+        <path
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+          d="M8 15.167A7.167 7.167 0 1 1 8 .834a7.167 7.167 0 0 1 0 14.333zM1.833 8a6.167 6.167 0 1 0 12.333 0A6.167 6.167 0 0 0 1.833 8z"
+          fill="#161616"
+        />
+      </svg>
+      <span>{{ 'workshopRequest.declarations.noRefundAfterApproval' | translate }}</span>
+    </li>
+
+    <!-- InformationCorrectApproval -->
+    <li class="flex gap-2 items-center" *ngIf="value?.informationCorrectApproval === true">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M11.035 6.338a.5.5 0 1 0-.737-.676L6.984 9.277 5.687 7.98a.5.5 0 1 0-.708.707l1.667 1.667a.5.5 0 0 0 .722-.016l3.667-4z"
+          fill="#161616"
+        />
+        <path
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+          d="M8 15.167A7.167 7.167 0 1 1 8 .834a7.167 7.167 0 0 1 0 14.333zM1.833 8a6.167 6.167 0 1 0 12.333 0A6.167 6.167 0 0 0 1.833 8z"
+          fill="#161616"
+        />
+      </svg>
+      <span>{{ 'workshopRequest.declarations.dataAccuracyCommitment' | translate }}</span>
+    </li>
+
+    <!-- FinancialFeesApproval -->
+    <li class="flex gap-2 items-center" *ngIf="value?.financialFeesApproval === true">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M11.035 6.338a.5.5 0 1 0-.737-.676L6.984 9.277 5.687 7.98a.5.5 0 1 0-.708.707l1.667 1.667a.5.5 0 0 0 .722-.016l3.667-4z"
+          fill="#161616"
+        />
+        <path
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+          d="M8 15.167A7.167 7.167 0 1 1 8 .834a7.167 7.167 0 0 1 0 14.333zM1.833 8a6.167 6.167 0 1 0 12.333 0A6.167 6.167 0 0 0 1.833 8z"
+          fill="#161616"
+        />
+      </svg>
+      <span>{{ 'workshopRequest.declarations.complianceCommitment' | translate }}</span>
+    </li>
+
+
+    <!-- ElectronicPortalApproval (MISSING FIELD) -->
+    <li class="flex gap-2 items-center" *ngIf="value?.electronicPortalApproval === true">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M11.035 6.338a.5.5 0 1 0-.737-.676L6.984 9.277 5.687 7.98a.5.5 0 1 0-.708.707l1.667 1.667a.5.5 0 0 0 .722-.016l3.667-4z"
+          fill="#161616"
+        />
+        <path
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+          d="M8 15.167A7.167 7.167 0 1 1 8 .834a7.167 7.167 0 0 1 0 14.333zM1.833 8a6.167 6.167 0 1 0 12.333 0A6.167 6.167 0 0 0 1.833 8z"
+          fill="#161616"
+        />
+      </svg>
+      <span>{{ 'workshopRequest.declarations.complianceCommitment' | translate }}</span>
+    </li>
+
+    <!-- If all false -->
+    <li
+      class="text-[var(--color-smoke)] text-sm"
+      *ngIf="
+        value?.conditionsAndTermsApproval !== true &&
+        value?.financialFeesApproval !== true &&
+        value?.informationCorrectApproval !== true &&
+        value?.electronicPortalApproval !== true
+      "
+    >
+      -------
+    </li>
+  </ul>
+</div>

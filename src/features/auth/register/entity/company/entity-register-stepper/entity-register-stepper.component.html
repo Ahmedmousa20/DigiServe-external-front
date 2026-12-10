@@ -1,0 +1,80 @@
+<section
+  class="my-20 rounded-2xl shadow-[0_8px_8px_-4px_rgba(16,24,40,0.03),_0_20px_24px_-4px_rgba(16,24,40,0.08)] bg-[var(--bg-white)] px-6 py-8 sm:px-10 sm:py-12 md:px-16 md:py-12 lg:px-20 lg:py-12">
+  <header>
+    <h1 class="text-[var(--color-onyx)] text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
+      {{"COMPANY_REGISTER_ENTITY.COMPLETE_REGISTRATION_DATA" | translate}}
+    </h1>
+  </header>
+  <article>
+    <div>
+      <!-- تغيير [value]="1" إلى [value]="currentStep" -->
+      <p-stepper [value]="currentStep()" [linear]="true" class="basis-[50rem]">
+        <p-step-list>
+          <p-step [value]="1" [class.step-completed]="isStepCompleted(1)">
+            <span>الخطوة الأولية</span>
+            <p> {{"COMPANY_REGISTER_ENTITY.BASIC_INFORMATION" | translate}}</p>
+          </p-step>
+          <p-step [value]="2" [class.step-completed]="isStepCompleted(2)">
+            <span>الخطوة الثانية</span>
+            <p> {{"COMPANY_REGISTER_ENTITY.ADDRESS_INFORMATION" | translate}}</p>
+          </p-step>
+          <p-step [value]="3" [class.step-completed]="isStepCompleted(3)">
+            <span>الخطوة الثالثة</span>
+            <p> {{"COMPANY_REGISTER_ENTITY.ACCOUNT_INFORMATION" | translate}}</p>
+          </p-step>
+          <!-- <p-step [value]="4" [class.step-completed]="isStepCompleted(4)">
+            <span>الخطوة الرابعة</span>
+            <p> {{"COMPANY_REGISTER_ENTITY.DATA_VERIFICATION" | translate}} </p>
+          </p-step> -->
+          <p-step [value]="4" [class.step-completed]="isStepCompleted(4)">
+            <span>الخطوة الرابعة</span>
+            <p> {{"COMPANY_REGISTER_ENTITY.TERMS_AND_CONDITIONS" | translate}}</p>
+          </p-step>
+        </p-step-list>
+        <p-step-panels>
+          <p-step-panel [value]="1">
+            <ng-template #content let-activateCallback="activateCallback">
+              <app-complete-data></app-complete-data>
+            </ng-template>
+          </p-step-panel>
+
+          <p-step-panel [value]="2">
+            <ng-template #content let-activateCallback="activateCallback">
+              <app-address></app-address>
+              <!-- <div class="flex pt-6 justify-between">
+                <button class="btn cancel-btn" (click)="onCancel()">إلغاء</button>
+                <div class="flex gap-2">
+                  <p-button
+                    label="{{ 'COMMON.PREVIOUS' | translate }}"
+                    severity="secondary"
+                    (onClick)="inqueryStore.prevStep(); "
+                  />
+                  <p-button label="{{ 'COMMON.NEXT' | translate }}" (onClick)="navigateToStep(3); activateCallback(3)" />
+                </div>
+              </div> -->
+            </ng-template>
+          </p-step-panel>
+
+          <p-step-panel [value]="3">
+            <ng-template #content let-activateCallback="activateCallback">
+              <app-account-data></app-account-data>
+
+            </ng-template>
+          </p-step-panel>
+
+          <!-- <p-step-panel [value]="4">
+            <ng-template #content let-activateCallback="activateCallback">
+              <app-check-entity></app-check-entity>
+            </ng-template>
+          </p-step-panel> -->
+
+          <p-step-panel [value]="4">
+            <ng-template #content let-activateCallback="activateCallback">
+              <app-terms-conditions></app-terms-conditions>
+            </ng-template>
+          </p-step-panel>
+        </p-step-panels>
+      </p-stepper>
+    </div>
+  </article>
+</section>

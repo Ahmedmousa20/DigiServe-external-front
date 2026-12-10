@@ -1,0 +1,115 @@
+<div class="p-4 bg-[var(--bg-soft-gray)]">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6" *ngIf="!data?.isEventHeldOnSeparateDays">
+    <div class="mb-6">
+      <span class="text-[var(--color-smoke)] text-sm">{{ 'REQUEST_DEATAILS.IS_EVENT_HELD_ON_SEPARATE_DAYS' | translate
+        }}</span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{'REQUEST_DEATAILS.NO' | translate}}</h5>
+    </div>
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">{{
+        'REQUEST_DEATAILS.START_DATE_GREGORIAN' | translate
+        }}</span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ data?.issueDateGregorian | date: 'dd/MM/yyyy' }}
+      </h5>
+    </div>
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.START_DATE_HIJRI' | translate }}</span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ data?.issueDateHijri | date: 'dd/MM/yyyy' }}
+      </h5>
+    </div>
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">{{
+        'REQUEST_DEATAILS.END_DATE_GREGORIAN' | translate
+        }}</span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ data?.dueDateGregorian | date: 'dd/MM/yyyy' }}
+      </h5>
+    </div>
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">{{
+        'REQUEST_DEATAILS.END_DATE_HIJRI' | translate
+        }}</span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ data?.dueDateHijri | date: 'dd/MM/yyyy' }}
+      </h5>
+    </div>
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.TIME_FROM' | translate }}</span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{ data?.timeFrom }}</h5>
+    </div>
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">{{
+        'REQUEST_DEATAILS.TIME_TO' | translate
+        }}</span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{ data?.timeTo }}</h5>
+    </div>
+  </div>
+
+  <div class="mb-6" *ngIf="data?.isEventHeldOnSeparateDays">
+    <div class="mb-6">
+      <span class="text-[var(--color-smoke)] text-sm">{{ 'REQUEST_DEATAILS.IS_EVENT_HELD_ON_SEPARATE_DAYS' | translate
+        }}</span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{'REQUEST_DEATAILS.YES' | translate}}</h5>
+    </div>
+
+    <p-table [value]="data?.consumptiveDates">
+      <ng-template #header>
+
+        <tr>
+          <th pSortableColumn="issueDateGregorian">
+            <div class="flex items-center justify-between gap-2">
+              {{ 'REQUEST_DEATAILS.GREGORIAN_PERIOD_START_DATE' | translate }}
+              <img src="/assets/icons/sort-icon.svg" alt="" />
+
+            </div>
+          </th>
+          <th pSortableColumn="issueDateHijri">
+            <div class="flex items-center justify-between gap-2">
+              {{ 'REQUEST_DEATAILS.HIJRI_PERIOD_START_DATE' | translate }}
+              <img src="/assets/icons/sort-icon.svg" alt="" />
+
+            </div>
+          </th>
+
+          <th pSortableColumn="dueDateGregorian">
+            <div class="flex items-center justify-between gap-2">
+              {{ 'REQUEST_DEATAILS.GREGORIAN_PERIOD_END_DATE' | translate }}
+              <img src="/assets/icons/sort-icon.svg" alt="" />
+
+            </div>
+          </th>
+          <th pSortableColumn="dueDateHijri">
+            <div class="flex items-center justify-between gap-2">
+              {{ 'REQUEST_DEATAILS.HIJRI_PERIOD_END_DATE' | translate }}
+              <img src="/assets/icons/sort-icon.svg" alt="" />
+
+            </div>
+          </th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-item>
+        <tr>
+          <td class="!bg-[#f9fafb]">{{ item?.issueDateGregorian | date: 'dd/MM/yyyy' }}</td>
+          <td class="!bg-[#f9fafb]">{{ item?.issueDateHijri | date: 'dd/MM/yyyy' }}</td>
+          <td class="!bg-[#f9fafb]">{{ item?.dueDateGregorian | date: 'dd/MM/yyyy' }}</td>
+          <td class="!bg-[#f9fafb]">{{ item?.dueDateHijri | date: 'dd/MM/yyyy' }}</td>
+        </tr>
+      </ng-template>
+    </p-table>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div>
+        <span class="text-[var(--color-smoke)] text-sm">{{ 'REQUEST_DEATAILS.TIME_FROM' | translate }}</span>
+        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{ data?.timeFrom || '-'}}</h5>
+      </div>
+
+      <div>
+        <span class="text-[var(--color-smoke)] text-sm">{{ 'REQUEST_DEATAILS.TIME_TO' | translate }}</span>
+        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{ data?.timeTo || '-'}}</h5>
+      </div>
+    </div>
+  </div>
+</div>

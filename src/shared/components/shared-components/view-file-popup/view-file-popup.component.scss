@@ -1,0 +1,12 @@
+::ng-deep .popup-body {
+    iframe {
+        width: 100%;
+        min-height: 70vh;
+    }
+
+    video {
+        width: 100%;
+        max-height: 70vh;
+        background-color: #000;
+    }
+}

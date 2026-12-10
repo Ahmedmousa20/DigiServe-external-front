@@ -1,0 +1,102 @@
+{
+  "MANAGER": {
+    "EVENT_MANAGER": {
+      "LOADING": "Loading...",
+      "ADD_BUTTON": "Add",
+      "ADD_BUTTON_ARIA": "Add new event manager",
+      "EMPTY_STATE": "No managers selected yet",
+      "SELECTED_MANAGERS_ARIA": "List of selected {{label}}",
+      "MANAGER_ITEM_ARIA": "Manager {{index}}: {{name}}",
+      "REMOVE_BUTTON_ARIA": "Remove {{name}}",
+      "REMOVE_BUTTON_TITLE": "Remove",
+      "PHONE_LABEL": "Phone Number:",
+      "EMAIL_LABEL": "Email:",
+      "MANAGER_NAME_LABEL": "Event Manager Name",
+      "PHONE_NUMBER_LABEL": "Phone Number",
+      "ALTERNATE_PHONE_LABEL": "Alternative Phone Number",
+      "EMAIL_ADDRESS_LABEL": "Email Address"
+    },
+    "MANAGER_LIST": {
+      "ACTIONS_HEADER": "Actions",
+      "VIEW_BUTTON": "View",
+      "EDIT_BUTTON": "Edit",
+      "DELETE_BUTTON": "Delete",
+      "EMPTY_MESSAGE": "No data available"
+    },
+    "MANAGER_SELECTOR": {
+      "LOADING": "Loading managers...",
+      "EMPTY_STATE": "No managers available currently."
+    },
+    "ADD_MANAGER_MODAL": {
+      "TITLE": "Add New Manager",
+      "LOADING": "Loading data...",
+      "FIELDS": {
+        "PROOF_TYPE": {
+          "LABEL": "Document Type",
+          "PLACEHOLDER": "Document Type"
+        },
+        "ID_NUMBER": {
+          "LABEL": "Document Number",
+          "PLACEHOLDER": "ID | Passport | Residence Number"
+        },
+        "NAME_AR": {
+          "LABEL": "Name in Arabic",
+          "PLACEHOLDER": "Name in Arabic"
+        },
+        "NAME_EN": {
+          "LABEL": "Name in English",
+          "PLACEHOLDER": "Name in English"
+        },
+        "NATIONALITY": {
+          "LABEL": "Nationality",
+          "PLACEHOLDER": "Nationality"
+        },
+        "GENDER": {
+          "LABEL": "Gender",
+          "PLACEHOLDER": "Gender"
+        },
+        "PHONE_NUMBER": {
+          "LABEL": "Mobile Number",
+          "PLACEHOLDER": "Mobile Number"
+        },
+        "ALTERNATE_PHONE": {
+          "LABEL": "Alternative Mobile",
+          "PLACEHOLDER": "Alternative Mobile"
+        },
+        "EMAIL": {
+          "LABEL": "Email",
+          "PLACEHOLDER": "Email"
+        },
+        "EDUCATION_LEVEL": {
+          "LABEL": "Education Level",
+          "PLACEHOLDER": "Education Level"
+        }
+      },
+      "BUTTONS": {
+        "CANCEL": "Cancel",
+        "ADD": "Add",
+        "SAVING": "Saving..."
+      },
+      "ERRORS": {
+        "LOADING_FAILED": "Failed to load data. Please try again.",
+        "CONNECTION_FAILED": "Connection failed. Please check your internet connection.",
+        "INVALID_DATA": "Invalid data entered. Please check all fields.",
+        "SAVE_FAILED": "An error occurred while saving data. Please try again."
+      },
+      "SUCCESS": {
+        "MANAGER_ADDED": "Manager added successfully",
+        "MANAGER_ADDED_DETAIL": "The new manager has been added and is now available for selection."
+      },
+      "ARIA": {
+        "CLOSE_MODAL": "Close modal",
+        "CLOSE_TITLE": "Close",
+        "CANCEL_AND_CLOSE": "Cancel and close modal"
+      }
+    },
+    "PROOF_TYPES": {
+      "NATIONAL_ID": "National ID",
+      "PASSPORT": "Passport",
+      "RESIDENCE": "Residence"
+    }
+  }
+}

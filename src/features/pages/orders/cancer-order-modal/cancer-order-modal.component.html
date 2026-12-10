@@ -1,0 +1,59 @@
+<div class="modal-container">
+  <div class="p-6">
+    <div class="flex justify-between items-center">
+      <svg
+        width="40"
+        height="40"
+        viewBox="0 0 40 40"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+          d="M19.263 2.083h-.191c-3.651 0-6.519 0-8.758.301-2.294.308-4.115.954-5.545 2.384-1.43 1.43-2.076 3.25-2.384 5.545-.301 2.24-.301 5.107-.301 8.758v.19c0 3.652 0 6.52.301 8.759.308 2.294.954 4.115 2.384 5.545 1.43 1.43 3.25 2.075 5.545 2.384 2.239.3 5.107.3 8.758.3h.095l1.17-.001.503-.002a1.25 1.25 0 1 0-.012-2.5l-.5.002-1.16.002c-3.768 0-6.468-.003-8.52-.279-2.018-.271-3.223-.785-4.111-1.674-.889-.888-1.403-2.093-1.674-4.11-.276-2.054-.279-4.753-.279-8.52 0-2.52.001-4.56.084-6.25h28.998c.084 1.69.085 3.73.085 6.25l-.002 1.16-.002.5a1.25 1.25 0 1 0 2.5.012l.002-.504.002-1.169v-.095c0-3.651 0-6.519-.301-8.758-.309-2.294-.954-4.115-2.384-5.545-1.43-1.43-3.251-2.076-5.545-2.384-2.24-.301-5.107-.301-8.758-.301zm14.177 8.333c-.28-1.88-.788-3.026-1.642-3.88-.888-.889-2.093-1.403-4.11-1.674-2.054-.276-4.753-.279-8.52-.279-3.768 0-6.468.003-8.52.279-2.018.27-3.223.785-4.111 1.674-.855.854-1.363 2-1.642 3.88H33.44z"
+          fill="#161616"
+        />
+        <path
+          d="M8.75 20c0-.69.56-1.25 1.25-1.25h1.667a1.25 1.25 0 1 1 0 2.5h-1.666c-.69 0-1.25-.56-1.25-1.25zM15.417 20c0-.69.56-1.25 1.25-1.25h10a1.25 1.25 0 1 1 0 2.5h-10c-.69 0-1.25-.56-1.25-1.25zM8.75 26.666c0-.69.56-1.25 1.25-1.25h1.667a1.25 1.25 0 0 1 0 2.5h-1.666c-.69 0-1.25-.56-1.25-1.25zM15.417 26.666c0-.69.56-1.25 1.25-1.25h2.5a1.25 1.25 0 0 1 0 2.5h-2.5c-.69 0-1.25-.56-1.25-1.25zM33.435 31.666l4.116-4.116a1.25 1.25 0 1 0-1.768-1.768L31.667 29.9l-4.116-4.117a1.25 1.25 0 1 0-1.768 1.768l4.117 4.116-4.117 4.116a1.25 1.25 0 0 0 1.768 1.768l4.116-4.116 4.116 4.116a1.25 1.25 0 1 0 1.768-1.767l-4.116-4.117z"
+          fill="#161616"
+        />
+      </svg>
+
+      <button class="block ms-auto" (click)="close()">
+        <i class="pi pi-times"></i>
+      </button>
+    </div>
+    <h3 class="text-[#1f2a37 font-[600] mb-4 text-lg sm:text-xl mt-2">
+      هل تؤكد علي تقديم طلب الغاء؟
+    </h3>
+    <div>
+      <label class="label" for="">سبب تقديم طلب الالغاء</label>
+      <div class="relative w-full">
+        <textarea
+          class="h-24 block overflow-auto w-full rounded border border-[#9da4ae] px-4 py-2 px-4 py-3 focus:outline-none resize-none peer"
+          cols="30"
+          pTextarea
+          placeholder="محتوى السبب"
+          rows="5"
+        ></textarea>
+
+        <span
+          class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+        ></span>
+      </div>
+      <span class="validation-message">هذا الحقل مطلوب</span>
+    </div>
+    <div class="actions mt-6 flex items-center justify-between gap-4">
+      <button
+        class="btn gray-btn border border-[#d2d6db] !bg-[#fff] hover:!bg-[#d2d6db]"
+        (click)="close()"
+      >
+        الغاء
+      </button>
+      <button class="btn green-btn">
+        <span>موافقة</span>
+      </button>
+    </div>
+  </div>
+</div>

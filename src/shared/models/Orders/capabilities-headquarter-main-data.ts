@@ -1,0 +1,48 @@
+import { CapabilitiesHeadquarterHallData } from "./capabilities-headquarter-hall-data";
+
+export class CapabilitiesHeadquarterMainData {
+    capabilitiesHeadquarterUnionNumber?: string;
+    capabilitiesHeadquarterNameAr?: string;
+    capabilitiesHeadquarterNameEn?: string;
+    capabilitiesHeadquarterCommercialActivityType?: string;
+    capabilitiesHeadquarterSourceOfCommercialLicense?: string;
+    capabilitiesHeadquarterCEONameAr?: string;
+    capabilitiesHeadquarterCEONameEn?: string;
+    capabilitiesHeadquarterSSN?: string;
+    capabilitiesHeadquarterIssueDate?: string;
+    capabilitiesHeadquarterDueDate?: string;
+    capabilitiesHeadquarterPromotionalName?: string;
+    capabilitiesHeadquarterTypeNameAr?: string;
+    capabilitiesHeadquarterTypeName?: string;
+    capabilitiesHeadquarterCategoryNameAr?: string;
+    capabilitiesHeadquarterCategoryName?: string;
+    capabilitiesHeadquarterSubCategoryNameAr?: string;
+    capabilitiesHeadquarterSubCategoryName?: string;
+    capabilitiesHeadquarterFKTypeId?: number;
+    capabilitiesHeadquarterFKCategoryId?: number;
+    capabilitiesHeadquarterFKSubCategoryId?: number;
+    capabilitiesHeadquarterTotalArea?: number;
+    capabilitiesHeadquarterTotalReceptionArea?: number;
+    capabilitiesHeadquarterNumberParkingSpaces?: number;
+    capabilitiesHeadquarterBioAr?: string;
+    capabilitiesHeadquarterBioEn?: string;
+    capabilitiesHeadquarterMarketingDocId?: string;
+    capabilitiesHeadquarterOwnershipCertificateDocId?: string;
+    capabilitiesHeadquarterMyCountryLicenseNumber?: string;
+    capabilitiesHeadquarterMyCountryLicenseDocId?: string;
+    capabilitiesHeadquarterSafetyLicenseNumber?: string;
+    capabilitiesHeadquarterSafetyLicenseDocId?: string;
+    capabilitiesHeadquarterTouristLicenseNumber?: string;
+    capabilitiesHeadquarterTouristLicenseDocId?: string;
+    capabilitiesHeadquarterTourismDueDate?: string;
+    capabilitiesHeadquarterTotalRantedArea?: number;
+    capabilitiesHeadquarterRoomsCount?: number;
+    capabilitiesHeadquarterStarsCount?: number;
+    capabilitiesHeadquarterEmail?: string;
+    capabilitiesHeadquarterPhone?: string;
+    capabilitiesHeadquarterWebsiteUrl?: string;
+    capabilitiesHeadquarterAccountOwnershipNameAr?: string;
+    capabilitiesHeadquarterAccountOwnershipName?: string;
+    capabilitiesHeadquarterRulesAndConditionsAcceptance?: boolean;
+    halls?: CapabilitiesHeadquarterHallData[];
+}

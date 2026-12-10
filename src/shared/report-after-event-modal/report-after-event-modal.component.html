@@ -1,0 +1,331 @@
+<div class="modal-container after-event-modal">
+  <div class="p-6">
+    <button class="block ms-auto" (click)="close()">
+      <i class="pi pi-times"></i>
+    </button>
+    <h3 class="text-[var(--color-charcoal)] font-[600] mb-4 text-lg sm:text-xl">
+      {{ 'REPORT_AFTER_EVENT_MODAL.VIEW_TITLE' | translate }}
+    </h3>
+    <div class="mb-6">
+      <p-accordion [value]="'0'">
+        <p-accordion-panel value="0">
+          <p-accordion-header>
+            <div class="flex items-center gap-4 justify-between flex-wrap bg-[#074d31] flex-1 me-4">
+              <div>
+                <span class="text-[var(--color-white)] text-sm font-normal">{{
+                  'REPORT_AFTER_EVENT_MODAL.REQUEST_NUMBER' | translate
+                }}</span>
+                <h5 class="text-[var(--color-white)] font-[600] mt-2">
+                  {{ reportData?.reportBaseRequest?.applicationNumber || '---' }}
+                </h5>
+              </div>
+            </div>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div class="bg-[var(--bg-deep-emerald)] pt-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div
+                  class="lg:col-span-3 md:col-span-2 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+                >
+                  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div>
+                      <span class="text-[var(--color-white)] text-sm">{{
+                        'REPORT_AFTER_EVENT_MODAL.NAME_AR' | translate
+                      }}</span>
+                      <h5 class="text-[var(--color-white)] font-[600] mt-2">
+                        {{ reportData?.reportBaseRequest?.nameAr || '---' }}
+                      </h5>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div>
+                      <span class="text-[var(--color-white)] text-sm">{{
+                        'REPORT_AFTER_EVENT_MODAL.NAME_EN' | translate
+                      }}</span>
+                      <h5 class="text-[var(--color-white)] font-[600] mt-2">
+                        {{ reportData?.reportBaseRequest?.nameEn || '---' }}
+                      </h5>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <span class="text-[var(--color-white)] text-sm">{{
+                    'REPORT_AFTER_EVENT_MODAL.ORGANIZER_NAME' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-white)] font-[600] mt-2">
+                    {{
+                      (IsCurrentLangEnglish()
+                        ? reportData?.reportBaseRequest?.organizerNameEn
+                        : reportData?.reportBaseRequest?.organizerNameAr) || '---'
+                    }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-white)] text-sm">{{
+                    'REPORT_AFTER_EVENT_MODAL.MANAGER_NAME' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-white)] font-[600] mt-2">
+                    {{
+                      (IsCurrentLangEnglish()
+                        ? reportData?.reportBaseRequest?.managerNameEn
+                        : reportData?.reportBaseRequest?.managerNameAr) || '---'
+                    }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-white)] text-sm">{{
+                    'REPORT_AFTER_EVENT_MODAL.MOBILE_NUMBER' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-white)] font-[600] mt-2">
+                    {{ reportData?.reportBaseRequest?.mobileNumber || '---' }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-white)] text-sm">{{
+                    'REPORT_AFTER_EVENT_MODAL.CITY' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-white)] font-[600] mt-2">
+                    {{
+                      (IsCurrentLangEnglish()
+                        ? reportData?.reportBaseRequest?.cityEn
+                        : reportData?.reportBaseRequest?.cityAr) || '---'
+                    }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-white)] text-sm">{{
+                    'REPORT_AFTER_EVENT_MODAL.REGION' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-white)] font-[600] mt-2">
+                    {{
+                      (IsCurrentLangEnglish()
+                        ? reportData?.reportBaseRequest?.regionEn
+                        : reportData?.reportBaseRequest?.regionAr) || '---'
+                    }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-white)] text-sm">{{
+                    'REPORT_AFTER_EVENT_MODAL.EVENT_TYPE' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-white)] font-[600] mt-2">
+                    {{
+                      (IsCurrentLangEnglish()
+                        ? reportData?.reportBaseRequest?.eventTypeNameEn
+                        : reportData?.reportBaseRequest?.eventTypeNameAr) || '---'
+                    }}
+                  </h5>
+                </div>
+                <div
+                  *ngIf="
+                    reportData?.reportBaseRequest?.sectionEn ||
+                    reportData?.reportBaseRequest?.sectionAr
+                  "
+                >
+                  <span class="text-[var(--color-white)] text-sm">{{
+                    'REPORT_AFTER_EVENT_MODAL.ECONOMIC_ACTIVITY_SECTION' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-white)] font-[600] mt-2">
+                    {{
+                      (IsCurrentLangEnglish()
+                        ? reportData?.reportBaseRequest?.sectionEn
+                        : reportData?.reportBaseRequest?.sectionAr) || '---'
+                    }}
+                  </h5>
+                </div>
+                <div
+                  *ngIf="
+                    reportData?.reportBaseRequest?.groupEn || reportData?.reportBaseRequest?.groupAr
+                  "
+                >
+                  <span class="text-[var(--color-white)] text-sm">{{
+                    'REPORT_AFTER_EVENT_MODAL.ECONOMIC_ACTIVITY_GROUP' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-white)] font-[600] mt-2">
+                    {{
+                      (IsCurrentLangEnglish()
+                        ? reportData?.reportBaseRequest?.groupEn
+                        : reportData?.reportBaseRequest?.groupAr) || '---'
+                    }}
+                  </h5>
+                </div>
+                <div
+                  *ngIf="
+                    reportData?.reportBaseRequest?.categoryEn ||
+                    reportData?.reportBaseRequest?.categoryAr
+                  "
+                >
+                  <span class="text-[var(--color-white)] text-sm">{{
+                    'REPORT_AFTER_EVENT_MODAL.ECONOMIC_ACTIVITY_CATEGORY' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-white)] font-[600] mt-2">
+                    {{
+                      (IsCurrentLangEnglish()
+                        ? reportData?.reportBaseRequest?.categoryEn
+                        : reportData?.reportBaseRequest?.categoryAr) || '---'
+                    }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-white)] text-sm">{{
+                    'REPORT_AFTER_EVENT_MODAL.START_DATE' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-white)] font-[600] mt-2">
+                    {{
+                      (reportData?.reportBaseRequest?.issueDateGregorian | date: 'dd/MM/yyyy') ||
+                        '---'
+                    }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-white)] text-sm">{{
+                    'REPORT_AFTER_EVENT_MODAL.END_DATE' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-white)] font-[600] mt-2">
+                    {{
+                      (reportData?.reportBaseRequest?.dueDateGregorian | date: 'dd/MM/yyyy') ||
+                        '---'
+                    }}
+                  </h5>
+                </div>
+                <div
+                  *ngIf="
+                    reportData?.reportBaseRequest?.eventLocationEn ||
+                    reportData?.reportBaseRequest?.eventLocationAr
+                  "
+                >
+                  <span class="text-[var(--color-white)] text-sm">{{
+                    'REPORT_AFTER_EVENT_MODAL.EVENT_LOCATION' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-mint-light)] font-[600] mt-2">
+                    {{
+                      (IsCurrentLangEnglish()
+                        ? reportData?.reportBaseRequest?.eventLocationEn
+                        : reportData?.reportBaseRequest?.eventLocationAr) || '---'
+                    }}
+                  </h5>
+                </div>
+                <div
+                  *ngIf="
+                    reportData?.reportBaseRequest?.eventLocationAreaInSquareMeters &&
+                    reportData?.reportBaseRequest?.rentedAreaInSquareMeters
+                  "
+                >
+                  <span class="text-[var(--color-white)] text-sm">{{
+                    'REPORT_AFTER_EVENT_MODAL.EVENT_LOCATION_AREA' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-white)] font-[600] mt-2">
+                    {{ reportData?.reportBaseRequest?.eventLocationAreaInSquareMeters ?? '---' }}
+                  </h5>
+                </div>
+                <div
+                  *ngIf="
+                    reportData?.reportBaseRequest?.eventLocationAreaInSquareMeters &&
+                    reportData?.reportBaseRequest?.rentedAreaInSquareMeters
+                  "
+                >
+                  <span class="text-[var(--color-white)] text-sm">{{
+                    'REPORT_AFTER_EVENT_MODAL.RENTED_AREA' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-white)] font-[600] mt-2">
+                    {{ reportData?.reportBaseRequest?.rentedAreaInSquareMeters ?? '---' }}
+                  </h5>
+                </div>
+              </div>
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+      </p-accordion>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">{{
+            'REPORT_AFTER_EVENT_MODAL.LOCAL_ATTENDEES' | translate
+          }}</span>
+          <h5 class="text-[var(--color-oynx)] font-[600] mt-2">
+            {{ reportData?.mainEventReport?.localAttendees ?? '---' }}
+          </h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">{{
+            'REPORT_AFTER_EVENT_MODAL.INTERNATIONAL_ATTENDEES' | translate
+          }}</span>
+          <h5 class="text-[var(--color-oynx)] font-[600] mt-2">
+            {{ reportData?.mainEventReport?.internationalAttendees ?? '---' }}
+          </h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">{{
+            'REPORT_AFTER_EVENT_MODAL.PARTICIPATING_COUNTRIES' | translate
+          }}</span>
+          <h5 class="text-[var(--color-oynx)] font-[600] mt-2">
+            {{ reportData?.mainEventReport?.participatingCountries ?? '---' }}
+          </h5>
+        </div>
+        <div class="lg:col-span-3">
+          <span class="text-[var(--color-smoke)] text-sm">{{
+            'REPORT_AFTER_EVENT_MODAL.ACTIVITIES' | translate
+          }}</span>
+          <h5 class="text-[var(--color-oynx)] font-[600] mt-2">
+            {{ reportData?.mainEventReport?.activities || '---' }}
+          </h5>
+        </div>
+        <div class="lg:col-span-3">
+          <span class="text-[var(--color-smoke)] text-sm">{{
+            'REPORT_AFTER_EVENT_MODAL.NOTES' | translate
+          }}</span>
+          <h5 class="text-[var(--color-oynx)] font-[600] mt-2">
+            {{ reportData?.mainEventReport?.notes || '---' }}
+          </h5>
+        </div>
+        <div class="lg:col-span-3">
+          <span class="text-[var(--color-smoke)] text-sm">{{
+            'REPORT_AFTER_EVENT_MODAL.CHALLENGES' | translate
+          }}</span>
+          <h5 class="text-[var(--color-oynx)] font-[600] mt-2">
+            {{ reportData?.mainEventReport?.challenges || '---' }}
+          </h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">{{
+            'REPORT_AFTER_EVENT_MODAL.FACEBOOK_LINK' | translate
+          }}</span>
+          <h5 class="text-[var(--color-oynx)] font-[600] mt-2">
+            {{ reportData?.mainEventReport?.facebookAccountLink || '---' }}
+          </h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">{{
+            'REPORT_AFTER_EVENT_MODAL.X_LINK' | translate
+          }}</span>
+          <h5 class="text-[var(--color-oynx)] font-[600] mt-2">
+            {{ reportData?.mainEventReport?.xAccountLink || '---' }}
+          </h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">{{
+            'REPORT_AFTER_EVENT_MODAL.LINKEDIN_LINK' | translate
+          }}</span>
+          <h5 class="text-[var(--color-oynx)] font-[600] mt-2">
+            {{ reportData?.mainEventReport?.linkedenAccountLink || '---' }}
+          </h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">{{
+            'REPORT_AFTER_EVENT_MODAL.YOUTUBE_LINK' | translate
+          }}</span>
+          <h5 class="text-[var(--color-oynx)] font-[600] mt-2">
+            {{ reportData?.mainEventReport?.youtubeAccountLink || '---' }}
+          </h5>
+        </div>
+      </div>
+    </div>
+    <div class="actions mt-6">
+      <button
+        class="btn gray-btn border border-[#d2d6db] !bg-[#fff] hover:!bg-[#d2d6db]"
+        (click)="close()"
+      >
+        {{ 'COMMON.CANCEL' | translate }}
+      </button>
+    </div>
+  </div>
+</div>

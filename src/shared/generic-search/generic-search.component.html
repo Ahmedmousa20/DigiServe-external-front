@@ -1,0 +1,94 @@
+<div class="p-6 sm:p-8 rounded-2xl bg-[var(--bg-gray-light)]">
+  <div class="flex items-center justify-between">
+    <h5 class="text-base sm:text-lg md:text-xl font-bold text-[var(--color-onyx)]">
+      {{ 'COMMON.SEARCH_FILTERS' | translate }}
+    </h5>
+  </div>
+
+  <div class="pt-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
+      <ng-container *ngFor="let field of filterFields">
+        <div class="relative" [ngSwitch]="field.type">
+          <label class="label" [for]="field.key">{{ field.label | translate }}</label>
+
+          <!-- Text Input -->
+          <input
+            *ngSwitchCase="'text'"
+            [ngModel]="getValue(field.key)"
+            (ngModelChange)="setValue(field.key, $event)"
+            [placeholder]="field.label | translate"
+            class="peer"
+            [attr.id]="field.key"
+            [attr.name]="field.key"
+            pInputText
+            [attr.type]="field.type"
+            fluid="true"
+          />
+
+          <!-- Number Input -->
+          <p-inputNumber
+            *ngSwitchCase="'number'"
+            [inputStyle]="{ width: '10rem' }"
+            [showButtons]="true"
+            buttonLayout="horizontal"
+            inputId="max-attendance-time"
+            spinnerMode="horizontal"
+          />
+
+          <!-- Date Input -->
+          <div class="relative w-full">
+            <p-calendar
+              *ngSwitchCase="'date'"
+              [minDate]="minDate"
+              [ngModel]="getValue(field.key)"
+              (ngModelChange)="setValue(field.key, $event)"
+              inputId="{{ field.key }}"
+              dateFormat="yy-mm-dd"
+              [showIcon]="true"
+              [showClear]="true"
+              class="w-full"
+            ></p-calendar>
+          </div>
+
+          <!-- Select Input -->
+          <p-select
+            *ngSwitchCase="'select'"
+            [ngModel]="getValue(field.key)"
+            (ngModelChange)="setValue(field.key, $event)"
+            [options]="optionsMap[field.optionsKey!]"
+            optionValue="value"
+            optionLabel="label"
+            [showClear]="true"
+            class="w-full peer"
+            [attr.id]="field.key"
+            [placeholder]="field.label | translate"
+          ></p-select>
+
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+          ></span>
+        </div>
+      </ng-container>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions flex items-center gap-4 pt-6">
+      <button (click)="emitSearch(true)" class="btn black-btn">
+        {{ 'COMMON.SEARCH' | translate }}
+      </button>
+      <button (click)="emitReset()" class="btn gray-btn border border-[var(--border-silver)]">
+        {{ 'COMMON.RESET_SEARCH' | translate }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<!--<app-generic-search
+        [filterFields]="filterFields"
+        [filterModel]="filterModel"
+        [isActiveOptions]="isActiveOptions"
+        [minDate]="minDate"
+        [optionsMap]="optionsMap"
+        (searchClick)="search(true)"
+        (resetClick)="resetSearch()"
+      ></app-generic-search>-->

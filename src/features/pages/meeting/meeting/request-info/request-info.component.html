@@ -1,0 +1,221 @@
+<div
+  *ngIf="requestInfo"
+  class="bg-[var(--bg-deep-emerald)] rounded-2xl p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6"
+>
+  <div>
+    <span class="text-[var(--color-white)] text-sm">
+      {{ 'REQUEST_DEATAILS.REQUEST_NUMBER' | translate }}
+    </span>
+    <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+      {{ requestInfo?.applicationNumber }}
+    </h5>
+  </div>
+  <div>
+    <span class="text-[var(--color-white)] text-sm">
+      {{ 'REQUEST_DEATAILS.REQUEST_TYPE' | translate }}
+    </span>
+    <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+      {{ isEnglish() ? requestInfo.serviceNameEn : requestInfo.serviceNameAr }}
+    </h5>
+  </div>
+  <div>
+    <span class="text-[var(--color-white)] text-sm block">
+      {{ 'REQUEST_DEATAILS.APPLICANT' | translate }}
+    </span>
+    <button
+      class="text-[var(--color-mint-light)] text-base font-semibold mt-2"
+      (click)="openUserDetailsModal()"
+    >
+      {{ getEntityName() }}
+    </button>
+  </div>
+  <div>
+    <span class="text-[var(--color-white)] text-sm">
+      {{ 'REQUEST_DEATAILS.STATUS' | translate }}
+    </span>
+    <div class="flex items-center gap-2 bg-[var(--bg-cream-light)] rounded-full px-4 w-fit mt-2">
+      <span class="w-[10px] h-[10px] rounded-full bg-[var(--bg-rust-dark)]"></span>
+      <span class="font-semibold text-[var(--color-rust)]">
+        {{ getStatusName() }}
+      </span>
+    </div>
+  </div>
+  <div>
+    <span class="text-[var(--color-white)] text-sm">
+      {{ 'REQUEST_DEATAILS.SUBMISSION_DATE' | translate }}
+    </span>
+    <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+      {{ requestInfo.inboxCreationDate | date: 'dd/MM/yyyy' }}
+    </h5>
+  </div>
+  <div>
+    <span class="text-[var(--color-white)] text-sm">
+      {{ 'INFORMATIVE_PREVIEW.MONEY' | translate }}</span
+    >
+    <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+      {{
+        checkIsAccountGovernmental.checkIsAccountGovernmental()
+          ? SERVICE_FEES_ENUM.ALL_SERVICE_IF_ACCOUNT_GOVERNMENTAL
+          : serviceFees
+      }}
+      {{ 'JOB.CURRENCY_SAR' | translate }}
+    </h5>
+  </div>
+  @if (licenseDocId) {
+    <button
+      class="btn gray-btn w-fit"
+      (click)="previewLicense()"
+      *ngIf="
+        requestInfo.fkStatusId == statusEnum.LICENSE_ISSUED ||
+        requestInfo.fkStatusId == statusEnum.PENDING_CIVIL_DEFENSE_LICENSE ||
+        requestInfo.fkStatusId == statusEnum.AwaitingForReAttachCivilDefense ||
+        requestInfo.fkStatusId == statusEnum.AwaitingForPreviewCivilDefense
+      "
+    >
+      <img src="/assets/icons/view.svg" alt="" />
+      <span class="ml-2">{{ 'workshopRequest.info.viewLicenseImage' | translate }}</span>
+    </button>
+  }
+</div>
+<app-returned-for-modification-notes
+  *ngIf="requestInfo"
+  [requestNumber]="requestInfo.requestNumber"
+  [statusId]="requestInfo.fkStatusId"
+></app-returned-for-modification-notes>
+<!-- <section class="flex flex-col gap-4">
+  <div
+    class="flex items-center gap-4 px-6 py-4 rounded-[8px] border border-[var(--border-silver)] bg-white border-s-[8px] border-s-[var(--border-orange)]"
+  >
+    <div class="w-[40px] h-[40px] flex-grow-0 p-[10px] rounded-full bg-[#fffaeb]">
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 20 20"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="m9.576 9.792-.207-.001a.625.625 0 1 1 0-1.25h.029c.17 0 .355 0 .511.02.183.025.417.089.613.285.197.197.26.43.284.613.021.156.021.34.021.512v4.195a.625.625 0 1 1-1.25 0V9.792zM9.994 5.833a.833.833 0 0 0 0 1.666H10a.833.833 0 0 0 0-1.666h-.007z"
+          fill="#B54708"
+        />
+        <path
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+          d="M1.042 10a8.958 8.958 0 1 0 17.917 0 8.958 8.958 0 0 0-17.917 0zM10 17.707A7.708 7.708 0 1 1 10 2.29a7.708 7.708 0 0 1 0 15.417z"
+          fill="#B54708"
+        />
+      </svg>
+    </div>
+    <div class="text-[16px] font-semibold leading-[1.5] text-[#1f2a37]">
+      {{ 'REQUEST_INFO.WARN_MULTIPLE_MEETINGS_SAME_ORGANIZER_SAME_YEAR_CITY' | translate }}
+    </div>
+  </div>
+  <div
+    class="flex items-center gap-4 px-6 py-4 rounded-[8px] border border-[var(--border-silver)] bg-white border-s-[8px] border-s-[var(--border-orange)]"
+  >
+    <div class="w-[40px] h-[40px] flex-grow-0 p-[10px] rounded-full bg-[#fffaeb]">
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 20 20"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="m9.576 9.792-.207-.001a.625.625 0 1 1 0-1.25h.029c.17 0 .355 0 .511.02.183.025.417.089.613.285.197.197.26.43.284.613.021.156.021.34.021.512v4.195a.625.625 0 1 1-1.25 0V9.792zM9.994 5.833a.833.833 0 0 0 0 1.666H10a.833.833 0 0 0 0-1.666h-.007z"
+          fill="#B54708"
+        />
+        <path
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+          d="M1.042 10a8.958 8.958 0 1 0 17.917 0 8.958 8.958 0 0 0-17.917 0zM10 17.707A7.708 7.708 0 1 1 10 2.29a7.708 7.708 0 0 1 0 15.417z"
+          fill="#B54708"
+        />
+      </svg>
+    </div>
+    <div class="text-[16px] font-semibold leading-[1.5] text-[#1f2a37]">
+      {{ 'REQUEST_INFO.WARN_OTHER_ORG_REQUESTS_SAME_TIME' | translate }}
+    </div>
+  </div>
+  <div
+    class="flex items-center gap-4 px-6 py-4 rounded-[8px] border border-[var(--border-silver)] bg-white border-s-[8px] border-s-[var(--border-blue)]"
+  >
+    <div class="w-[40px] h-[40px] flex-grow-0 p-[10px] rounded-full bg-[#eff8ff]">
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 20 20"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="m9.576 9.792-.207-.001a.625.625 0 1 1 0-1.25h.029c.17 0 .355 0 .511.02.183.025.417.089.613.285.197.197.26.43.284.613.021.156.021.34.021.512v4.195a.625.625 0 1 1-1.25 0V9.792zM9.994 5.833a.833.833 0 0 0 0 1.666H10a.833.833 0 0 0 0-1.666h-.007z"
+          fill="#175CD3"
+        />
+        <path
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+          d="M1.042 10a8.958 8.958 0 1 0 17.917 0 8.958 8.958 0 0 0-17.917 0zM10 17.707A7.708 7.708 0 1 1 10 2.29a7.708 7.708 0 0 1 0 15.417z"
+          fill="#175CD3"
+        />
+      </svg>
+    </div>
+    <div class="text-[16px] font-semibold leading-[1.5] text-[#1f2a37]">
+      {{ 'REQUEST_INFO.WARN_ORGANIZER_HAS_NO_PREVIOUS_EVENTS' | translate }}
+    </div>
+  </div>
+  <div
+    class="flex items-center gap-4 px-6 py-4 rounded-[8px] border border-[#d2d6db] bg-white border-s-[8px] border-s-[var(--border-blue)]"
+  >
+    <div class="w-[40px] h-[40px] flex-grow-0 p-[10px] rounded-full bg-[#eff8ff]">
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 20 20"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="m9.576 9.792-.207-.001a.625.625 0 1 1 0-1.25h.029c.17 0 .355 0 .511.02.183.025.417.089.613.285.197.197.26.43.284.613.021.156.021.34.021.512v4.195a.625.625 0 1 1-1.25 0V9.792zM9.994 5.833a.833.833 0 0 0 0 1.666H10a.833.833 0 0 0 0-1.666h-.007z"
+          fill="#175CD3"
+        />
+        <path
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+          d="M1.042 10a8.958 8.958 0 1 0 17.917 0 8.958 8.958 0 0 0-17.917 0zM10 17.707A7.708 7.708 0 1 1 10 2.29a7.708 7.708 0 0 1 0 15.417z"
+          fill="#175CD3"
+        />
+      </svg>
+    </div>
+    <div class="text-[16px] font-semibold leading-[1.5] text-[#1f2a37]">
+      {{ 'REQUEST_INFO.WARN_ORGANIZER_HAS_ACTIVE_PREVIOUS_LICENSES' | translate }}
+    </div>
+  </div>
+  <div
+    class="flex items-center gap-4 px-6 py-4 rounded-[8px] border border-[#d2d6db] bg-white border-s-[8px] border-s-[var(--border-blue)]"
+  >
+    <div class="w-[40px] h-[40px] flex-grow-0 p-[10px] rounded-full bg-[#eff8ff]">
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 20 20"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="m9.576 9.792-.207-.001a.625.625 0 1 1 0-1.25h.029c.17 0 .355 0 .511.02.183.025.417.089.613.285.197.197.26.43.284.613.021.156.021.34.021.512v4.195a.625.625 0 1 1-1.25 0V9.792zM9.994 5.833a.833.833 0 0 0 0 1.666H10a.833.833 0 0 0 0-1.666h-.007z"
+          fill="#175CD3"
+        />
+        <path
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+          d="M1.042 10a8.958 8.958 0 1 0 17.917 0 8.958 8.958 0 0 0-17.917 0zM10 17.707A7.708 7.708 0 1 1 10 2.29a7.708 7.708 0 0 1 0 15.417z"
+          fill="#175CD3"
+        />
+      </svg>
+    </div>
+    <div class="text-[16px] font-semibold leading-[1.5] text-[#1f2a37]">
+      {{ 'REQUEST_INFO.WARN_ORGANIZER_HAS_PENDING_AMEND_CANCEL_REQUESTS' | translate }}
+    </div>
+  </div>
+</section> -->

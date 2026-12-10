@@ -1,0 +1,74 @@
+@if(invoice){
+
+
+<div class="p-4 bg-[var(--bg-soft-gray)]">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm"
+        >{{ 'WORKSHOP_MOD.BILL_NUMBER_LABEL' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ invoice.invoiceNumber }}
+      </h5>
+    </div>
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">{{ 'WORKSHOP_MOD.BILL_IS_PAID_LABEL' | translate }}</span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ invoice.isPaid }}
+      </h5>
+    </div>
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">القيمة</span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ invoice.amount }}
+      </h5>
+    </div>
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">تاريخ الدفع</span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ invoice.paymentDate }}
+      </h5>
+    </div>
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">المبلغ المستحق</span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ invoice.amountDue }}
+      </h5>
+    </div>
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">البنك</span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ invoice.fkBankId }}
+      </h5>
+    </div>
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">حساب الفاتورة</span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ invoice.invoiceAccount }}
+      </h5>
+    </div>
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">تاريخ الاستحقاق</span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ invoice.dueDate }}
+      </h5>
+    </div>
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">تاريخ الانتهاء</span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ invoice.expiryDate | date }}
+      </h5>
+    </div>
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">ملاحظات</span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ invoice.note }}
+      </h5>
+    </div>
+  </div>
+</div>
+
+}
+@else {
+  <p>لا توجد فاتورة</p>
+}

@@ -1,0 +1,190 @@
+<div class="p-6 text-start text-[var(--color-onyx)]" [dir]="isEnglish ? 'ltr' : 'rtl'">
+
+  <button class="block ms-auto" (click)="close()">
+    <i class="pi pi-times"></i>
+  </button>
+
+  <h3 class="text-[var(--color-charcoal)] font-[600] text-lg sm:text-xl">{{ 'CALENDAR_MODAL.TITLE' | translate }}</h3>
+
+
+  <div class="pb-6 pt-2">
+    <p-tabs [(value)]="activeTab">
+      <p-tablist class="main-tabs">
+        @for (tab of tabs; track tab.id) {
+        <p-tab [value]="tab.id">{{ tab.label }}</p-tab>
+        }
+      </p-tablist>
+
+      <p-tabpanels class="!p-0">
+        <!-- بوستر الفعالية -->
+        <p-tabpanel value="poster">
+          <div class="border-b border-[var(--border-silver)] py-4 ">
+            <h3 class="mb-2 text-base font-medium leading-6 text-[var(--color-onyx)]">
+              {{ uploadContent.poster.label }}
+            </h3>
+            <app-file-upload #posterUpload customClass="calendar-asset-uploader" [readonly]="isViewMode" [autoUpload]="true"
+              [enableDragDrop]="false" [multiple]="false" [acceptedFileTypes]="uploadContent.poster.acceptedFileTypes"
+              [maxFileSize]="uploadContent.poster.maxFileSize" [maxFileCount]="uploadContent.poster.maxFileCount"
+              [uploadZoneSubText]="uploadContent.poster.helperText" [appendUploadFormats]="false"
+              [files]="uploadedFiles.poster" (filesChange)="onFilesChange('poster', $event)">
+            </app-file-upload>
+            @if (isViewMode && !hasDocsFor('poster')) {
+            <p class="text-sm text-[var(--color-smoke)]">{{ 'CALENDAR_MODAL.NO_DATA' | translate }}</p>
+            }
+
+            @if (errorMessage) {
+            <p class="mt-2 text-sm font-medium text-[var(--color-red-600)]">{{ errorMessage }}</p>
+            }
+
+            <ng-container
+              *ngTemplateOutlet="infoAlert; context: { $implicit: 'CALENDAR_MODAL.ALERTS.POSTER' | translate }"
+            ></ng-container>
+          </div>
+        </p-tabpanel>
+
+        <!-- صور الفعالية -->
+        <p-tabpanel value="images">
+          <div class="border-b border-[var(--border-silver)] py-4 ">
+            <app-file-upload #imagesUpload customClass="calendar-asset-uploader" [readonly]="isViewMode" [autoUpload]="true"
+              [enableDragDrop]="true"
+              [multiple]="true" [acceptedFileTypes]="uploadContent.images.acceptedFileTypes"
+              [maxFileSize]="uploadContent.images.maxFileSize" [maxFileCount]="uploadContent.images.maxFileCount"
+              [rejectExcessFilesAtomically]="true"
+              [uploadZoneText]="uploadContent.images.dropZoneTitle"
+              [uploadZoneSubText]="uploadContent.images.helperText" [appendUploadFormats]="false"
+              [files]="uploadedFiles.images" (filesChange)="onFilesChange('images', $event)">
+            </app-file-upload>
+            @if (isViewMode && !hasDocsFor('images')) {
+            <p class="text-sm text-[var(--color-smoke)]">{{ 'CALENDAR_MODAL.NO_DATA' | translate }}</p>
+            }
+
+            <ng-container
+              *ngTemplateOutlet="infoAlert; context: { $implicit: 'CALENDAR_MODAL.ALERTS.IMAGES' | translate }"
+            ></ng-container>
+          </div>
+        </p-tabpanel>
+
+        <!-- فيديو للفعالية -->
+        <p-tabpanel value="video">
+          <div class="border-b border-[var(--border-silver)] py-4 ">
+            <h3 class="mb-2 text-base font-medium leading-6 text-[var(--color-onyx)]">
+              {{ uploadContent.video.label }}
+            </h3>
+            <app-file-upload #videoUpload customClass="calendar-asset-uploader" [readonly]="isViewMode"
+              [autoUpload]="true" [enableDragDrop]="false"
+              [multiple]="false" [acceptedFileTypes]="uploadContent.video.acceptedFileTypes"
+              [maxFileSize]="uploadContent.video.maxFileSize" [maxFileCount]="uploadContent.video.maxFileCount"
+              [fileSizeExceededMessage]="'CALENDAR_MODAL.VIDEO_SIZE_EXCEEDED' | translate"
+              [uploadZoneSubText]="uploadContent.video.helperText" [appendUploadFormats]="false"
+              [files]="uploadedFiles.video" (filesChange)="onFilesChange('video', $event)">
+            </app-file-upload>
+            @if (isViewMode && !hasDocsFor('video')) {
+            <p class="text-sm text-[var(--color-smoke)]">{{ 'CALENDAR_MODAL.NO_DATA' | translate }}</p>
+            }
+
+            <ng-container
+              *ngTemplateOutlet="infoAlert; context: { $implicit: 'CALENDAR_MODAL.ALERTS.VIDEO' | translate }"
+            ></ng-container>
+          </div>
+        </p-tabpanel>
+
+        <!-- الإقرارات: upload terms + the mandatory acceptance; saving is blocked until it is ticked -->
+        <p-tabpanel value="declarations">
+          <div class="border-b border-[var(--border-silver)] py-4 text-sm leading-5 text-[var(--color-charcoal)]">
+            <p class="mb-3.5 font-semibold">{{ 'CALENDAR_MODAL.DECLARATIONS.TITLE' | translate }}</p>
+            <p class="mb-3.5">{{ 'CALENDAR_MODAL.DECLARATIONS.INTRO' | translate }}</p>
+            @for (term of declarationTerms; track $index) {
+            <p class="mb-3.5 last:mb-0">{{ term }}</p>
+            }
+          </div>
+
+          <div class="relative flex items-start gap-4 pt-4">
+            <input
+              type="checkbox"
+              id="calendar-modal-declarations"
+              [checked]="declarationsAccepted"
+              [disabled]="isViewMode"
+              (change)="declarationsAccepted = $any($event.target).checked"
+              class="appearance-none shrink-0 w-6 h-6 border border-[var(--border-storm)] rounded-[2px] checked:bg-[var(--bg-deep-emerald)] checked:border-transparent focus:outline-none cursor-pointer disabled:cursor-not-allowed peer"
+            />
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+              stroke-linejoin="round"
+              class="absolute start-1 top-5 w-4 h-4 text-[var(--color-white)] pointer-events-none scale-0 peer-checked:scale-100 transition-transform">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <label for="calendar-modal-declarations"
+              class="flex-1 text-base font-medium leading-6 text-[var(--color-charcoal)] cursor-pointer">
+              {{ 'CALENDAR_MODAL.DECLARATIONS.ACCEPT' | translate }}
+              <span class="text-[var(--color-red-600)]">*</span>
+            </label>
+          </div>
+        </p-tabpanel>
+      </p-tabpanels>
+    </p-tabs>
+  </div>
+
+  <div class="flex items-center justify-between gap-4" [dir]="isEnglish ? 'rtl' : 'ltr'">
+    <div class="flex items-center gap-2" [dir]="isEnglish ? 'ltr' : 'rtl'">
+      @if (!isViewMode) {
+      @if (activeTab !== 'poster') {
+      <button type="button" class="btn gray-btn" (click)="showPreviousTab()">
+        <img
+          class="block size-full"
+          src="/assets/icons/calendar-modal/arrow-right-02.svg"
+          alt=""
+          [ngClass]="isEnglish ? 'rotate-90' : '-rotate-90'"
+        />
+        {{ 'CALENDAR_MODAL.PREVIOUS' | translate }}
+      </button>
+      }
+      @if (activeTab !== 'declarations') {
+      <button type="button" class="btn green-btn" (click)="showNextTab()">
+        {{ 'CALENDAR_MODAL.NEXT' | translate }}
+        <img
+          src="/assets/icons/calendar-modal/arrow-left-02.svg"
+          alt=""
+          class="size-full"
+          [ngClass]="isEnglish ? '-rotate-90' : 'rotate-90'"
+        />
+      </button>
+      } @else {
+      <button type="button" class="btn green-btn" (click)="save()">
+        {{ 'CALENDAR_MODAL.SAVE' | translate }}
+      </button>
+      }
+      }
+    </div>
+    <button
+      type="button"
+      class="cancel-btn"
+      [dir]="isEnglish ? 'ltr' : 'rtl'"
+      (click)="close()"
+    >
+      {{ 'CALENDAR_MODAL.CANCEL' | translate }}
+    </button>
+  </div>
+</div>
+
+<!-- Info inline alert (DGA "Inline Alert"), explains where each tab's asset is shown -->
+<ng-template #infoAlert let-message>
+  <div
+    role="note"
+    class="relative mt-4 flex items-start gap-3 overflow-hidden rounded-lg border border-[var(--border-silver)] bg-[var(--color-white)] px-6 py-4"
+  >
+    <span
+      class="absolute -top-px -bottom-px -start-px w-2 bg-[var(--bg-light-blue)] opacity-70"
+      aria-hidden="true"
+    ></span>
+    <span
+      class="flex size-10 shrink-0 items-center justify-center rounded-full bg-[var(--bg-ice-blue)]"
+      aria-hidden="true"
+    >
+      <span class="flex size-5 items-center justify-center">
+        <img src="/assets/icons/calendar-modal/help-circle.svg" alt="" />
+      </span>
+    </span>
+    <p class="flex min-h-10 flex-1 items-center text-base font-semibold leading-6 text-[var(--color-charcoal)]">
+      {{ message }}
+    </p>
+  </div>
+</ng-template>

@@ -1,0 +1,8 @@
+::ng-deep {
+  .p-datatable-thead > tr > th {
+    background-color: var(--bg-gray-light) !important;
+  }
+  .p-datatable-tbody > tr > td {
+    background-color: var(--bg-soft-gray) !important;
+  }
+}

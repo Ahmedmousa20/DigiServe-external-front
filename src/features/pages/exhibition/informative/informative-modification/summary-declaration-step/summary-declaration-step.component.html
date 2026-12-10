@@ -1,0 +1,169 @@
+<section class="px-6 pt-6 rounded-2xl bg-[var(--bg-white)]" [formGroup]="form">
+  <!-- <header>
+    <h4
+      class="text-[var(--color-charcoal)] pb-[18px] font-bold text-2xl mb-8 border-b border-[var(--border-silver)]"
+    >
+      {{ 'INFORMATIVE.REQUEST_SUMMARY' | translate }}
+    </h4>
+  </header> -->
+
+  <article>
+    <!-- Summary Card -->
+    <div class="bg-[var(--bg-soft-gray)] p-6 rounded-2xl mb-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'WORKSHOP_MODIFICATION.NAME_ARABIC' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ getLocalizedValue(summaryData , 'nameEn')  }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm"
+            >{{ 'WORKSHOP_MODIFICATION.START_DATE' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{
+             summaryData.issueDate
+                | date : 'yyyy-MM-dd'
+            }}
+            
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm"
+            >{{ 'COMPANY_REGISTER_ENTITY.EXPIRY_DATE' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{
+              summaryData.dueDate
+                | date : 'yyyy-MM-dd'
+
+            }} 
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm"
+            >{{ 'WORKSHOP_MODIFICATION.CITY_PROVINCE' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ getLocalizedValue(summaryData.city , 'subLookupEn') || '-' }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm"
+            >{{ 'WORKSHOP_MODIFICATION.EVENT_LOCATION' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ getLocalizedValue(summaryData.location[0] , 'nameEn') || getLocalizedValue(summaryData.location , 'nameEn')  }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'WORKSHOP_MODIFICATION.TOTAL_EXPECTED_ATTENDEES' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ summaryData.totalAttendence || '—' }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'WORKSHOP_MODIFICATION.FINANCIAL_FEES' | translate }}
+          </span>
+          <div
+            class="flex items-center gap-2 bg-[var(--bg-ice-blue)] border border-[#b2ddff] rounded-full px-4 w-fit mt-2"
+          >
+            <span class="text-[var(--color-royal)] font-semibold"
+              >{{ financialAmount }} {{ 'WORKSHOP_MODIFICATION.SAUDI_RIYAL' | translate }}</span
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Declaration Checkboxes -->
+    <div class="flex flex-col gap-4 mt-8 mb-10">
+      <div class="relative flex gap-2 items-start">
+        <input
+          type="checkbox"
+          id="fees"
+          formControlName="isFeesNonRefundable"
+          class="appearance-none w-6 h-6 border border-[var(--border-storm)] rounded-[2px] checked:bg-[var(--bg-deep-emerald)] checked:border-transparent focus:outline-none peer"
+        />
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="absolute start-1 top-1 w-4 h-4 text-[var(--color-white)] pointer-events-none scale-0 peer-checked:scale-100 transition-transform"
+        >
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+
+        <label for="fees" class="text-[var(--color-charcoal)] font-semibold cursor-pointer">
+          {{ 'WORKSHOP_MODIFICATION.FEES_NON_REFUNDABLE' | translate }}
+        </label>
+      </div>
+
+      <div class="relative flex gap-2 items-start">
+        <input
+          type="checkbox"
+          id="info"
+          formControlName="isCorrectInfo"
+          class="appearance-none w-6 h-6 border border-[var(--border-storm)] rounded-[2px] checked:bg-[var(--bg-deep-emerald)] checked:border-transparent focus:outline-none peer"
+        />
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="absolute start-1 top-1 w-4 h-4 text-[var(--color-white)] pointer-events-none scale-0 peer-checked:scale-100 transition-transform"
+        >
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+
+        <label for="info" class="text-[var(--color-charcoal)] font-semibold cursor-pointer">
+          {{ 'WORKSHOP_MODIFICATION.INFORMATION_ACCURATE' | translate }}
+        </label>
+      </div>
+
+      <div class="relative flex gap-2 items-start">
+        <input
+          type="checkbox"
+          id="terms"
+          formControlName="isTermsAndConditions"
+          class="appearance-none w-6 h-6 border border-[var(--border-storm)] rounded-[2px] checked:bg-[var(--bg-deep-emerald)] checked:border-transparent focus:outline-none peer"
+        />
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="absolute start-1 top-1 w-4 h-4 text-[var(--color-white)] pointer-events-none scale-0 peer-checked:scale-100 transition-transform"
+        >
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+
+        <label for="terms" class="text-[var(--color-charcoal)] font-semibold cursor-pointer">
+          {{ 'WORKSHOP_MODIFICATION.INFORMATION_ACCURATE' | translate }}
+          <a  (click)="openTermsAndConditions()" class="text-[var(--color-emerald)] underline cursor-pointer"
+            >{{ 'WORKSHOP_MODIFICATION.TERMS_AND_CONDITIONS' | translate }}
+          </a>
+        </label>
+      </div>
+    </div>
+  </article>
+</section>

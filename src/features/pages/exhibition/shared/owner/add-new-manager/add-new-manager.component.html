@@ -1,0 +1,128 @@
+<div class="modal-container">
+  <div class="p-6">
+    <button class="block ms-auto" (click)="close()">
+      <i class="pi pi-times"></i>
+    </button>
+    <!-- <h3 class="text-[#1f2a37 font-[600] mb-4 text-lg sm:text-xl">تعديل القائمة المرجعية</h3> -->
+
+    <h3 class="text-[var(--color-charcoal)] font-[600] mb-4 text-lg sm:text-xl">اضافة مدير جديد</h3>
+    <form>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="label" for="regionSelect">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span> نوع الوثيقة</label>
+          <div class="relative">
+            <p-select class="w-full peer" id="regionSelect" placeholder=" نوع الوثيقة"> </p-select>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+          </div>
+          <span class="validation-message">هذا الحقل مطلوب</span>
+        </div>
+        <div>
+          <label class="label" for="shiftName">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            رقم الوثيقة</label>
+          <div class="relative">
+            <input class="peer" fluid="true" id="nationalityAr" pInputText placeholder="رقم الوثيقة" type="text"
+              formControlName="typeAr" />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+          </div>
+          <span class="validation-message">هذا الحقل مطلوب</span>
+        </div>
+        <div>
+          <label class="label" for="shiftName">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            الاسم باللغة العربية</label>
+          <div class="relative">
+            <input class="peer" fluid="true" pInputText placeholder="الاسم باللغة العربية" type="text" />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+          </div>
+          <span class="validation-message">هذا الحقل مطلوب</span>
+        </div>
+        <div>
+          <label class="label" for="shiftName">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            الاسم باللغة الإنجليزية</label>
+          <div class="relative">
+            <input class="peer" fluid="true" pInputText placeholder="الاسم باللغة الإنجليزية" type="text" />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+          </div>
+          <span class="validation-message">هذا الحقل مطلوب</span>
+        </div>
+        <div>
+          <label class="label" for="regionSelect">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span> الجنسية</label>
+          <div class="relative">
+            <p-select class="w-full peer" id="regionSelect" placeholder=" الجنسية"> </p-select>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+          </div>
+          <span class="validation-message">هذا الحقل مطلوب</span>
+        </div>
+        <div>
+          <label class="label" for="regionSelect">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span> النوع</label>
+          <div class="relative">
+            <p-select class="w-full peer" id="regionSelect" placeholder=" النوع"> </p-select>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+          </div>
+          <span class="validation-message">هذا الحقل مطلوب</span>
+        </div>
+        <div>
+          <label class="label" for="shiftName">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            رقم الجوال</label>
+          <div class="relative">
+            <input class="peer" fluid="true" pInputText placeholder="رقم الجوال" type="text" />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+          </div>
+          <span class="validation-message">هذا الحقل مطلوب</span>
+        </div>
+        <div>
+          <label class="label" for="shiftName">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            رقم جوال بديل</label>
+          <div class="relative">
+            <input class="peer" fluid="true" pInputText placeholder="رقم جوال بديل" type="text" />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+          </div>
+          <span class="validation-message">هذا الحقل مطلوب</span>
+        </div>
+        <div>
+          <label class="label" for="regionSelect">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span> مستوي التعليم</label>
+          <div class="relative">
+            <p-select class="w-full peer" id="regionSelect" placeholder=" مستوي التعليم">
+            </p-select>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+          </div>
+          <span class="validation-message">هذا الحقل مطلوب</span>
+        </div>
+
+        <div>
+          <label class="label" for="shiftName">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            البريد الالكتروني</label>
+          <div class="relative">
+            <input class="peer" fluid="true" pInputText placeholder="البريد الالكتروني" type="text" />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+          </div>
+          <span class="validation-message">هذا الحقل مطلوب</span>
+        </div>
+      </div>
+
+      <div class="actions mt-6 flex items-center justify-between gap-4">
+        <button class="btn cancel-btn" (click)="close()">الغاء</button>
+        <button class="btn green-btn">اضافة</button>
+      </div>
+    </form>
+  </div>
+</div>

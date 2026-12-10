@@ -1,0 +1,188 @@
+<div class="card top-header">
+  <p-megamenu #megamenu breakpoint="1200px" [model]="items"
+    styleClass=" bg-[var(--bg-surface-light)] dark:bg-[var(--bg-surface-dark)]">
+    <ng-template #start>
+      <a [routerLink]="['/']">
+        <img class="main-logo h-[58px] w-[154px] light-logo" [src]="'/assets/imgs/logo-top-default.png' | safeUrl"
+          alt="" />
+        <img class="main-logo h-[58px] w-[154px] dark-logo" [src]="'/assets/imgs/logo-top-default-dark.png' | safeUrl"
+          alt="" />
+      </a>
+    </ng-template>
+
+    <ng-template #item let-item>
+      <div class="px-2">
+        <a [href]="item.url" *ngIf="item.root" pRipple
+          class="flex menu-link items-center h-[72px] py-2 cursor-pointer px-2 py-2 overflow-hidden relative font-semibold text-lg uppercase gap-2">
+          <i [ngClass]="item.icon"></i>
+          <span>{{ item.label | translate }}</span>
+          <i *ngIf="item.items" class="pi pi-chevron-down text-xs"></i>
+        </a>
+      </div>
+    </ng-template>
+
+    <ng-template #end>
+      <div class="notification-content">
+        <button (click)="notificationPanel.toggle($event)"
+          class="all-[unset] px-4 lang-container rounded-[4px] header-lang-btn hover:bg-[var(--bg-gray-light)] py-2 h-[72px]">
+          <div  (click)="markAllAsRead()" class="w-[60px] h-[58px] flex flex-col gap-1 items-center justify-center lang-icon">
+            <div class="notification-icon-wrapper">
+              <p-avatar image="/assets/icons/notification.png" shape="circle" />
+              <span class="notification-badge" *ngIf="unreadNotificationCount > 0">
+                {{ unreadNotificationCount }}
+              </span>
+            </div>
+            <h4>{{ 'HEADER.NOTIFICATIONS' | translate }}</h4>
+          </div>
+        </button>
+
+        <p-popover #notificationPanel styleClass="notification-dropdown">
+          <div class="notification-dropdown-content">
+            <div class="notification-item" *ngFor="let item of notifications">
+              <div class="notification-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M12 1.25c-4.546 0-8.274 3.572-8.274 8.03 0 1.027-.071 1.793-.553 2.482-.088.125-.182.249-.284.385l-.082.109c-.131.174-.273.366-.406.568-.262.4-.522.885-.611 1.454-.292 1.859 1.056 3.046 2.363 3.572 4.642 1.867 11.053 1.867 15.696 0 1.307-.526 2.655-1.713 2.363-3.572-.09-.569-.35-1.055-.612-1.454a11.124 11.124 0 0 0-.405-.568l-.082-.11c-.102-.135-.196-.259-.284-.384-.482-.69-.553-1.455-.553-2.483 0-4.457-3.729-8.029-8.275-8.029zM5.227 9.28c0-3.583 3.01-6.53 6.775-6.53 3.765 0 6.775 2.947 6.775 6.53 0 1.052.053 2.241.825 3.344l.002.003c.103.146.214.293.319.432l.073.098c.129.17.247.33.352.49.213.324.342.6.383.864.133.846-.42 1.537-1.441 1.947-4.283 1.723-10.293 1.723-14.576 0-1.021-.41-1.574-1.1-1.441-1.947.041-.263.17-.54.383-.863.105-.16.223-.32.351-.492l.074-.097c.104-.139.216-.286.319-.432l.002-.003c.771-1.103.825-2.292.825-3.345z"
+                    fill="#1B8354" />
+                  <path
+                    d="M9.463 20.409a.75.75 0 1 0-.923 1.182c.93.727 2.146 1.159 3.462 1.159 1.315 0 2.53-.432 3.461-1.159a.75.75 0 0 0-.923-1.182c-.661.517-1.55.841-2.538.841-.99 0-1.878-.325-2.539-.841z"
+                    fill="#1B8354" />
+                </svg>
+              </div>
+
+               <div class="notification-text">
+                <p class="notification-title">
+                  {{ getNotificationMessage(item) }}
+                </p>
+                <p class="notification-description">
+                  {{ getNotificationMessage(item) }}
+                </p>
+              </div>
+            </div>
+
+            <div class="notification-footer">
+              <a [routerLink]="['/my-orders']" class="view-more-link">
+                {{ 'HEADER.MORE_NOTIFICATIONS' | translate }}
+                <svg class="arrow-icon dark:invert" width="20" height="20" viewBox="0 0 20 20" fill="none"
+                  xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M2.709 10c0 .311.138.6.269.817.14.234.33.475.539.711.417.473.962.98 1.49 1.44a36.964 36.964 0 0 0 2.073 1.665l.037.027.01.008.003.002a.625.625 0 0 0 .741-1.006l-.01-.008-.034-.025-.129-.097a37.15 37.15 0 0 1-1.87-1.51c-.514-.446-1.01-.912-1.375-1.324a7.497 7.497 0 0 1-.066-.076h12.28a.625.625 0 1 0 0-1.25H4.39a6.7 6.7 0 0 1 .064-.075c.364-.411.861-.877 1.374-1.323a35.648 35.648 0 0 1 2-1.608l.034-.024.01-.008A.625.625 0 1 0 7.13 5.33l-.004.002-.01.007-.036.027a26.286 26.286 0 0 0-.615.47 36.9 36.9 0 0 0-1.457 1.197c-.53.459-1.074.966-1.491 1.439a5.058 5.058 0 0 0-.54.71c-.13.216-.266.503-.268.812"
+                    fill="#161616" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </p-popover>
+      </div>
+
+      <button (click)="userMenu.toggle($event)"
+        class="px-4 py-2 font-medium cursor-pointer text-sm sm:text-base text-[var(--color-slate)] profile-container hover:bg-[var(--bg-gray-light)] h-[72px]">
+        <div class="profile-btn flex flex-col gap-1 items-center justify-center">
+          <img alt="" src="/assets/icons/user.svg" class="w-6 h-6 rounded-full header-user-icon" />
+          <span class="flex flex-col justify-start items-start !text-[var(--color-oynx)]">
+            {{ getName() }}
+          </span>
+        </div>
+      </button>
+
+      <p-popover #userMenu [dismissable]="true" styleClass="user-menu-dropdown">
+        <div class="dropdown-container">
+          <!-- القسم الأيسر - الحسابات المرتبطة -->
+          <div class="section linked-accounts" *ngIf="isExsitingLinkedAccounts()">
+            <h4 class="section-title">{{ 'USER_PROFILE.OTHER_LINKED_ACCOUNT' | translate }}</h4>
+
+            <div class="accounts-list">
+              <div class="account-item" *ngIf="currentLinkedAccount">
+                <div class="flex items-center gap-2">
+                  <img src="/assets/icons/dropdown-user.svg" class="icon-check" />
+                  <span>
+                    {{ languageService.getLocalizedValueArAndEn(currentLinkedAccount.entityType, 'name') }}
+                  </span>
+                </div>
+
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M12 23c6.075 0 11-4.925 11-11S18.075 1 12 1 1 5.925 1 12s4.925 11 11 11z" fill="#fff" />
+                  <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M12 23c6.075 0 11-4.925 11-11S18.075 1 12 1 1 5.925 1 12s4.925 11 11 11zM7.05 11.121a1 1 0 0 0 0 1.415l2.829 2.828a1 1 0 0 0 1.414 0l5.657-5.657a1 1 0 0 0-1.414-1.414l-4.95 4.95-2.122-2.122a1 1 0 0 0-1.414 0z"
+                    fill="#067647" />
+                </svg>
+              </div>
+
+              <div class="account-item" *ngFor="let account of linkedAccounts" (click)="onSwitchAccount(account)">
+                <div class="account-info">
+                  <img src="/assets/icons/dropdown-user.svg" class="icon-check" />
+                  <span>
+                    {{ languageService.getLocalizedValueArAndEn(account.entityType, 'name') }}
+                  </span>
+                </div>
+                <span class="status-badge">
+                  {{ languageService.getLocalizedValueArAndEn(account.status, 'name') }}
+                </span>
+              </div>
+            </div>
+
+            <button class="btn black-btn w-full" (click)="goToHomeIndividual()">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M10.625 3.333a.625.625 0 1 0-1.25 0v6.042H3.333a.625.625 0 1 0 0 1.25h6.042v6.042a.625.625 0 1 0 1.25 0v-6.042h6.041a.625.625 0 1 0 0-1.25h-6.041V3.333z"
+                  fill="#fff" />
+              </svg>
+
+              {{ 'USER_PROFILE.REGISTER_NEW_LINKED_ACCOUNT' | translate }}
+            </button>
+          </div>
+
+          <!-- الفاصل العمودي -->
+          <div class="divider"></div>
+
+          <!-- القسم الأيمن - الحساب الحالي -->
+          <div class="section current-account">
+            <h4 class="section-title">{{ 'USER_PROFILE.CURRENT_ACCOUNT' | translate }}</h4>
+
+            <div class="menu-items">
+              <div class="menu-item" (click)="goToProfile()">
+                <img src="/assets/icons/dropdown-user.svg" class="icon" />
+                <span>{{ 'USER_PROFILE.PROFILE' | translate }}</span>
+              </div>
+
+              <div class="menu-item" (click)="goToEditProfile()">
+                <img src="/assets/icons/edit.svg" class="icon" />
+                <span>{{ 'USER_PROFILE.EDIT_PROFILE' | translate }}</span>
+              </div>
+
+              <div class="menu-item" (click)="goToChangePassword()">
+                <img src="/assets/icons/password-dropdown.svg" class="icon" />
+                <span>{{ 'USER_PROFILE.CHANGE_PASSWORD' | translate }}</span>
+              </div>
+
+              <div class="menu-item logout" (click)="logout()">
+                <img src="/assets/icons/logout-dropdown.svg" class="icon" />
+                <span>{{ 'USER_PROFILE.LOG_OUT' | translate }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </p-popover>
+
+      <!-- Language Switch -->
+      <button
+        class="all-[unset] px-4 lang-container rounded-[4px] header-lang-btn hover:bg-[var(--bg-gray-light)] py-2 h-[72px]"
+        *ngIf="isArabicLang == 'en'" (click)="changeLanguage('ar')">
+        <div class="w-[60px] h-[58px] flex flex-col gap-1 items-center justify-center lang-icon">
+          <p-avatar image="/assets/icons/en-lang.svg" shape="circle" />
+          <h4>{{ 'HEADER.LANG_AR' | translate }}</h4>
+        </div>
+      </button>
+
+      <button
+        class="all-[unset] px-4 lang-container rounded-[4px] header-lang-btn hover:bg-[var(--bg-gray-light)] py-2 h-[72px]"
+        *ngIf="isArabicLang == 'ar'" (click)="changeLanguage('en')">
+        <div class="w-[60px] h-[58px] flex flex-col gap-1 items-center justify-center lang-icon">
+          <p-avatar class="w-6 h-6" image="/assets/icons/en-lang.svg" shape="circle" />
+          <h4>{{ 'HEADER.LANG_EN' | translate }}</h4>
+        </div>
+      </button>
+    </ng-template>
+  </p-megamenu>
+</div>

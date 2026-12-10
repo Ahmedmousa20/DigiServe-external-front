@@ -1,0 +1,231 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <app-returned-request-note />
+  <section class="mb-10">
+    <article>
+      <div class="flex-1 grid grid-cols-2 gap-4">
+        <div class="col-span-2">
+          <div class="bg-[var(--bg-soft-gray)] p-6 rounded-lg w-fit min-w-[240px]">
+            <p class="text-[var(--color-smoke)] mb-2 text-sm">
+              {{ 'COMPANY_REGISTER_ENTITY.ACCOUNT_TYPE' | translate }}
+            </p>
+            <p class="font-bold text-[var(--color-onyx)]">
+              {{ getArAndEnProprety(dataOfEntityTypeObject, 'name') }}
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <p class="text-[var(--color-smoke)] mb-2 text-sm">
+            {{ 'COMPANY_REGISTER_ENTITY.UNIFIED_ENTITY_NUMBER' | translate }}
+          </p>
+          <p class="font-bold text-[var(--color-onyx)]">{{ companyRegisteredList?.unionNumber }}</p>
+        </div>
+        <!-- <div>
+          <p class="text-[var(--color-smoke)] mb-2 text-sm">
+            {{ 'COMPANY_REGISTER_ENTITY.EXPIRY_DATE' | translate }}
+          </p>
+          <p class="font-bold text-[var(--color-onyx)]">
+            {{ companyRegisteredList?.annualConfirmationDate | date: 'dd/MM/yyyy' }}
+          </p>
+        </div> -->
+        <div>
+          <p class="text-[var(--color-smoke)] mb-2 text-sm">
+            {{ 'COMPANY_REGISTER_ENTITY.BUSINESS_ACTIVITY_TYPE' | translate }}
+          </p>
+          <p class="font-bold text-[var(--color-onyx)]">
+            {{ getArAndEnProprety(companyRegisteredList, `activityCommercialType`) }}
+          </p>
+        </div>
+        <div>
+          <p class="text-[var(--color-smoke)] mb-2 text-sm">
+            {{ 'COMPANY_REGISTER_ENTITY.ENTITY_EMAIL' | translate }}
+          </p>
+          <p class="font-bold text-[var(--color-onyx)]">{{ companyRegisteredList?.email }}</p>
+        </div>
+        @if (hasAnyIntegrationName) {
+          <div>
+            <p class="text-[var(--color-smoke)] mb-2 text-sm">
+              {{ 'COMPANY_REGISTER_ENTITY.COMPANY_NAME' | translate }}
+            </p>
+            <p class="font-bold text-[var(--color-onyx)]">
+              {{ getArAndEnProprety(companyRegisteredList, `name`) }}
+            </p>
+          </div>
+        }
+        @if (isNameArMissing) {
+          <div class="relative w-full">
+            <label for="nameAr" class="text-sm font-normal text-[var(--color-onyx)] block mb-2 label">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'COMPANY_REGISTER_ENTITY.COMPANY_NAME_AR' | translate }}
+            </label>
+            <input
+              pInputText
+              id="nameAr"
+              formControlName="nameAr"
+              class="peer"
+              type="text"
+              placeholder="{{ 'COMPANY_REGISTER_ENTITY.COMPANY_NAME_AR' | translate }}"
+              fluid="true"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+            ></span>
+            @if (getControl('nameAr').hasError('whitespace')) {
+              <span class="text-red-500 text-sm">
+                {{ 'COMMON.REQUIRED_FIELD' | translate }}
+              </span>
+            } @else {
+              <app-validation-messages [control]="getControl('nameAr')"> </app-validation-messages>
+            }
+          </div>
+        }
+        @if (isNameMissing) {
+          <div class="relative w-full">
+            <label for="name" class="text-sm font-normal text-[var(--color-onyx)] block mb-2 label">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'COMPANY_REGISTER_ENTITY.COMPANY_NAME_EN' | translate }}
+            </label>
+            <input
+              pInputText
+              id="name"
+              formControlName="name"
+              class="peer"
+              type="text"
+              placeholder="{{ 'COMPANY_REGISTER_ENTITY.COMPANY_NAME_EN' | translate }}"
+              fluid="true"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+            ></span>
+            @if (getControl('name').hasError('whitespace')) {
+              <span class="text-red-500 text-sm">
+                {{ 'COMMON.REQUIRED_FIELD' | translate }}
+              </span>
+            } @else {
+              <app-validation-messages [control]="getControl('name')"> </app-validation-messages>
+            }
+          </div>
+        }
+        <div>
+          <p class="text-[var(--color-smoke)] mb-2 text-sm">
+            {{ 'COMPANY_REGISTER_ENTITY.REGISTER_START_DATE' | translate }}
+          </p>
+          <p class="font-bold text-[var(--color-onyx)]">
+            {{ companyRegisteredList?.startLicanceDate | date: 'dd/MM/yyyy' }}
+          </p>
+        </div>
+        <div>
+          <p class="text-[var(--color-smoke)] mb-2 text-sm">
+            {{ 'COMPANY_REGISTER_ENTITY.REGISTER_END_DATE' | translate }}
+          </p>
+          <p class="font-bold text-[var(--color-onyx)]">
+            {{ companyRegisteredList?.annualConfirmationDate | date: 'dd/MM/yyyy' }}
+          </p>
+        </div>
+        <!-- <div>
+          <p class="text-[var(--color-smoke)] mb-2 text-sm">
+            {{ 'COMPANY_REGISTER_ENTITY.REGISTER_STATUS' | translate }}
+          </p>
+          <app-generic-active-badge
+            [status]="companyRegisteredList?.licanceStatus"
+          ></app-generic-active-badge>
+        </div> -->
+
+        <div class="col-span-2">
+          <p class="text-[var(--color-smoke)] mb-2 text-sm">
+            {{ 'COMPANY_REGISTER_ENTITY.IDENTITY_NUMBER' | translate }}
+          </p>
+          <p class="font-bold text-[var(--color-onyx)]">{{ companyRegisteredList?.ssn }}</p>
+        </div>
+
+        <div class="col-span-2">
+          <p class="text-[var(--color-smoke)] mb-2 text-sm">
+            {{ 'COMPANY_REGISTER_ENTITY.COMPANY_TYPE' | translate }}
+          </p>
+          <p class="font-bold text-[var(--color-onyx)]">
+            {{ getArAndEnProprety(companyRegisteredList, `companyType`) }}
+          </p>
+        </div>
+        
+
+        <div>
+          <p class="text-[var(--color-smoke)] mb-2 text-sm">
+            {{ 'COMPANY_REGISTER_ENTITY.OWNER_OR_CEO_NAME' | translate }}
+          </p>
+          <div class="relative w-full">
+            <input
+              pInputText
+              formControlName="ownerName"
+              class="peer"
+              type="text"
+              placeholder="{{ 'COMPANY_REGISTER_ENTITY.OWNER_OR_CEO_NAME' | translate }}"
+              fluid="true"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+            ></span>
+            <app-validation-messages [control]="getControl('ownerName')"> </app-validation-messages>
+          </div>
+        </div>
+
+        <div class="relative w-full">
+          <label
+            for="publicName"
+            class="text-sm font-normal text-[var(--color-onyx)] block mb-2 label"
+          >
+            {{ 'COMPANY_REGISTER_ENTITY.TRADE_NAME' | translate }}
+          </label>
+          <input
+            pInputText
+            id="publicName"
+            formControlName="publicName"
+            class="peer"
+            type="text"
+            fluid="true"
+          />
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+          ></span>
+          <app-validation-messages [control]="getControl('publicName')"> </app-validation-messages>
+        </div>
+        <div>
+          <div class="relative w-full">
+            <!-- <app-generic-astric [labelKey]="'COMPANY_REGISTER_ENTITY.BALADI_LICENSE_NUMBER'"></app-generic-astric> -->
+            <label
+              for="licanceCountryNumber"
+              class="text-sm font-normal text-[var(--color-onyx)] block mb-2 label"
+            >
+              {{ 'COMPANY_REGISTER_ENTITY.BALADI_LICENSE_NUMBER' | translate }}
+            </label>
+            <input
+              id="licanceCountryNumber"
+              pInputText
+              class="peer"
+              type="text"
+              formControlName="licanceCountryNumber"
+              fluid="true"
+              maxlength="14"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+            ></span>
+          </div>
+          @if (!getControl('licanceCountryNumber').hasError('whitespace')) {
+            <app-validation-messages [control]="getControl('licanceCountryNumber')">
+            </app-validation-messages>
+          } @else if (getControl('licanceCountryNumber').hasError('whitespace')) {
+            <span class="text-red-500 text-sm">
+              {{ 'COMMON.REQUIRED_FIELD' | translate }}
+            </span>
+          }
+        </div>
+      </div>
+    </article>
+  </section>
+  <div class="flex pt-6 justify-between">
+    <button type="button" class="btn cancel-btn" (click)="openDialogOnCancel()">
+      {{ 'COMMON.CANCEL' | translate }}
+    </button>
+    <p-button type="submit" label="{{ 'COMMON.NEXT' | translate }}" (click)="next()" />
+  </div>
+</form>

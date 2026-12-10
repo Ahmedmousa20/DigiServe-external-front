@@ -1,0 +1,63 @@
+<form [formGroup]="confirmationEmailForm">
+  <section>
+    <article>
+      <div class="grid grid-cols-1 md:grid-cols-2 items-end">
+        <div class="flex items-end gap-4">
+          <div class="relative w-full">
+            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'ACCOUNTS.GOVERNMENTAL.REGISTER.ENTITY_EMAIL' | translate }}
+            </label>
+            <input
+              class="peer"
+              pInputText
+              placeholder="{{ translate('البريد الإلكتروني للجهة', 'Entity Email') }}"
+              fluid="true"
+              formControlName="email"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+            ></span>
+          </div>
+
+          <button
+            class="btn black-btn"
+            type="button"
+            [disabled]="isEmailVerified()"
+            [class.disabled]="isEmailVerified()"
+            (click)="openEmailVerification()"
+          >
+            {{ 'ACCOUNTS.GOVERNMENTAL.REGISTER.VERIFY' | translate }}
+          </button>
+        </div>
+      </div>
+
+      @if (isEmailVerified()) {
+        <p class="text-[var(--bg-deep-emerald)] text-sm font-medium mt-2">
+          {{ 'ACCOUNTS.GOVERNMENTAL.REGISTER.EMAIL_VERIFIED' | translate }}
+        </p>
+      }
+    </article>
+  </section>
+
+  <div class="flex pt-10 justify-between">
+    <button class="btn cancel-btn" type="button" (click)="cancel()">
+      {{ 'ACCOUNTS.GOVERNMENTAL.REGISTER.CANCEL' | translate }}
+    </button>
+
+    <div class="flex items-center gap-4">
+      <p-button
+        label="{{ 'ACCOUNTS.GOVERNMENTAL.REGISTER.PREVIOUS' | translate }}"
+        severity="secondary"
+        type="button"
+        (click)="previous()"
+      />
+      <p-button
+        label="{{ 'ACCOUNTS.GOVERNMENTAL.REGISTER.NEXT' | translate }}"
+        type="button"
+        [disabled]="!isEmailVerified()"
+        (click)="nextStep()"
+      />
+    </div>
+  </div>
+</form>

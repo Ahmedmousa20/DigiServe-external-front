@@ -1,0 +1,107 @@
+<div class="custom-styling-example">
+  <h1>Custom Styling Example</h1>
+  <p class="intro-text">
+    This example demonstrates how to customize the FileUploadComponent's appearance using the 
+    <code>customClass</code> input and custom CSS. Each section below shows a different visual theme.
+  </p>
+
+  <!-- Blue Theme Section -->
+  <section class="theme-section">
+    <h2>Blue Theme</h2>
+    <p class="section-description">
+      A professional blue color scheme with custom borders and hover effects.
+      Uses the <code>customClass="theme-blue"</code> input.
+    </p>
+    
+    <!-- 
+      customClass input: Applies the 'theme-blue' CSS class to the component container
+      This allows us to override default colors and styling
+    -->
+    <app-file-upload
+      [customClass]="'theme-blue'"
+      [multiple]="true"
+      [maxFileCount]="5"
+      [(files)]="blueThemeFiles"
+      uploadZoneText="Drop your files here"
+      uploadZoneSubText="or click to browse (Max 5 files, 10MB each)"
+      (filesSelected)="onBlueThemeFilesSelected($event)"
+      (validationError)="onBlueThemeValidationError($event)">
+    </app-file-upload>
+  </section>
+
+  <!-- Minimal Theme Section -->
+  <section class="theme-section">
+    <h2>Minimal Theme</h2>
+    <p class="section-description">
+      A clean, minimalist design with reduced visual decoration and compact spacing.
+      Uses the <code>customClass="theme-minimal"</code> input.
+    </p>
+    
+    <!-- 
+      customClass input: Applies the 'theme-minimal' CSS class
+      This theme uses simplified styling with less padding and borders
+    -->
+    <app-file-upload
+      [customClass]="'theme-minimal'"
+      [multiple]="true"
+      [maxFileCount]="3"
+      [(files)]="minimalThemeFiles"
+      uploadZoneText="Upload Files"
+      uploadZoneSubText="Max 10MB per file"
+      (filesSelected)="onMinimalThemeFilesSelected($event)"
+      (validationError)="onMinimalThemeValidationError($event)">
+    </app-file-upload>
+  </section>
+
+  <!-- RTL Layout Section -->
+  <section class="theme-section rtl-section" dir="rtl">
+    <h2>تخطيط من اليمين إلى اليسار (RTL)</h2>
+    <p class="section-description">
+      مثال على التخطيط من اليمين إلى اليسار مع النص العربي.
+      يستخدم <code>dir="rtl"</code> على العنصر الحاوي.
+    </p>
+    
+    <!-- 
+      RTL layout: Applied using dir="rtl" on the parent section
+      The component automatically mirrors its layout for RTL languages
+      customClass input: Applies the 'theme-rtl' CSS class for RTL-specific styling
+    -->
+    <app-file-upload
+      [customClass]="'theme-rtl'"
+      [multiple]="true"
+      [maxFileCount]="5"
+      [(files)]="rtlThemeFiles"
+      uploadZoneText="قم بإسقاط ملفاتك هنا"
+      uploadZoneSubText="أو انقر للتصفح (الحد الأقصى 5 ملفات، 10 ميجابايت لكل منها)"
+      (filesSelected)="onRtlThemeFilesSelected($event)"
+      (validationError)="onRtlThemeValidationError($event)">
+    </app-file-upload>
+  </section>
+
+  <!-- Styling Tips Section -->
+  <section class="tips-section">
+    <h2>Styling Tips</h2>
+    <ul>
+      <li>
+        <strong>Use customClass:</strong> The <code>customClass</code> input adds a CSS class to the 
+        component's root container, allowing you to scope your custom styles.
+      </li>
+      <li>
+        <strong>CSS Variables:</strong> The component uses CSS variables (e.g., <code>--bg-forest-green</code>) 
+        that you can override in your custom theme.
+      </li>
+      <li>
+        <strong>Target Specific Elements:</strong> Use class selectors like <code>.upload-zone</code>, 
+        <code>.file-item</code>, and <code>.file-actions</code> to style specific parts.
+      </li>
+      <li>
+        <strong>RTL Support:</strong> Apply <code>dir="rtl"</code> to a parent element to enable 
+        right-to-left layout. The component handles mirroring automatically.
+      </li>
+      <li>
+        <strong>Maintain Accessibility:</strong> When customizing, ensure sufficient color contrast 
+        (WCAG AA: 4.5:1 for text, 3:1 for UI components) and visible focus indicators.
+      </li>
+    </ul>
+  </section>
+</div>

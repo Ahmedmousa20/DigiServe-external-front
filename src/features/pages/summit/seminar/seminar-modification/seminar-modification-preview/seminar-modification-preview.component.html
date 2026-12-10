@@ -1,0 +1,235 @@
+
+<div class="edit-request-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+    <p-breadcrumb class="max-w-full" [model]="items" [home]="home" />
+    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">
+      {{ 'REQUEST_DEATAILS.REQUEST_DETAILS_TITLE' | translate }}
+    </h3>
+  </div>
+
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6">
+    <app-request-info [userProfile]="userProfile" [requestInfo]="requestInfo"></app-request-info>
+
+    <!-- <app-modification-main-request-details
+      [data]="seminar"
+      [parentApplicationNumber]="modification?.parentApplicationNumber"
+      (navigate)="navigateToParent()"
+    ></app-modification-main-request-details> -->
+
+    <div class="mb-6">
+      <p-accordion value="0" class="flex flex-col gap-10">
+        <p-accordion-panel value="0">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'INFORMATIVE.EVENT_NAME' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <app-summit-modification-event-name
+              [data]="modification"
+            ></app-summit-modification-event-name>
+          </p-accordion-content>
+        </p-accordion-panel>
+      </p-accordion>
+
+      <p-tabs [(value)]="tabValue">
+        <p-tablist class="my-2">
+          <p-tab value="0">{{ 'REQUEST_DEATAILS.REQUEST_DATA' | translate }}</p-tab>
+          <p-tab value="1">{{ 'REQUEST_DEATAILS.DECISIONS_HISTORY' | translate }}</p-tab>
+          <p-tab value="2">{{ 'REQUEST_DEATAILS.SADAD_INVOICE_DETAILS' | translate }}</p-tab>
+          <!-- <p-tab value="3">{{ 'REQUEST_DEATAILS.AUDIT_ARCHIVES' | translate }}</p-tab> -->
+          <!-- <p-tab value="4">{{ 'CALENDAR_DISPLAY.TITLE' | translate }}</p-tab> -->
+        </p-tablist>
+        <p-tabpanels>
+          <p-tabpanel value="0">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.MODIFICATION_TYPE_AND_REASON_TITLE' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-modification-reason [data]="modification"></app-modification-reason>
+                </p-accordion-content>
+              </p-accordion-panel>
+
+              <app-date
+                [data]="modification?.summitDate"
+                *ngIf="modification?.summitModifyToggle?.isDateChanged"
+              ></app-date>
+
+              <p-accordion-panel value="3" *ngIf="modification?.summitModifyToggle?.isPlaceChanged">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.HOSTING_LOCATION' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-modification-location [data]="modification"></app-modification-location>
+                </p-accordion-content>
+              </p-accordion-panel>
+              <p-accordion-panel value="6">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.ATTACHMENTS' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+                    <div *ngIf="modificationPlace?.isLocationCategoryPermenant !== false">
+                      <span class="text-[var(--color-smoke)] text-sm">
+                        {{ 'REQUEST_DEATAILS.EVENT_LOCATION_BOOKING' | translate }}
+                      </span>
+                      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                        <app-attachment-one-file-preview
+                          [fileName]="modificationPlace?.bokkEventLocationDocId ?? modification?.bokkEventLocationDocId"
+                          [showView]="true"
+                          [fileUrl]="modificationPlace?.bokkEventLocationDocId ?? modification?.bokkEventLocationDocId"
+                        >
+                        </app-attachment-one-file-preview>
+                      </h5>
+                    </div>
+
+                    <div *ngIf="modificationPlace?.isLocationCategoryPermenant !== false">
+                      <span class="text-[var(--color-smoke)] text-sm">
+                        {{ 'INFORMATIVE.EVENT_GENERAL_PLAN' | translate }}
+                      </span>
+                      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                        <app-attachment-one-file-preview
+                          [fileName]="modificationPlace?.generalEventPlanDocId"
+                          [showView]="true"
+                          [fileUrl]="modificationPlace?.generalEventPlanDocId"
+                        >
+                        </app-attachment-one-file-preview>
+                      </h5>
+                    </div>
+
+                    <div
+                      *ngIf="
+                        modificationPlace?.isLocationCategoryPermenant === false &&
+                        modificationPlace?.municipalLicenseDocId
+                      "
+                    >
+                      <span class="text-[var(--color-smoke)] text-sm">
+                        {{ 'REQUEST_DEATAILS.MUNICIPAL_APPROVAL' | translate }}
+                      </span>
+                      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                        <app-attachment-one-file-preview
+                          [fileName]="modificationPlace?.municipalLicenseDocId"
+                          [showView]="true"
+                          [fileUrl]="modificationPlace?.municipalLicenseDocId"
+                        >
+                        </app-attachment-one-file-preview>
+                      </h5>
+                    </div>
+
+                    <div
+                      *ngIf="
+                        modificationPlace?.isLocationCategoryPermenant === false &&
+                        modificationPlace?.eventLayoutDocId
+                      "
+                    >
+                      <span class="text-[var(--color-smoke)] text-sm">
+                        {{ 'REQUEST_DEATAILS.EVENT_ENGINEERING_PLAN' | translate }}
+                      </span>
+                      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                        <app-attachment-one-file-preview
+                          [fileName]="modificationPlace?.eventLayoutDocId"
+                          [showView]="true"
+                          [fileUrl]="modificationPlace?.eventLayoutDocId"
+                        >
+                        </app-attachment-one-file-preview>
+                      </h5>
+                    </div>
+
+                    <div
+                      *ngIf="
+                        modificationPlace?.isLocationCategoryPermenant === false &&
+                        modificationPlace?.siteOwnerApprovalDocId
+                      "
+                    >
+                      <span class="text-[var(--color-smoke)] text-sm">
+                        {{ 'REQUEST_DEATAILS.SITE_OWNER_APPROVAL_DOC_ID' | translate }}
+                      </span>
+                      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                        <app-attachment-one-file-preview
+                          [fileName]="modificationPlace?.siteOwnerApprovalDocId"
+                          [showView]="true"
+                          [fileUrl]="modificationPlace?.siteOwnerApprovalDocId"
+                        >
+                        </app-attachment-one-file-preview>
+                      </h5>
+                    </div>
+                  </div>
+                </p-accordion-content>
+              </p-accordion-panel>
+              <p-accordion-panel value="4">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.DECLARATIONS_AND_APPROVALS' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-exhibition-modification-decision-and-agreement
+                    [data]="modification"
+                  ></app-exhibition-modification-decision-and-agreement>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+
+          <p-tabpanel value="1">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.DECISIONS_HISTORY' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-decision-log-tab
+                    [logs]="modification?.requestActionLogs"
+                  ></app-decision-log-tab>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+
+          <p-tabpanel value="2">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.ACC_INVOICE_DETAILS_TITLE' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-pill-payment-tab [invoice]="modification?.invoice"></app-pill-payment-tab>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+          <!-- <p-tabpanel value="4">
+            <app-calendar-display-tab
+              #calendarTab
+              (calendarRequestChanged)="calendarRequestState = $event"
+              [request]="calendarRequest"
+              [editable]="canEditCalendar"
+            ></app-calendar-display-tab>
+          </p-tabpanel> -->
+        </p-tabpanels>
+      </p-tabs>
+    </div>
+    <app-action-buttons
+      [config]="actionButtonsConfig"
+      [primaryActionLabel]="calendarPrimaryActionLabel"
+      [primaryActionDisabled]="!!calendarTab?.submitBlocked"
+      (primaryActionClicked)="calendarTab?.requestShowOnCalendar()"
+      [dangerActionLabel]="calendarDangerActionLabel"
+      (dangerActionClicked)="calendarTab?.removeFromCalendar()"
+      (actionPerformed)="onActionPerformed($event)"
+    >
+    </app-action-buttons>
+  </div>
+</div>

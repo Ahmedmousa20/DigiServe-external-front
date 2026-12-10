@@ -1,0 +1,118 @@
+<form *ngIf="form" [formGroup]="form">
+  <section class="pt-6 rounded-2xl bg-[var(--bg-white)]">
+    <article>
+      <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div>
+          <div class="relative date">
+            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'LECTURE.LICENSE_TYPE.START_DATE_OF_LECT' | translate }}
+            </label>
+            <p-datepicker
+              [hourFormat]="'12'"
+              [iconDisplay]="'input'"
+              [placeholder]="'LECTURE.LICENSE_TYPE.START_DATE_OF_LECT' | translate"
+              [showIcon]="true"
+              class="peer block w-full"
+              id="date"
+              inputId="icondisplay"
+              formControlName="issueDateGregorian"
+              [minDate]="minStartDate"
+              appendTo="body"
+            >
+              <ng-template pTemplate="inputicon">
+                <img alt="" src="assets/icons/calender-icon.svg" />
+              </ng-template>
+            </p-datepicker>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <app-validation-messages
+            [control]="getControl('issueDateGregorian')"
+          ></app-validation-messages>
+        </div>
+        <div class="relative date higri">
+          <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'INFORMATIVE.START_DATE_HIJRI' | translate }}
+          </label>
+          <div>
+            <img alt="" src="assets/icons/calender-icon.svg" />
+            <input
+              pInputText
+              type="text"
+              class="peer block w-full"
+              readonly
+              [placeholder]="'INFORMATIVE.PLACE_HOLDER_HIGRI' | translate"
+              formControlName="issueDateHijri"
+              value="{{ form.value.issueDateHijri ? ' ' + form.value.issueDateHijri + '' : '' }}"
+            />
+          </div>
+        </div>
+        <div>
+          <div class="relative time">
+            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'INFORMATIVE.TIME_FROM' | translate }}
+            </label>
+            <p-datepicker
+              [hourFormat]="'12'"
+              [iconDisplay]="'input'"
+              [placeholder]="'INFORMATIVE.TIME_FROM' | translate"
+              [showIcon]="true"
+              [timeOnly]="true"
+              class="peer block w-full"
+              id="time-pick-from"
+              inputId="icondisplay"
+              name="time-pick-from"
+              formControlName="issueAppointment"
+              appendTo="body"
+            >
+              <ng-template pTemplate="inputicon">
+                <img alt="" src="assets/icons/time-icon.svg" />
+              </ng-template>
+            </p-datepicker>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <app-validation-messages
+            [control]="getControl('issueAppointment')"
+          ></app-validation-messages>
+        </div>
+        <div>
+          <div class="relative time">
+            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'INFORMATIVE.TIME_TO' | translate }}
+            </label>
+            <p-datepicker
+              [hourFormat]="'12'"
+              [iconDisplay]="'input'"
+              [placeholder]="'INFORMATIVE.TIME_TO' | translate"
+              [showIcon]="true"
+              [timeOnly]="true"
+              class="peer block w-full"
+              id="time-pick-from"
+              inputId="icondisplay"
+              name="time-pick-from"
+              formControlName="dueAppointment"
+              appendTo="body"
+            >
+              <ng-template pTemplate="inputicon">
+                <img alt="" src="assets/icons/time-icon.svg" />
+              </ng-template>
+            </p-datepicker>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <app-validation-messages
+            [control]="getControl('dueAppointment')"
+          ></app-validation-messages>
+        </div>
+      </div>
+    </article>
+  </section>
+</form>

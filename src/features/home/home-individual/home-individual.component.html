@@ -1,0 +1,31 @@
+<div class="home-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+  <div class="p-10 rounded-2xl bg-[var(--bg-white)]">
+    <h1 class="text-2xl font-bold text-[24px] sm:text-[32px] md:text-[48px] mb-5 text-[var(--color-charcoal)]">
+      {{ 'HOME_INDIVIDUAL.USER_MANAGEMENT' | translate }}
+    </h1>
+    <p class="text-xl sm:text-xl lg:text-2xl text-[var(--color-smoke)]">
+      {{ 'HOME_INDIVIDUAL.USER_MANAGEMENT_NOTE' | translate }}
+    </p>
+
+    <div class="mt-8 pt-8 border-t border-[var(--border-silver)] pb-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+        @for (item of list; track $index) {
+        <div class="border border-[var(--border-silver)] rounded-2xl p-8">
+          <div class="flex flex-col gap-6 items-start h-full">
+            <div class="bg-[var(--bg-mint-cloud)] rounded-lg p-3">
+              <img src="/assets/icons/account-type-icon.svg" alt="" />
+            </div>
+            <h3 class="text-xl font-bold text-[var(--color-charcoal)]">
+              {{ item.getName() }}
+            </h3>
+            <button class="btn green-btn mt-auto" (click)="navigateToRegister(item)"
+              [disabled]="canApplyOnThisType(item)" [ngClass]="{'disabled': canApplyOnThisType(item)}">
+              {{ 'HOME_INDIVIDUAL.BTN' + item.id | translate }}
+            </button>
+          </div>
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

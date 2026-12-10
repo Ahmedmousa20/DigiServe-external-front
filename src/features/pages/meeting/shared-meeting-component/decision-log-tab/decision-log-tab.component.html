@@ -1,0 +1,81 @@
+<div class="p-4 bg-[var(--bg-soft-gray)]">
+  <div>
+    <div class="flex items-start gap-3 card-item-step" *ngFor="let item of logs">
+      <div class="flex-shrink-0 mt-1">
+        <div
+          class="w-6 h-6 bg-[#1b8354] text-white rounded-full flex items-center justify-center relative z-[9]"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M13.012 3.972a.5.5 0 0 1 .016.707l-7 7.334a.5.5 0 0 1-.715.008L2.979 9.688a.5.5 0 0 1 .708-.708l1.971 1.972 6.647-6.963a.5.5 0 0 1 .707-.017z"
+              fill="#161616"
+              stroke="#fff"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+      </div>
+
+      <div class="flex-1 text-sm text-gray-800">
+        <p>
+          <span class="font-semibold">
+            {{
+              (isCurrentLanguageEn() ? item?.actionType?.name : item?.actionType?.nameAr) ||
+                ('COMMON.NO_DATA' | translate)
+            }}
+          </span>
+        </p>
+
+        <p *ngIf="canDisplayActorInformation(item)">
+          {{
+            (isCurrentLanguageEn()
+              ? item?.creationUser?.fullNameEn
+              : item?.creationUser?.fullNameAr) || ('COMMON.NO_DATA' | translate)
+          }}
+          <br />
+          <span class="text-gray-500">
+            ({{ translate(item, 'roleName') || ('COMMON.NO_DATA' | translate) }})
+          </span>
+        </p>
+
+        <p class="text-gray-400 text-xs mt-4">
+          {{
+            item?.creationDate
+              ? (item?.creationDate | date: 'dd/MM/yyyy HH:mm')
+              : ('COMMON.NO_DATA' | translate)
+          }}
+        </p>
+
+        <p>
+          {{
+            (isCurrentLanguageEn() ? item?.status?.name : item?.status?.nameAr) ||
+              ('COMMON.NO_DATA' | translate)
+          }}
+        </p>
+
+        <button
+          type="button"
+          class="text-green-600 text-xs mt-6 inline-block underline mb-4"
+          (click)="openNotes(item)"
+          *ngIf="canOpenNotes(item)"
+        >
+          {{ 'MEETING.DECISION_LOG.VIEW_NOTES' | translate }}
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="!logs?.length" class="text-[var(--color-smoke)] text-sm">
+      {{ 'COMMON.NO_DATA' | translate }}
+    </div>
+  </div>
+</div>

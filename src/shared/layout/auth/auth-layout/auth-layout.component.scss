@@ -1,0 +1,16 @@
+section {
+  background-image: url('/assets/bg/auth-bg.png');
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+  article {
+    flex: 1;
+    background-position: bottom;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}

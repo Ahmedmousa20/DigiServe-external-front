@@ -1,0 +1,66 @@
+{
+  "FILE_UPLOAD": {
+    "UPLOAD_ZONE": {
+      "TITLE": "ملفات اخرى للفعالية (اختياري)",
+      "BUTTON_LABEL": "تصفح الملفات",
+      "SUBTITLE": "الحد الأقصى لعدد الملفات هو {{maxFileCount}} ،الحد الأقصى لحجم الملف المسموح به هو {{maxFileSize}} ميجابايت وتشمل الصيغ المدعومة",
+      "DOC_IMAGE_UPLOAD_FORMATES": "{{acceptedFormats}}",
+      "SUPPORTED_FORMATS": "الصيغ المدعومة: {{acceptedFormats}}",
+      "CLICK_OR_DRAG": "انقر أو اسحب الملفات هنا",
+      "CLICK_TO_SELECT": "انقر لاختيار الملفات",
+      "SELECT_FILE": "اختر ملف للتحميل",
+      "SELECT_FILES": "اختر ملفات للتحميل",
+      "BROWSE_FILES": "تصفح الملفات"
+    },
+    "STATUS": {
+      "PENDING": "في انتظار التحميل",
+      "UPLOADING": "جاري التحميل",
+      "UPLOADING_PROGRESS": "جاري التحميل {{progress}}%",
+      "SUCCESS": "تم التحميل بنجاح",
+      "ERROR": "فشل التحميل",
+      "DOWNLOADING": "جاري التنزيل",
+      "DOWNLOADABLE": "يمكن التنزيل"
+    },
+    "ACTIONS": {
+      "DOWNLOAD": "تنزيل الملف",
+      "DELETE": "حذف الملف",
+      "UPLOAD": "تحميل"
+    },
+    "VALIDATION": {
+      "FILE_SIZE_EXCEEDED": "حجم الملف {{fileName}} يتجاوز الحد الأقصى المسموح به ({{maxSize}} ميجابايت)",
+      "INVALID_FILE_TYPE": "نوع الملف {{fileName}} غير مسموح به. الأنواع المسموحة: {{acceptedTypes}}",
+      "MAX_FILES_EXCEEDED": "تم الوصول إلى الحد الأقصى للملفات ({{maxFileCount}}). لا يمكن إضافة المزيد من الملفات",
+      "MAX_FILES_EXCEEDED_WITH_REMAINING": "يمكن إضافة {{remainingSlots}} ملف فقط. الحد الأقصى: {{maxFileCount}}",
+      "FILE_ALREADY_EXISTS": "يوجد ملف بالفعل. يرجى حذف الملف الحالي قبل إضافة ملف جديد",
+      "CANNOT_DOWNLOAD_NO_ID": "لا يمكن تنزيل الملف {{fileName}}: معرف المرفق غير موجود"
+    },
+    "ERRORS": {
+      "UPLOAD_FAILED": "فشل تحميل الملفات",
+      "DOWNLOAD_FAILED": "فشل تنزيل الملف {{fileName}}",
+      "DELETE_FAILED": "فشل حذف الملف من الخادم",
+      "LOAD_EXISTING_FAILED": "فشل تحميل الملفات الموجودة"
+    },
+    "ANNOUNCEMENTS": {
+      "FILE_REMOVED": "تم حذف الملف {{fileName}}",
+      "FILE_SELECTED_SINGLE": "تم اختيار ملف واحد",
+      "FILE_SELECTED_MULTIPLE": "تم اختيار {{count}} ملفات",
+      "FILE_UPLOADED_SINGLE": "تم تحميل ملف واحد",
+      "FILE_UPLOADED_MULTIPLE": "تم تحميل {{count}} ملفات",
+      "FILE_UPLOADING": "جاري تحميل {{fileName}}",
+      "FILE_UPLOAD_SUCCESS": "تم تحميل {{fileName}} بنجاح",
+      "FILE_UPLOAD_ERROR": "فشل تحميل {{fileName}}",
+      "FILE_DOWNLOADING": "جاري تنزيل {{fileName}}",
+      "FILE_DOWNLOAD_SUCCESS": "تم تنزيل {{fileName}} بنجاح",
+      "FILE_DOWNLOAD_ERROR": "فشل تنزيل {{fileName}}"
+    },
+    "ARIA": {
+      "VALIDATION_ERROR": "خطأ في التحقق: {{message}}",
+      "FILE_LIST": "قائمة الملفات المحملة. عدد الملفات: {{count}}",
+      "UPLOAD_ZONE_DESCRIPTION": "منطقة تحميل الملفات. الوضع: {{mode}}. الحد الأقصى لحجم الملف: {{maxSize}} ميجابايت. الحد الأقصى لعدد الملفات: {{maxCount}}. الأنواع المسموحة: {{types}}. {{dragDropText}}",
+      "MODE_SINGLE": "واحد",
+      "MODE_MULTIPLE": "متعدد",
+      "SUPPORTING_ATTACHMENTS": "المرفقات الداعمة للفعالية",
+      "REQUIRED_FILES": "الملفات المطلوبة"
+    }
+  }
+}

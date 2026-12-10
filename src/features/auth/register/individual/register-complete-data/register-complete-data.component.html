@@ -1,0 +1,91 @@
+<section
+  class="my-20 rounded-2xl shadow-[0_8px_8px_-4px_rgba(16,24,40,0.03),_0_20px_24px_-4px_rgba(16,24,40,0.08)] bg-[var(--bg-white)] px-6 py-8 sm:px-10 sm:py-12 md:px-16 md:py-12 lg:px-20 lg:py-12"
+>
+  <header>
+    <h1
+      class="text-[var(--color-onyx)] text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-4"
+    >
+      {{ 'INDIVIDUAL_REGISTER.USER_CLASSIFICATION' | translate }}
+    </h1>
+  </header>
+  <article>
+    <div>
+      <!-- هام: استخدم currentStep بدلاً من 1 ثابت -->
+      <p-stepper [value]="currentStep" class="basis-[50rem]">
+        <p-step-list>
+          <p-step [value]="1" [class.step-completed]="isStepCompleted(1)">
+            {{ 'INDIVIDUAL_REGISTER.FILL_DATA' | translate }}
+          </p-step>
+          <p-step [value]="2" [class.step-completed]="isStepCompleted(2)">
+            {{ 'INDIVIDUAL_REGISTER.VERIFY' | translate }}
+          </p-step>
+          <p-step [value]="3" [class.step-completed]="isStepCompleted(3)"> </p-step>
+        </p-step-list>
+        <p-step-panels>
+          <!-- STEP 1 -->
+          <p-step-panel [value]="1">
+            <ng-template #content let-activateCallback="activateCallback">
+              <app-register-not-saudi></app-register-not-saudi>
+
+              <div class="flex pt-6 justify-between">
+                <button class="btn cancel-btn" (click)="onCancel()">
+                  {{ 'COMMON.CANCEL' | translate }}
+                </button>
+                <p-button label="{{ 'COMMON.NEXT' | translate }}" (onClick)="onNextStep1()" />
+              </div>
+            </ng-template>
+          </p-step-panel>
+        
+          <p-step-panel [value]="2">
+            <ng-template #content let-activateCallback="activateCallback">
+              <app-register-verify #verifyComponent></app-register-verify>
+
+              <div class="flex pt-6 justify-between">
+                <button class="btn cancel-btn" (click)="onCancel()">
+                  {{ 'COMMON.CANCEL' | translate }}
+                </button>
+                <div class="flex gap-2">
+                  <p-button
+                    label="{{ 'COMMON.PREVIOUS' | translate }}"
+                    severity="secondary"
+                    (onClick)="navigateToStep(1); activateCallback(1)"
+                  />
+                  <p-button
+                    label="{{ 'COMMON.NEXT' | translate }}"
+                    (onClick)="onNextStep2(verifyComponent)"
+                    [disabled]="!verifyComponent.formValid()"
+                  />
+                </div>
+              </div>
+            </ng-template>
+          </p-step-panel>
+
+          <p-step-panel [value]="3">
+            <ng-template #content let-activateCallback="activateCallback">
+              <app-register-terms-conditions
+                (termsAcceptedChange)="onTermsChange($event)"
+              ></app-register-terms-conditions>
+
+              <div class="flex pt-6 justify-between">
+                <button class="btn cancel-btn" (click)="onCancel()">
+                  {{ 'COMMON.CANCEL' | translate }}
+                </button>
+                <div class="flex gap-2">
+                  <p-button
+                    label="{{ 'COMMON.PREVIOUS' | translate }}"
+                    severity="secondary"
+                    (onClick)="navigateToStep(2); activateCallback(2)"
+                  />
+                  <p-button
+                    label="{{ 'COMMON.REGISTER' | translate }}"
+                    (onClick)="completeRegistration()"
+                  />
+                </div>
+              </div>
+            </ng-template>
+          </p-step-panel>
+        </p-step-panels>
+      </p-stepper>
+    </div>
+  </article>
+</section>

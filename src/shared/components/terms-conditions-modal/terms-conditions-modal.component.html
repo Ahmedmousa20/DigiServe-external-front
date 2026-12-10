@@ -1,0 +1,66 @@
+<div class="modal-container">
+  <div class="p-6">
+    <!-- Close button -->
+    <button class="block ms-auto" (click)="close()" type="button">
+      <i class="pi pi-times"></i>
+    </button>
+
+    <h3 class="text-[#1f2a37] font-[600] mb-4 text-lg sm:text-xl">
+      <svg
+        width="40"
+        height="40"
+        viewBox="0 0 40 40"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M19.014 37.92c-3.683 0-7.547-.093-10.264-.252-2.27-.133-4.115-1.305-5.333-3.391-.968-1.66-1.315-3.517-1.315-4.704-.026-2.088-.018-6.25-.01-10.68v-.195c.005-2.37.01-4.821.01-7.09 0-7.77 4.883-9.011 7.038-9.18.435-.061 3.56-.476 7.57-.308a1.25 1.25 0 1 1-.105 2.498c-3.985-.166-7.115.287-7.146.292a.843.843 0 0 1-.094.01C7.192 5.077 4.6 6.365 4.6 11.61c0 2.27-.005 4.723-.01 7.095l-.001.784c-.008 4.197-.015 8.076.011 10.07 0 1.144.729 5.406 4.294 5.614 5.111.297 14.32.364 18.531.002l.017-.001.018-.002c.039-.002 3.819-.26 4.252-3.99.435-3.742.405-6.472.393-7.5 0-.077 0-.144-.002-.202v-.12a1.25 1.25 0 0 1 2.5 0c0 .073 0 .172.002.293v.015c.012 1.083.043 3.922-.41 7.802-.536 4.622-4.523 6.072-6.573 6.195-2.056.175-5.26.252-8.61.252l.002.003z"
+          fill="#161616"
+        />
+        <path
+          d="M26.634 15.445h-.065a1.248 1.248 0 0 1-1.053-.69c-.722-1.445-1.425-2.168-1.433-2.175a1.25 1.25 0 0 1 1.768-1.768c.06.06.412.421.878 1.09 1.085-1.405 2.784-3.28 4.489-3.885a1.25 1.25 0 0 1 .835 2.355c-1.417.501-3.429 3.021-4.364 4.491a1.25 1.25 0 0 1-1.055.58v.002z"
+          fill="#161616"
+        />
+        <path
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+          d="M18.734 11.695c0 5.285 4.304 9.584 9.592 9.584s9.592-4.299 9.592-9.584c0-5.285-4.304-9.583-9.592-9.583s-9.592 4.298-9.592 9.583zm2.5 0c0-3.905 3.182-7.083 7.092-7.083 3.91 0 7.092 3.178 7.092 7.083 0 3.905-3.182 7.084-7.092 7.084-3.91 0-7.092-3.179-7.092-7.084z"
+          fill="#161616"
+        />
+        <path
+          d="M18.3 22.945h-6.666a1.25 1.25 0 0 1 0-2.5h6.667a1.25 1.25 0 0 1 0 2.5zM11.634 29.612h13.333a1.25 1.25 0 0 0 0-2.5H11.634a1.25 1.25 0 0 0 0 2.5z"
+          fill="#161616"
+        />
+      </svg>
+
+      {{ 'TermsConditions.TITLE' | translate }}
+    </h3>
+
+    <article class="p-4 rounded-lg border border-[#d2d6db] bg-[#f9fafb] flex flex-col gap-4 text-[#384250] font-[500]">
+      <p >
+        {{ 'TermsConditions.DESCRIPTION' | translate }}
+      </p>
+      <p >
+        {{ 'TermsConditions.ACCEPTANCE' | translate }}
+      </p>
+      <p >
+        {{ 'TermsConditions.REGISTRATION_AND_PARTICIPATION' | translate }}
+      </p>
+      <p >
+        {{ 'TermsConditions.INTELLECTUAL_PROPERTY' | translate }}
+      </p>
+      <p >
+        {{ 'TermsConditions.GENERAL_CONDUCT' | translate }}
+      </p>
+    </article>
+
+    <div class="actions mt-6 flex items-center justify-between gap-4">
+      <button class="btn cancel-btn" (click)="close()" type="button">
+        {{ 'COMMON.CANCEL' | translate }}
+      </button>
+      <button class="btn green-btn" (click)="accept()" type="button">
+        {{ 'COMMON.ACCEPT' | translate }}
+      </button>
+    </div>
+  </div>
+</div>

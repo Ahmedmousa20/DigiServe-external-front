@@ -1,0 +1,114 @@
+@if(invoice) {
+<div class="p-4 bg-[var(--bg-soft-gray)]">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <!-- رقم الفاتورة -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'workshopRequest.invoice.invoiceNumber' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ invoice?.invoiceNumber ?? '-------' }}
+      </h5>
+    </div>
+
+    <!-- هل الفاتورة مدفوعة -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'workshopRequest.invoice.isPaid' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{
+          invoice?.isPaid === true
+            ? ('common.yes' | translate)
+            : invoice?.isPaid === false
+              ? ('common.no' | translate)
+              : '-------'
+        }}
+      </h5>
+    </div>
+
+    <!-- القيمة -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'workshopRequest.invoice.amount' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ invoice?.amount ?? '-------' }}
+      </h5>
+    </div>
+
+    <!-- تاريخ الدفع -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'workshopRequest.invoice.paymentDate' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ invoice?.paymentDate ? (invoice.paymentDate | date: 'dd/MM/yyyy') : '-------' }}
+      </h5>
+    </div>
+
+    <!-- المبلغ المستحق -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'workshopRequest.invoice.amountDue' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ invoice?.amountDue ?? '-------' }}
+      </h5>
+    </div>
+
+    <!-- البنك -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'workshopRequest.invoice.bank' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ invoice?.fkBankId ?? '-------' }}
+      </h5>
+    </div>
+
+    <!-- حساب الفاتورة -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'workshopRequest.invoice.invoiceAccount' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ invoice?.invoiceAccount ?? '-------' }}
+      </h5>
+    </div>
+
+    <!-- تاريخ الاستحقاق -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'workshopRequest.invoice.dueDate' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ invoice?.dueDate ? (invoice.dueDate | date: 'dd/MM/yyyy') : '-------' }}
+      </h5>
+    </div>
+
+    <!-- تاريخ الانتهاء -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'workshopRequest.invoice.expiryDate' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ invoice?.expiryDate ? (invoice.expiryDate | date: 'dd/MM/yyyy') : '-------' }}
+      </h5>
+    </div>
+
+    <!-- ملاحظات -->
+    <div class="lg:col-span-3">
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'workshopRequest.invoice.note' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ invoice?.note ?? '-------' }}
+      </h5>
+    </div>
+  </div>
+</div>
+}
+@else {
+  <app-invoice-empty-state></app-invoice-empty-state>
+}

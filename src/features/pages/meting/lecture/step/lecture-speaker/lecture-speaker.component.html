@@ -1,0 +1,276 @@
+<form [formGroup]="form">
+  <section class="p-6 rounded-2xl bg-[var(--bg-white)]">
+    <header>
+      <h4
+        class="text-[var(--color-charcoal)] pb-[18px] font-bold text-2xl mb-8 border-b border-[var(--border-silver)]"
+      >
+        بيانات المتحدث
+      </h4>
+    </header>
+    <article>
+      <div
+        class="px-6 py-4 rounded-lg border border-[var(--bg-slate-light)] bg-[var(--bg-white)] mb-12 flex flex-col sm:flex-row gap-3 border-s-8 border-s-[var(--border-light-blue)]"
+      >
+        <div>
+          <svg
+            width="40"
+            height="40"
+            viewBox="0 0 40 40"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M0 20C0 8.954 8.954 0 20 0s20 8.954 20 20-8.954 20-20 20S0 31.046 0 20z"
+              fill="#EFF8FF"
+            />
+            <path
+              d="m19.577 19.793-.207-.001a.625.625 0 1 1 0-1.25h.028c.171 0 .356 0 .512.02.183.025.416.089.613.285.197.197.26.43.284.613.021.156.021.34.021.512v4.195a.625.625 0 1 1-1.25 0v-4.374zM19.995 15.834a.833.833 0 0 0 0 1.666h.007a.833.833 0 0 0 0-1.666h-.007z"
+              fill="#175CD3"
+            />
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M11.043 20a8.958 8.958 0 1 0 17.917 0 8.958 8.958 0 0 0-17.917 0zm8.958 7.709a7.708 7.708 0 1 1 0-15.417 7.708 7.708 0 0 1 0 15.417z"
+              fill="#175CD3"
+            />
+          </svg>
+        </div>
+        <div>
+          <h4 class="text-[var(--color-charcoal)] mb-2 font-bold">ضوابط اضافة متحدث للفعالية</h4>
+          <ul class="text-[var(--text-color)]">
+            <li>يُسمح بإضافة متحدث واحد فقط ضمن بيانات المحاضرة.</li>
+          </ul>
+        </div>
+      </div>
+      <!-- <div class="mb-6">
+        <label class="text-[var(--color-smoke)] text-sm block mb-2">
+          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+          اختيار متحدث من قائمة المتحدثين المسجلين بالهيئة</label
+        >
+        <div class="flex flex-wrap gap-4 mb-6">
+          <label
+            class="relative flex flex-row-reverse items-center cursor-pointer gap-2 justify-between"
+            for="static-radio-1"
+          >
+            نعم
+            <div class="relative w-5 h-5">
+              <input
+                type="radio"
+                id="static-radio-1"
+                formControlName="isExternalSpeaker"
+                (change)="onChangeSpeakerToggle() ;  onClickInternalSpeaker()"
+                [value]="false"
+                class="peer appearance-none h-5 w-5 cursor-pointer rounded-full border border-[var(--border-storm)] checked:border-[var(--border-forest)] transition-all"
+              />
+              <span
+                class="absolute bg-[var(--bg-forest-green)] w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transform top-[50%] left-[50%] -translate-y-1/2 -translate-x-1/2"
+              >
+              </span>
+            </div>
+          </label>
+          <label
+            class="relative flex flex-row-reverse items-center cursor-pointer gap-2 justify-between"
+            for="static-radio-2"
+          >
+            لا
+            <div class="relative w-5 h-5">
+              <input
+                type="radio"
+                id="static-radio-2"
+                formControlName="isExternalSpeaker"
+                (change)="onChangeSpeakerToggle() ; onClickExternalSpeaker()"
+                [value]="true"
+                class="peer appearance-none h-5 w-5 cursor-pointer rounded-full border border-[var(--border-storm)] checked:border-[var(--border-forest)] transition-all"
+              />
+              <span
+                class="absolute bg-[var(--bg-forest-green)] w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transform top-[50%] left-[50%] -translate-y-1/2 -translate-x-1/2"
+              >
+              </span>
+            </div>
+          </label>
+        </div>
+      </div> -->
+
+      <!-- ✅ Changed to *ngIf - Only shows when isExternalSpeaker === true -->
+      @if (this?.form?.get('isExternalSpeaker')?.value == false) {
+        <div>
+          <div>
+            <div class="mb-6">
+              <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6 items-end">
+                <div class="relative w-full lg:col-span-5">
+                  <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                    <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                    {{ 'LECTURE.SPEAKER_SEARCH.SSN' | translate }}
+                  </label>
+                  <input
+                    [(ngModel)]="searchSSN"
+                    [ngModelOptions]="{ standalone: true }"
+                    pInputText
+                    class="peer"
+                    type="email"
+                    placeholder="{{ 'LECTURE.SPEAKER_SEARCH.SSN' | translate }}"
+                    fluid="true"
+                  />
+                  <span
+                    class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+                  ></span>
+                </div>
+                <div class="relative w-full lg:col-span-5">
+                  <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                    <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                    {{ 'LECTURE.SPEAKER_SEARCH.PHONE' | translate }}
+                  </label>
+                  <input
+                    [(ngModel)]="searchPhone"
+                    [ngModelOptions]="{ standalone: true }"
+                    pInputText
+                    class="peer"
+                    type="email"
+                    placeholder=" {{ 'LECTURE.SPEAKER_SEARCH.PHONE' | translate }}"
+                    fluid="true"
+                  />
+                  <span
+                    class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+                  ></span>
+                </div>
+
+                <div class="lg:col-span-2 ms-auto">
+                  <button
+                    type="button"
+                    class="black-btn btn ms-auto"
+                    [disabled]="form?.get('fullNameEn')?.value !== null"
+                    (click)="searchSpeaker()"
+                  >
+                    <i class="pi pi-plus"></i>
+                    {{ 'LECTURE.SPEAKER_SEARCH.SEARCH_BUTTON' | translate }}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ✅ Speaker not found message -->
+          <div
+            *ngIf="speakerNotFound"
+            class="px-6 py-4 rounded-lg border border-[var(--color-crimson)] bg-red-50 mb-6 text-center"
+          >
+            <p class="text-[var(--color-crimson)] font-semibold">
+              {{ 'LECTURE.SPEAKER_SEARCH.NOT_FOUND' | translate }}
+            </p>
+          </div>
+        </div>
+      } @else {
+        <!-- ✅ Changed to *ngIf - Only shows when isExternalSpeaker === false -->
+        <div>
+          <button type="button" class="btn black-btn mb-6" (click)="addOrEditModel()">
+            إضافة متحدث جديد
+          </button>
+          <!-- The speaker's fields live in the dialog, so a failed submit has nothing else to show here -->
+          @if (form.touched && !form.get('fullNameAr')?.value) {
+            <div role="alert" class="text-sm text-[var(--color-crimson)] -mt-4 mb-6">
+              {{ 'LECTURE.SPEAKER_REQUIRED' | translate }}
+            </div>
+          }
+        </div>
+      }
+
+      <!-- ✅ Manual speaker data - Only shows when not gov owner AND data exists -->
+      <div
+        *ngIf="isExternalSpeaker == true && this.form?.get('fullNameAr')?.value"
+        class="bg-[var(--bg-soft-gray)] mt-6 mb-6 rounded-2xl"
+      >
+        <div class="p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div>
+            <span class="text-[var(--color-smoke)] text-sm">الاسم الرباعي</span>
+            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+              {{ externalSpeakerModel.fullNameAr || '-' }}
+            </h5>
+          </div>
+
+          <div>
+            <span class="text-[var(--color-smoke)] text-sm">نوع الوثيقة</span>
+            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+              {{getPropretyArAndEnDynamic(externalSpeakerModel, 'documentTypeEn')  || '-' }}
+            </h5>
+          </div>
+
+          <div>
+            <span class="text-[var(--color-smoke)] text-sm">رقم الوثيقة</span>
+            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+              {{ externalSpeakerModel.documentNumber || '-' }}
+            </h5>
+          </div>
+
+          <div>
+            <span class="text-[var(--color-smoke)] text-sm">الجنسية</span>
+            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+              {{ externalSpeakerModel.nationalityAr || '-' }}
+            </h5>
+          </div>
+
+          <div>
+            <span class="text-[var(--color-smoke)] text-sm">بلد الإقامة</span>
+            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+              {{ externalSpeakerModel.countryName || '-' }}
+            </h5>
+          </div>
+
+          <div>
+            <span class="text-[var(--color-smoke)] text-sm">رمز الدولة</span>
+            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+              {{ externalSpeakerModel.countryCodeNumber || '-' }}
+            </h5>
+          </div>
+
+          <div>
+            <span class="text-[var(--color-smoke)] text-sm">رقم الجوال</span>
+            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+              {{ externalSpeakerModel.phoneNumber || '-' }}
+            </h5>
+          </div>
+
+          <div>
+            <span class="text-[var(--color-smoke)] text-sm">البريد الإلكتروني</span>
+            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+              {{ externalSpeakerModel.email || '-' }}
+            </h5>
+          </div>
+
+          <div class="flex gap-6 lg:col-span-3 md:col-span-2">
+            <button
+              class="table-action-gray-btn"
+              type="button"
+              (click)="addOrEditModel(externalSpeakerModel)"
+            >
+              <img src="/assets/icons/edit-action.svg" alt="تعديل" />
+            </button>
+            <button class="table-action-red-btn" type="button" (click)="deleteSpeaker()">
+              <img src="/assets/icons/delete-action.svg" alt="حذف" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ✅ Search speaker data - Only shows when gov owner AND data exists -->
+      <div
+        *ngIf="isExternalSpeaker == false && this?.form?.get('internalSpeakerId')?.value"
+        class="bg-[var(--bg-soft-gray)] mt-6 mb-12 rounded-2xl"
+      >
+        <div class="p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div>
+            <span class="text-[var(--color-smoke)] text-sm">الاسم الرباعي</span>
+            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+              {{ this?.form?.get('fullNameEn')?.value || '-' }}
+            </h5>
+          </div>
+
+          <div class="flex gap-6 lg:col-span-3 md:col-span-2">
+            <button class="table-action-red-btn" type="button" (click)="deleteInternalSpeaker()">
+              <img src="/assets/icons/delete-action.svg" alt="حذف" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+</form>

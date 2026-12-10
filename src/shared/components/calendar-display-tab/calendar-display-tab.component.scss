@@ -1,0 +1,53 @@
+:host {
+  display: block;
+}
+
+/* The "إضافة إلى تقويم البوابة الإلكترونية" switch. Tailwind draws its enabled
+   look in the template; this is its locked look, used while a submission is
+   stored, the license is not issued or a call is in flight. A grey fill and
+   a muted label say "off limits" rather than merely "unticked". */
+.calendar-display-switch:disabled {
+  background-color: var(--bg-gray-light-main);
+  border-color: var(--border-storm);
+  cursor: not-allowed;
+}
+
+/* A locked switch that is ticked keeps its check mark, on a muted fill */
+.calendar-display-switch:disabled:checked {
+  background-color: var(--border-storm);
+  border-color: transparent;
+}
+
+.calendar-display-switch__text {
+  color: var(--color-charcoal);
+}
+
+.calendar-display-switch:disabled ~ .calendar-display-switch__label {
+  cursor: not-allowed;
+
+  .calendar-display-switch__text {
+    color: var(--color-smoke);
+  }
+}
+
+/* "تم تقديم طلب إضافة للتقويم" - shown next to the locked checkbox once the
+   request has a calendar submission. */
+.calendar-request-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 10px;
+  border-radius: 16px;
+  background-color: #ecfdf3;
+  color: #027a48;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.calendar-request-badge__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #12b76a;
+}

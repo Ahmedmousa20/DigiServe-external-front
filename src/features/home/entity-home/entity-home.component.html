@@ -1,0 +1,93 @@
+<div class="home-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6">
+    <!-- //FirstSectionHeader -->
+    <div class="flex justify-between items-center flex-col lg:flex-row gap-6">
+      <div>
+        <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-[var(--color-charcoal)] mb-5">
+          {{ 'SERVICE.ELECTRONIC_EVENT' | translate }}
+        </h1>
+        <span class="text-[var(--color-smoke)] text-2xl font-medium">
+          {{ 'SERVICE.CHOOCE' | translate }}</span>
+      </div>
+      <button (click)="GoToMyOrders()">
+        <div class="workshop p-2">
+          <div class="bg-[var(--bg-white)] p-6 rounded-2xl">
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-[var(--color-charcoal)] mb-6">
+              {{currentInboxRequestsCount}}
+            </h1>
+            <span class="text-[var(--color-charcoal)]"> {{ 'SERVICE.REQUESTS' | translate }}</span>
+          </div>
+        </div>
+      </button>
+    </div>
+
+    <div class="mt-8 pt-8 border-t border-[var(--border-silver)]">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <!-- //MainServices -->
+        <div class="col-span-12 lg:col-span-8">
+          <div class="flex flex-col gap-6" *ngIf="Services != null || undefined">
+            <div *ngFor="let item of Services; let i = index">
+              <label (click)="getClickedLabel([item.subServices])" [for]="'service-' + i + 1" class="service">
+                <div class="border border-[var(--border-silver)] rounded-2xl p-4">
+                  <div class="flex items-start justify-between gap-4">
+                    <div class="relative w-5 h-5 order-2 input-container">
+                      <input type="radio" [checked]="i === selectedServiceIndex" (change)="selectedServiceIndex = i"
+                        class="peer h-5 w-5 cursor-pointer appearance-none rounded-full border border-[var(--border-silver)] checked:border-[var(--bg-forest-green)] transition-all"
+                        [id]="'service-' + i + 1" name="service" />
+                      <span
+                        class="absolute bg-[var(--bg-forest-green)] w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                      </span>
+                    </div>
+                    <div
+                      class="input-img mb-4 bg-[var(--bg-mint-cloud)] peer-checked:bg-[var(--bg-forest-green)] transition-colors rounded-lg p-2 w-fit order-1">
+                      <!-- <img src="/assets/icons/service-1.svg" alt="" /> -->
+                      <img [src]="getImageUrldata(item.icon)"
+                        alt="  {{ IsCurrentLangEnglish() ? item.name : item.nameAr }}" />
+                    </div>
+                  </div>
+
+                  <h5 class="text-[var(--color-charcoal)] text-lg font-bold mb-2">
+                    {{ IsCurrentLangEnglish() ? item.name : item.nameAr }}
+                  </h5>
+                  <p class="text-[var(--color-charcoal)]">
+                    {{ IsCurrentLangEnglish() ? item.description : item.descriptionAr }}
+                  </p>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- /// Subservices -->
+        <div class="col-span-12 lg:col-span-4">
+          <div class="services p-8 flex flex-col gap-4 h-[600px] overflow-y-scroll ">
+            <h3 class="text-[var(--color-white)] text-2xl font-bold mb-4">
+              {{ 'SERVICE.SERVICE_LICENCE' | translate }}
+            </h3>
+
+            <div *ngFor="let sub of subservice">
+              <div class="bg-[var(--bg-white)] p-6 rounded-2xl">
+                <div class="mb-6 bg-[var(--bg-mint-cloud)] rounded-lg p-2 w-fit">
+                  <!-- <img src="/assets/icons/service-1.svg" alt="" /> -->
+                  <img [src]="getImageUrldata(sub.icon)" />
+                </div>
+                <h4 class="text-[var(--color-charcoal)] text-lg font-bold mb-6">
+                  {{ IsCurrentLangEnglish() ? sub.name : sub.nameAr }}
+                </h4>
+                <!-- <button class="btn gray-btn w-full" (click)="openTest()">
+                  {{ 'SERVICE.APPLY_SERVICE' | translate }}
+                </button> -->
+                <button class="btn gray-btn w-full" (click)="GoToSpecificRouteBasedOnServiceId(sub)">
+                  {{ (sub.isActive ? 'SERVICE.APPLY_SERVICE' : 'COMMON.SOON') | translate }}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</div>

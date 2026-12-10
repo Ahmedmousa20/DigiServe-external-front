@@ -1,0 +1,448 @@
+<div class="lecture-request-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+    <p-breadcrumb class="max-w-full" [model]="items" [home]="home" />
+    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">تفاصيل الطلب</h3>
+  </div>
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6">
+    <app-request-info></app-request-info>
+    <div class="mb-6">
+      <p-tabs [(value)]="tabValue">
+        <p-tablist class="my-2">
+          <p-tab value="0">بيانات الطلب</p-tab>
+          <p-tab value="1">سجل القرارات</p-tab>
+          <p-tab value="2">تفاصيل فاتورة سداد</p-tab>
+          <p-tab value="3">طلبات التعديل و الطلبات ذات الصلة</p-tab>
+        </p-tablist>
+        <p-tabpanels>
+          <p-tabpanel value="0">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">التصنيف و العنوان</h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <div class="p-4 bg-[var(--bg-soft-gray)]">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+                      <div class="lg:col-span-3 md:col-span-2">
+                        <span class="text-[var(--color-smoke)] text-sm">نوع الفعالية</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          معرض مزاد
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">القسم</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">القسم</h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">المجموعة</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          المجموعة
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">الفئة</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">الفئة</h5>
+                      </div>
+                    </div>
+                    <header>
+                      <div class="flex items-center gap-2 mb-2 mt-6">
+                        <h2
+                          class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap"
+                        >
+                          المنتجات المعروضة /المطروحة للمزاد
+                        </h2>
+                        <div class="flex-1 border-b border-gray-300"></div>
+                      </div>
+                    </header>
+                    <div class="mb-6">
+                      <span class="text-[var(--color-smoke)] text-sm">وصف المنتجات</span>
+                      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                        هنا يكون وصف المنتجات هنا يكون وصف المنتجات هنا يكون وصف المنتجات
+                      </h5>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >عدد الحضور المحليين (الزوار)</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">25</h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >عدد الحضور الدوليين (الزوار)</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">25</h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >اجمالي عدد الحضور (الزوار)</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">25</h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >تاريخ البداية - ميلادي</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          12/12/2024
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">تاريخ البداية - هجري</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          12/12/1445
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >تاريخ الانتهاء - ميلادي</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          12/12/2024
+                        </h5>
+                      </div>
+                      <div class="lg:col-span-3 md:col-span-2">
+                        <span class="text-[var(--color-smoke)] text-sm">تاريخ الانتهاء - هجري</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          12/12/1445
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >مستوى التغطية الإعلامية</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          مستوى مواقع التواصل الاجتماعي + التلفاز + البث المباشر
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">نوع الحضور</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          عائلات + أفراد
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >الجهات المستهدفة للمشاركة في الفعالية</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          أكاديمين
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >هل يوجد رعاة للفعالية؟</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">نعم</h5>
+                      </div>
+                    </div>
+                    <p-table [value]="attendance">
+                      <ng-template #header>
+                        <tr>
+                          <th class="w-[50%]">اسم الراعي</th>
+                          <th class="w-[50%]">فئة الرعاية</th>
+                        </tr>
+                      </ng-template>
+                      <ng-template #body let-attendance>
+                        <tr>
+                          <td class="!bg-[var(--bg-soft-gray)]">اسم الراعي</td>
+                          <td class="!bg-[var(--bg-soft-gray)]">الفئة</td>
+                        </tr>
+                      </ng-template>
+                    </p-table>
+                  </div>
+                </p-accordion-content>
+              </p-accordion-panel>
+              <p-accordion-panel value="1">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">بيانات الفعالية</h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <div class="p-4 bg-[var(--bg-soft-gray)]">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">
+                          الاسم باللغة العربية
+                        </span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          -------
+                        </h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">
+                          الاسم باللغة الانجليزية</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          -------
+                        </h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"> الاسم المختصر </span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          -------
+                        </h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"> موعد (من) </span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          -------
+                        </h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"> موعد (الى) </span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          -------
+                        </h5>
+                      </div>
+                    </div>
+                  </div>
+                </p-accordion-content>
+              </p-accordion-panel>
+              <p-accordion-panel value="2">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">مالك الفعالية</h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <div class="p-4 bg-[var(--bg-soft-gray)]">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >هل مالك الفعالية جهة حكومية أو جهة اخرى؟</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">نعم</h5>
+                      </div>
+                      <div class="lg:col-span-2">
+                        <span class="text-[var(--color-smoke)] text-sm">تحديد الجهة</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          خارج المملكة
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">رقم 700 الموحد</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          123456789
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">اسم الجهة المالكة</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">الاسم</h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">النشاط التجاري</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          نشاط تجاري
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">اسم المالك / المسئول</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">N/A</h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">رقم الجوال</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          +966 1234589655
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">البريد الإلكتروني</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          emailexample.com
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >مرفق إعتماد المؤسسة العامة للتدريب التقني والمهني</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          <div
+                            class="px-2 py-1 rounded-[4px] border border-[#d2d6db] bg-[#f3f4f6] flex items-center justify-between gap-2"
+                          >
+                            <span
+                              class="text-[14px] font-medium text-[#161616] whitespace-nowrap overflow-hidden overflow-ellipsis"
+                              >اسم الملف.csv</span
+                            >
+                            <button>
+                              <svg
+                                width="20"
+                                height="20"
+                                viewBox="0 0 20 20"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                              >
+                                <path
+                                  fill-rule="evenodd"
+                                  clip-rule="evenodd"
+                                  d="M10 12.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5zM8.5 10a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0z"
+                                  fill="#161616"
+                                />
+                                <path
+                                  fill-rule="evenodd"
+                                  clip-rule="evenodd"
+                                  d="M10 4.834c-1.714 0-3.183.754-4.32 1.642-1.138.888-1.98 1.938-2.45 2.598l-.036.05c-.168.234-.361.502-.361.877s.193.642.361.877l.036.05c.47.66 1.312 1.709 2.45 2.597 1.137.888 2.606 1.642 4.32 1.642 1.713 0 3.182-.754 4.32-1.642 1.138-.888 1.979-1.938 2.45-2.597l.035-.05c.169-.235.361-.502.361-.877s-.192-.643-.361-.878l-.036-.05c-.47-.66-1.311-1.709-2.45-2.597-1.137-.888-2.606-1.642-4.32-1.642zm-5.956 4.82c.44-.617 1.217-1.583 2.251-2.39C7.33 6.456 8.587 5.834 10 5.834c1.412 0 2.67.622 3.704 1.43 1.034.807 1.811 1.773 2.251 2.39.11.153.16.228.192.287.02.038.02.048.02.058v.003c0 .01 0 .02-.02.058-.031.06-.083.134-.192.287-.44.617-1.217 1.583-2.25 2.39-1.036.808-2.293 1.43-3.705 1.43-1.413 0-2.67-.622-3.705-1.43-1.034-.807-1.81-1.773-2.25-2.39a2.842 2.842 0 0 1-.192-.287c-.02-.037-.02-.048-.02-.058V10c0-.01 0-.02.02-.058.03-.06.082-.134.191-.287z"
+                                  fill="#161616"
+                                />
+                              </svg>
+                            </button>
+                          </div>
+                        </h5>
+                      </div>
+                    </div>
+                    <header>
+                      <div class="flex items-center gap-2 mt-6 mb-2">
+                        <h2
+                          class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap"
+                        >
+                          بيانات مدير الفعالية
+                        </h2>
+                        <div class="flex-1 border-b border-gray-300"></div>
+                      </div>
+                    </header>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">نوع الوثيقة</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          هوية وطنية
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">رقم الوثيقة</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          1234589655
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">الاسم باللغة العربية</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          محمد أحمد
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >الاسم باللغة الانجليزية</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          mohamed Ahmed
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">الجنسية</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          الجنسية
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">النوع</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">النوع</h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">رقم الجوال</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          +966 1234589655
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">رقم جوال بديل</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          +966 1234589655
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">مستوي التعليم</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          بكالريوس
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">البريد الإلكتروني</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2 truncate">
+                          mohamedgmail.com
+                        </h5>
+                      </div>
+                    </div>
+                  </div>
+                </p-accordion-content>
+              </p-accordion-panel>
+              <p-accordion-panel value="3">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">المكان المستضيف</h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-host-venue-accordion />
+                </p-accordion-content>
+              </p-accordion-panel>
+
+              <p-accordion-panel value="4">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">المرفقات الداعمة للفعالية</h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-support-attatchment-accordion></app-support-attatchment-accordion>
+                </p-accordion-content>
+              </p-accordion-panel>
+              <p-accordion-panel value="5">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">الإقرارات والموافقات</h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-decision-and-agreement></app-decision-and-agreement>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+          <p-tabpanel value="1">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">سجل القرارات</h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-decision-log-tab></app-decision-log-tab>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+          <p-tabpanel value="2">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">تفاصيل فاتورة سداد</h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-pill-payment-tab></app-pill-payment-tab>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+          <p-tabpanel value="3">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    طلبات التعديل و الطلبات ذات الصلة
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-requests-modification-and-related-requests-tab></app-requests-modification-and-related-requests-tab>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+        </p-tabpanels>
+      </p-tabs>
+    </div>
+    <div class="actions flex flex-wrap gap-6 justify-between items-center">
+      <button class="btn cancel-btn h-[40px]">
+        <img src="/assets/icons/right-arrow.svg" alt="" />
+        الرجوع للطلبات
+      </button>
+      <div class="flex gap-6 items-center flex-wrap">
+        <p-splitbutton label="خيارات على الطلب" [model]="actions" />
+      </div>
+    </div>
+  </div>
+</div>

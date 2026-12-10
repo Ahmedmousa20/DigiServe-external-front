@@ -1,0 +1,117 @@
+::ng-deep {
+  .p-steplist {
+    justify-content: flex-start;
+    align-items: flex-start !important;
+
+    @media (min-width: 768px) {
+      flex-direction: column;
+    }
+  }
+
+  .p-stepper .p-step-header {
+    pointer-events: none !important;
+    cursor: default !important;
+  }
+
+  .p-step-number {
+    cursor: default !important;
+  }
+
+  .p-step-title {
+    cursor: default !important;
+  }
+
+  .p-step-active .p-step-header {
+    p {
+      font-weight: bold;
+      color: var(--color-onyx);
+    }
+  }
+
+  .p-steppanel .p-stepper-separator {
+    display: none;
+  }
+
+  .p-steplist {
+    .p-step {
+      position: relative;
+      padding-bottom: 3rem;
+
+      &:not(:last-child)::after {
+        @media (min-width: 768px) {
+          content: '';
+          position: absolute;
+          inset-inline-start: 20px;
+          top: 47px;
+          bottom: 0;
+          width: 2px;
+          background-color: #e5e7eb;
+          z-index: 9;
+        }
+      }
+
+      &.step-completed:not(:last-child)::after {
+        background-color: var(--bg-forest-green) !important;
+      }
+    }
+
+    .p-step-header {
+      display: flex;
+      align-items: center;
+      // gap: 1rem;
+      position: relative;
+      z-index: 1;
+
+      @media (max-width: 768px) {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    .p-step-number {
+      background-color: white;
+      position: relative;
+      z-index: 2;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .p-stepper-separator {
+      position: absolute;
+      top: 24px;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .step-content {
+      display: flex;
+      gap: 8px;
+    }
+  }
+
+  .pi-check,
+  .step-number {
+    background-color: var(--bg-forest-green) !important;
+    color: #fff;
+    border-radius: 50%;
+    padding: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--bg-forest-green);
+  }
+
+  .step-number {
+    color: #d2d6db !important;
+    border-color: #d2d6db !important;
+    background-color: transparent !important;
+  }
+
+  .p-step-active .step-number {
+    background-color: transparent !important;
+    border-color: var(--bg-forest-green) !important;
+    color: var(--bg-forest-green) !important;
+  }
+}

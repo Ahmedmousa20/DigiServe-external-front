@@ -1,0 +1,21 @@
+@if (isActive) {
+  <p class="font-bold text-[var(--color-onyx)]">
+    <span
+      class="px-4 rounded-full bg-[var(--bg-forest-green)] text-white inline-flex gap-2 items-center"
+    >
+      <strong class="text-white/60">⬤</strong>
+      <span>{{ activeKey | translate }}</span>
+    </span>
+  </p>
+} @else {
+  <p class="font-bold text-[var(--color-crimson-dark)]">
+    <span
+      class="px-4 rounded-full bg-[var(--bg-rose-light)] inline-flex gap-2 items-center"
+    >
+      <strong class="text-[var(--color-crimson-dark)]">⬤</strong>
+      <span class="text-[var(--color-crimson-dark)]">
+        {{ inactiveKey | translate }}
+      </span>
+    </span>
+  </p>
+}

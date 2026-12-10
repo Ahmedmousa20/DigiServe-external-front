@@ -1,0 +1,245 @@
+.readonly-mode-example {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+
+  h2 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    font-size: 1.75rem;
+    font-weight: 600;
+  }
+
+  h3 {
+    color: #34495e;
+    margin-bottom: 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .description {
+    color: #7f8c8d;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+    font-size: 1rem;
+  }
+
+  // Download Statistics
+  .download-stats {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .stat-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1rem;
+      background-color: white;
+      border-radius: 6px;
+      border: 1px solid #dee2e6;
+
+      .stat-label {
+        color: #6c757d;
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+
+      .stat-value {
+        color: #2c3e50;
+        font-size: 1.25rem;
+        font-weight: 700;
+      }
+
+      &.success {
+        border-left: 4px solid #28a745;
+
+        .stat-value {
+          color: #28a745;
+        }
+      }
+
+      &.error {
+        border-left: 4px solid #dc3545;
+
+        .stat-value {
+          color: #dc3545;
+        }
+      }
+
+      &.progress {
+        border-left: 4px solid #007bff;
+
+        .stat-value {
+          color: #007bff;
+        }
+      }
+    }
+  }
+
+  // Download Error Messages
+  .download-errors {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background-color: #fff5f5;
+    border-radius: 8px;
+    border: 1px solid #feb2b2;
+
+    h3 {
+      color: #c53030;
+      margin-bottom: 1rem;
+    }
+
+    .error-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .error-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 1rem;
+      background-color: white;
+      border-radius: 6px;
+      border: 1px solid #fc8181;
+
+      .error-content {
+        flex: 1;
+
+        strong {
+          color: #2d3748;
+          display: block;
+          margin-bottom: 0.25rem;
+          font-size: 0.95rem;
+        }
+
+        p {
+          color: #c53030;
+          margin: 0;
+          font-size: 0.875rem;
+          line-height: 1.5;
+        }
+      }
+
+      .dismiss-button {
+        background: none;
+        border: none;
+        color: #a0aec0;
+        font-size: 1.5rem;
+        cursor: pointer;
+        padding: 0;
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 4px;
+        transition: all 0.2s;
+        margin-left: 1rem;
+
+        &:hover {
+          background-color: #fed7d7;
+          color: #c53030;
+        }
+
+        &:focus {
+          outline: 2px solid #fc8181;
+          outline-offset: 2px;
+        }
+      }
+    }
+  }
+
+  // Information Panel
+  .info-panel {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background-color: #e3f2fd;
+    border-radius: 8px;
+    border: 1px solid #90caf9;
+
+    h3 {
+      color: #1565c0;
+      margin-bottom: 1rem;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 1.5rem;
+      color: #1e3a5f;
+
+      li {
+        margin-bottom: 0.75rem;
+        line-height: 1.6;
+
+        strong {
+          color: #0d47a1;
+        }
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+    }
+  }
+
+  // Usage Notes
+  .usage-notes {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background-color: #f3e5f5;
+    border-radius: 8px;
+    border: 1px solid #ce93d8;
+
+    h3 {
+      color: #6a1b9a;
+      margin-bottom: 1rem;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 1.5rem;
+      color: #4a148c;
+
+      li {
+        margin-bottom: 0.75rem;
+        line-height: 1.6;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .readonly-mode-example {
+    padding: 1rem;
+
+    h2 {
+      font-size: 1.5rem;
+    }
+
+    h3 {
+      font-size: 1.125rem;
+    }
+
+    .download-stats .stats-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}

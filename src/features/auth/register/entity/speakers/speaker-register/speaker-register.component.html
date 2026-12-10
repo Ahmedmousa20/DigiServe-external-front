@@ -1,0 +1,64 @@
+<section
+    class="my-20 max-w-[600px] rounded-2xl shadow-[0_8px_8px_-4px_rgba(16,24,40,0.03),_0_20px_24px_-4px_rgba(16,24,40,0.08)] bg-[var(--bg-white)] overflow-hidden mx-auto">
+    <div
+        class="form-title py-4 px-6 flex justify-center flex-col items-center sm:py-6 sm:px-8 md:py-8 md:px-12 lg:py-10 lg:px-16">
+        <img class="h-[91.2px]" src="/assets/shared/login-logo.png" alt="" />
+        <h1 class="text-[24px] font-bold text-[var(--color-white)] mt-2">
+            {{ 'LOGIN_PAGE.SIGN_UP' | translate }}
+        </h1>
+    </div>
+    <form class="py-[24px] px-[24px] sm:py-[32px] sm:px-[40px] md:py-[48px] md:px-[64px] lg:py-[48px] lg:px-[80px]">
+        <h1 class="text-[var(--color-onyx)] text-2xl sm:text-3xl md:text-4xl font-bold mb-4">
+            {{ 'INDIVIDUAL_REGISTER.USER_CLASSIFICATION' | translate }}
+        </h1>
+        <div class="flex flex-wrap gap-12 mb-4">
+            <label class="relative flex flex-row-reverse items-center cursor-pointer gap-4 justify-between">
+                {{ 'INDIVIDUAL_REGISTER.SAUDI_NATIONAL' | translate }}
+                <div class="relative w-5 h-5">
+                    <input type="radio" name="userType" [value]="REGISTER_TYPE_ENUM.Nafath" [(ngModel)]="selectedType"
+                        class="peer appearance-none h-5 w-5 cursor-pointer rounded-full border border-[var(--border-storm)] checked:border-[var(--border-forest)] transition-all" />
+                    <span
+                        class="absolute bg-[var(--bg-forest-green)] w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transform top-[50%] left-[50%] -translate-y-1/2 -translate-x-1/2"></span>
+                </div>
+            </label>
+
+            <label class="relative flex flex-row-reverse items-center cursor-pointer gap-4 justify-between">
+                {{ 'INDIVIDUAL_REGISTER.NOT_SAUDI' | translate }}
+                <div class="relative w-5 h-5">
+                    <input type="radio" name="userType" [value]="REGISTER_TYPE_ENUM.Next" [(ngModel)]="selectedType"
+                        class="peer appearance-none h-5 w-5 cursor-pointer rounded-full border border-[var(--border-storm)] checked:border-[var(--border-forest)] transition-all" />
+                    <span
+                        class="absolute bg-[var(--bg-forest-green)] w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transform top-[50%] left-[50%] -translate-y-1/2 -translate-x-1/2"></span>
+                </div>
+            </label>
+        </div>
+        @if (selectedType === REGISTER_TYPE_ENUM.Nafath) {
+        <div class="mb-8 relative w-full">
+            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                رقم الهوية
+            </label>
+            <input id="userName" pInputText class="peer" type="email"
+                placeholder="رقم الهوية" fluid="true" />
+            <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+        </div>
+        }
+        <div class="mt-10 flex items-center flex-wrap gap-4 justify-center">
+            @if (selectedType === REGISTER_TYPE_ENUM.Nafath) {
+            <button class="btn justify-center green-btn w-full">
+                {{ 'INDIVIDUAL_REGISTER.VERIFY_VIA_NAFATH' | translate }}
+            </button>
+            } @else if (selectedType === REGISTER_TYPE_ENUM.Next) {
+            <button (click)="goToNextStep()" class="btn justify-center green-btn w-full">
+                {{ 'COMMON.NEXT' | translate }}
+            </button>
+            }
+            <!-- <div class="text-[var(--color-charcoal)] font-semibold">
+                <span>{{ 'INDIVIDUAL_REGISTER.HAVE_AN_ACCOUNT' | translate }}</span><a href=""
+                    class="text-[var(--color-emerald)] hover:text-[var(--color-mint-light)] hover:underline">{{
+                    'LOGIN_PAGE.LOGIN_BTN' | translate }}</a>
+            </div> -->
+        </div>
+    </form>
+</section>

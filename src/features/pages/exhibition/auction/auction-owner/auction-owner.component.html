@@ -1,0 +1,282 @@
+<section class="p-6 rounded-2xl bg-[var(--bg-white)]">
+  <header>
+    <h4
+      class="text-[var(--color-charcoal)] pb-[18px] font-bold text-2xl mb-8 border-b border-[var(--border-silver)]"
+    >
+      المالك و العاملين
+    </h4>
+  </header>
+  <article>
+    <div class="mb-6">
+      <label class="text-[var(--color-smoke)] text-sm block mb-2">
+        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+        هل مالك الفعالية جهة حكومية أو جهة اخرى؟</label
+      >
+      <div class="flex flex-wrap gap-4 mb-6">
+        <label
+          class="relative flex flex-row-reverse items-center cursor-pointer gap-2 justify-between"
+          for="static-radio-1"
+        >
+          نعم
+          <div class="relative w-5 h-5">
+            <input
+              type="radio"
+              id="static-radio-1"
+              name="radio"
+              [(ngModel)]="isGovOwner"
+              [value]="true"
+              class="peer appearance-none h-5 w-5 cursor-pointer rounded-full border border-[var(--border-storm)] checked:border-[var(--border-forest)] transition-all"
+            />
+            <span
+              class="absolute bg-[var(--bg-forest-green)] w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transform top-[50%] left-[50%] -translate-y-1/2 -translate-x-1/2"
+            >
+            </span>
+          </div>
+        </label>
+        <label
+          class="relative flex flex-row-reverse items-center cursor-pointer gap-2 justify-between"
+          for="static-radio-2"
+        >
+          لا
+          <div class="relative w-5 h-5">
+            <input
+              type="radio"
+              id="static-radio-2"
+              name="radio1"
+              [(ngModel)]="isGovOwner"
+              [value]="false"
+              class="peer appearance-none h-5 w-5 cursor-pointer rounded-full border border-[var(--border-storm)] checked:border-[var(--border-forest)] transition-all"
+            />
+            <span
+              class="absolute bg-[var(--bg-forest-green)] w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transform top-[50%] left-[50%] -translate-y-1/2 -translate-x-1/2"
+            >
+            </span>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <ng-container *ngIf="isGovOwner">
+      <div>
+        <label class="text-[var(--color-smoke)] text-sm block mb-2">
+          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+          تحديد الجهة</label
+        >
+        <div class="flex flex-wrap gap-4 mb-6">
+          <label
+            class="relative flex flex-row-reverse items-center cursor-pointer gap-2 justify-between"
+            for="static-radio-3"
+          >
+            داخل المملكة
+            <div class="relative w-5 h-5">
+              <input
+                type="radio"
+                id="static-radio-3"
+                name="radio2"
+                [(ngModel)]="isInsideKingdom"
+                [value]="true"
+                class="peer appearance-none h-5 w-5 cursor-pointer rounded-full border border-[var(--border-storm)] checked:border-[var(--border-forest)] transition-all"
+              />
+              <span
+                class="absolute bg-[var(--bg-forest-green)] w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transform top-[50%] left-[50%] -translate-y-1/2 -translate-x-1/2"
+              >
+              </span>
+            </div>
+          </label>
+          <label
+            class="relative flex flex-row-reverse items-center cursor-pointer gap-2 justify-between"
+            for="static-radio-4"
+          >
+            خارج المملكة
+            <div class="relative w-5 h-5">
+              <input
+                type="radio"
+                id="static-radio-4"
+                name="radio2"
+                [(ngModel)]="isInsideKingdom"
+                [value]="false"
+                class="peer appearance-none h-5 w-5 cursor-pointer rounded-full border border-[var(--border-storm)] checked:border-[var(--border-forest)] transition-all"
+              />
+              <span
+                class="absolute bg-[var(--bg-forest-green)] w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transform top-[50%] left-[50%] -translate-y-1/2 -translate-x-1/2"
+              >
+              </span>
+            </div>
+          </label>
+        </div>
+      </div>
+      <ng-container>
+        <div class="mb-6 grid grid-cols-1 lg:grid-cols-2 gap-6 items-end" *ngIf="isInsideKingdom">
+          <div class="relative w-full">
+            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              رقم 700 الموحد
+            </label>
+            <input pInputText class="peer" type="email" placeholder="رقم 700 الموحد" fluid="true" />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+            ></span>
+          </div>
+          <div>
+            <label class="label" for="regionSelect">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              مرفق إعتماد المؤسسة العامة للتدريب التقني والمهني
+            </label>
+            <p class="text-[var(--color-storm)] text-sm my-2 mb-4">
+              الحد الأقصى لحجم الملف 2 ميجابايت، وتشمل الصيغ المدعومة .jpg و .png و .pdf.
+            </p>
+            <div
+              class="w-full bg-[var(--bg-gray-light)] border border-[var(--border-silver)] rounded flex justify-between p-2 mt-4"
+            >
+              <div class="flex gap-2 items-center">
+                <img src="/assets/icons/feedback-icon-success-check.svg" alt="" />
+                <span class="text-[var(--color-onyx)] text-[14px] font-medium"> اسم الملف </span>
+              </div>
+              <div class="flex gap-2 items-center">
+                <img src="/assets/icons/view.svg" alt="" class="cursor-pointer" />
+                <img src="/assets/icons/close-icon.svg" alt="" class="cursor-pointer" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mb-12 grid grid-cols-1 lg:grid-cols-2 gap-6 items-end" *ngIf="!isInsideKingdom">
+          <div class="relative w-full">
+            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              اسم الجهة المالكة
+            </label>
+            <input
+              pInputText
+              class="peer"
+              type="email"
+              placeholder="اسم الجهة المالكة"
+              fluid="true"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+            ></span>
+          </div>
+          <div class="relative w-full">
+            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              النشاط التجاري
+            </label>
+            <input pInputText class="peer" type="email" placeholder="النشاط التجاري" fluid="true" />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+            ></span>
+          </div>
+          <div class="relative w-full">
+            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              اسم المسئول
+            </label>
+            <input pInputText class="peer" type="email" placeholder="اسم المسئول" fluid="true" />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+            ></span>
+          </div>
+          <div class="relative w-full">
+            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              رقم الجوال
+            </label>
+            <input pInputText class="peer" type="email" placeholder="رقم الجوال" fluid="true" />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+            ></span>
+          </div>
+          <div class="relative w-full">
+            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              البريد الالكتروني
+            </label>
+            <input
+              pInputText
+              class="peer"
+              type="email"
+              placeholder="البريد الالكتروني"
+              fluid="true"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+            ></span>
+          </div>
+          <div>
+            <label class="label" for="regionSelect">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              مرفق إعتماد المؤسسة العامة للتدريب التقني والمهني
+            </label>
+            <p class="text-[var(--color-storm)] text-sm my-2 mb-4">
+              الحد الأقصى لحجم الملف المسموح به هو 2 ميجابايت، وتشمل الصيغ المدعومة .jpg و .png و
+              .pdf.
+            </p>
+            <label for="file" class="btn black-btn w-fit">تصفح الملفات</label>
+            <input type="file" hidden id="file" />
+          </div>
+        </div>
+      </ng-container>
+    </ng-container>
+    <div>
+      <header>
+        <div class="flex items-center gap-2 mb-2">
+          <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+            بيانات مدير الفعالية
+          </h2>
+          <div class="flex-1 border-b border-gray-300"></div>
+        </div>
+      </header>
+      <div class="grid grid-cols-1 lg:grid-cols-2 items-end gap-2">
+        <div>
+          <label class="label" for="regionSelect">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            مدير الفعالية
+          </label>
+          <div class="relative peer">
+            <p-select placeholder="محمد أحمد محمد" class="w-full peer"> </p-select>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+        </div>
+        <div>
+          <button type="button" class="black-btn btn ms-auto" (click)="openAddNewManagerModal()">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M12.75 4a.75.75 0 0 0-1.5 0v7.25H4a.75.75 0 0 0 0 1.5h7.25V20a.75.75 0 0 0 1.5 0v-7.25H20a.75.75 0 0 0 0-1.5h-7.25V4z"
+                fill="#fff"
+              />
+            </svg>
+            اضافة مدير فعالية
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="bg-[var(--bg-soft-gray)] mt-6 mb-12 rounded-2xl">
+      <div class="p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">اسم مدير الفعالية</span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">محمد أحمد</h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">رقم الجوال</span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">+966 1234589655</h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">رقم جوال بديل</span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">+966 1234589655</h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">البريد الالكتروني</span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">mohamedgmail.com</h5>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>

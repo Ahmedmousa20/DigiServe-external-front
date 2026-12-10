@@ -1,0 +1,29 @@
+<div class="p-4 bg-[var(--bg-soft-gray)]">
+  <div class="grid grid-cols-1 gap-6">
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">{{
+        'REQUEST_DEATAILS.MODIFICATION_REQUEST_TYPE' | translate
+      }}</span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{
+          data?.summitModifyToggle?.isDateChanged && data?.summitModifyToggle?.isPlaceChanged
+            ? ('WORKSHOP_MOD.MOD_TYPE_TIME_AND_PLACE' | translate)
+            : data?.summitModifyToggle?.isDateChanged
+              ? ('WORKSHOP_MOD.MOD_TYPE_TIME' | translate)
+              : data?.summitModifyToggle?.isPlaceChanged
+                ? ('WORKSHOP_MOD.MOD_TYPE_PLACE' | translate)
+                : '-'
+        }}
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">{{
+        'REQUEST_DEATAILS.MODIFICATION_REASON' | translate
+      }}</span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ data?.summitModifyReason?.editReason }}
+      </h5>
+    </div>
+  </div>
+</div>

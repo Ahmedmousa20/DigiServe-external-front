@@ -1,0 +1,60 @@
+<div class="manager-list-container">
+  <p-table
+    [value]="managers"
+    [tableStyle]="{ 'min-width': '50rem' }"
+    styleClass="p-datatable-striped"
+    [selection]="selectable ? selectedManager : null"
+    [selectionMode]="selectable ? 'single' : null"
+    (selectionChange)="onSelect($event)"
+  >
+    <ng-template pTemplate="header">
+      <tr>
+        <th *ngFor="let col of columns">{{ col.header }}</th>
+        <th *ngIf="showActions">{{ 'MANAGER.MANAGER_LIST.ACTIONS_HEADER' | translate }}</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-manager>
+      <tr 
+        [pSelectableRow]="selectable ? manager : null"
+        [ngClass]="{'selected-row': selectable && selectedManager?.id === manager.id}"
+      >
+        <td *ngFor="let col of columns">{{ manager[col.field] }}</td>
+        <td *ngIf="showActions">
+          <div class="flex gap-2">
+            <button
+              type="button"
+              class="action-btn view-btn"
+              (click)="onView(manager)"
+              [title]="'MANAGER.MANAGER_LIST.VIEW_BUTTON' | translate"
+            >
+              <i class="pi pi-eye"></i>
+            </button>
+            <button
+              type="button"
+              class="action-btn edit-btn"
+              (click)="onEdit(manager)"
+              [title]="'MANAGER.MANAGER_LIST.EDIT_BUTTON' | translate"
+            >
+              <i class="pi pi-pencil"></i>
+            </button>
+            <button
+              type="button"
+              class="action-btn delete-btn"
+              (click)="onDelete(manager)"
+              [title]="'MANAGER.MANAGER_LIST.DELETE_BUTTON' | translate"
+            >
+              <i class="pi pi-trash"></i>
+            </button>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td [attr.colspan]="columns.length + (showActions ? 1 : 0)" class="text-center">
+          {{ 'MANAGER.MANAGER_LIST.EMPTY_MESSAGE' | translate }}
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

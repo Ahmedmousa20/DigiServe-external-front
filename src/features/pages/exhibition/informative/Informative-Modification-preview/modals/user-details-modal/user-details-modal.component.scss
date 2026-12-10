@@ -1,0 +1,28 @@
+// Modal styles
+.modal-container {
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--bg-white);
+  border-radius: 12px;
+
+  button {
+    transition: all 0.3s ease;
+
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+}
+
+.actions {
+  .btn {
+    &.cancel-btn {
+      background-color: var(--bg-gray);
+      color: var(--color-onyx);
+
+      &:hover {
+        background-color: var(--bg-gray-dark);
+      }
+    }
+  }
+}

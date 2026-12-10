@@ -1,0 +1,572 @@
+// File Upload Component Styles
+
+// CSS Custom Properties for theming
+:root {
+  --file-item-bg-light: #f5f5f5;
+  --file-item-bg-dark: #2a2a2a;
+  --file-item-text-light: #333333;
+  --file-item-text-dark: #e0e0e0;
+  --file-item-hover-light: #eeeeee;
+  --file-item-hover-dark: #333333;
+  --success-color: #22c55e;
+  --error-color: #ef4444;
+  --delete-color: #6b7280;
+}
+
+// Keyframe animations
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.file-upload-container {
+  width: 100%;
+
+  // Screen reader only content (WCAG 2.1 - Hidden content for assistive technologies)
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  // Color contrast notes for WCAG AA compliance:
+  // - Text colors meet minimum 4.5:1 contrast ratio
+  // - Icon colors meet minimum 3:1 contrast ratio
+  // - Status indicators use both color and icons (not color alone)
+  // - Focus indicators have 3:1 contrast with adjacent colors
+
+  // Error messages section
+  .error-messages {
+    margin-bottom: 1rem;
+
+    ::ng-deep .validation-error-message {
+      margin-bottom: 0.5rem;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  // Simple upload mode (button style)
+  .simple-upload-mode {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: flex-start;
+
+    // Arabic Single Mode Design
+    .arabic-upload-design {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      width: 100%;
+
+
+      .upload-header {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        justify-content: flex-start;
+
+        .upload-title {
+          font-size: 1rem;
+          font-weight: 500;
+          color: var(--color-onyx, #161616);
+          line-height: 1.5;
+        }
+
+        .required-asterisk {
+          color: #ef4444;
+          font-size: 1rem;
+          font-weight: 500;
+        }
+      }
+
+      // Requirements hint — DGA "File Upload / Single": Text xs/Regular, text-tertiary (#64748b)
+      .upload-description {
+        font-size: 0.75rem; // 12px
+        line-height: 1.125rem; // 18px
+        font-weight: 400;
+        color: var(--color-storm, #64748b);
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem; // paragraph spacing between hint lines (Figma: 12px)
+      }
+
+      ::ng-deep .arabic-browse-button {
+        align-self: flex-end;
+        min-width: 120px;
+
+        .p-button-icon {
+          font-size: 1rem;
+          margin-left: 0.5rem;
+          margin-right: 0;
+        }
+
+        .p-button-label {
+          font-weight: 500;
+          font-size: 0.875rem;
+        }
+
+        &:focus {
+          box-shadow: 0 0 0 0.2rem rgba(27, 131, 84, 0.25);
+        }
+
+        &.p-button-outlined {
+          background-color: #0d121c;
+          color: white;
+          min-width: unset !important;
+          border: unset !important;
+          outline: unset !important;
+          padding: 8px 16px !important;
+          border-radius: 4px !important;
+
+          .p-button-icon {
+            margin: 0 !important;
+          }
+
+          &:hover {
+            background-color: #1f2a37;
+          }
+
+          &:focus {
+            background-color: #1a1a1a;
+            border-color: #1a1a1a;
+            box-shadow: 0 0 0 0.2rem rgba(26, 26, 26, 0.25);
+          }
+        }
+      }
+    }
+
+    // Default Design for Multiple Mode
+    .default-upload-design {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      align-items: flex-start;
+
+      .upload-hint {
+        margin: 0;
+        font-size: 0.875rem;
+        color: var(--color-slate, #384250);
+        line-height: 1.5;
+        max-width: 600px;
+      }
+    }
+
+    ::ng-deep .p-button {
+
+      // Custom button styling to match PrimeNG file upload
+      .p-button-icon {
+        font-size: 1rem;
+      }
+
+      .p-button-label {
+        font-weight: 500;
+      }
+
+      &:focus {
+        box-shadow: 0 0 0 0.2rem rgba(27, 131, 84, 0.25);
+      }
+    }
+  }
+
+  .upload-zone {
+    border: 2px dashed var(--border-silver, #d2d6db);
+    border-radius: 8px;
+    padding: 2rem;
+    text-align: center;
+    background-color: var(--bg-soft-gray, #f9fafb);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+
+    // Focus indicator for accessibility (WCAG 2.1 compliant)
+
+
+    // Visible focus for keyboard navigation
+    &:focus-visible {
+      outline: 3px solid var(--bg-forest-green, #1b8354);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 4px rgba(27, 131, 84, 0.2);
+    }
+
+    .upload-icon {
+      margin-bottom: 1rem;
+
+      i {
+        font-size: 3rem;
+        color: var(--color-smoke, #6c737f);
+        transition: color 0.3s ease;
+      }
+    }
+
+    .upload-text {
+      .main-text {
+        margin: 0.5rem 0;
+        color: var(--color-onyx, #161616);
+        font-size: 1rem;
+        font-weight: 500;
+      }
+
+      .sub-text {
+        margin: 0.5rem 0;
+        font-size: 0.875rem;
+        color: var(--color-slate, #384250);
+        line-height: 1.5;
+      }
+    }
+
+    &:hover:not(.disabled) {
+      border-color: var(--border-smoke, #9da4ae);
+      background-color: var(--bg-gray-light-main, #f3f4f6);
+
+      .upload-icon i {
+        color: var(--color-slate, #384250);
+      }
+    }
+
+    &.drag-over {
+      border-color: var(--bg-forest-green, #1b8354);
+      border-style: solid;
+      background-color: var(--bg-mint-very-light, #f7fdf9);
+
+      .upload-icon i {
+        color: var(--bg-forest-green, #1b8354);
+        transform: scale(1.1);
+      }
+    }
+
+    &.disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+
+      &:hover {
+        border-color: var(--border-silver, #d2d6db);
+        background-color: var(--bg-soft-gray, #f9fafb);
+
+        .upload-icon i {
+          color: var(--color-smoke, #6c737f);
+        }
+      }
+    }
+  }
+
+  // File list section
+  .file-list-section {
+    margin-top: 1.5rem;
+  }
+
+  .file-list {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    .file-item {
+      display: flex;
+      align-items: center;
+      padding: 8px 0;
+      border: none;
+      border-radius: 8px;
+      background-color: var(--bg-gray-light);
+      transition: all 0.2s ease;
+      position: relative;
+
+      // Dark mode support
+      @media (prefers-color-scheme: dark) {
+        background-color: #2a2a2a;
+        color: #e0e0e0;
+      }
+
+      &:hover {
+        background-color: #eeeeee;
+
+        @media (prefers-color-scheme: dark) {
+          background-color: #333333;
+        }
+      }
+
+      // Focus-within for keyboard navigation
+      &:focus-within {
+        box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+        outline: 2px solid #22c55e;
+      }
+
+      // Hide the file icon
+      .file-icon {
+        display: none;
+      }
+
+      .file-info {
+        flex: 1;
+        min-width: 0;
+        margin: 0 64px; // Space for buttons on both sides
+
+        &:dir(rtl) {
+          margin: 0 48px;
+        }
+
+        .file-name {
+          font-weight: 500;
+          color: var(--color-onyx);
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          margin-bottom: 0;
+          font-size: 1rem;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          max-width: 95%;
+          width: fit-content;
+        }
+
+        .file-size {
+          display: none;
+        }
+
+        .file-error {
+          margin-top: 0.125rem;
+          font-size: 0.75rem;
+          line-height: 1.125rem;
+          color: var(--error-color, #ef4444);
+          overflow-wrap: anywhere;
+        }
+      }
+
+      .file-status {
+        position: absolute;
+        inset-inline-start: 1rem;
+        display: flex;
+        align-items: center;
+
+        .status-icon {
+          font-size: 1.5rem;
+
+          &.status-pending {
+            color: #6b7280;
+          }
+
+          &.status-success {
+            color: #22c55e;
+            background-color: white;
+            border-radius: 50%;
+            width: 2rem;
+            height: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            @media (prefers-color-scheme: dark) {
+              background-color: #1a1a1a;
+            }
+          }
+
+          &.status-error {
+            color: #ef4444;
+          }
+        }
+
+        .upload-progress {
+          min-width: 100px;
+
+          ::ng-deep .upload-progress-bar {
+            height: 1rem;
+
+            .p-progressbar-value {
+              background-color: #22c55e;
+            }
+
+            .p-progressbar-label {
+              font-size: 0.75rem;
+              line-height: 1rem;
+              color: white;
+            }
+          }
+        }
+      }
+
+      .file-actions {
+        position: absolute;
+        inset-inline-end: 1rem;
+        display: flex;
+        align-items: center;
+
+        .download-button,
+        .delete-button {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 1.5rem;
+          height: 1.5rem;
+          padding: 0;
+          border: none;
+          border-radius: 50%;
+          background-color: transparent;
+          cursor: pointer;
+          transition: all 0.2s ease;
+
+          // i {
+          //   font-size: 1.25rem;
+          //   transition: transform 0.2s ease;
+          // }
+
+          // &:focus {
+          //   outline: 2px solid #22c55e;
+          //   outline-offset: 2px;
+          // }
+
+          &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+          }
+        }
+
+        .download-button {
+
+
+          // &:hover:not(:disabled) {
+          //   background-color: rgba(34, 197, 94, 0.1);
+          //   transform: scale(1.1);
+          // }
+
+          // &:disabled {
+          //   cursor: wait;
+
+          //   .pi-spinner {
+          //     animation: spin 1s linear infinite;
+          //   }
+          // }
+        }
+
+        // .delete-button {
+        //   color: #6b7280;
+
+        //   &:hover:not(:disabled) {
+        //     background-color: rgba(239, 68, 68, 0.1);
+        //     color: #ef4444;
+        //     transform: scale(1.1);
+        //   }
+        // }
+      }
+
+      // Clickable readonly mode styling
+      &.clickable-readonly {
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        &:hover {
+          background-color: var(--bg-mint-very-light, #f7fdf9);
+          border-color: var(--bg-forest-green, #1b8354);
+          transform: translateY(-1px);
+          box-shadow: 0 2px 6px rgba(27, 131, 84, 0.12);
+
+          // Highlight the download icon on hover
+          .file-actions .download-button {
+            background-color: var(--bg-mint-cloud, #f3fcf6);
+            border-color: var(--bg-forest-green, #1b8354);
+          }
+        }
+
+        &:active {
+          background-color: var(--bg-mint-cloud, #f3fcf6);
+          transform: translateY(0);
+          box-shadow: 0 1px 3px rgba(27, 131, 84, 0.1);
+        }
+
+        // Add visual indicator that the item is clickable
+        &::after {
+          content: '';
+          position: absolute;
+          right: 0.5rem;
+          top: 50%;
+          transform: translateY(-50%);
+          width: 0;
+          height: 0;
+          border-left: 4px solid var(--bg-forest-green, #1b8354);
+          border-top: 4px solid transparent;
+          border-bottom: 4px solid transparent;
+          opacity: 0;
+          transition: opacity 0.2s ease;
+        }
+
+        &:hover::after {
+          opacity: 0.5;
+        }
+      }
+    }
+  }
+
+  &.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+
+    .upload-zone {
+      cursor: not-allowed;
+    }
+  }
+}
+
+// RTL Support
+[dir="rtl"] {
+  .file-upload-container {
+    .simple-upload-mode {
+      align-items: flex-end;
+
+      .upload-hint {
+        text-align: right;
+      }
+
+      ::ng-deep .p-button {
+        .p-button-icon {
+          margin-left: 0.5rem;
+          margin-right: 0;
+        }
+      }
+    }
+
+    .upload-zone {
+      text-align: center;
+    }
+
+    .file-list {
+      .file-item {
+
+        // RTL layout adjustments
+        .file-info {
+          .file-name {
+            text-align: center; // Keep centered in RTL
+          }
+        }
+
+        .file-status {
+          right: auto;
+          left: 1rem; // Move status to left in RTL
+        }
+
+        .file-actions {
+          left: auto;
+          right: 1rem; // Move actions to right in RTL
+          flex-direction: row-reverse;
+        }
+      }
+    }
+  }
+}
+
+.hidden-file-input {
+  display: none;
+}

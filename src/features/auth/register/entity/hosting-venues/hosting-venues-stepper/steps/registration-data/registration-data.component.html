@@ -1,0 +1,752 @@
+<form [formGroup]="form">
+  <app-returned-request-note />
+  <div>
+    <div class="bg-[var(--bg-soft-gray)] p-6 rounded-lg mb-6 w-fit">
+      <span class="text-[var(--color-smoke)] text-sm"> {{ 'HOSTING_VENUES_REG.ACCOUNT_TYPE' | translate }} </span>
+      <h5 class="text-[var(--color-onyx)] font-[600] mt-2">{{ 'HOSTING_VENUES_REG.HOSTING_VENUES' | translate }}</h5>
+    </div>
+    <header>
+      <div class="flex items-center gap-2 mb-2 mt-6">
+        <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+          {{ 'HOSTING_VENUES_REG.BASIC_INFO' | translate }}
+        </h2>
+        <div class="flex-1 border-b border-gray-300"></div>
+      </div>
+    </header>
+    @if (!isGovernmental) {
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'HOSTING_VENUES_REG.VENUE_NAME_CR' | translate }}</span
+          >
+          <h5 class="text-[var(--color-onyx)] font-[600] mt-2">
+            {{ getArAndEnProprety(companyRegisteredList, `nameAr`) }}
+          </h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm"> {{ 'HOSTING_VENUES_REG.COMMERCIAL_ACTIVITY_TYPE' | translate }}</span>
+          <h5 class="text-[var(--color-onyx)] font-[600] mt-2">
+            {{ getArAndEnProprety(companyRegisteredList, `activityCommercialType`) }}
+          </h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm"> {{ 'HOSTING_VENUES_REG.CEO_NAME' | translate }}</span>
+          <h5 class="text-[var(--color-onyx)] font-[600] mt-2">
+            {{ companyRegisteredList?.ownerName || '--------' }}
+          </h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm"> {{ 'HOSTING_VENUES_REG.IDENTITY_NUMBER' | translate }}</span>
+          <h5 class="text-[var(--color-onyx)] font-[600] mt-2">{{ companyRegisteredList?.ssn }}</h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm"> {{ 'HOSTING_VENUES_REG.REGISTRY_START_DATE' | translate }}</span>
+          <h5 class="text-[var(--color-onyx)] font-[600] mt-2">
+            {{ companyRegisteredList?.startLicanceDate | date: 'yyyy/MM/dd' }}
+          </h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm"> {{ 'HOSTING_VENUES_REG.REGISTRY_END_DATE' | translate }}</span>
+          <h5 class="text-[var(--color-onyx)] font-[600] mt-2">
+            {{ companyRegisteredList?.annualConfirmationDate | date: 'yyyy/MM/dd' }}
+          </h5>
+        </div>
+
+        <!-- <div>
+          <label for="" class="label">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            مصدر السجل التجاري
+          </label>
+          <div class="relative">
+            <input
+              id="userName"
+              pInputText
+              class="peer"
+              type="text"
+              formControlName="sourceOfCommercialLicense"
+              placeholder="مصدر السجل التجاري"
+              fluid="true"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+            ></span>
+            <app-validation-messages
+              [control]="getControl('sourceOfCommercialLicense')"
+            ></app-validation-messages>
+          </div>
+        </div> -->
+      </div>
+    }
+  </div>
+
+  @if (isGovernmental) {
+    <!-- #region  main data  -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div>
+        <label for="" class="label">
+          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+          {{ 'HOSTING_VENUES_REG.VENUE_NAME_AR' | translate }}
+        </label>
+        <div class="relative w-full">
+          <input
+            id="userName"
+            pInputText
+            class="peer"
+            type="text"
+            formControlName="nameAr"
+            [placeholder]="'HOSTING_VENUES_REG.VENUE_NAME' | translate"
+            fluid="true"
+          />
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+          ></span>
+          <app-validation-messages [control]="getControl('nameAr')"></app-validation-messages>
+        </div>
+      </div>
+    <div>
+        <label for="" class="label">
+          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+          {{ 'HOSTING_VENUES_REG.VENUE_NAME_EN' | translate }}
+        </label>
+        <div class="relative w-full">
+          <input
+            id="userName"
+            pInputText
+            class="peer"
+            type="text"
+            formControlName="nameEn"
+            [placeholder]="'HOSTING_VENUES_REG.VENUE_NAME' | translate"
+            fluid="true"
+          />
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+          ></span>
+          <app-validation-messages [control]="getControl('nameEn')"></app-validation-messages>
+        </div>
+      </div>
+      <div>
+        <label class="label" for="regionSelect">
+          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+          {{ 'HOSTING_VENUES_REG.COMMERCIAL_ACTIVITY_TYPE' | translate }}
+        </label>
+        <div class="relative peer">
+          <input
+            id="commercialActivityType"
+            pInputText
+            class="peer"
+            type="text"
+            formControlName="commercialActivityType"
+            [placeholder]="'HOSTING_VENUES_REG.COMMERCIAL_ACTIVITY_TYPE' | translate"
+            fluid="true"
+          />
+
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+          ></span>
+          <app-validation-messages
+            [control]="getControl('commercialActivityType')"
+          ></app-validation-messages>
+        </div>
+      </div>
+
+      <div>
+        <label for="" class="label">
+          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+          {{ 'HOSTING_VENUES_REG.CEO_NAME' | translate }}
+        </label>
+        <div class="relative w-full">
+          <input
+            id="ceoNameAr"
+            pInputText
+            class="peer"
+            type="text"
+            formControlName="ceoNameAr"
+            [placeholder]="'HOSTING_VENUES_REG.CEO_NAME' | translate"
+            fluid="true"
+          />
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+          ></span>
+          <app-validation-messages [control]="getControl('ceoNameAr')"></app-validation-messages>
+        </div>
+      </div>
+
+      <div>
+        <label for="" class="label">
+          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+          {{ 'HOSTING_VENUES_REG.IDENTITY_NUMBER' | translate }}
+        </label>
+        <div class="relative w-full">
+          <input
+            id="ssn"
+            pInputText
+            class="peer"
+            type="text"
+            formControlName="ssn"
+            [placeholder]="'HOSTING_VENUES_REG.IDENTITY_NUMBER' | translate"
+            fluid="true"
+          />
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+          ></span>
+          <app-validation-messages [control]="getControl('ssn')"></app-validation-messages>
+        </div>
+      </div>
+
+      <!-- <div>
+        <label for="" class="label">
+          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+          الاسم الترويجي
+        </label>
+        <div class="relative w-full">
+          <input
+            id="promotionalName"
+            pInputText
+            class="peer"
+            type="text"
+            formControlName="promotionalName"
+            placeholder="الاسم الترويجي"
+            fluid="true"
+          />
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+          ></span>
+          <app-validation-messages
+            [control]="getControl('promotionalName')"
+          ></app-validation-messages>
+        </div>
+      </div> -->
+    </div>
+  }
+  <div>
+    <label for="" class="label">
+      <span class="text-[var(--color-crimson)] font-[600]">*</span>
+      {{ 'HOSTING_VENUES_REG.PROMOTIONAL_NAME' | translate }}
+    </label>
+    <div class="relative">
+      <input
+        id="userName"
+        pInputText
+        class="peer"
+        type="text"
+        formControlName="promotionalName"
+        [placeholder]="'HOSTING_VENUES_REG.PROMOTIONAL_NAME' | translate"
+        fluid="true"
+      />
+      <span
+        class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+      ></span>
+      <app-validation-messages [control]="getControl('nameAr')"></app-validation-messages>
+    </div>
+  </div>
+  <!-- #region end section of main data  -->
+
+  <header>
+    <div class="flex items-center gap-2 mb-2 mt-6">
+      <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+        {{ 'HOSTING_VENUES_REG.LOCATION_DATA' | translate }}
+      </h2>
+      <div class="flex-1 border-b border-gray-300"></div>
+    </div>
+  </header>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="lg:col-span-2 grid grid-cols-1 lg:grid-cols-2">
+      <div>
+        <label class="label" for="regionSelect">
+          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+          {{ 'HOSTING_VENUES_REG.HOSTING_VENUE_TYPE' | translate }}
+        </label>
+        <div class="relative peer">
+          <p-select
+            [placeholder]="'HOSTING_VENUES_REG.HOSTING_VENUE_TYPE' | translate"
+            class="w-full peer"
+            formControlName="fkTypeId"
+            [options]="typeLocationList"
+            optionValue="id"
+            optionLabel="nameAr"
+          >
+          </p-select>
+
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+          ></span>
+          <app-validation-messages [control]="getControl('fkTypeId')"></app-validation-messages>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <label class="label" for="regionSelect">
+        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+        {{ 'HOSTING_VENUES_REG.FACILITY_CLASSIFICATION' | translate }}
+      </label>
+      <div class="relative peer">
+        <app-generic-select
+          controlName="fkCategoryId"
+          [label]="'HOSTING_VENUES_REG.FACILITY_CLASSIFICATION' | translate"
+          [dependsOn]="'fkTypeId'"
+          [valueProp]="'id'"
+          [labelProp]="getPropertyName('name', 'nameAr')"
+          [fetchOptionsFn]="getEnumValuesByFkEnumMain"
+          (onChange)="onChangeTypeAndCategory()"
+        ></app-generic-select>
+        <span
+          class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+        ></span>
+        <app-validation-messages [control]="getControl('fkCategoryId')"></app-validation-messages>
+      </div>
+    </div>
+
+    <div>
+      <label class="label" for="regionSelect">
+        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+        {{ 'HOSTING_VENUES_REG.SUB_CLASSIFICATION' | translate }}
+      </label>
+      <div class="relative peer">
+        <app-generic-select
+          controlName="fkSubCategoryId"
+          [label]="'HOSTING_VENUES_REG.SUB_CLASSIFICATION' | translate"
+          [dependsOn]="'fkCategoryId'"
+          [valueProp]="'id'"
+          [labelProp]="getPropertyName('name', 'nameAr')"
+          [fetchOptionsFn]="getSubEnumValuesByFkEnumValue"
+        ></app-generic-select>
+
+        <span
+          class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+        ></span>
+        <app-validation-messages
+          [control]="getControl('fkSubCategoryId')"
+        ></app-validation-messages>
+      </div>
+    </div>
+
+    <div class="area-input">
+      <label class="label" for="shiftName">
+        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+        {{ 'HOSTING_VENUES_REG.TOTAL_AREA' | translate }}
+      </label>
+
+      <div class="relative input-container">
+        <input
+          fluid="true"
+          pInputText
+          class="peer w-full pr-[55px]"
+          type="text"
+          [placeholder]="'HOSTING_VENUES_REG.TOTAL_AREA' | translate"
+          formControlName="totalArea"
+        />
+        <span
+          class="absolute top-1/2 -translate-y-1/2 end-[2px] w-[47px] h-[calc(100%-2px)] !bg-[var(--bg-gray-light)] text-[var(--color-silver)] flex justify-center items-center rounded-[4px] pointer-events-none"
+        >
+          {{ 'HOSTING_VENUES_REG.UNIT_M2' | translate }}
+        </span>
+        <span
+          class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+        ></span>
+      </div>
+      <app-validation-messages [control]="getControl('totalArea')"></app-validation-messages>
+    </div>
+
+    <div class="area-input">
+      <label class="label" for="shiftName">
+        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+        {{ 'HOSTING_VENUES_REG.RECEPTION_AREA' | translate }}
+      </label>
+
+      <div class="relative input-container">
+        <input
+          fluid="true"
+          pInputText
+          class="peer w-full pr-[55px]"
+          type="text"
+          [placeholder]="'HOSTING_VENUES_REG.RECEPTION_AREA' | translate"
+          formControlName="totalReceptionArea"
+        />
+
+        <span
+          class="absolute top-1/2 -translate-y-1/2 end-[2px] w-[47px] h-[calc(100%-2px)] bg-[var(--bg-gray-light)] text-[var(--color-silver)] flex justify-center items-center rounded-[4px] pointer-events-none"
+        >
+          {{ 'HOSTING_VENUES_REG.UNIT_M2' | translate }}
+        </span>
+
+        <span
+          class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+        ></span>
+        <app-validation-messages
+          [control]="getControl('totalReceptionArea')"
+        ></app-validation-messages>
+      </div>
+    </div>
+
+    <div class="relative">
+      <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+        {{ 'HOSTING_VENUES_REG.PARKING_SPACES_COUNT' | translate }}
+      </label>
+      <p-inputnumber
+        class="peer w-full"
+        [showButtons]="true"
+        buttonLayout="horizontal"
+        spinnerMode="vertical"
+        inputId="vertical"
+        formControlName="numberParkingSpaces"
+      >
+        <ng-template #incrementbuttonicon>
+          <span class="pi pi-plus"></span>
+        </ng-template>
+        <ng-template #decrementbuttonicon>
+          <span class="pi pi-minus"></span>
+        </ng-template>
+      </p-inputnumber>
+      <span
+        class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+      ></span>
+      <app-validation-messages
+        [control]="getControl('numberParkingSpaces')"
+      ></app-validation-messages>
+    </div>
+
+    <div class="relative w-full lg:col-span-2">
+      <label class="label" for="">
+        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+        {{ 'HOSTING_VENUES_REG.MARKETING_BIO_AR' | translate }}
+      </label>
+      <div class="relative w-full">
+        <textarea
+          class="h-24 block overflow-auto w-full rounded border border-[#9da4ae] px-4 py-2 px-4 py-3 focus:outline-none resize-none peer"
+          cols="30"
+          pTextarea
+          [placeholder]="'HOSTING_VENUES_REG.MARKETING_BIO_AR' | translate"
+          rows="5"
+          formControlName="bioAr"
+        ></textarea>
+
+        <span
+          class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+        ></span>
+        <app-validation-messages [control]="getControl('bioAr')"></app-validation-messages>
+      </div>
+    </div>
+
+    <div class="relative w-full lg:col-span-2">
+      <label class="label" for="">
+        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+        {{ 'HOSTING_VENUES_REG.MARKETING_BIO_EN' | translate }}
+      </label>
+      <div class="relative w-full">
+        <textarea
+          class="h-24 block overflow-auto w-full rounded border border-[#9da4ae] px-4 py-2 px-4 py-3 focus:outline-none resize-none peer"
+          cols="30"
+          pTextarea
+          [placeholder]="'HOSTING_VENUES_REG.MARKETING_BIO_EN' | translate"
+          rows="5"
+          formControlName="bioEn"
+        ></textarea>
+
+        <span
+          class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+        ></span>
+        <app-validation-messages [control]="getControl('bioEn')"></app-validation-messages>
+      </div>
+    </div>
+
+    <div>
+      <label class="label" for="regionSelect"> {{ 'HOSTING_VENUES_REG.MARKETING_ATTACHMENT' | translate }} </label>
+      <p class="text-[var(--color-storm)] text-sm my-2 mb-4">
+        {{ 'HOSTING_VENUES_REG.MAX_SIZE_LIMIT' | translate }}
+      </p>
+
+      <!-- keep your UI; wire to formControl via your uploader if needed -->
+      <app-file-upload
+        formControlName="marketingDocId"
+        [autoUpload]="true"
+        [multiple]="false"
+        [enableDragDrop]="false"
+        [maxFileSize]="2097152"
+        [acceptedFileTypes]="['.jpg', '.png', '.pdf']"
+        [uploadZoneText]="'INFORMATIVE.BROWSE_FILES' | translate"
+        [uploadZoneSubText]="'INFORMATIVE.FILE_SIZE_LIMIT' | translate"
+      ></app-file-upload>
+      <app-validation-messages [control]="getControl('marketingDocId')"></app-validation-messages>
+    </div>
+
+    <div>
+      <label class="label" for="regionSelect">
+        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+        {{ 'HOSTING_VENUES_REG.OWNERSHIP_CERTIFICATE' | translate }}
+      </label>
+      <p class="text-[var(--color-storm)] text-sm my-2 mb-4">
+        {{ 'HOSTING_VENUES_REG.MAX_SIZE_LIMIT' | translate }}
+      </p>
+
+      <app-file-upload
+        formControlName="ownershipCertificateDocId"
+        [autoUpload]="true"
+        [multiple]="false"
+        [enableDragDrop]="false"
+        [maxFileSize]="2097152"
+        [acceptedFileTypes]="['.jpg', '.png', '.pdf']"
+        [uploadZoneText]="'INFORMATIVE.BROWSE_FILES' | translate"
+        [uploadZoneSubText]="'INFORMATIVE.FILE_SIZE_LIMIT' | translate"
+      ></app-file-upload>
+      <app-validation-messages
+        [control]="getControl('ownershipCertificateDocId')"
+      ></app-validation-messages>
+    </div>
+  </div>
+
+  <header>
+    <div class="flex items-center gap-2 mb-2 mt-6">
+      <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+        {{ 'HOSTING_VENUES_REG.LICENSE_DATA' | translate }}
+      </h2>
+      <div class="flex-1 border-b border-gray-300"></div>
+    </div>
+  </header>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+    <div>
+      <label for="" class="label">
+        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+        {{ 'HOSTING_VENUES_REG.BALADY_LICENSE_NUMBER' | translate }}
+      </label>
+      <div class="relative w-full">
+        <input
+          id="userName"
+          pInputText
+          class="peer"
+          type="text"
+          formControlName="myCountryLicenseNumber"
+          [placeholder]="'HOSTING_VENUES_REG.BALADY_LICENSE_NUMBER' | translate"
+          fluid="true"
+        />
+        <span
+          class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+        ></span>
+        <app-validation-messages
+          [control]="getControl('myCountryLicenseNumber')"
+        ></app-validation-messages>
+      </div>
+    </div>
+
+    <div>
+      <label class="label" for="regionSelect">
+        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+        {{ 'HOSTING_VENUES_REG.BALADY_LICENSE_ATTACHMENT' | translate }}
+      </label>
+      <app-file-upload
+        formControlName="myCountryLicenseDocId"
+        [autoUpload]="true"
+        [multiple]="false"
+        [enableDragDrop]="false"
+        [maxFileSize]="2097152"
+        [acceptedFileTypes]="['.jpg', '.png', '.pdf']"
+        [uploadZoneText]="'INFORMATIVE.BROWSE_FILES' | translate"
+        [uploadZoneSubText]="'INFORMATIVE.FILE_SIZE_LIMIT' | translate"
+      ></app-file-upload>
+
+      <app-validation-messages
+        [control]="getControl('myCountryLicenseDocId')"
+      ></app-validation-messages>
+    </div>
+
+    <div>
+      <label for="" class="label">
+        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+        {{ 'HOSTING_VENUES_REG.SAFETY_LICENSE_NUMBER' | translate }}
+      </label>
+      <div class="relative w-full">
+        <input
+          id="userName"
+          pInputText
+          class="peer"
+          type="text"
+          formControlName="safetyLicenseNumber"
+          [placeholder]="'HOSTING_VENUES_REG.SAFETY_LICENSE_NUMBER' | translate"
+          fluid="true"
+        />
+        <span
+          class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+        ></span>
+        <app-validation-messages
+          [control]="getControl('safetyLicenseNumber')"
+        ></app-validation-messages>
+      </div>
+    </div>
+
+    <div>
+      <label class="label" for="regionSelect">
+        <span class="text-[var(--color-crimson)] font-[600]">*</span>
+        {{ 'HOSTING_VENUES_REG.SAFETY_LICENSE_ATTACHMENT' | translate }}
+      </label>
+
+      <app-file-upload
+        formControlName="safetyLicenseDocId"
+        [autoUpload]="true"
+        [multiple]="false"
+        [enableDragDrop]="false"
+        [maxFileSize]="2097152"
+        [acceptedFileTypes]="['.jpg', '.png', '.pdf']"
+        [uploadZoneText]="'INFORMATIVE.BROWSE_FILES' | translate"
+        [uploadZoneSubText]="'INFORMATIVE.FILE_SIZE_LIMIT' | translate"
+      ></app-file-upload>
+      <app-validation-messages
+        [control]="getControl('safetyLicenseDocId')"
+      ></app-validation-messages>
+    </div>
+    @if (checkTypeAndCategory()) {
+      <div>
+        <label for="" class="label">
+          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+          {{ 'HOSTING_VENUES_REG.TOURISM_LICENSE_NUMBER' | translate }}
+        </label>
+        <div class="relative w-full">
+          <input
+            id="userName"
+            pInputText
+            class="peer"
+            type="text"
+            formControlName="touristLicenseNumber"
+            [placeholder]="'HOSTING_VENUES_REG.TOURISM_LICENSE_NUMBER' | translate"
+            fluid="true"
+          />
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+          ></span>
+          <app-validation-messages
+            [control]="getControl('touristLicenseNumber')"
+          ></app-validation-messages>
+        </div>
+      </div>
+      <div>
+        <label class="label" for="regionSelect">
+          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+          {{ 'HOSTING_VENUES_REG.TOURISM_LICENSE_ATTACHMENT' | translate }}
+        </label>
+
+        <app-file-upload
+          formControlName="touristLicenseDocId"
+          [autoUpload]="true"
+          [multiple]="false"
+          [enableDragDrop]="false"
+          [maxFileSize]="2097152"
+          [acceptedFileTypes]="['.jpg', '.png', '.pdf']"
+          [uploadZoneText]="'INFORMATIVE.BROWSE_FILES' | translate"
+          [uploadZoneSubText]="'INFORMATIVE.FILE_SIZE_LIMIT' | translate"
+        ></app-file-upload>
+        <app-validation-messages
+          [control]="getControl('touristLicenseDocId')"
+        ></app-validation-messages>
+      </div>
+    }
+  </div>
+
+  <!-- the rest of your read-only section stays exactly as you had it -->
+  @if (checkTypeAndCategory()) {
+    <header>
+      <div class="flex items-center gap-2 mb-2 mt-6">
+        <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+          {{ 'HOSTING_VENUES_REG.LICENSE_DATA' | translate }}
+        </h2>
+        <div class="flex-1 border-b border-gray-300"></div>
+      </div>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+      <div>
+        <div class="relative date">
+          <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'HOSTING_VENUES_REG.TOURISM_LICENSE_EXPIRY' | translate }}
+          </label>
+          <p-datepicker
+            [hourFormat]="'12'"
+            [iconDisplay]="'input'"
+            [placeholder]="'INFORMATIVE.END_DATE_GREGORIAN' | translate"
+            [showIcon]="true"
+            class="peer block w-full"
+            id="date"
+            inputId="icondisplay"
+            formControlName="tourismDueDate"
+            appendTo="body"
+          >
+            <ng-template pTemplate="inputicon">
+              <img alt="" src="assets/icons/calender-icon.svg" />
+            </ng-template>
+          </p-datepicker>
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+          ></span>
+        </div>
+        <app-validation-messages [control]="getControl('tourismDueDate')"></app-validation-messages>
+      </div>
+      <div>
+        <label for="" class="label">
+          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+          {{ 'HOSTING_VENUES_REG.HOTEL_TOTAL_AREA' | translate }}
+        </label>
+        <div class="relative w-full">
+          <input
+            id="userName"
+            pInputText
+            class="peer"
+            type="text"
+            formControlName="totalRantedArea"
+            [placeholder]="'HOSTING_VENUES_REG.HOTEL_TOTAL_AREA' | translate"
+            fluid="true"
+          />
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+          ></span>
+          <app-validation-messages
+            [control]="getControl('totalRantedArea')"
+          ></app-validation-messages>
+        </div>
+      </div>
+      <div>
+        <label for="" class="label">
+          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+          {{ 'HOSTING_VENUES_REG.ROOMS_COUNT' | translate }}
+        </label>
+        <div class="relative w-full">
+          <input
+            id="userName"
+            pInputText
+            class="peer"
+            type="text"
+            formControlName="roomsCount"
+            [placeholder]="'HOSTING_VENUES_REG.ROOMS_COUNT' | translate"
+            fluid="true"
+          />
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+          ></span>
+          <app-validation-messages [control]="getControl('roomsCount')"></app-validation-messages>
+        </div>
+      </div>
+      <div>
+        <label for="" class="label">
+          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+          {{ 'HOSTING_VENUES_REG.STARS_COUNT' | translate }}
+        </label>
+        <div class="relative w-full">
+          <input
+            id="userName"
+            pInputText
+            class="peer"
+            type="text"
+            formControlName="starsCount"
+            [placeholder]="'HOSTING_VENUES_REG.STARS_COUNT' | translate"
+            fluid="true"
+          />
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+          ></span>
+          <app-validation-messages [control]="getControl('starsCount')"></app-validation-messages>
+        </div>
+      </div>
+    </div>
+  }
+</form>

@@ -1,0 +1,244 @@
+<div class="conditional-readonly-example">
+  <!-- Header Section -->
+  <div class="example-header">
+    <h2>Conditional Readonly Mode Example</h2>
+    <p class="example-description">
+      This example demonstrates permission-based mode switching. Toggle between edit and readonly modes
+      to see how the file upload component adapts to different user permissions.
+    </p>
+  </div>
+
+  <!-- Permission Control Panel -->
+  <div class="permission-panel">
+    <h3>Permission Control (Demo)</h3>
+    <p class="permission-status">
+      Current Mode: 
+      <span [class.edit-mode]="canEdit" [class.readonly-mode]="!canEdit">
+        {{ canEdit ? 'Edit Mode' : 'Readonly Mode' }}
+      </span>
+    </p>
+    
+    <div class="permission-buttons">
+      <button 
+        type="button" 
+        class="btn btn-primary"
+        (click)="togglePermission()">
+        Toggle Permission
+      </button>
+      
+      <button 
+        type="button" 
+        class="btn btn-secondary"
+        (click)="simulateScenario('admin')">
+        Simulate Admin
+      </button>
+      
+      <button 
+        type="button" 
+        class="btn btn-secondary"
+        (click)="simulateScenario('viewer')">
+        Simulate Viewer
+      </button>
+      
+      <button 
+        type="button" 
+        class="btn btn-secondary"
+        (click)="simulateScenario('owner')">
+        Simulate Owner
+      </button>
+      
+      <button 
+        type="button" 
+        class="btn btn-secondary"
+        (click)="simulateScenario('expired')">
+        Simulate Expired
+      </button>
+    </div>
+    
+    <div class="permission-info">
+      <p><strong>Admin:</strong> Full edit access to all documents</p>
+      <p><strong>Viewer:</strong> Can only view and download files</p>
+      <p><strong>Owner:</strong> Can edit their own documents</p>
+      <p><strong>Expired:</strong> Deadline passed, readonly access only</p>
+    </div>
+  </div>
+
+  <!-- Document Form -->
+  <div class="document-form-container">
+    <form [formGroup]="documentForm" (ngSubmit)="onSubmit()">
+      <!-- Title Field -->
+      <div class="form-group">
+        <label for="title">Document Title *</label>
+        <input 
+          type="text" 
+          id="title" 
+          class="form-control"
+          formControlName="title"
+          [readonly]="!canEdit"
+          placeholder="Enter document title">
+        <div class="error-message" *ngIf="hasError('title')">
+          {{ getErrorMessage('title') }}
+        </div>
+      </div>
+
+      <!-- Description Field -->
+      <div class="form-group">
+        <label for="description">Description *</label>
+        <textarea 
+          id="description" 
+          class="form-control"
+          formControlName="description"
+          [readonly]="!canEdit"
+          rows="3"
+          placeholder="Enter document description"></textarea>
+        <div class="error-message" *ngIf="hasError('description')">
+          {{ getErrorMessage('description') }}
+        </div>
+      </div>
+
+      <!-- File Upload Component with Conditional Readonly -->
+      <div class="form-group">
+        <label>Attachments *</label>
+        
+        <!-- 
+          Key Configuration:
+          - [readonly]="!canEdit" - Dynamically switches between edit and readonly modes
+          - [autoUpload]="true" - Auto-upload when in edit mode (ignored in readonly mode)
+          - [enableDownload]="true" - Enable download in both modes
+          - formControlName="attachmentIds" - Integrates with reactive form
+          
+          The component maintains the file list across mode changes.
+          When switching from edit to readonly:
+          - Upload zone is hidden
+          - Remove buttons are hidden
+          - Download buttons remain visible
+          - Files remain displayed
+          
+          When switching from readonly to edit:
+          - Upload zone is shown
+          - Remove buttons are shown
+          - Download buttons remain visible
+          - Existing files are preserved
+        -->
+        <app-file-upload
+          [readonly]="!canEdit"
+          [autoUpload]="true"
+          [multiple]="true"
+          [maxFileCount]="5"
+          [enableDownload]="true"
+          formControlName="attachmentIds"
+          uploadZoneText="Drop files here or click to browse"
+          uploadZoneSubText="Maximum 5 files, 10MB each"
+          (uploadComplete)="onUploadComplete($event)"
+          (uploadError)="onUploadError($event)"
+          (fileRemoved)="onFileRemoved($event)"
+          (downloadStarted)="onDownloadStarted($event)"
+          (downloadComplete)="onDownloadComplete($event)"
+          (downloadError)="onDownloadError($event)">
+        </app-file-upload>
+        
+        <div class="error-message" *ngIf="hasError('attachmentIds')">
+          {{ getErrorMessage('attachmentIds') }}
+        </div>
+        
+        <!-- Mode Indicator -->
+        <div class="mode-indicator" [class.edit-mode]="canEdit" [class.readonly-mode]="!canEdit">
+          <span *ngIf="canEdit">
+            ✏️ Edit Mode: You can upload new files and remove existing ones
+          </span>
+          <span *ngIf="!canEdit">
+            👁️ Readonly Mode: Files are view-only, but you can download them
+          </span>
+        </div>
+      </div>
+
+      <!-- Form Actions -->
+      <div class="form-actions">
+        <button 
+          type="submit" 
+          class="btn btn-primary"
+          [disabled]="!canEdit">
+          {{ canEdit ? 'Save Document' : 'Save (Readonly Mode)' }}
+        </button>
+        
+        <button 
+          type="button" 
+          class="btn btn-secondary"
+          (click)="loadExistingDocument()">
+          Reset Form
+        </button>
+      </div>
+      
+      <!-- Permission Warning -->
+      <div class="permission-warning" *ngIf="!canEdit">
+        ⚠️ You are in readonly mode. You cannot save changes to this document.
+      </div>
+    </form>
+  </div>
+
+  <!-- Toast Notification -->
+  <div 
+    class="toast-notification" 
+    *ngIf="toastMessage"
+    [class.toast-success]="toastType === 'success'"
+    [class.toast-info]="toastType === 'info'"
+    [class.toast-warning]="toastType === 'warning'"
+    [class.toast-error]="toastType === 'error'">
+    <span class="toast-message">{{ toastMessage }}</span>
+    <button type="button" class="toast-close" (click)="dismissToast()">×</button>
+  </div>
+
+  <!-- Implementation Notes -->
+  <div class="implementation-notes">
+    <h3>Key Implementation Points</h3>
+    <ul>
+      <li>
+        <strong>Permission Service Integration:</strong> The component subscribes to permission changes
+        from a service, allowing real-time mode switching without page reload.
+      </li>
+      <li>
+        <strong>State Preservation:</strong> File list is maintained across mode changes. When switching
+        from edit to readonly, uploaded files remain visible and downloadable.
+      </li>
+      <li>
+        <strong>Form Integration:</strong> The form control value (attachment IDs) is preserved regardless
+        of readonly state, ensuring data consistency.
+      </li>
+      <li>
+        <strong>Download in Both Modes:</strong> Download functionality is enabled in both edit and readonly
+        modes via [enableDownload]="true".
+      </li>
+      <li>
+        <strong>UI Feedback:</strong> Toast notifications inform users when mode changes occur and when
+        file operations complete.
+      </li>
+      <li>
+        <strong>Conditional Form Submission:</strong> The save button is disabled in readonly mode to
+        prevent unauthorized changes.
+      </li>
+    </ul>
+  </div>
+
+  <!-- Real-World Use Cases -->
+  <div class="use-cases">
+    <h3>Real-World Use Cases</h3>
+    <ul>
+      <li>
+        <strong>Role-Based Access:</strong> Admin users can edit documents, while regular users can only view.
+      </li>
+      <li>
+        <strong>Workflow States:</strong> Documents in "draft" state are editable, but "submitted" or "approved"
+        documents become readonly.
+      </li>
+      <li>
+        <strong>Time-Based Access:</strong> Documents are editable before a deadline, then become readonly after.
+      </li>
+      <li>
+        <strong>Ownership:</strong> Document owners can edit, while collaborators can only view and download.
+      </li>
+      <li>
+        <strong>Approval Process:</strong> Documents under review are readonly for submitters but editable for reviewers.
+      </li>
+    </ul>
+  </div>
+</div>

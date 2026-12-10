@@ -1,0 +1,614 @@
+import { Component, OnInit, OnDestroy, AfterViewInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { AbstractControl, FormGroup, FormsModule, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
+import { SelectModule } from 'primeng/select';
+import { InputTextModule } from 'primeng/inputtext';
+import { InputNumberModule } from 'primeng/inputnumber';
+import { DatePickerModule } from 'primeng/datepicker';
+import { MultiSelectModule } from 'primeng/multiselect';
+import { TableModule } from 'primeng/table';
+import { TranslateModule } from '@ngx-translate/core';
+import { Subscription } from 'rxjs';
+import { distinctUntilChanged } from 'rxjs/operators';
+import { FormWizardStepComponent, StepperApi } from '@shared/components/stepper/stepper.types';
+import { convertDate } from '@/utils/general-helper';
+import { EconomicSectionService } from '@/services/economic-section/economic-section.service';
+import { EconomicSection } from '@/models/features/economic-section/economic-section';
+import { GroupService } from '@/services/group/group.service';
+import { Group } from '@/models/features/group/group';
+import { CategoryService } from '@/services/category/category.service';
+import { Category } from '@/models/features/category/category';
+import { RegionService } from '@/services/lookups/region.service';
+import { LOOKUP_TYPE_ENUM } from '@/enums/lookup-type-enum';
+import { LookupTypeModel } from '@/features/lookups/base-lookup-model';
+import { applyValidatorsIf } from '@shared/validators/conditional-validators';
+import { WorkshopLookupDataService } from '@/services/workshop/workshop-lookup-data.service';
+import { MatDialog } from '@angular/material/dialog';
+import { GenericModalAlertComponent } from '@shared/components/shared-components/generic-modal-alert/generic-modal-alert.component';
+import { SelectedItemsChipsComponent } from '@shared/components/form-controls/selected-items-chips/selected-items-chips.component';
+import { LanguageService } from '@/services/shared/language.service';
+import { LANGUAGE_ENUM } from '@/enums/language-enum';
+import { ACTIVE_PARTICIPANT_ID_ENUM } from '@/enums/active-participant-enum';
+
+@Component({
+  selector: 'app-license-type-step',
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    SelectModule,
+    InputTextModule,
+    InputNumberModule,
+    DatePickerModule,
+    MultiSelectModule,
+    TableModule,
+    TranslateModule,
+    SelectedItemsChipsComponent,
+  ],
+  templateUrl: './license-type-step.component.html',
+  styleUrl: './license-type-step.component.scss',
+})
+export class LicenseTypeStepComponent implements OnInit, OnDestroy, AfterViewInit, FormWizardStepComponent {
+  form!: FormGroup;
+  stepper!: StepperApi;
+
+  economicSections: EconomicSection[] = [];
+  groups: Group[] = [];
+  categories: Category[] = [];
+  audienceTypes: LookupTypeModel[] = [];
+  participatingEntities: LookupTypeModel[] = [];
+  mediaCoverageLevels: LookupTypeModel[] = [];
+  selectedMediaCoverage: any[] = [];
+
+  attendance: any[] = [];
+
+  // Date restrictions - only allow dates starting from 7 days after today
+minDate: Date;
+dateSettings = {
+  minDate: 7,
+};
+
+
+  // Subscription for conditional validation
+  private participantValidationSubscription?: Subscription;
+  private sectionChangeSubscription?: Subscription;
+  private groupChangeSubscription?: Subscription;
+  private languageChangeSubscription?: Subscription;
+
+  get totalAttendees(): number {
+    const local = this.form.get('localAttendeesNumber')?.value || 0;
+    const international = this.form.get('internationalAttendeesNumber')?.value || 0;
+    return local + international;
+  }
+
+  constructor(
+    private economicSectionService: EconomicSectionService,
+    private groupService: GroupService,
+    private categoryService: CategoryService,
+    private lookupService: RegionService,
+    private lookupDataService: WorkshopLookupDataService,
+    private dialog: MatDialog,
+    public languageService: LanguageService
+  ) {
+    // Set minimum date to 7 days from today
+      this.minDate = new Date();
+      this.minDate.setDate(this.minDate.getDate() + this.dateSettings.minDate);
+  }
+
+  ngOnInit() {
+    this.attendance = [{}];
+
+    // Try to get lookup data from service first
+    const lookupData = this.lookupDataService.getLookupData();
+    if (lookupData) {
+      this.economicSections = lookupData.economicSections || [];
+      // Don't use cached groups - they will be loaded dynamically based on section selection
+      this.groups = [];
+      // Don't use cached categories - they will be loaded dynamically based on group selection
+      this.categories = [];
+      this.audienceTypes = lookupData.audienceTypes || [];
+      this.participatingEntities = lookupData.participatingEntities || [];
+      this.mediaCoverageLevels = lookupData.mediaCoverageLevels || [];
+      } else {
+      // Fallback to individual loading
+      this.loadEconomicSections();
+      // Don't load all groups initially - they will be loaded based on section selection
+      this.groups = [];
+      // Don't load all categories initially - they will be loaded based on group selection
+      this.categories = [];
+      this.loadAudienceTypes();
+      this.loadParticipatingEntities();
+      this.loadMediaCoverageLevels();
+      }
+
+    // Set up economic section change listener for groups
+    // Use setTimeout to ensure form is fully initialized
+    setTimeout(() => {
+      this.setupEconomicSectionListener();
+      this.setupGroupListener();
+    }, 0);
+
+  // 1) Ensure LectureDate is Date
+  this.initializeLectureDateField();
+
+  // 2) Ensure time-only fields are Date objects
+  this.initializeDateTimeFields();
+
+  // 3) Subscribe to LectureDate changes -> set Hijri
+  this.form.get('lectureDate')?.valueChanges.subscribe((date: Date | null) => {
+    if (date) {
+      const hijriDate = convertDate(date, 'g', 'h');
+      this.form.get('lectureDateeHijri')?.setValue(hijriDate, { emitEvent: false });
+    } else {
+      this.form.get('lectureDateeHijri')?.setValue('', { emitEvent: false });
+    }
+  });
+
+  // 4) Initialize Hijri if LectureDate already exists
+  const lectureDate = this.form.get('lectureDate')?.value;
+  if (lectureDate) {
+    const hijriDate = convertDate(lectureDate, 'g', 'h');
+    this.form.get('lectureDateeHijri')?.setValue(hijriDate, { emitEvent: false });
+  }
+
+  // 5) Conditional validation for activeParticipantName (كما هو)
+  this.setupConditionalValidation();
+
+  // 6) Language listener (كما هو)
+  this.setupLanguageChangeListener();
+
+  // 7) (اختياري) Validate time range (due after issue)
+  this.setupTimeRangeValidation();
+  }
+private timeRangeValidator(): ValidatorFn {
+  return (group: AbstractControl): ValidationErrors | null => {
+    const issue = group.get('issueAppointment')?.value as Date | null;
+    const due = group.get('dueAppointment')?.value as Date | null;
+
+    if (!issue || !due) return null;
+
+    const issueTime = new Date(issue).getTime();
+    const dueTime = new Date(due).getTime();
+
+    return dueTime > issueTime ? null : { timeRangeInvalid: true };
+  };
+}
+
+private setupTimeRangeValidation(): void {
+  // Attach validator on group
+  this.form.setValidators([this.timeRangeValidator()]);
+  this.form.updateValueAndValidity({ emitEvent: false });
+
+  // Optional: revalidate whenever times change (sometimes needed with PrimeNG)
+  this.form.get('issueAppointment')?.valueChanges.subscribe(() => {
+    this.form.updateValueAndValidity({ emitEvent: false });
+  });
+  this.form.get('dueAppointment')?.valueChanges.subscribe(() => {
+    this.form.updateValueAndValidity({ emitEvent: false });
+  });
+}
+
+  ngAfterViewInit() {
+    // Set up economic section and group change listeners after view is initialized
+    // This ensures the form is fully ready
+    this.setupEconomicSectionListener();
+    this.setupGroupListener();
+  }
+
+
+  /**
+   * Ensure date fields are properly initialized as Date objects
+   */
+private initializeLectureDateField(): void {
+  const control = this.form.get('lectureDate');
+  if (!control?.value) return;
+
+  if (!(control.value instanceof Date)) {
+    const dateValue = new Date(control.value);
+    if (!isNaN(dateValue.getTime())) {
+      control.setValue(dateValue, { emitEvent: false });
+    } else {
+      control.setValue(null, { emitEvent: false });
+    }
+  }
+}
+private initializeDateTimeFields(): void {
+  const timeFields = ['issueAppointment', 'dueAppointment'];
+
+  timeFields.forEach((fieldName) => {
+    const control = this.form?.get(fieldName);
+
+    if (!control || control.value == null || control.value === '') return;
+
+    // If already a Date, nothing to do
+    if (control.value instanceof Date) return;
+
+    // If backend sends "HH:mm" or "HH:mm:ss"
+    if (typeof control.value === 'string') {
+      const timeParts = control.value.split(':');
+      if (timeParts.length >= 2) {
+        const baseDate = new Date();
+        baseDate.setFullYear(2000, 0, 1); // fixed date for time-only
+        const hours = Number.parseInt(timeParts[0], 10) || 0;
+        const minutes = Number.parseInt(timeParts[1], 10) || 0;
+
+        // handle "ss" or "ss.SSS"
+        const rawSeconds = timeParts[2] ?? '0';
+        const seconds = Number.parseInt(rawSeconds.split('.')[0], 10) || 0;
+
+        baseDate.setHours(hours, minutes, seconds, 0);
+        control.setValue(baseDate, { emitEvent: false });
+      }
+      return;
+    }
+
+    // If backend sends something else (number/date-like)
+    const dateValue = new Date(control.value);
+    if (!isNaN(dateValue.getTime())) {
+      control.setValue(dateValue, { emitEvent: false });
+    } else {
+      // If invalid, clear it to avoid PrimeNG issues
+      control.setValue(null, { emitEvent: false });
+    }
+  });
+}
+
+
+  ngOnDestroy(): void {
+    // Clean up subscriptions
+    if (this.participantValidationSubscription) {
+      this.participantValidationSubscription.unsubscribe();
+    }
+    if (this.sectionChangeSubscription) {
+      this.sectionChangeSubscription.unsubscribe();
+    }
+    if (this.groupChangeSubscription) {
+      this.groupChangeSubscription.unsubscribe();
+    }
+    if (this.languageChangeSubscription) {
+      this.languageChangeSubscription.unsubscribe();
+    }
+  }
+
+  /**
+   * Sets up listener for language changes to trigger UI updates
+   */
+  private setupLanguageChangeListener(): void {
+    this.languageChangeSubscription = this.languageService.languageChanged$.subscribe(() => {
+      // Force change detection when language changes
+      // This will update the display of all select options
+      setTimeout(() => {
+        // Store current selected values before reloading
+        const selectedSectionId = this.form.get('fkEconomicSectionId')?.value;
+        const selectedGroupId = this.form.get('fkGroupId')?.value;
+        const selectedCategoryId = this.form.get('fkCategoryId')?.value;
+
+        // Reload groups if a section is selected to get updated language data
+        if (selectedSectionId) {
+          this.loadGroupsBySectionId(selectedSectionId, selectedGroupId);
+        }
+
+        // Reload categories if a group is selected to get updated language data
+        if (selectedGroupId) {
+          this.loadCategoriesByGroupId(selectedGroupId, selectedCategoryId);
+        }
+      }, 0);
+    });
+  }
+
+  /**
+   * Gets the localized name based on current language
+   * @param item - The item with name and nameAr properties
+   * @returns The appropriate name field based on current language
+   */
+  getLocalizedName(item: any): string {
+    if (!item) return '';
+    const isEnglish = this.languageService.getCurrentLanguage() === LANGUAGE_ENUM.ENGLISH;
+    return isEnglish ? (item.name || item.nameEn || item.nameAr) : (item.nameAr || item.name || item.nameEn);
+  }
+
+  /**
+   * Gets the localized lookup value based on current language
+   * @param item - The item with lookupEn and lookupAr properties
+   * @returns The appropriate lookup field based on current language
+   */
+  getLocalizedLookup(item: any): string {
+
+    if (!item) return '';
+    const isEnglish = this.languageService.getCurrentLanguage() === LANGUAGE_ENUM.ENGLISH;
+    return isEnglish ? (item.lookupEn || item.lookupAr) : (item.lookupAr || item.lookupEn);
+  }
+consol(option:any){
+  console.log(option);
+
+}
+  /**
+   * Gets the current display property for chips component based on language
+   */
+  get currentDisplayProperty(): string {
+    return this.languageService.getCurrentLanguage() === LANGUAGE_ENUM.ENGLISH ? 'lookupEn' : 'lookupAr';
+  }
+
+  /**
+   * Sets up conditional validation for activeParticipantName
+   * Makes it required when fkActiveParticipantId = 37 (Other)
+   */
+  private setupConditionalValidation(): void {
+    const participantIdControl = this.form.get('fkActiveParticipantId');
+    const participantNameControl = this.form.get('activeParticipantName');
+
+    if (!participantIdControl || !participantNameControl) {
+      return;
+    }
+
+    // Apply initial validation
+    this.applyParticipantNameValidation();
+
+    // Listen for changes and reapply validation
+    this.participantValidationSubscription = participantIdControl.valueChanges.subscribe(() => {
+      this.applyParticipantNameValidation();
+    });
+  }
+
+  /**
+   * Applies or removes required validation based on current selection
+   */
+  private applyParticipantNameValidation(): void {
+    const participantIdControl = this.form.get('fkActiveParticipantId');
+    const participantNameControl = this.form.get('activeParticipantName');
+
+    if (!participantIdControl || !participantNameControl) return;
+
+    const selectedId = participantIdControl.value;
+    const isOtherSelected = selectedId === ACTIVE_PARTICIPANT_ID_ENUM.OTHER;
+
+    if (isOtherSelected) {
+      // Enable the field and apply required validation
+      participantNameControl.enable({ emitEvent: false });
+      applyValidatorsIf(
+        participantNameControl,
+        true,
+        [Validators.required, Validators.maxLength(250)],
+        { emitEvent: false }
+      );
+    } else {
+      // Disable the field, clear its value, and remove required validation
+      participantNameControl.setValue('', { emitEvent: false });
+      participantNameControl.disable({ emitEvent: false });
+      applyValidatorsIf(participantNameControl, false, [], {
+        falseValidators: [Validators.maxLength(250)],
+        emitEvent: false,
+      });
+    }
+  }
+
+  loadEconomicSections() {
+    this.economicSectionService.getAll().subscribe({
+      next: (sections) => {
+        this.economicSections = Array.isArray(sections) ? sections : [];
+      },
+      error: (error) => {
+        this.economicSections = [];
+      },
+    });
+  }
+
+  /**
+   * Sets up listener for economic section changes to load related groups
+   */
+  private setupEconomicSectionListener(): void {
+    // Prevent multiple setups
+    if (this.sectionChangeSubscription) {
+      return;
+    }
+
+    if (!this.form) {
+      return;
+    }
+
+    const sectionControl = this.form.get('fkEconomicSectionId');
+    if (!sectionControl) {
+      return;
+    }
+
+    // Load groups for initially selected section (if any)
+    const initialSectionId = sectionControl.value;
+    if (initialSectionId) {
+      // Also preserve initially selected group if any
+      const initialGroupId = this.form.get('fkGroupId')?.value;
+      this.loadGroupsBySectionId(initialSectionId, initialGroupId);
+    } else {
+      }
+
+    // Listen for section changes with distinctUntilChanged to prevent duplicate calls
+    this.sectionChangeSubscription = sectionControl.valueChanges.pipe(
+      distinctUntilChanged() // Prevent duplicate calls for the same value
+    ).subscribe((sectionId: number) => {
+      if (sectionId) {
+        this.loadGroupsBySectionId(sectionId);
+        // Clear group selection when section changes
+        this.form.get('fkGroupId')?.setValue(null, { emitEvent: false });
+        } else {
+        // Clear groups when no section is selected
+        this.groups = [];
+        this.form.get('fkGroupId')?.setValue(null, { emitEvent: false });
+        }
+    });
+  }
+
+  /**
+   * Loads groups filtered by economic section ID
+   * @param sectionId - The economic section ID to filter groups by
+   * @param preserveSelectedGroupId - Optional group ID to preserve after loading
+   */
+  private loadGroupsBySectionId(sectionId: number, preserveSelectedGroupId?: number): void {
+    this.groupService.getGroupingBySectionId(sectionId).subscribe({
+      next: (groups) => {
+        this.groups = Array.isArray(groups) ? groups : [];
+        // Log first group to check structure
+        if (this.groups.length > 0) {
+          }
+
+        // Preserve the selected group if it exists in the new data
+        if (preserveSelectedGroupId && this.groups.some(g => g.id === preserveSelectedGroupId)) {
+          this.form.get('fkGroupId')?.setValue(preserveSelectedGroupId, { emitEvent: false });
+        }
+
+        // Force change detection to update the UI
+        setTimeout(() => {
+          }, 0);
+      },
+      error: (error) => {
+        this.groups = [];
+      },
+    });
+  }
+
+  /**
+   * Sets up listener for group changes to load related categories
+   */
+  private setupGroupListener(): void {
+    // Prevent multiple setups
+    if (this.groupChangeSubscription) {
+      return;
+    }
+
+    if (!this.form) {
+      return;
+    }
+
+    const groupControl = this.form.get('fkGroupId');
+    if (!groupControl) {
+      return;
+    }
+
+    // Load categories for initially selected group (if any)
+    const initialGroupId = groupControl.value;
+    if (initialGroupId) {
+      // Also preserve initially selected category if any
+      const initialCategoryId = this.form.get('fkCategoryId')?.value;
+      this.loadCategoriesByGroupId(initialGroupId, initialCategoryId);
+    } else {
+      }
+
+    // Listen for group changes with distinctUntilChanged to prevent duplicate calls
+    this.groupChangeSubscription = groupControl.valueChanges.pipe(
+      distinctUntilChanged() // Prevent duplicate calls for the same value
+    ).subscribe((groupId: number) => {
+      if (groupId) {
+        this.loadCategoriesByGroupId(groupId);
+        // Clear category selection when group changes
+        this.form.get('fkCategoryId')?.setValue(null, { emitEvent: false });
+        } else {
+        // Clear categories when no group is selected
+        this.categories = [];
+        this.form.get('fkCategoryId')?.setValue(null, { emitEvent: false });
+        }
+    });
+  }
+
+  /**
+   * Loads categories filtered by group ID
+   * @param groupId - The group ID to filter categories by
+   * @param preserveSelectedCategoryId - Optional category ID to preserve after loading
+   */
+  private loadCategoriesByGroupId(groupId: number, preserveSelectedCategoryId?: number): void {
+    this.categoryService.getCategoryByGroupId(groupId).subscribe({
+      next: (categories) => {
+        this.categories = Array.isArray(categories) ? categories : [];
+        // Log first category to check structure
+        if (this.categories.length > 0) {
+          }
+
+        // Preserve the selected category if it exists in the new data
+        if (preserveSelectedCategoryId && this.categories.some(c => c.id === preserveSelectedCategoryId)) {
+          this.form.get('fkCategoryId')?.setValue(preserveSelectedCategoryId, { emitEvent: false });
+        }
+
+        // Force change detection to update the UI
+        setTimeout(() => {
+          }, 0);
+      },
+      error: (error) => {
+        this.categories = [];
+      },
+    });
+  }
+
+  loadAudienceTypes() {
+    this.lookupService.getLookupTypeId(LOOKUP_TYPE_ENUM.AUDIENCE_TYPE).subscribe({
+      next: (types) => {
+        this.audienceTypes = Array.isArray(types) ? types : [];
+      },
+      error: (error) => {
+        this.audienceTypes = [];
+      },
+    });
+  }
+
+  loadParticipatingEntities() {
+    this.lookupService.getLookupTypeId(LOOKUP_TYPE_ENUM.PARTICIPATING_ENTITIES).subscribe({
+      next: (entities) => {
+        this.participatingEntities = Array.isArray(entities) ? entities : [];
+      },
+      error: (error) => {
+        this.participatingEntities = [];
+      },
+    });
+  }
+
+  loadMediaCoverageLevels() {
+    this.lookupService.getLookupTypeId(LOOKUP_TYPE_ENUM.MEDIA_COVERAGE_LEVEL).subscribe({
+      next: (levels) => {
+        this.mediaCoverageLevels = Array.isArray(levels) ? levels : [];
+      },
+      error: (error) => {
+        this.mediaCoverageLevels = [];
+      },
+    });
+  }
+
+  //#region modal dialogs
+  openUnableModalAtLeastOneProduct(): void {
+    this.dialog.open(GenericModalAlertComponent, {
+      width: '400px',
+      data: {
+        title: 'INFORMATIVE.SORRY',
+        message: 'INFORMATIVE.AT_LEAST_ONE_PRODUCT_REQUIRED',
+      },
+    });
+  }
+
+  openUnableModalExeedNoOfProducts(): void {
+    this.dialog.open(GenericModalAlertComponent, {
+      width: '400px',
+      data: {
+        title: 'INFORMATIVE.SORRY',
+        message: 'INFORMATIVE.PRODUCTS_LIMIT_EXCEEDED',
+      },
+    });
+  }
+
+  openUnableModalDateExceedsLimit(): void {
+    this.dialog.open(GenericModalAlertComponent, {
+      width: '400px',
+      data: {
+        title: 'INFORMATIVE.SORRY',
+        message: 'INFORMATIVE.DATE_EXCEEDS_LIMIT',
+      },
+    });
+  }
+  //#endregion
+
+
+getMediaCoverageItemById(id: number) {
+  return this.mediaCoverageLevels?.find(item => item.id === id);
+}
+
+  /**
+   * Handle chips component value changes
+   */
+  onMediaCoverageChipsChange(value: any[]) {
+    this.form.get('levelOfMediaCoverageIds')?.setValue(value, { emitEvent: false });
+  }
+}

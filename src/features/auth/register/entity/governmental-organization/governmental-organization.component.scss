@@ -1,0 +1,117 @@
+::ng-deep {
+    .p-stepper .p-step-header {
+        pointer-events: none !important;
+        cursor: default !important;
+    }
+
+    .p-step-number {
+        cursor: default !important;
+        font-weight: bold !important;
+        background-color: #e8e8e8 !important;
+        color: #999999 !important;
+        border-color: #e8e8e8 !important;
+    }
+
+    .p-step-number * {
+        color: #999999 !important;
+    }
+
+    section .p-step.p-step-active .p-step-number {
+        background-color: #fff !important;
+        color: #074d31 !important;
+        border-color: #074d31 !important;
+    }
+
+    .p-step.p-step-active .p-step-number * {
+        color: #ffffff !important;
+    }
+
+    .p-step-title {
+        cursor: default !important;
+    }
+
+    .p-step-header {
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start !important;
+    }
+
+    .p-step-active .p-step-header {
+        p {
+            font-weight: bold;
+            color: var(--color-onyx);
+        }
+    }
+
+    .p-step.p-step-active .p-step-number {
+        background-color: #074d31 !important;
+    }
+
+    .p-stepper-separator {
+        position: absolute;
+        top: 24px;
+    }
+
+    .p-steppanel .p-stepper-separator {
+        display: none;
+    }
+
+    .p-disabled,
+    .p-component:disabled {
+        opacity: 1;
+    }
+
+    .p-step-number {
+        background-color: #fff !important;
+    }
+
+    .completed-step {
+        background-color: #1b8354 !important;
+        color: #fff !important;
+    }
+
+    .config-stepper__footer {
+        margin-top: 48px;
+
+        div {
+            padding: 0 !important;
+        }
+    }
+
+    .config-stepper[data-orientation='horizontal'] .p-step.is-completed .p-step-number,
+    .config-stepper[data-orientation='horizontal'] .p-step.p-step-visited .p-step-number {
+        background: var(--bg-forest-green) !important;
+        border-color: var(--border-forest) !important;
+        color: transparent !important;
+    }
+
+    .p-step-number::after {
+        content: ' ';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: var(--p-stepper-step-number-border-radius);
+        box-shadow: var(--p-stepper-step-number-shadow);
+    }
+
+    .config-stepper[data-orientation='horizontal'] .p-step.is-completed .p-step-number::before,
+    .config-stepper[data-orientation='horizontal'] .p-step.p-step-visited .p-step-number::before {
+        content: '\2713';
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        color: var(--color-white);
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1;
+    }
+
+    .config-stepper[data-orientation='horizontal'] .config-stepper__header .p-steplist {
+        gap: 0 !important;
+    }
+
+    .p-step {
+        padding-inline: 0 !important;
+    }
+}

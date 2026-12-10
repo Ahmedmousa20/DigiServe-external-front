@@ -1,0 +1,94 @@
+<section class="p-6">
+  <!-- #region Header -->
+  <header>
+    <h4 class="text-var[--color-charcoal)] pb-[18px] font-bold text-2xl mb-6 border-b border-[var(--border-silver)]">
+      {{ 'GATHERING.EVENT_DETAILS.TITLE' | translate }}
+    </h4>
+  </header>
+  <!-- #endregion -->
+
+  <article>
+    <form [formGroup]="form">
+      <!-- #region Notice Banner -->
+      <div
+        class="px-6 py-4 rounded-lg border border-[var(--bg-slate-light)] bg-var(--bg-white) mb-6 flex flex-col sm:flex-row gap-3 border-s-8 border-s-[#1570ef]">
+        <div>
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 20C0 8.954 8.954 0 20 0s20 8.954 20 20-8.954 20-20 20S0 31.046 0 20z" fill="#EFF8FF" />
+            <path
+              d="M20 16.459c-.576 0-1.042.466-1.042 1.041a.625.625 0 1 1-1.25 0 2.292 2.292 0 1 1 4.22 1.24 7.5 7.5 0 0 1-.468.63l-.084.104c-.13.16-.247.306-.357.456-.27.37-.395.65-.395.904v.416a.625.625 0 1 1-1.25 0v-.416c0-.666.327-1.217.635-1.64.13-.178.271-.354.4-.514l.077-.094c.154-.191.285-.36.39-.523A1.042 1.042 0 0 0 20 16.459zM19.993 23.334a.833.833 0 0 0 0 1.666H20a.833.833 0 1 0 0-1.666h-.007z"
+              fill="#175CD3" />
+            <path fill-rule="evenodd" clip-rule="evenodd"
+              d="M11.041 20a8.958 8.958 0 1 1 17.917 0 8.958 8.958 0 0 1-17.917 0zm8.958-7.708a7.708 7.708 0 1 0 0 15.417 7.708 7.708 0 0 0 0-15.417z"
+              fill="#175CD3" />
+          </svg>
+        </div>
+        <div>
+          <h4 class="text-[var(--color-charcoal)] mb-2 font-bold">{{ 'GATHERING.EVENT_DETAILS.NOTICE_TITLE' | translate
+            }}</h4>
+          <ul class="text-[var(--text-color)]">
+            <li>
+              {{ 'GATHERING.EVENT_DETAILS.NOTICE_TEXT' | translate }}
+            </li>
+          </ul>
+        </div>
+      </div>
+      <!-- #endregion -->
+
+      <!-- #region Form Fields -->
+      <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+        <!-- #region Name Arabic -->
+        <div>
+          <div class="relative w-full">
+            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'GATHERING.EVENT_DETAILS.NAME_ARABIC' | translate }}
+            </label>
+            <input pInputText class="peer" type="text" [placeholder]="'GATHERING.EVENT_DETAILS.NAME_ARABIC' | translate"
+              fluid="true" formControlName="nameAr" />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+          </div>
+          <small *ngIf="form.get('nameAr')?.invalid && form.get('nameAr')?.touched" class="text-red-500">
+            {{ 'GATHERING.EVENT_DETAILS.NAME_ARABIC_REQUIRED' | translate }}
+          </small>
+        </div>
+        <!-- #endregion -->
+
+        <!-- #region Name English -->
+        <div>
+          <div class="relative w-full">
+            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'GATHERING.EVENT_DETAILS.NAME_ENGLISH' | translate }}
+            </label>
+            <input pInputText class="peer" type="text"
+              [placeholder]="'GATHERING.EVENT_DETAILS.NAME_ENGLISH' | translate" fluid="true"
+              formControlName="nameEn" />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+          </div>
+          <small *ngIf="form.get('nameEn')?.invalid && form.get('nameEn')?.touched" class="text-red-500">
+            {{ 'GATHERING.EVENT_DETAILS.NAME_ENGLISH_REQUIRED' | translate }}
+          </small>
+        </div>
+        <!-- #endregion -->
+
+        <!-- #region Short Name -->
+        <div class="relative w-full md:col-span-2">
+          <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+            {{ 'GATHERING.EVENT_DETAILS.SHORT_NAME' | translate }}
+          </label>
+          <input pInputText class="peer" type="text" [placeholder]="'GATHERING.EVENT_DETAILS.SHORT_NAME' | translate"
+            fluid="true" formControlName="shortName" />
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+        </div>
+        <!-- #endregion -->
+
+    
+      </div>
+      <!-- #endregion -->
+    </form>
+  </article>
+</section>

@@ -1,0 +1,65 @@
+<div class="modal-container">
+  <div class="p-6">
+    <button class="block ms-auto" (click)="close()">
+      <i class="pi pi-times"></i>
+    </button>
+    <!-- <h3 class="text-[#1f2a37 font-[600] mb-4 text-lg sm:text-xl">تعديل القائمة المرجعية</h3> -->
+
+    <h3 class="text-[var(--color-charcoal)] font-[600] mb-4 text-lg sm:text-xl">بيانات الفعالية</h3>
+    <div class="p-4 bg-[var(--bg-soft-gray)] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div>
+        <span class="text-[var(--color-smoke)] text-sm">القسم</span>
+        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+          {{ getEconomicSectionName() }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-smoke)] text-sm">المجموعة</span>
+        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+          {{ getGroupName() }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-smoke)] text-sm">الفئة</span>
+        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+          {{ getCategoryName() }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-smoke)] text-sm">اسم الفعالية</span>
+        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+          {{ name }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-smoke)] text-sm">نوع الفعالية</span>
+        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+          {{ getServiceName() }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-smoke)] text-sm">دولة انعقاد الفعالية</span>
+        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+          دولة انعقاد الفعالية
+          {{ getCountryName() }}
+        </h5>
+      </div>
+
+      <div class="lg:col-span-3 md:col-span-2 lg:col-span-2">
+        <span class="text-[var(--color-smoke)] text-sm">موعد إقامة الفعالية</span>
+        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+          {{ issueDate | date: 'dd/MM/yyyy' }}
+        </h5>
+      </div>
+    </div>
+    <div class="mt-4">
+      <span class="text-[var(--color-smoke)] text-sm">برنامج الدورة التدريبية</span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ description }}
+      </h5>
+    </div>
+    <div class="actions mt-6 flex items-center justify-between gap-4">
+      <button class="btn cancel-btn" (click)="close()">الغاء</button>
+    </div>
+  </div>
+</div>

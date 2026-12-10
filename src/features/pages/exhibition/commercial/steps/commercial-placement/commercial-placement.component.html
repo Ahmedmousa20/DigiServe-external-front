@@ -1,0 +1,684 @@
+<form [formGroup]="form">
+  <section class="px-6 pt-6 rounded-2xl bg-[var(--bg-white)]">
+    <header>
+      <h4
+        class="text-[var(--color-charcoal)] pb-[18px] font-bold text-2xl mb-8 border-b border-[var(--border-silver)]"
+      >
+        {{ 'INFORMATIVE.HOST_VENUE' | translate }}
+      </h4>
+    </header>
+    <article>
+      <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <div>
+          <label class="label" for="regionSelect">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'INFORMATIVE.LOCATION_CLASSIFICATION' | translate }}
+          </label>
+          <div class="relative">
+            <div class="relative">
+              <p-select
+                class="w-full peer"
+                [options]="groupedTypes"
+                placeholder="{{ 'INFORMATIVE.LOCATION_CLASSIFICATION' | translate }}"
+                optionLabel="label"
+                [group]="true"
+                formControlName="fkLocationCategoryId"
+                optionValue="value"
+                (onChange)="
+                  onTypeGroupSelected($event);
+                  resetLocationCategoryDependentControls();
+                  resetHallsListTable();
+                  loadCapabilitiesHeadquarters()
+                "
+              ></p-select>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+              ></span>
+            </div>
+            <app-validation-messages
+              [control]="getControl('fkLocationCategoryId')"
+            ></app-validation-messages>
+          </div>
+        </div>
+        <div>
+          <!-- Commented code remains as is -->
+        </div>
+      </div>
+
+      <!-- Permanent Location Section -->
+      @if (hasSelectedType && isPermenant) {
+        <div>
+          <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="relative">
+              <label class="label" for="regionSelect">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'INFORMATIVE.REGION' | translate }}
+              </label>
+              <app-generic-select
+                controlName="fkRegionId"
+                (onChange)="loadCapabilitiesHeadquarters(); resetHallsListTable()"
+                label="fkRegionId"
+                placeholder="{{ 'INFORMATIVE.REGION' | translate }}"
+                [options]="targetGroupOptions"
+                [valueProp]="'id'"
+                [labelProp]="getPropertyNameByLnaguage('lookupEn', 'lookupAr')"
+              ></app-generic-select>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+              ></span>
+              <app-validation-messages [control]="getControl('fkRegionId')"></app-validation-messages>
+            </div>
+            <div class="relative">
+              <label class="label" for="regionSelect">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'INFORMATIVE.CITY_PROVINCE' | translate }}
+              </label>
+              <app-generic-select
+                controlName="fkCityId"
+                label="City"
+                [dependsOn]="'fkRegionId'"
+                placeholder="{{ 'INFORMATIVE.CITY_PROVINCE' | translate }}"
+                [valueProp]="'id'"
+                [labelProp]="getPropertyNameByLnaguage('subLookupEn', 'subLookupAr')"
+                [fetchOptionsFn]="getCitiesByRegion"
+                (optionsLoaded)="setOptionsData(OptionsTarget.Cities, $event)"
+                (onChange)="loadCapabilitiesHeadquarters(); resetHallsListTable()"
+              ></app-generic-select>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+              ></span>
+              <app-validation-messages [control]="getControl('fkCityId')"></app-validation-messages>
+            </div>
+            <div>
+              <label class="label" for="regionSelect">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'INFORMATIVE.LOCATION_NAME' | translate }}
+              </label>
+              <div class="relative">
+                <app-generic-select
+                  controlName="fkLocationId"
+                  label="fkLocationId"
+                  [valueProp]="'id'"
+                  placeholder="{{ 'INFORMATIVE.LOCATION_NAME' | translate }}"
+                  [labelProp]="getPropertyName()"
+                  [options]="capabilitiesHeadquartersOptions"
+                  (optionsLoaded)="setOptionsData(OptionsTarget.CapabilitiesHeadquarters, $event)"
+                  (onChange)="onCapabilitiesHeadquartersSelected($event); resetHallsListTable()"
+                ></app-generic-select>
+                <span
+                  class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+                ></span>
+              </div>
+              <app-validation-messages
+                [control]="getControl('fkLocationId')"
+              ></app-validation-messages>
+            </div>
+            <div>
+              <div class="relative">
+                <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                  <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                  {{ 'INFORMATIVE.DISPLAY_AREAS_COUNT' | translate }}
+                </label>
+                <p-inputnumber
+                  class="peer w-full"
+                  [showButtons]="true"
+                  buttonLayout="horizontal"
+                  placeholder="{{ 'INFORMATIVE.DISPLAY_AREAS_COUNT' | translate }}"
+                  spinnerMode="vertical"
+                  inputId="vertical"
+                  formControlName="numberRegions"
+                  [min]="1"
+                >
+                  <ng-template #incrementbuttonicon>
+                    <span class="pi pi-plus"></span>
+                  </ng-template>
+                  <ng-template #decrementbuttonicon>
+                    <span class="pi pi-minus"></span>
+                  </ng-template>
+                </p-inputnumber>
+                <span
+                  class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+                ></span>
+              </div>
+              <app-validation-messages
+                [control]="getControl('numberRegions')"
+              ></app-validation-messages>
+            </div>
+          </div>
+          <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6 my-6">
+            <div class="area-input">
+              <!-- <label class="label" for="shiftName">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'INFORMATIVE.EVENT_LOCATION_AREA' | translate }}
+            </label> -->
+              <div class="relative input-container">
+                <!-- <input fluid="true" pInputText class="peer w-full pr-[55px]" type="text"
+                placeholder="{{ 'INFORMATIVE.EVENT_LOCATION_AREA' | translate }}" formControlName="eventVenueSpace"
+                readonly /> -->
+                <div class="bg-[var(--bg-soft-gray)] px-6 py-2 rounded-lg flex flex-col">
+                  <div class="text-[var(--color-smoke)] text-sm">
+                    {{ 'INFORMATIVE.EVENT_LOCATION_AREA' | translate }}
+                  </div>
+                  <strong class="!text-[var(--color-onyx)] font-bold">
+                    {{ form.get('eventVenueSpace')?.value }}
+                    {{ 'INFORMATIVE.SQUARE_METERS' | translate }}</strong
+                  >
+                </div>
+                <!-- <span
+                class="absolute top-1/2 -translate-y-1/2 end-[2px] w-[47px] h-[calc(100%-2px)] bg-[var(--bg-gray-light)] text-[var(--color-silver)] flex justify-center items-center rounded-[4px] pointer-events-none">
+                {{ 'INFORMATIVE.SQUARE_METERS' | translate }}
+              </span> -->
+                <!-- <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span> -->
+                <!-- <app-validation-messages [control]="getControl('eventVenueSpace')"></app-validation-messages> -->
+              </div>
+            </div>
+            <div class="area-input">
+              <div>
+                <label class="label" for="shiftName">
+                  <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                  {{ 'INFORMATIVE.RENTED_AREA' | translate }}
+                </label>
+                <div class="relative input-container">
+                  <input
+                    fluid="true"
+                    pInputText
+                    class="peer w-full pr-[55px]"
+                    type="text"
+                    placeholder="{{ 'INFORMATIVE.RENTED_AREA' | translate }}"
+                    formControlName="amountOfRentedSpace"
+                  />
+                  <span
+                    class="absolute top-1/2 -translate-y-1/2 end-[2px] w-[47px] h-[calc(100%-2px)] !bg-[var(--bg-gray-light)] text-[var(--color-silver)] flex justify-center items-center rounded-[4px] pointer-events-none"
+                  >
+                    {{ 'INFORMATIVE.SQUARE_METERS' | translate }}
+                  </span>
+                  <span
+                    class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+                  ></span>
+                </div>
+                <app-validation-messages
+                  [control]="getControl('amountOfRentedSpace')"
+                ></app-validation-messages>
+                @if (getControl('amountOfRentedSpace')?.errors?.['maxSiblingValue']) {
+                  <div class="text-xs text-[var(--color-crimson)] mt-1">
+                    {{ 'INFORMATIVE.RENTED_AREA_EXCEEDS_LIMIT' | translate }}
+                  </div>
+                }
+
+                <!-- <small
+            *ngIf="form.get('amountOfRentedArea')?.hasError('rentedAreaExceedsLocation') && form.get('amountOfRentedArea')?.touched"
+            class="text-red-500 block mt-1"
+          >
+            {{ 'WORKSHOP.EVENT_VENUE.VALIDATION.RENTED_AREA_EXCEEDS_LOCATION' | translate: {max: selectedLocationArea} }}
+          </small> -->
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-12">
+            <header>
+              <div class="flex items-center gap-2 mb-2">
+                <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+                  {{ 'INFORMATIVE.HALLS_FOR_DISPLAY' | translate }}
+                </h2>
+                <div class="flex-1 border-b border-gray-300"></div>
+              </div>
+            </header>
+            <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6 items-end">
+              <div class="lg:col-span-5">
+                <div>
+                  <label class="label" for="regionSelect">
+                    {{ 'INFORMATIVE.HALL_NAME' | translate }}
+                  </label>
+                  <div class="relative">
+                    <!-- <p-select
+                      class="w-full peer"
+                      id="regionSelect"
+                      name="regionSelect"
+                      optionValue="id"
+                      placeholder="{{ 'INFORMATIVE.HALL_NAME' | translate }}"
+                      formControlName="halls"
+                    >
+                    </p-select> -->
+                    <app-generic-select
+                      [selectControl]="hallPicker"
+                      label="City"
+                      [dependsOn]="'fkLocationId'"
+                      [valueProp]="'id'"
+                      [labelProp]="'nameAr'"
+                      placeholder="{{ 'INFORMATIVE.HALL_NAME' | translate }}"
+                      [fetchOptionsFn]="getHalls"
+                      (optionsLoaded)="setOptionsData(OptionsTarget.Halls, $event)"
+                      (onChange)="onHallSelected($event)"
+                    >
+                    </app-generic-select>
+                    <span
+                      class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+                    ></span>
+                  </div>
+                  <app-validation-messages [control]="getControl('halls')"></app-validation-messages>
+                </div>
+              </div>
+              <div class="lg:col-span-5 me-auto">
+                <div
+                  class="bg-[var(--bg-soft-gray)] px-6 py-2 rounded-lg flex flex-col w-fit ms-0 sm:ms-auto"
+                >
+                  <div class="text-[var(--color-smoke)] text-sm">
+                    {{ 'INFORMATIVE.CAPACITY' | translate }}
+                  </div>
+                  <strong class="!text-[var(--color-onyx)] font-bold">
+                    {{ selectedHall?.capacity ? selectedHall?.capacity : 0 }}</strong
+                  >
+                </div>
+              </div>
+              <div class="lg:col-span-2 ms-auto">
+                <button type="button" class="black-btn btn ms-auto" (click)="addHallsToTable()">
+                  <i class="pi pi-plus"></i>
+                  {{ 'INFORMATIVE.ADD' | translate }}
+                </button>
+              </div>
+            </div>
+            <div class="flex-1 grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6 items-end">
+              <!-- <div>
+                <h4 class="text-[var(--color-onyx)] text-sm mb-1">
+                  {{ 'INFORMATIVE.COVERED_CAPACITY' | translate }}
+                </h4>
+                <div class="h-1 bg-[var(--bg-gray-light)] rounded relative">
+                  <span
+                    class="absolute bottom-0 start-0 w-[50%] h-full bg-[var(--bg-forest-green)] rounded"
+                  ></span>
+                </div>
+              </div> -->
+              <div class="mb-4" *ngIf="hallsListTable.length > 0">
+                <p class="text-sm text-[var(--color-smoke)] mb-2">
+                  {{
+                    'WORKSHOP.EVENT_VENUE.COVERAGE_TEXT'
+                      | translate
+                        : {
+                            covered: totalCapacityofHalls,
+                            total: sumTotalAttendees,
+                            remaining: remainingCapacity,
+                          }
+                  }}
+                </p>
+                <div class="w-full bg-gray-200 rounded-full h-2">
+                  <div
+                    class="bg-green-600 h-2 rounded-full"
+                    [style.width.%]="coveragePercentage"
+                  ></div>
+                </div>
+              </div>
+            </div>
+
+            <p-table [value]="hallsListTable">
+              <ng-template #header>
+                <tr>
+                  <th>{{ 'INFORMATIVE.HALL_NAME' | translate }}</th>
+                  <th>{{ 'INFORMATIVE.CAPACITY' | translate }}</th>
+                  <th>{{ 'INFORMATIVE.OPTIONS' | translate }}</th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-item let-i="rowIndex">
+                <tr>
+                  <td>{{ item.nameAr }}</td>
+                  <td>{{ item.capacity }}</td>
+                  <td class="w-[36px]">
+                    <button class="delete-btn" type="button" (click)="deleteHallsFromTable(item)">
+                      <img src="/assets/icons/delete.svg" alt="" />
+                    </button>
+                  </td>
+                </tr>
+              </ng-template>
+            </p-table>
+            @if (!hallsListTable?.length) {
+              <app-table-empty-state></app-table-empty-state>
+            }
+          </div>
+        </div>
+      }
+
+      <!-- Temporary Location Section -->
+      @if (hasSelectedType && !isPermenant) {
+        <div>
+          <div
+            class="px-6 py-4 rounded-lg border border-[var(--bg-slate-light)] bg-white mb-6 flex flex-col sm:flex-row gap-3 border-s-8 border-s-[var(--border-light-blue)]"
+          >
+            <div>
+              <svg
+                width="40"
+                height="40"
+                viewBox="0 0 40 40"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M0 20C0 8.954 8.954 0 20 0s20 8.954 20 20-8.954 20-20 20S0 31.046 0 20z"
+                  fill="#EFF8FF"
+                />
+                <path
+                  d="m19.575 19.793-.207-.001a.625.625 0 0 1 0-1.25h.029c.17 0 .355 0 .511.02.183.025.417.088.613.285.197.196.26.43.284.613.021.156.021.34.021.511v4.196a.625.625 0 0 1-1.25 0v-4.374zM19.993 15.833a.833.833 0 0 0 0 1.667H20a.833.833 0 1 0 0-1.667h-.007z"
+                  fill="#175CD3"
+                />
+                <path
+                  fill-rule="evenodd"
+                  clip-rule="evenodd"
+                  d="M11.041 20a8.958 8.958 0 1 0 17.917 0 8.958 8.958 0 0 0-17.917 0zm8.958 7.708a7.708 7.708 0 1 1 0-15.416 7.708 7.708 0 0 1 0 15.416z"
+                  fill="#175CD3"
+                />
+              </svg>
+            </div>
+            <div>
+              <h4 class="text-[var(--color-charcoal)] mb-2 font-bold">
+                {{ 'INFORMATIVE.SAFETY_REQUIREMENTS' | translate }}
+              </h4>
+              <ul class="text-[var(--text-color)]">
+                <li>
+                  {{ 'INFORMATIVE.SAFETY_REQUIREMENTS_DESC' | translate }}
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+            <div class="relative">
+              <label class="label" for="regionSelect">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'INFORMATIVE.REGION' | translate }}
+              </label>
+              <app-generic-select
+                controlName="fkRegionId"
+                label="fkRegionId"
+                [options]="targetGroupOptions"
+                [valueProp]="'id'"
+                [labelProp]="getPropertyNameByLnaguage('lookupEn', 'lookupAr')"
+              ></app-generic-select>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+              ></span>
+              <app-validation-messages [control]="getControl('fkRegionId')"></app-validation-messages>
+            </div>
+            <div class="relative">
+              <label class="label" for="regionSelect">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'INFORMATIVE.CITY_PROVINCE' | translate }}
+              </label>
+              <app-generic-select
+                controlName="fkCityId"
+                label="City"
+                [dependsOn]="'fkRegionId'"
+                [valueProp]="'id'"
+                [labelProp]="getPropertyNameByLnaguage('subLookupEn', 'subLookupAr')"
+                [fetchOptionsFn]="getCitiesByRegion"
+              ></app-generic-select>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+              ></span>
+              <app-validation-messages [control]="getControl('fkCityId')"></app-validation-messages>
+            </div>
+            <div>
+              <div class="relative">
+                <label class="label" for="regionSelect">
+                  <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                  {{ 'INFORMATIVE.DISTRICT' | translate }}
+                </label>
+                <input
+                  fluid="true"
+                  pInputText
+                  class="peer w-full pr-[55px]"
+                  type="text"
+                  placeholder="{{ 'INFORMATIVE.DISTRICT' | translate }}"
+                  formControlName="neighborhood"
+                />
+                <span
+                  class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+                ></span>
+              </div>
+              <app-validation-messages
+                [control]="getControl('neighborhood')"
+              ></app-validation-messages>
+            </div>
+            <div>
+              <div class="relative">
+                <label class="label" for="regionSelect">
+                  <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                  {{ 'INFORMATIVE.STREET' | translate }}
+                </label>
+                <input
+                  fluid="true"
+                  pInputText
+                  class="peer w-full pr-[55px]"
+                  type="text"
+                  placeholder="{{ 'INFORMATIVE.STREET' | translate }}"
+                  formControlName="street"
+                />
+                <span
+                  class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+                ></span>
+              </div>
+              <app-validation-messages [control]="getControl('street')"></app-validation-messages>
+            </div>
+            <div class="relative w-full lg:col-span-2">
+              <div>
+                <label class="label" for="regionSelect">
+                  <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                  {{ 'INFORMATIVE.LOCATION_DESCRIPTION' | translate }}
+                </label>
+                <textarea
+                  class="h-24 block overflow-auto w-full rounded border border-[#9da4ae] px-4 py-2 px-4 py-3 focus:outline-none resize-none peer"
+                  cols="30"
+                  pTextarea
+                  placeholder="{{ 'INFORMATIVE.LOCATION_DESCRIPTION' | translate }}"
+                  rows="5"
+                  formControlName="locationDescription"
+                ></textarea>
+              </div>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+              ></span>
+              <app-validation-messages
+                [control]="getControl('locationDescription')"
+              ></app-validation-messages>
+            </div>
+            <div class="area-input">
+              <label class="label" for="shiftName">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'INFORMATIVE.GEOGRAPHICAL_LOCATION_LINK' | translate }}
+              </label>
+              <div>
+                <div class="relative input-container">
+                  <input
+                    fluid="true"
+                    pInputText
+                    class="peer w-full pr-[55px]"
+                    type="text"
+                    placeholder="https://www.google.com/maps"
+                    formControlName="locationLink"
+                  />
+
+                  <span
+                    class="absolute top-1/2 -translate-y-1/2 end-[2px] w-[57px] h-[calc(100%-2px)] bg-[var(--bg-gray-light)] text-[var(--color-silver)] flex justify-center items-center rounded-[4px] pointer-events-none"
+                  >
+                    {{ 'INFORMATIVE.LINK' | translate }}
+                  </span>
+                  <span
+                    class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+                  ></span>
+                </div>
+                <app-validation-messages
+                  [control]="getControl('locationLink')"
+                ></app-validation-messages>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+
+      <!-- Common File Uploads Section -->
+      <!-- Common File Uploads Section -->
+      <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <!-- <div>
+          <label class="label" for="regionSelect">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'INFORMATIVE.PRODUCT_AGENCY_OWNERSHIP_PROOF' | translate }}
+          </label>
+
+
+          <app-file-upload
+            formControlName="productOwnershipDocId"
+            [autoUpload]="true"
+            [multiple]="false"
+            [enableDragDrop]="false"
+            [maxFileSize]="2097152"
+            [acceptedFileTypes]="['.jpg', '.png', '.pdf']"
+            [uploadZoneText]="'INFORMATIVE.BROWSE_FILES' | translate"
+            [uploadZoneSubText]="'INFORMATIVE.FILE_SIZE_LIMIT' | translate"
+          ></app-file-upload>
+
+          <app-validation-messages
+            [control]="getControl('productOwnershipDocId')"
+          ></app-validation-messages>
+        </div> -->
+
+        <!-- Permanent Location Specific File Uploads -->
+        @if (isPermenant && form?.get('fkLocationCategoryId')?.value) {
+          <div>
+            <label class="workplanDoc label" for="regionSelect">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'INFORMATIVE.BUSINESS_PLAN' | translate }}
+            </label>
+            <!-- <p class="text-[var(--text-storm)] text-sm my-2 mb-4">
+      {{ 'INFORMATIVE.FILE_SIZE_LIMIT' | translate }}
+    </p> -->
+            <app-file-upload
+              formControlName="workplanDocId"
+              [autoUpload]="true"
+              [multiple]="false"
+              [enableDragDrop]="false"
+              [maxFileSize]="2097152"
+              [acceptedFileTypes]="['.jpg', '.png', '.pdf']"
+              [uploadZoneText]="'INFORMATIVE.BROWSE_FILES' | translate"
+              [uploadZoneSubText]="'INFORMATIVE.FILE_SIZE_LIMIT' | translate"
+            ></app-file-upload>
+
+            <app-validation-messages
+              [control]="getControl('workplanDocId')"
+            ></app-validation-messages>
+          </div>
+          <div>
+            <label class="label" for="regionSelect">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'INFORMATIVE.EVENT_LOCATION_BOOKING' | translate }}
+            </label>
+            <!-- <p class="text-[var(--text-storm)] text-sm my-2 mb-4">
+        {{ 'INFORMATIVE.FILE_SIZE_LIMIT' | translate }}
+      </p> -->
+
+            <app-file-upload
+              formControlName="bokkEventLocationDocId"
+              [autoUpload]="true"
+              [multiple]="false"
+              [enableDragDrop]="false"
+              [maxFileSize]="2097152"
+              [acceptedFileTypes]="['.jpg', '.png', '.pdf']"
+              [uploadZoneText]="'INFORMATIVE.BROWSE_FILES' | translate"
+              [uploadZoneSubText]="'INFORMATIVE.FILE_SIZE_LIMIT' | translate"
+            ></app-file-upload>
+
+            <app-validation-messages
+              [control]="getControl('bokkEventLocationDocId')"
+            ></app-validation-messages>
+          </div>
+
+          <!-- <div>
+          <label class="label" for="regionSelect">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'INFORMATIVE.EVENT_GENERAL_PLAN' | translate }}
+          </label>
+
+          <app-file-upload formControlName="generalEventPlanDocId" [autoUpload]="true" [multiple]="false"
+            [enableDragDrop]="false" [maxFileSize]="2097152" [acceptedFileTypes]="['.jpg', '.png', '.pdf']"
+            [uploadZoneText]="'INFORMATIVE.BROWSE_FILES' | translate"
+            [uploadZoneSubText]="'INFORMATIVE.FILE_SIZE_LIMIT' | translate"></app-file-upload>
+
+          <app-validation-messages [control]="getControl('generalEventPlanDocId')"></app-validation-messages>
+        </div> -->
+        }
+
+        <!-- Temporary Location Specific File Uploads -->
+        @if (!isPermenant && form?.get('fkLocationCategoryId')?.value) {
+          <div>
+            <label class="label" for="regionSelect">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'INFORMATIVE.MUNICIPAL_APPROVAL' | translate }}
+            </label>
+            <app-file-upload
+              formControlName="municipalLicenseDocId"
+              [autoUpload]="true"
+              [multiple]="false"
+              [enableDragDrop]="false"
+              [maxFileSize]="2097152"
+              [acceptedFileTypes]="['.jpg', '.png', '.pdf']"
+              [uploadZoneText]="'INFORMATIVE.BROWSE_FILES' | translate"
+              [uploadZoneSubText]="'INFORMATIVE.FILE_SIZE_LIMIT' | translate"
+            ></app-file-upload>
+
+            <app-validation-messages
+              [control]="getControl('municipalLicenseDocId')"
+            ></app-validation-messages>
+          </div>
+
+          <div>
+            <label class="label" for="regionSelect">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'INFORMATIVE.EVENT_ENGINEERING_PLAN' | translate }}
+            </label>
+            <!-- <p class="text-[var(--text-storm)] text-sm my-2 mb-4">
+        {{ 'INFORMATIVE.FILE_SIZE_LIMIT' | translate }}
+      </p> -->
+
+            <app-file-upload
+              formControlName="eventLayoutDocId"
+              [autoUpload]="true"
+              [multiple]="false"
+              [enableDragDrop]="false"
+              [maxFileSize]="2097152"
+              [acceptedFileTypes]="['.jpg', '.png', '.pdf']"
+              [uploadZoneText]="'INFORMATIVE.BROWSE_FILES' | translate"
+              [uploadZoneSubText]="'INFORMATIVE.FILE_SIZE_LIMIT' | translate"
+            ></app-file-upload>
+
+            <app-validation-messages
+              [control]="getControl('eventLayoutDocId')"
+            ></app-validation-messages>
+          </div>
+          <div>
+            <label class="label" for="regionSelect">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'COMMERCIAL.SITE_OWNER_APPROVAL_DOC_ID' | translate }}
+            </label>
+            <!-- <p class="text-[var(--text-storm)] text-sm my-2 mb-4">
+        {{ 'INFORMATIVE.FILE_SIZE_LIMIT' | translate }}
+      </p> -->
+
+            <app-file-upload
+              formControlName="siteOwnerApprovalDocId"
+              [autoUpload]="true"
+              [multiple]="false"
+              [enableDragDrop]="false"
+              [maxFileSize]="2097152"
+              [acceptedFileTypes]="['.jpg', '.png', '.pdf']"
+              [uploadZoneText]="'INFORMATIVE.BROWSE_FILES' | translate"
+              [uploadZoneSubText]="'INFORMATIVE.FILE_SIZE_LIMIT' | translate"
+            ></app-file-upload>
+
+            <app-validation-messages
+              [control]="getControl('siteOwnerApprovalDocId')"
+            ></app-validation-messages>
+          </div>
+        }
+      </div>
+
+    </article>
+  </section>
+</form>

@@ -1,0 +1,246 @@
+<p-accordion-panel value="3">
+  <p-accordion-header>
+    <h4 class="text-[var(--color-onyx)] font-semibold">
+      {{ 'REQUEST_DEATAILS.EVENT_MANAGER' | translate }}
+    </h4>
+  </p-accordion-header>
+
+  <p-accordion-content>
+    <div class="p-4 bg-[var(--bg-soft-gray)]">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'REQUEST_DEATAILS.IS_EVENT_OWNER_GOVERNMENT_OR_OTHER' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{
+              data?.isEventOwnerGovernmentOrOther
+                ? ('REQUEST_DEATAILS.YES' | translate)
+                : ('REQUEST_DEATAILS.NO' | translate)
+            }}
+          </h5>
+        </div>
+
+        <div class="lg:col-span-2">
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'REQUEST_DEATAILS.DETERMINE_ENTITY' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{
+              data?.isInsideKingdom
+                ? ('REQUEST_DEATAILS.INSIDE_KINGDOM' | translate)
+                : ('REQUEST_DEATAILS.OUTSIDE_KINGDOM' | translate)
+            }}
+          </h5>
+        </div>
+
+        <div *ngIf="data?.unifiedNumber">
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'REQUEST_DEATAILS.UNIFIED_NUMBER_700' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ data?.unifiedNumber ?? '-' }}
+          </h5>
+        </div>
+
+        <div *ngIf="!data?.isInsideKingdom">
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'REQUEST_DEATAILS.OWNING_ENTITY_NAME' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ data?.ownerEntityName ?? '-' }}
+          </h5>
+        </div>
+
+        <div *ngIf="!data?.isInsideKingdom">
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'REQUEST_DEATAILS.COMMERCIAL_ACTIVITY' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ data?.businessActivity ?? '-' }}
+          </h5>
+        </div>
+
+        <div *ngIf="!data?.isInsideKingdom">
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'REQUEST_DEATAILS.OWNER_OR_AUTHORIZED_PERSON_NAME' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ data?.responsiblePersonName ?? '-' }}
+          </h5>
+        </div>
+
+        <div *ngIf="!data?.isInsideKingdom">
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'REQUEST_DEATAILS.PHONE_NUMBER' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ data?.mobileNumber ?? '-' }}
+          </h5>
+        </div>
+
+        <div *ngIf="!data?.isInsideKingdom">
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'REQUEST_DEATAILS.EMAIL' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ data?.email ?? '-' }}
+          </h5>
+        </div>
+
+        <div  *ngIf="authorizationLetterAttachmentDocId">
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'REQUEST_DEATAILS.AUTHORIZATION_LETTER_ATTACHMENT' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            <!-- <app-file-upload
+              #Uploader
+              [readonly]="true"
+              [enableDragDrop]="false"
+              [multiple]="false"
+              [autoUpload]="false"
+              [files]="files"
+              [enableDownload]="true"
+            ></app-file-upload> -->
+            <app-attachment-one-file-preview
+              [fileName]="authorizationLetterAttachmentDocId"
+              [showView]="true"
+              [fileUrl]="authorizationLetterAttachmentDocId"
+            >
+            </app-attachment-one-file-preview>
+          </h5>
+        </div>
+      </div>
+
+      <header>
+        <div class="flex items-center gap-2 mt-6 mb-2">
+          <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+            {{ 'REQUEST_DEATAILS.EMPLOYEES_COUNT' | translate }}
+          </h2>
+          <div class="flex-1 border-b border-gray-300"></div>
+        </div>
+      </header>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'REQUEST_DEATAILS.PERMANENT_JOBS_COUNT' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ data?.numberOfPermanentJobs }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'REQUEST_DEATAILS.TEMPORARY_JOBS_COUNT' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ data?.numberOfTemporaryJobs }}
+          </h5>
+        </div>
+      </div>
+
+      <header>
+        <div class="flex items-center gap-2 mt-6 mb-2">
+          <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+            {{ 'REQUEST_DEATAILS.EVENT_MANAGER_SECTION_TITLE' | translate }}
+          </h2>
+          <div class="flex-1 border-b border-gray-300"></div>
+        </div>
+      </header>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'REQUEST_DEATAILS.DOCUMENT_TYPE' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ getLookupName(data?.eventManager?.documentType) }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'REQUEST_DEATAILS.DOCUMENT_NUMBER' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ data?.eventManager?.documentNumber }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'REQUEST_DEATAILS.EVENT_MANAGER_NAME' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ data?.eventManager?.fullNameAr }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'REQUEST_DEATAILS.NAME_ENGLISH_LABEL' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ data?.eventManager?.fullNameEn }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'REQUEST_DEATAILS.NATIONALITY' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ getLookupName(data?.eventManager?.nationality) ?? '-' }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'REQUEST_DEATAILS.GENDER' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ getGenderName }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'REQUEST_DEATAILS.MOBILE_NUMBER' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ data?.eventManager?.phoneNumber }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'REQUEST_DEATAILS.ALTERNATIVE_MOBILE_NUMBER' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ data?.eventManager?.replacementPhoneNumber }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'REQUEST_DEATAILS.EDUCATION_LEVEL' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ getLookupName(data?.eventManager?.educationLevel) ?? '-' }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'REQUEST_DEATAILS.EMAIL' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ data?.eventManager?.email }}
+          </h5>
+        </div>
+      </div>
+    </div>
+  </p-accordion-content>
+</p-accordion-panel>

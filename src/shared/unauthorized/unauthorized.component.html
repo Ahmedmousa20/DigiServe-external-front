@@ -1,0 +1,22 @@
+<section>
+  <header class="min-h-[310px]"></header>
+
+  <article class="custom-container mt-[-270px] pb-8 sm:pb-16 md:pb-24">
+    <div class="py-6 px-4 md:py-12 md:px-10 rounded-[16px] bg-[var(--bg-white)] shadow-lg">
+      <div class="flex justify-center items-center flex-col">
+        <div>
+          <img src="/assets/imgs/401-illustration.png" alt="" />
+        </div>
+        <h4 class="text-lg md:text-2xl font-semibold text-[var(--color-onyx)]">
+          {{ 'COMMON.Unauthorized_Access' | translate }}
+        </h4>
+        <p class="text-base md:text-lg text-[var(--color-onyx)] mt-4 mb-8">
+          {{ 'COMMON.Dont_Have_Permission' | translate }}
+        </p>
+        <button class="btn green-btn" (click)="navigateToLogin()">
+          {{ 'COMMON.Back_to_Home' | translate }}
+        </button>
+      </div>
+    </div>
+  </article>
+</section>

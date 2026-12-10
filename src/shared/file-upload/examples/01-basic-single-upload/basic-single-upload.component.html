@@ -1,0 +1,48 @@
+<div class="basic-single-upload-example">
+  <h2>Basic Single File Upload</h2>
+  
+  <p class="description">
+    This example shows the simplest file upload configuration. 
+    Select a single file and see it appear in the list below.
+  </p>
+
+  <!-- 
+    FileUploadComponent Configuration:
+    
+    [multiple]="false" - Only allow single file selection (default behavior)
+    [(files)]="selectedFiles" - Two-way binding to track selected files
+    (filesSelected)="onFilesSelected($event)" - Event fired when valid files are selected
+    (validationError)="onValidationError($event)" - Event fired when validation fails
+    (fileRemoved)="onFileRemoved($event)" - Event fired when a file is removed
+    
+    Note: We're using manual mode (autoUpload is false by default)
+    This means the parent component is responsible for uploading files
+  -->
+  <app-file-upload
+    [multiple]="false"
+    [(files)]="selectedFiles"
+    (filesSelected)="onFilesSelected($event)"
+    (validationError)="onValidationError($event)"
+    (fileRemoved)="onFileRemoved($event)">
+  </app-file-upload>
+
+  <!-- Display information about the selected file -->
+  <div class="file-info" *ngIf="fileToUpload">
+    <h3>Selected File Information:</h3>
+    <ul>
+      <li><strong>Name:</strong> {{ fileToUpload.name }}</li>
+      <li><strong>Size:</strong> {{ (fileToUpload.size / 1024).toFixed(2) }} KB</li>
+      <li><strong>Type:</strong> {{ fileToUpload.type || 'Unknown' }}</li>
+    </ul>
+    
+    <p class="note">
+      <strong>Note:</strong> In this basic example, files are not automatically uploaded. 
+      See the "multiple-auto-upload" example for automatic upload functionality.
+    </p>
+  </div>
+
+  <!-- Show message when no file is selected -->
+  <div class="no-file-message" *ngIf="!fileToUpload && selectedFiles.length === 0">
+    <p>No file selected. Click the upload zone above or drag and drop a file.</p>
+  </div>
+</div>

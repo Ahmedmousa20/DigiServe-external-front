@@ -1,0 +1,234 @@
+<section class="px-6 pt-6">
+  <header>
+    <h4
+      class="text-[#1f2a37] dark:text-gray-100 pb-[18px] font-bold text-2xl mb-6 border-b border-[var(--border-silver)] dark:border-gray-600"
+    >
+      {{ 'WORKSHOP.ORDER_SUMMARY.TITLE' | translate }}
+    </h4>
+  </header>
+
+  <article>
+    <app-request-action-logs></app-request-action-logs>
+    <!-- #region Summary Grid -->
+    <div class="p-6 rounded-lg mb-8 bg-[var(--bg-soft-gray)]">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- #region Event Name Arabic -->
+        <div>
+          <div class="text-[var(--color-smoke)] text-sm mb-2">
+            {{ 'WORKSHOP.ORDER_SUMMARY.EVENT_NAME_AR' | translate }}
+          </div>
+          <div class="text-[var(--color-oynx)] font-[600]">
+            {{ eventDetails?.nameAr || ('WORKSHOP.ORDER_SUMMARY.NOT_SPECIFIED' | translate) }}
+          </div>
+        </div>
+        <!-- #endregion -->
+
+        <!-- #region Event Name English -->
+        <div>
+          <div class="text-[var(--color-smoke)] text-sm mb-2">
+            {{ 'WORKSHOP.ORDER_SUMMARY.EVENT_NAME_EN' | translate }}
+          </div>
+          <div class="text-[var(--color-oynx)] font-[600]">
+            {{ eventDetails?.nameEn || ('WORKSHOP.ORDER_SUMMARY.NOT_SPECIFIED' | translate) }}
+          </div>
+        </div>
+        <!-- #endregion -->
+
+        <!-- #region Start Date -->
+        <div>
+          <div class="text-[var(--color-smoke)] text-sm mb-2">
+            {{ 'WORKSHOP.ORDER_SUMMARY.START_DATE' | translate }}
+          </div>
+          <div class="text-[var(--color-oynx)] font-[600]">
+            {{ getStartDate() }}
+          </div>
+        </div>
+        <!-- #endregion -->
+
+        <!-- #region End Date -->
+        <div>
+          <div class="text-[var(--color-smoke)] text-sm mb-2">
+            {{ 'WORKSHOP.ORDER_SUMMARY.END_DATE' | translate }}
+          </div>
+          <div class="text-[var(--color-oynx)] font-[600]">
+            {{ getEndDate() }}
+          </div>
+        </div>
+        <!-- #endregion -->
+
+        <!-- #region Expected Attendance -->
+        <div>
+          <div class="text-[var(--color-smoke)] text-sm mb-2">
+            {{ 'WORKSHOP.ORDER_SUMMARY.EXPECTED_ATTENDANCE' | translate }}
+          </div>
+          <div class="text-[var(--color-oynx)] font-[600]">
+            {{ getTotalAttendance() }}
+          </div>
+        </div>
+        <!-- #endregion -->
+
+        <!-- #region City Province -->
+        <div>
+          <div class="text-[var(--color-smoke)] text-sm mb-2">
+            {{ 'WORKSHOP.ORDER_SUMMARY.CITY_PROVINCE' | translate }}
+          </div>
+          <div class="text-[var(--color-oynx)] font-[600]">{{ getCityName() }}</div>
+        </div>
+        <!-- #endregion -->
+
+        <!-- #region Event Location -->
+        <div>
+          <div class="text-[var(--color-smoke)] text-sm mb-2">
+            {{ 'WORKSHOP.ORDER_SUMMARY.EVENT_LOCATION' | translate }}
+          </div>
+          <div class="text-[var(--color-oynx)] font-[600]">{{ getLocationName() }}</div>
+        </div>
+        <!-- #endregion -->
+
+        <!-- #region Financial Amount -->
+        <div>
+          <div class="text-[var(--color-smoke)] text-sm mb-2">
+            {{ 'WORKSHOP.ORDER_SUMMARY.SERVICE_FINANCIAL_AMOUNT' | translate }}
+          </div>
+          <div
+            class="border border-[var(--border-sky)] bg-[var(--bg-ice-blue)] text-[var(--color-royal)] font-[500] w-fit rounded-full px-3"
+          >
+            {{ financialAmount }} {{ 'WORKSHOP.ORDER_SUMMARY.SAR' | translate }}
+          </div>
+        </div>
+        <!-- #endregion -->
+      </div>
+    </div>
+    <!-- #endregion -->
+
+    <!-- #region Approval Checkboxes -->
+    <form [formGroup]="form">
+      <div class="flex flex-col gap-4 mb-12">
+        <!-- Required declarations -->
+        <div class="flex flex-col gap-4 pt-2 border-t border-[var(--border-silver)]">
+          <p class="text-sm text-[var(--color-smoke)]">{{ 'DECLARATIONS_SECTION.REQUIRED_HINT' | translate }}</p>
+          <!-- #region Financial Fees Approval -->
+          <div class="relative flex gap-2 mb-3">
+            <input
+              type="checkbox"
+              id="financialFeesApproval"
+              formControlName="financialFeesApproval"
+              class="appearance-none w-6 h-6 border border-[var(--border-storm)] rounded-[2px] checked:bg-[var(--bg-deep-emerald)] checked:border-transparent focus:outline-none peer"
+            />
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="absolute start-1 top-1 w-4 h-4 text-[var(--color-white)] pointer-events-none scale-0 peer-checked:scale-100 transition-transform"
+            >
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <div>
+            <label
+              for="financialFeesApproval"
+              class="text-[var(--color-charcoal)] font-semibold cursor-pointer"
+            >
+                {{ 'WORKSHOP.ORDER_SUMMARY.FINANCIAL_FEES_APPROVAL' | translate }}
+              </label>
+            </div>
+          </div>
+          <!-- #endregion -->
+
+          <!-- #region Information Correctness Approval -->
+          <div class="relative flex gap-2 mb-3">
+            <input
+              type="checkbox"
+              id="informationCorrectApproval"
+              formControlName="informationCorrectApproval"
+              class="appearance-none w-6 h-6 border border-[var(--border-storm)] rounded-[2px] checked:bg-[var(--bg-deep-emerald)] checked:border-transparent focus:outline-none peer"
+            />
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="absolute start-1 top-1 w-4 h-4 text-[var(--color-white)] pointer-events-none scale-0 peer-checked:scale-100 transition-transform"
+            >
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <label for="informationCorrectApproval" class="flex-1 cursor-pointer">
+              <div class="font-medium text-gray-900 dark:text-gray-100">
+                {{ 'WORKSHOP.ORDER_SUMMARY.INFORMATION_CORRECTNESS_APPROVAL' | translate }}
+              </div>
+            </label>
+          </div>
+          <!-- #endregion -->
+
+          <!-- #region Terms and Conditions Link -->
+          <div class="relative flex gap-2 mb-3">
+            <input
+              type="checkbox"
+              id="conditionsAndTermsApproval"
+              formControlName="conditionsAndTermsApproval"
+              class="appearance-none w-6 h-6 border border-[var(--border-storm)] rounded-[2px] checked:bg-[var(--bg-deep-emerald)] checked:border-transparent focus:outline-none peer"
+            />
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="absolute start-1 top-1 w-4 h-4 text-[var(--color-white)] pointer-events-none scale-0 peer-checked:scale-100 transition-transform"
+            >
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <label for="conditionsAndTermsApproval" class="flex-1 cursor-pointer">
+              <div class="font-medium text-gray-900 dark:text-gray-100">
+                {{ 'WORKSHOP.ORDER_SUMMARY.TERMS_COMMITMENT' | translate }}
+                <a
+                  href="#"
+                  (click)="openTermsAndConditions($event)"
+                  class="text-[var(--color-emerald)] underline cursor-pointer"
+                  >{{ 'WORKSHOP.ORDER_SUMMARY.TERMS_AND_CONDITIONS' | translate }}</a
+                >
+              </div>
+            </label>
+          </div>
+          <!-- #endregion -->
+        </div>
+        <!-- Optional: show event on the portal calendar -->
+        <div class="flex flex-col gap-4 pt-2 border-t border-[var(--border-silver)]">
+          <p class="text-sm text-[var(--color-smoke)]">{{ 'DECLARATIONS_SECTION.OPTIONAL_CALENDAR_HINT' | translate }}</p>
+          <!-- #region Electronic Portal Approval -->
+          <div class="relative flex gap-2 mb-3">
+            <input
+              type="checkbox"
+              id="electronicPortalApproval"
+              formControlName="electronicPortalApproval"
+              class="appearance-none w-6 h-6 border border-[var(--border-storm)] rounded-[2px] checked:bg-[var(--bg-deep-emerald)] checked:border-transparent focus:outline-none peer"
+            />
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="absolute start-1 top-1 w-4 h-4 text-[var(--color-white)] pointer-events-none scale-0 peer-checked:scale-100 transition-transform"
+            >
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <label for="electronicPortalApproval" class="flex-1 cursor-pointer">
+              <div class="font-medium text-gray-900 dark:text-gray-100">
+                {{ 'WORKSHOP.ORDER_SUMMARY.ADD_TO_PORTAL_CALENDAR' | translate }}
+              </div>
+            </label>
+          </div>
+          <!-- #endregion -->
+        </div>
+      </div>
+    </form>
+    <!-- #endregion -->
+  </article>
+</section>

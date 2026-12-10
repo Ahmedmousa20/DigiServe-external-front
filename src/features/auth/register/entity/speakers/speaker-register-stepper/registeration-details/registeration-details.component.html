@@ -1,0 +1,676 @@
+<form [formGroup]="speakerForm">
+  <app-returned-request-note />
+  <section>
+    <div class="mb-8 bg-[var(--bg-soft-gray)] rounded-lg p-6 w-fit">
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'ACCOUNTS.SPEAKERS.REGISTER.ACCOUNT_TYPE' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] font-bold mt-2">
+        {{ 'ACCOUNTS.SPEAKERS.REGISTER.SPEAKERS' | translate }}
+      </h5>
+    </div>
+    <header>
+      <div class="flex items-center gap-2 mb-4">
+        <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+          {{ 'ACCOUNTS.SPEAKERS.REGISTER.MAIN_INFORMATIONS' | translate }}
+        </h2>
+        <div class="flex-1 border-b border-gray-300"></div>
+      </div>
+    </header>
+    <article>
+      <div class="flex-1 grid grid-cols-2 gap-4">
+        <div>
+          <p class="text-[var(--color-smoke)] mb-2 text-sm">
+            {{ 'ACCOUNTS.SPEAKERS.REGISTER.FULL_NAME_AR' | translate }}
+          </p>
+          <p class="font-bold text-[var(--color-onyx)]">
+            {{ registerSpeakerPool.userProfile.fullNameAr }}
+          </p>
+        </div>
+        <div>
+          <p class="text-[var(--color-smoke)] mb-2 text-sm">
+            {{ 'ACCOUNTS.SPEAKERS.REGISTER.FULL_NAME_EN' | translate }}
+          </p>
+          <p class="font-bold text-[var(--color-onyx)]">
+            {{ registerSpeakerPool.userProfile.fullNameEn }}
+          </p>
+        </div>
+        <div>
+          <p class="text-[var(--color-smoke)] mb-2 text-sm">
+            {{ 'ACCOUNTS.SPEAKERS.REGISTER.NATIONAL_ID' | translate }}
+          </p>
+          <p class="font-bold text-[var(--color-onyx)]">
+            {{ registerSpeakerPool.userProfile.nationalId }}
+          </p>
+        </div>
+        <div>
+          <p class="text-[var(--color-smoke)] mb-2 text-sm">
+            {{ 'ACCOUNTS.SPEAKERS.REGISTER.BIRTH_DATE' | translate }}
+          </p>
+          <p class="font-bold text-[var(--color-onyx)]">
+            {{ registerSpeakerPool.userProfile.birthDate | date: 'dd/MM/yyyy' }}
+          </p>
+        </div>
+        <div>
+          <p class="text-[var(--color-smoke)] mb-2 text-sm">
+            {{ 'ACCOUNTS.SPEAKERS.REGISTER.NATIONALITY' | translate }}
+          </p>
+          <p class="font-bold text-[var(--color-onyx)]">
+            {{ localize(registerSpeakerPool.userProfile.nationality, 'lookup') }}
+          </p>
+        </div>
+        <div>
+          <p class="text-[var(--color-smoke)] mb-2 text-sm">
+            {{ 'ACCOUNTS.SPEAKERS.REGISTER.GANDER' | translate }}
+          </p>
+          <p class="font-bold text-[var(--color-onyx)]">
+            {{ localize(registerSpeakerPool.userProfile.gender, 'lookup') }}
+          </p>
+        </div>
+        <div>
+          <p class="text-[var(--color-smoke)] mb-2 text-sm">
+            {{ 'ACCOUNTS.SPEAKERS.REGISTER.PHONE_NUMBER' | translate }}
+          </p>
+          <p class="font-bold text-[var(--color-onyx)] truncate">
+            <bdi>{{ registerSpeakerPool.userProfile.phoneNumber }}</bdi>
+          </p>
+        </div>
+        <div>
+          <p class="text-[var(--color-smoke)] mb-2 text-sm">
+            {{ 'ACCOUNTS.SPEAKERS.REGISTER.EMAIL' | translate }}
+          </p>
+          <p class="font-bold text-[var(--color-onyx)] truncate">
+            {{ registerSpeakerPool.userProfile.email }}
+          </p>
+        </div>
+        <div>
+          <p class="text-[var(--color-smoke)] mb-2 text-sm">
+            {{ 'ACCOUNTS.SPEAKERS.REGISTER.REGION' | translate }}
+          </p>
+          <p class="font-bold text-[var(--color-onyx)]">
+            {{ localize(registerSpeakerPool.userProfile.region, 'lookup') }}
+          </p>
+        </div>
+        <div>
+          <p class="text-[var(--color-smoke)] mb-2 text-sm">
+            {{ 'ACCOUNTS.SPEAKERS.REGISTER.CITY' | translate }}
+          </p>
+          <p class="font-bold text-[var(--color-onyx)]">
+            {{ localize(registerSpeakerPool.userProfile.city, 'lookup') }}
+          </p>
+        </div>
+
+        <div>
+          <p class="text-[var(--color-smoke)] mb-2 text-sm">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'ACCOUNTS.SPEAKERS.REGISTER.RESIDENCE_COUNTRY' | translate }}
+          </p>
+          <div class="relative">
+            <p-select
+              class="w-full peer"
+              id="regionSelect"
+              placeholder="{{ translate('بلد الإقامة', 'Country of Residence') }}"
+              [options]="registerSpeakerPool.cities"
+              formControlName="fkResidenceCountryId"
+              optionValue="id"
+            >
+              <ng-template pTemplate="item" let-item>
+                {{ localize(item, 'lookup') }}
+              </ng-template>
+
+              <ng-template pTemplate="selectedItem" let-item>
+                <span *ngIf="item; else placeholder">
+                  {{ localize(item, 'lookup') }}
+                </span>
+                <ng-template #placeholder>no results found</ng-template>
+              </ng-template>
+            </p-select>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+        </div>
+
+        <div>
+          <p class="text-[var(--color-smoke)] mb-2 text-sm">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'ACCOUNTS.SPEAKERS.REGISTER.COUNTRY_CODE' | translate }}
+          </p>
+
+          <div class="relative">
+            <p-select
+              class="w-full peer"
+              id="regionSelect"
+              placeholder="{{ translate('رمز الدولة', 'Country code') }}"
+              formControlName="countryCode"
+              [options]="registerSpeakerPool.countryCodes"
+              optionValue="id"
+            >
+              <ng-template pTemplate="item" let-item>
+                {{ localize(item, 'lookup') }}
+              </ng-template>
+
+              <ng-template pTemplate="selectedItem" let-item>
+                <span *ngIf="item; else placeholder">
+                  {{ localize(item, 'lookup') }}
+                </span>
+                <ng-template #placeholder>no results found</ng-template>
+              </ng-template>
+            </p-select>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+        </div>
+        <div>
+          <p class="text-[var(--color-smoke)] mb-2 text-sm">
+            {{ 'ACCOUNTS.SPEAKERS.REGISTER.EDUCATION_LEVEL' | translate }}
+          </p>
+          <p class="font-bold text-[var(--color-onyx)]">
+            {{ localize(registerSpeakerPool.userProfile.educationLevel, 'lookup') }}
+          </p>
+        </div>
+
+        <div></div>
+
+        <div>
+          <div class="relative w-full">
+            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'ACCOUNTS.SPEAKERS.REGISTER.SPECIALITY' | translate }}
+            </label>
+            <input
+              class="peer"
+              pInputText
+              type="url"
+              formControlName="speciality"
+              [placeholder]="translate('التخصص', 'Speciality')"
+              fluid="true"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+            ></span>
+          </div>
+        </div>
+
+        <div>
+          <label class="label" for="regionSelect">
+            {{ 'ACCOUNTS.SPEAKERS.REGISTER.PROFILE_PHOTO' | translate }}
+          </label>
+          <app-file-upload
+            formControlName="personalPhotoId"
+            [autoUpload]="true"
+            [multiple]="false"
+            [enableDragDrop]="false"
+            [maxFileSize]="2097152"
+            [acceptedFileTypes]="['.jpg', '.png', '.pdf']"
+            [uploadZoneSubText]="'ACCOUNTS.SPEAKERS.REGISTER.FILE_SIZE_LIMIT' | translate"
+          ></app-file-upload>
+          <app-validation-messages
+            [control]="getControl(this.speakerForm, 'personalPhotoId')"
+          ></app-validation-messages>
+        </div>
+
+        <div class="col-span-2">
+          <div class="relative w-full">
+            <label class="label" for="">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'ACCOUNTS.SPEAKERS.REGISTER.BIO' | translate }}
+            </label>
+            <div class="relative w-full">
+              <textarea
+                class="h-24 block overflow-auto w-full rounded border border-[#9da4ae] px-4 py-2 px-4 py-3 focus:outline-none resize-none peer"
+                cols="30"
+                pTextarea
+                placeholder="نبذة تعريفية"
+                rows="5"
+                formControlName="bio"
+                [placeholder]="'ACCOUNTS.SPEAKERS.REGISTER.BIO' | translate"
+              ></textarea>
+
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+              ></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+    <section class="mt-10">
+      <header>
+        <div class="flex items-center gap-2 mb-4">
+          <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+            {{ 'ACCOUNTS.SPEAKERS.REGISTER.REQUIRED_DOCUMENTS' | translate }}
+          </h2>
+          <div class="flex-1 border-b border-gray-300"></div>
+        </div>
+      </header>
+
+      <div>
+        <label class="label" for="regionSelect">
+          {{ 'ACCOUNTS.SPEAKERS.REGISTER.LICENSE_DOCUMENT' | translate }}
+        </label>
+        <app-file-upload
+          formControlName="licenseDocId"
+          [autoUpload]="true"
+          [multiple]="false"
+          [enableDragDrop]="false"
+          [uploadZoneSubText]="'ACCOUNTS.SPEAKERS.REGISTER.FILE_SIZE_LIMIT' | translate"
+          [maxFileSize]="2097152"
+          [acceptedFileTypes]="['.jpg', '.png', '.pdf']"
+        ></app-file-upload>
+        <app-validation-messages
+          [control]="getControl(this.speakerForm, 'licenseDocId')"
+        ></app-validation-messages>
+      </div>
+
+      <header>
+        <div class="flex items-center gap-2 mb-4">
+          <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+            {{ 'ACCOUNTS.SPEAKERS.REGISTER.ACCOUNT_DATA' | translate }}
+          </h2>
+          <div class="flex-1 border-b border-gray-300"></div>
+        </div>
+      </header>
+      <article>
+        <div class="flex-1 grid grid-cols-2 gap-6">
+          <div>
+            <p class="text-[var(--color-smoke)] mb-2 text-sm">
+              {{ 'ACCOUNTS.SPEAKERS.REGISTER.ACCOUNT_MANAGER_NMAE' | translate }}
+            </p>
+            <p class="font-bold text-[var(--color-onyx)]">
+              {{ localize(registerSpeakerPool.userProfile, 'fullName') }}
+            </p>
+          </div>
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">
+                {{ 'ACCOUNTS.SPEAKERS.REGISTER.ACCOUNT_MANAGER_PHONE' | translate }}
+              </p>
+              <p class="font-bold text-[var(--color-onyx)] truncate">
+                <bdi>{{ registerSpeakerPool.userProfile.phoneNumber }}</bdi>
+              </p>
+            </div>
+            <div>
+              <button class="black-btn btn">
+                {{ 'ACCOUNTS.SPEAKERS.REGISTER.ACCOUNT_MANAGER_PHONE_EDIT' | translate }}
+              </button>
+            </div>
+          </div>
+          <div>
+            <p class="text-[var(--color-smoke)] mb-2 text-sm">
+              {{ 'ACCOUNTS.SPEAKERS.REGISTER.EMAIL' | translate }}
+            </p>
+            <p class="font-bold text-[var(--color-onyx)] truncate">
+              {{ registerSpeakerPool.userProfile.email }}
+            </p>
+          </div>
+        </div>
+      </article>
+    </section>
+    <section class="mt-10">
+      <header>
+        <div class="flex items-center gap-2 mb-4">
+          <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+            {{ 'ACCOUNTS.SPEAKERS.REGISTER.RECENT_EVENTS_DATA' | translate }}
+          </h2>
+          <div class="flex-1 border-b border-gray-300"></div>
+        </div>
+      </header>
+      <article>
+        <div class="mb-6">
+          <h4 class="text-[var(--color-smoke)]">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'ACCOUNTS.SPEAKERS.REGISTER.IS_JOINED_TO_AS_SPEAKER_IN_OTHER_EVENTS' | translate }}
+          </h4>
+          <div class="flex flex-wrap gap-4 mt-4">
+            <label
+              class="relative flex flex-row-reverse items-center cursor-pointer gap-2 justify-between"
+            >
+              {{ 'ACCOUNTS.SPEAKERS.REGISTER.YES' | translate }}
+              <div class="relative w-5 h-5">
+                <input
+                  type="radio"
+                  name="hasOldActivitiesAsSpeaker"
+                  class="peer appearance-none h-5 w-5 cursor-pointer rounded-full border border-[var(--border-storm)] checked:border-[var(--border-forest)] transition-all"
+                  [value]="true"
+                  formControlName="hasOldActivitiesAsSpeaker"
+                />
+                <span
+                  class="absolute bg-[var(--bg-forest-green)] w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transform top-[50%] left-[50%] -translate-y-1/2 -translate-x-1/2"
+                ></span>
+              </div>
+            </label>
+
+            <label
+              class="relative flex flex-row-reverse items-center cursor-pointer gap-2 justify-between"
+            >
+              {{ 'ACCOUNTS.SPEAKERS.REGISTER.NO' | translate }}
+              <div class="relative w-5 h-5">
+                <input
+                  type="radio"
+                  name="hasOldActivitiesAsSpeaker"
+                  class="peer appearance-none h-5 w-5 cursor-pointer rounded-full border border-[var(--border-storm)] checked:border-[var(--border-forest)] transition-all"
+                  [value]="false"
+                  formControlName="hasOldActivitiesAsSpeaker"
+                />
+                <span
+                  class="absolute bg-[var(--bg-forest-green)] w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transform top-[50%] left-[50%] -translate-y-1/2 -translate-x-1/2"
+                ></span>
+              </div>
+            </label>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section *ngIf="speakerForm.get('hasOldActivitiesAsSpeaker')?.value" [formGroup]="eventForm">
+      <section class="mt-10">
+        <header>
+          <div class="flex items-center gap-2 mb-4">
+            <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+              {{ 'ACCOUNTS.SPEAKERS.REGISTER.EVENT_CONTENT_CATEGORY' | translate }}
+            </h2>
+            <div class="flex-1 border-b border-gray-300"></div>
+          </div>
+        </header>
+        <article>
+          <div class="flex-1 grid grid-cols-2 gap-6">
+            <div>
+              <label class="label" for="regionSelect">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'ACCOUNTS.SPEAKERS.REGISTER.ECONOMIC_SECTION' | translate }}
+              </label>
+
+              <div class="relative">
+                <p-select
+                  class="w-full peer"
+                  id="regionSelect"
+                  placeholder="{{ translate('القسم', 'Section') }}"
+                  formControlName="fkEconomicSectionId"
+                  [options]="registerSpeakerEventPool.economicSections"
+                  optionValue="id"
+                >
+                  <ng-template pTemplate="item" let-item>
+                    {{ localize(item, 'name') }}
+                  </ng-template>
+
+                  <ng-template pTemplate="selectedItem" let-item>
+                    <span *ngIf="item; else placeholder">
+                      {{ localize(item, 'name') }}
+                    </span>
+                    <ng-template #placeholder>no results found</ng-template>
+                  </ng-template>
+                </p-select>
+                <span
+                  class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+                ></span>
+              </div>
+            </div>
+            <div>
+              <label class="label" for="regionSelect">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'ACCOUNTS.SPEAKERS.REGISTER.CLASSIFICATION_GROUP' | translate }}
+              </label>
+
+              <div class="relative">
+                <p-select
+                  class="w-full peer"
+                  id="regionSelect"
+                  placeholder="{{ translate('المجموعة', 'Group') }}"
+                  [options]="registerSpeakerEventPool.groups"
+                  optionValue="id"
+                  formControlName="fkClassificationGroupId"
+                >
+                  <ng-template pTemplate="item" let-item>
+                    {{ localize(item, 'name') }}
+                  </ng-template>
+
+                  <ng-template pTemplate="selectedItem" let-item>
+                    <span *ngIf="item; else placeholder">
+                      {{ localize(item, 'name') }}
+                    </span>
+                    <ng-template #placeholder>no results found</ng-template>
+                  </ng-template>
+                </p-select>
+                <span
+                  class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+                ></span>
+              </div>
+            </div>
+
+            <div>
+              <label class="label" for="regionSelect">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'ACCOUNTS.SPEAKERS.REGISTER.CATEGORY' | translate }}
+              </label>
+
+              <div class="relative">
+                <p-select
+                  class="w-full peer"
+                  id="regionSelect"
+                  placeholder="{{ translate('نوع الفعالية', 'Event type') }}"
+                  [options]="registerSpeakerEventPool.categories"
+                  formControlName="fkCategoryId"
+                  optionValue="id"
+                >
+                  <ng-template pTemplate="item" let-item>
+                    {{ localize(item, 'name') }}
+                  </ng-template>
+
+                  <ng-template pTemplate="selectedItem" let-item>
+                    <span *ngIf="item; else placeholder">
+                      {{ localize(item, 'name') }}
+                    </span>
+                    <ng-template #placeholder>no results found</ng-template>
+                  </ng-template>
+                </p-select>
+                <span
+                  class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+                ></span>
+              </div>
+            </div>
+          </div>
+          <div class="flex-1 grid grid-cols-2 gap-6 mt-6">
+            <div>
+              <div class="relative w-full">
+                <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                  <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                  {{ 'ACCOUNTS.SPEAKERS.REGISTER.EVENT_NAME' | translate }}
+                </label>
+                <input
+                  class="peer"
+                  pInputText
+                  type="url"
+                  formControlName="name"
+                  [placeholder]="translate('اسم الفعالية', 'ُEvent name')"
+                  fluid="true"
+                />
+                <span
+                  class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+                ></span>
+              </div>
+            </div>
+
+            <div>
+              <label class="label" for="regionSelect">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'ACCOUNTS.SPEAKERS.REGISTER.EVENT_TYPE' | translate }}
+              </label>
+              <div class="relative">
+                <p-select
+                  class="w-full peer"
+                  id="regionSelect"
+                  placeholder="{{ translate('نوع الفعالية', 'Event type') }}"
+                  [options]="registerSpeakerEventPool.services"
+                  optionValue="id"
+                  formControlName="fkServiceId"
+                >
+                  <ng-template pTemplate="item" let-item>
+                    {{ localize(item, 'name') }}
+                  </ng-template>
+
+                  <ng-template pTemplate="selectedItem" let-item>
+                    <span *ngIf="item; else placeholder">
+                      {{ localize(item, 'name') }}
+                    </span>
+                    <ng-template #placeholder>no results found</ng-template>
+                  </ng-template>
+                </p-select>
+                <span
+                  class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+                ></span>
+              </div>
+            </div>
+            <div>
+              <label class="label" for="regionSelect">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'ACCOUNTS.SPEAKERS.REGISTER.EVENT_CITY' | translate }}
+              </label>
+              <div class="relative">
+                <p-select
+                  class="w-full peer"
+                  id="regionSelect"
+                  placeholder="{{ translate('دولة انعقاد الفعالية', 'Country hosting the event') }}"
+                  [options]="registerSpeakerEventPool.cities"
+                  optionValue="id"
+                  formControlName="fkCountryId"
+                >
+                  <ng-template pTemplate="item" let-item>
+                    {{ localize(item, 'lookup') }}
+                  </ng-template>
+                  <ng-template pTemplate="selectedItem" let-item>
+                    <span *ngIf="item; else placeholder">
+                      {{ localize(item, 'lookup') }}
+                    </span>
+                    <ng-template #placeholder>no results found</ng-template>
+                  </ng-template>
+                </p-select>
+                <span
+                  class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+                ></span>
+              </div>
+            </div>
+            <div class="relative date">
+              <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                {{ 'ACCOUNTS.SPEAKERS.REGISTER.EVENT_ISSUE_DATE' | translate }}
+              </label>
+              <p-datepicker
+                formControlName="issueDate"
+                [hourFormat]="'12'"
+                [iconDisplay]="'input'"
+                placeholder="يوم/شهر/سنة"
+                [showIcon]="true"
+                class="peer block w-full"
+                id="date"
+                inputId="icondisplay"
+              >
+                <ng-template pTemplate="inputicon">
+                  <img alt="" src="assets/icons/calender-icon.svg" />
+                </ng-template>
+              </p-datepicker>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+              ></span>
+            </div>
+          </div>
+        </article>
+      </section>
+      <section class="mt-10">
+        <header>
+          <div class="flex items-center gap-2 mb-4">
+            <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+              {{ 'ACCOUNTS.SPEAKERS.REGISTER.SUBJECTS_IN_AGENDA' | translate }}
+            </h2>
+            <div class="flex-1 border-b border-gray-300"></div>
+          </div>
+        </header>
+        <article>
+          <div class="relative w-full">
+            <label class="label" for="">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'ACCOUNTS.SPEAKERS.REGISTER.DESCRIPTION' | translate }}
+            </label>
+            <div class="relative w-full">
+              <textarea
+                class="h-24 block overflow-auto w-full rounded border border-[#9da4ae] px-4 py-2 px-4 py-3 focus:outline-none resize-none peer"
+                cols="30"
+                pTextarea
+                placeholder="وصف الموضوع"
+                rows="5"
+                formControlName="description"
+              ></textarea>
+
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+              ></span>
+            </div>
+          </div>
+          <button class="black-btn btn my-4" (click)="addEvent()">
+            <i class="pi pi-plus"></i>
+            {{ 'ACCOUNTS.SPEAKERS.REGISTER.ADD' | translate }}
+          </button>
+          <p-table [value]="recentSpeakerEvents">
+            <ng-template #header>
+              <tr>
+                <th>
+                  {{ 'ACCOUNTS.SPEAKERS.REGISTER.ECONOMIC_SECTION' | translate }}
+                </th>
+                <th>
+                  {{ 'ACCOUNTS.SPEAKERS.REGISTER.CLASSIFICATION_GROUP' | translate }}
+                </th>
+                <th>
+                  {{ 'ACCOUNTS.SPEAKERS.REGISTER.CATEGORY' | translate }}
+                </th>
+                <th>
+                  {{ 'ACCOUNTS.SPEAKERS.REGISTER.EVENT_NAME' | translate }}
+                </th>
+                <th>
+                  {{ 'ACCOUNTS.SPEAKERS.REGISTER.EVENT_TYPE' | translate }}
+                </th>
+                <th>
+                  {{ 'ACCOUNTS.SPEAKERS.REGISTER.EVENT_CITY' | translate }}
+                </th>
+                <th>
+                  {{ 'ACCOUNTS.SPEAKERS.REGISTER.EVENT_ISSUE_DATE' | translate }}
+                </th>
+                <th>
+                  {{ 'ACCOUNTS.SPEAKERS.REGISTER.CHOISES' | translate }}
+                </th>
+              </tr>
+            </ng-template>
+            <ng-template #body let-row let-i="rowIndex">
+              <tr>
+                <td>{{ getEconomicSectionName(row.fkEconomicSectionId) }}</td>
+                <td>{{ getGroupName(row.fkClassificationGroupId) }}</td>
+                <td>{{ getCategoryName(row.fkCategoryId) }}</td>
+                <td>{{ row.name }}</td>
+                <td>{{ getServiceName(row.fkServiceId) }}</td>
+                <td>{{ getCountryName(row.fkCountryId) }}</td>
+                <td>{{ row.issueDate | date: 'dd/MM/yyyy' }}</td>
+                <td class="w-[36px]">
+                  <div class="actions flex gap-2">
+                    <button class="table-action-gray-btn" (click)="openEventDetailsModal(row)">
+                      <img src="assets/icons/view-action.svg" alt="عرض" />
+                    </button>
+                    <button class="table-action-red-btn" (click)="removeRecentEvent(i)">
+                      <img src="/assets/icons/delete-action.svg" alt="حذف" />
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </article>
+      </section>
+    </section>
+  </section>
+  <div class="flex pt-10 justify-between">
+    <button class="btn cancel-btn" (click)="cancel()">
+      {{ 'ACCOUNTS.SPEAKERS.REGISTER.CANCEL' | translate }}
+    </button>
+    <div class="flex gap-2" (click)="nextStep()">
+      <p-button label="{{ 'COMMON.NEXT' | translate }}" />
+    </div>
+  </div>
+</form>

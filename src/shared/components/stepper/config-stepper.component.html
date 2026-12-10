@@ -1,0 +1,240 @@
+<!-- #region Root wrapper -->
+<section class="config-stepper" role="region" aria-label="Wizard Stepper" [attr.data-linear]="linear"
+  [attr.data-orientation]="orientation" [class.config-stepper--validating]="validatingSubmit"
+  [attr.aria-busy]="validatingSubmit">
+  <!-- <div #topAnchor></div> -->
+
+  <!--
+    ─────────────────────────────────────────────────────────────────────────────
+    PURPOSE
+    ─────────────────────────────────────────────────────────────────────────────
+    This shared *headless* stepper composes three ideas:
+      1) Runtime navigation & validation (TS drives guard/branching/linear logic)
+      2) PrimeNG Stepper header for UX (p-stepper + p-step-list [+ optional panels])
+      3) A single dynamic outlet (#host) where *all step content* is rendered
+
+    Design goals:
+      - UI-agnostic: buttons/labels/layout are *projected* by host (no coupling)
+      - Works both RTL/LTR (Prime applies logical props; our CSS should too)
+      - Non-breaking theming: expose CSS hooks via data attributes & inputs
+
+    ─────────────────────────────────────────────────────────────────────────────
+    ACCESSIBILITY
+    ─────────────────────────────────────────────────────────────────────────────
+      - role="region" + aria-label expose this container to assistive tech.
+      - PrimeNG stepper items are focusable; our header click handler preserves
+        linear flow (forward navigation still validated in TS).
+      - Steps can autofocus via step component's onShown().
+
+    ─────────────────────────────────────────────────────────────────────────────
+    ORIENTATION & LAYOUT
+    ─────────────────────────────────────────────────────────────────────────────
+      - We keep ONE DOM for both styles.
+      - Switch visuals with CSS only using [data-orientation]="horizontal|vertical".
+        * horizontal → header on top (Prime default)
+        * vertical   → sidebar on the left, #host content on the right
+      - Panels are *structural only* by default; content renders in #host.
+
+    ─────────────────────────────────────────────────────────────────────────────
+    TESTING HOOKS
+    ─────────────────────────────────────────────────────────────────────────────
+      - [data-linear] & [data-orientation] are intended for e2e selectors.
+      - Query visible step labels via .p-steplist .p-step-title (Prime markup).
+
+    ─────────────────────────────────────────────────────────────────────────────
+    PRIME VERSION NOTE
+    ─────────────────────────────────────────────────────────────────────────────
+      - Some Prime versions don’t have `styleClass` on <p-stepper>; we rely on
+        [ngClass]="stepperStyleClass" for full compatibility.
+  -->
+  <!-- #endregion -->
+
+  <!-- #region Header: PrimeNG + optional projected content -->
+  <header class="config-stepper__header">
+    <!--
+      ───────────────────────────────────────────────────────────────────────────
+      BREADCRUMB (OPTIONAL)
+      ───────────────────────────────────────────────────────────────────────────
+        - Controlled by [showBreadcrumb].
+        - [model]="breadcrumbItems" is derived from visible steps up to current.
+        - [home]="breadcrumbHome ?? undefined": pass undefined (not null) to hide.
+        - Style via [breadcrumbStyleClass] or global theme tokens.
+
+      UX tips:
+        - Use for long flows to provide global context (e.g., wizard title trail).
+        - If you want custom item markup, define <ng-template pTemplate="item">
+          **in the host**, not here, to keep the shared component headless.
+    -->
+    <p-breadcrumb *ngIf="showBreadcrumb" [model]="breadcrumbItems" [home]="breadcrumbHome ?? undefined"
+      [styleClass]="breadcrumbStyleClass"></p-breadcrumb>
+
+    <!--
+      ───────────────────────────────────────────────────────────────────────────
+      PRIME STEPPER HEADER (ALWAYS)
+      ───────────────────────────────────────────────────────────────────────────
+        - We bind one-based indices to match user mental model (1, 2, 3…).
+        - Header clicks call onHeaderRequest(i) → validated go().
+        - Linear mode (TS) still blocks forward jumps when policies fail.
+
+      The header is “presentation”; the *real* enter/leave/validations are
+      all enforced in the TS component to keep behavior consistent.
+    -->
+    <p-stepper #primeStepper [value]="primeActiveIndex + 1" [linear]="isPrimeHeaderLinear()" [ngClass]="stepperStyleClass">
+      <!--
+        ─────────────────────────────────────────────────────────────────────────
+        STEP LIST
+        ─────────────────────────────────────────────────────────────────────────
+          - One <p-step> per *visible* step.
+          - We keep the default label text node for simplicity; you can swap to
+            a richer header template via <ng-template pTemplate="content"> in
+            this shared file *or* from the host if you want numbers+checkmarks.
+
+          Example (commented) richer header template:
+            <ng-template pTemplate="content">
+              <div class="step-row" [class.active]="i === primeActiveIndex" [class.completed]="headerClassFor(i)?.['is-completed']">
+                <span class="step-bullet" aria-hidden="true">
+                  <i class="pi pi-check" *ngIf="headerClassFor(i)?.['is-completed']"></i>
+                  <span *ngIf="!headerClassFor(i)?.['is-completed']">{{ i + 1 }}</span>
+                </span>
+                <span class="step-title">{{ item.label }}</span>
+              </div>
+            </ng-template>
+      -->
+      <p-step-list>
+        <p-step *ngFor="let item of primeItems; let i = index" [value]="i + 1" (click)="onHeaderRequest(i, primeStepper)"
+          [ngClass]="headerClassFor(i)">
+          <span class="text-[var(--color-charcoal)] block mb-1">
+            {{ item['stepName']! | translate }}
+          </span>
+          <span class="text-[var(--color-slate)] text-sm">
+            {{ item['label']! | translate }}
+          </span>
+        </p-step>
+      </p-step-list>
+
+      <!--
+        ─────────────────────────────────────────────────────────────────────────
+        STEP PANELS (STRUCTURAL ONLY)
+        ─────────────────────────────────────────────────────────────────────────
+          - Kept to leverage Prime’s layout/animation hooks if you *opt in* by
+            styling them; we do NOT render content here by default.
+          - Real step content is always created via ViewContainerRef in the Body
+            (#host) to avoid duplicate instances and keep data/control in sync.
+
+          If you later decide to animate content inside panels:
+            - Set [useStepPanels]="true"
+            - Move the #host *into* the active panel’s #content (see commented
+              example further below). For now, we intentionally leave it empty.
+      -->
+      <p-step-panels *ngIf="useStepPanels">
+        <p-step-panel *ngFor="let item of primeItems; let i = index" [value]="i + 1" [ngClass]="panelClassFor(i)">
+          <ng-template #content>
+            <!-- Intentionally empty: dynamic step content lives in the Body (#host). -->
+            <!--
+              Example (if you ever want to render inside the panel):
+                <ng-container *ngIf="primeActiveIndex === i">
+                  <ng-container #host></ng-container>
+                </ng-container>
+            -->
+          </ng-template>
+        </p-step-panel>
+      </p-step-panels>
+    </p-stepper>
+
+    <!--
+      ───────────────────────────────────────────────────────────────────────────
+      OPTIONAL PROJECTED HEADER UI
+      ───────────────────────────────────────────────────────────────────────────
+        - Slot for host-provided header addons (wizard title, actions, counters).
+        - Example:
+            <div stepper-header class="flex items-center justify-between">
+              <h2 i18n>Profile</h2>
+              <button type="button" class="btn subtle">Help</button>
+            </div>
+    -->
+    <ng-content select="[stepper-header]"></ng-content>
+  </header>
+  <!-- #endregion -->
+
+  <!-- #region Body: dynamic step outlet -->
+  <div class="w-full min-w-0 bg-[var(--bg-white)] rounded-2xl flex flex-col">
+    <main class="config-stepper__body" [class.config-stepper__body--final]="isFinalStep">
+      <!--
+         ───────────────────────────────────────────────────────────────────────────
+         ACTIVE STEP CONTENT OUTLET
+         ───────────────────────────────────────────────────────────────────────────
+           - The TS creates/destroys the *current* step component here using
+             ViewContainerRef. Form references are persisted across navigation.
+           - Scroll-to-first-error & mark-all-as-touched are handled by TS when
+             requireValidForm is true and user attempts forward navigation.
+
+         Notes:
+           - Keeping this anchor outside <p-stepper> guarantees a single instance
+             of the active step and avoids animation quirks.
+           - If you set [useStepPanels]=true *and* choose to render #host inside
+             the active panel (see header section), this outlet becomes unused.
+
+         i18n/RTL:
+           - Your step templates can be fully localized; this container does not
+             enforce text direction — use CSS logical props in your theme.
+
+         Performance:
+           - Component uses OnPush; avoid heavy work in onShown(); prefer canEnter.
+       -->
+      <ng-container #host></ng-container>
+      <!-- Hidden: with deferValidationMode 'full', steps are set up and checked here on submit -->
+      <div class="config-stepper__offscreen" aria-hidden="true">
+        <ng-container #offscreen></ng-container>
+      </div>
+    </main>
+    <!-- #endregion -->
+
+    <!-- #region Optional footer slot (project your own controls) -->
+    <footer class="config-stepper__footer mt-auto">
+      <!--
+         ───────────────────────────────────────────────────────────────────────────
+         PROJECTED FOOTER (YOU OWN THE BUTTONS)
+         ───────────────────────────────────────────────────────────────────────────
+           - Bind to public methods via a template ref on <config-stepper>.
+           - Read per-step labels (nextLabel/prevLabel) from your steps array.
+
+         Example:
+           <config-stepper #wiz [steps]="steps" (stepChange)="..." (submit)="...">
+             <div stepper-footer class="footer-wrap">
+               <button type="button" class="btn outline" (click)="wiz.prev()" i18n>Back</button>
+               <button type="button" class="btn solid" (click)="wiz.next()">
+                 {{ steps[currentIndex]?.nextLabel || ('Next' | i18n) }}
+               </button>
+             </div>
+           </config-stepper>
+
+         Built-in footer?
+           - Keep the component headless by default. If you want a default footer,
+             add an input like [showDefaultFooter] and render minimal controls here.
+       -->
+      <ng-content select="[stepper-footer]"></ng-content>
+    </footer>
+  </div>
+  <!-- #endregion -->
+
+  <!-- #region Integration Notes (read-only doc block)
+    - Imports required in this standalone component:
+        CommonModule, BreadcrumbModule, StepperModule (and optionally StepsModule
+        only if you choose to expose old <p-steps>, which we don’t here).
+    - Errors you may see:
+        • "Can't bind to 'styleClass' on p-stepper" → use [ngClass], not [styleClass].
+        • "ngClass unknown on p-stepper" → ensure CommonModule imported here.
+        • Step numbers start at 0 → we bind [value]="i + 1" and [value]="primeActiveIndex + 1".
+    - Styling:
+        • Use [data-orientation] for horizontal/vertical CSS branches.
+        • For sidebar look (vertical), place grid areas on .config-stepper children:
+            breadcrumb → header’s <p-breadcrumb>
+            aside      → header’s <p-stepper>
+            main       → .config-stepper__body
+            footer     → .config-stepper__footer
+    - Testing:
+        • Select headers via .p-steplist .p-step
+        • Assert linear behavior by attempting forward clicks and expecting no index change when invalid
+  -->
+  <!-- #endregion -->
+</section>

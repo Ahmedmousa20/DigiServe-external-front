@@ -1,0 +1,98 @@
+<p-sidebar
+  #sidebarContainer
+  [baseZIndex]="1000"
+  [modal]="isMobile"
+  [showCloseIcon]=""
+  [style]="{ width: isMobile ? '80%' : '250px' }"
+  [visible]="sidebarVisible"
+  position="left"
+  styleClass="custom-sidebar"
+>
+  <div>
+    <div
+      class="sidebar-header py-1 p-3 border-bottom-1 surface-border flex justify-between items-center mb-3"
+    >
+      <img class="max-h-[69px]" alt="Logo" src="assets/shared/Logo.png" />
+      <button
+        (click)="closeSidebar()"
+        class="close-btn text-[var(--color-white)] cursor-pointer p-link block md:hidden"
+      >
+        <i class="pi pi-times close-popup"></i>
+      </button>
+    </div>
+
+    <ul class="menu-list px-4 m-0 list-none">
+      <li *ngFor="let item of menuItems">
+        <div
+          (click)="item['children'] ? toggleSubmenu(item) : null"
+          class="menu-item flex items-center gap-3 cursor-pointer py-2"
+          title="{{ item.label! | translate }}"
+        >
+          <img
+            *ngIf="item['iconUrl']"
+            [src]="item['iconUrl']"
+            alt="{{ item.label! | translate }} icon"
+            class="w-5 h-5"
+          />
+          <a *ngIf="!item['children']" [routerLink]="item.routerLink" class="flex-1 truncate block">
+            {{ item.label! | translate }}
+          </a>
+          <span *ngIf="item['children']" class="flex-1 truncate block">{{
+            item.label! | translate
+          }}</span>
+
+          <svg
+            *ngIf="item['children'] && !isSubmenuOpen(item)"
+            class="h-4 w-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M19 9l-7 7-7-7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+            />
+          </svg>
+          <svg
+            *ngIf="item['children'] && isSubmenuOpen(item)"
+            class="h-4 w-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M5 15l7-7 7 7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+            />
+          </svg>
+        </div>
+
+        <ul *ngIf="item['children'] && isSubmenuOpen(item)" class="submenu list-none">
+          <li
+            *ngFor="let child of item['children']"
+            [routerLink]="child.routerLink"
+            class="p-2 cursor-pointer flex items-center gap-3 sub-links"
+            title="{{ child.label | translate }}"
+          >
+            <a class="flex-1 truncate block">{{ child.label | translate }}</a>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <div class="px-3 absolute bottom-0 left-0 w-full">
+    <button
+      (click)="logout()"
+      class="min-h-[32px] py-2 rounded border border-solid border-[var(--border-forest)] bg-[var(--bg-forest-dark)] w-full mb-2 text-[var(--color-white)] text-sm font-medium cursor-pointer flex items-center justify-between px-[12px]"
+    >
+      {{ 'COMMON.LOG_OUT' | translate }}
+
+      <img class="ltr:scale-x-[-1]" src="/assets/icons/sidemenu/10.svg" alt="" srcset="" />
+    </button>
+  </div>
+</p-sidebar>

@@ -1,0 +1,68 @@
+<div class="p-4 bg-[var(--bg-soft-gray)]">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.VISITORS_COUNT' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ data?.attendeesNumber }}
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.TOTAL_VISITORS_COUNT' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ data?.attendeesNumber }}
+      </h5>
+    </div>
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.TARGET_GROUPS' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ targetGroupsText }}
+      </h5>
+    </div>
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.ATTENDANCE_TYPE' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ attendanceTypeText }}
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.HAS_ENTRY_FEES' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ data?.hasFees ? ('REQUEST_DEATAILS.YES' | translate) : ('REQUEST_DEATAILS.NO' | translate) }}
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.AMOUNT' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ data?.hasFees ? data?.paymentValue : '0' }}
+      </h5>
+    </div>
+
+
+
+
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'REQUEST_DEATAILS.PAYMENT_METHOD' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ paymentMethodsText }}
+      </h5>
+    </div>
+  </div>
+</div>

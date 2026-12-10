@@ -1,0 +1,58 @@
+<section
+  class="my-20 max-w-[660px] rounded-2xl shadow-[0_8px_8px_-4px_rgba(16,24,40,0.03),_0_20px_24px_-4px_rgba(16,24,40,0.08)] bg-[var(--bg-white)] overflow-hidden mx-auto"
+>
+  <div
+    class="form-title py-4 px-6 flex justify-center flex-col items-center sm:py-6 sm:px-8 md:py-8 md:px-12 lg:py-10 lg:px-16"
+  >
+    <img class="h-[91.2px]" src="/assets/shared/login-logo.png" alt="" />
+    <h1 class="text-[24px] font-bold text-[var(--color-white)] mt-2">
+      {{ 'AUTH.NAFAZ_CONFIRMATION.TITLE' | translate }}
+    </h1>
+  </div>
+
+  <form
+    class="py-[24px] px-[24px] sm:py-[32px] sm:px-[40px] md:py-[48px] md:px-[64px] lg:py-[48px] lg:px-[80px]"
+  >
+    <div class="mb-12 relative w-full">
+      <h2 class="text-[var(--color-oynx)] font-bold text-[24px] md:text-[28px] lg:text-[36px]">
+        {{ 'AUTH.NAFAZ_CONFIRMATION.HEADER' | translate }}
+      </h2>
+
+      <p class="text-[var(--color-slate)] text-lg mb-6">
+        {{ 'AUTH.NAFAZ_CONFIRMATION.DESCRIPTION' | translate }}
+      </p>
+
+      <div
+        class="bg-[var(--bg-soft-gray)] rounded-2xl px-6 py-4 md:px-8 px-12 py-6 flex items-center justify-center text-[var(--color-oynx)] font-bold text-[40px] md:text-[56px] lg:text-[72px] w-fit mx-auto"
+      >
+        {{ code }}
+      </div>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <button class="btn gray-btn" type="button" (click)="goToLoginPage()">
+        {{ 'AUTH.NAFAZ_CONFIRMATION.BACK' | translate }}
+      </button>
+
+      <button
+        class="btn w-full"
+        [class.green-btn]="!resendDisabled"
+        [class.gray-btn]="resendDisabled"
+        [style.cursor]="resendDisabled ? 'not-allowed' : 'pointer'"
+        type="button"
+        (click)="reSend()"
+        [disabled]="resendDisabled"
+      >
+        <!-- النص الأساسي مترجم -->
+        {{ 'AUTH.NAFAZ_CONFIRMATION.RESEND_PREFIX' | translate }}
+
+        <!-- جزء العدّاد مترجم ومعاه متغير -->
+        <ng-container *ngIf="resendDisabled">
+          {{
+            'AUTH.NAFAZ_CONFIRMATION.RESEND_COUNTDOWN' | translate: { seconds: resendSecondsLeft }
+          }}
+        </ng-container>
+      </button>
+    </div>
+  </form>
+</section>

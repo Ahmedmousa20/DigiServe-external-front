@@ -1,0 +1,38 @@
+<div class="home-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+    <!-- Header -->
+    <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+        <p-breadcrumb class="max-w-full" [model]="items" [home]="home" />
+
+        <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">
+            {{ 'MY_ORDERS.PAGE_TITLE' | translate }}
+        </h3>
+    </div>
+    <p-tabs [value]="activeTab" (valueChange)="onTabChange($event)">
+        <p-tablist class="mb-6">
+            <p-tab value="0">
+                {{ 'MY_ORDERS.TABS.LICENSE_REQUESTS' | translate }}
+            </p-tab>
+            <p-tab value="1">
+                {{ 'MY_ORDERS.TABS.VISA_ATTESTATION_REQUESTS' | translate }}
+            </p-tab>
+            <p-tab value="2">
+                {{ 'MY_ORDERS.TABS.POST_EVENT_REPORTS' | translate }}
+            </p-tab>
+        </p-tablist>
+        <p-tabpanels class="rounded-2xl !p-0">
+            <p-tabpanel value="0">
+                <app-my-orders></app-my-orders>
+            </p-tabpanel>
+            @if (activeTab === '1') {
+            <p-tabpanel value="1">
+                <app-visa-application-validation-order></app-visa-application-validation-order>
+            </p-tabpanel>
+            }
+            <p-tabpanel value="2">
+                @if (activeTab === '2') {
+                <app-report-request-inbox></app-report-request-inbox>
+                }
+            </p-tabpanel>
+        </p-tabpanels>
+    </p-tabs>
+</div>

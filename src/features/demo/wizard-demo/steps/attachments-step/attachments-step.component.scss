@@ -1,0 +1,8 @@
+.step { display: grid; gap: 1rem; }
+.step-title { margin: 0; font-size: 1.1rem; }
+.grid { display: grid; gap: 0.75rem; }
+.field { display: grid; gap: 0.25rem; }
+.label { font-size: 0.9rem; color: #334155; }
+input { padding: 0.5rem 0.6rem; border: 1px solid #cbd5e1; border-radius: 0.5rem; }
+.error { color: #dc2626; font-size: 0.8rem; }
+.hint { color: #475569; font-size: 0.85rem; }

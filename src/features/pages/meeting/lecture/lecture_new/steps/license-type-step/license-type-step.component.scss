@@ -1,0 +1,80 @@
+::ng-deep {
+
+  // Fix p-inputnumber horizontal layout design issues
+  .p-inputnumber {
+    width: 100%;
+    position: relative;
+
+    &.p-inputnumber-horizontal {
+      display: flex;
+      align-items: stretch;
+
+    
+
+      .p-inputnumber-button-group {
+        display: flex;
+        flex-direction: column;
+
+        .p-inputnumber-button {
+          width: 32px;
+          height: 20px;
+          border: 1px solid #9da4ae;
+          border-left: none;
+          background: #f8f9fa;
+          color: #6c757d;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 10px;
+          transition: all 0.2s;
+
+          &:hover {
+            background: #e9ecef;
+            color: #495057;
+          }
+
+          &:first-child {
+            border-radius: 0 4px 0 0;
+            border-bottom: 0.5px solid #dee2e6;
+          }
+
+          &:last-child {
+            border-radius: 0 0 4px 0;
+            border-top: 0.5px solid #dee2e6;
+          }
+
+          .pi {
+            font-size: 8px;
+          }
+        }
+      }
+    }
+  }
+
+  // Legacy styling fixes
+
+
+  .p-checkbox-checked .p-checkbox-box {
+    border-color: var(--bg-midnight);
+    background: var(--bg-midnight);
+  }
+
+  .p-multiselect-option.p-multiselect-option-selected {
+    background-color: transparent !important;
+    color: var(--color-onyx);
+  }
+
+  .p-multiselect:not(.p-disabled).p-focus {
+    border-color: unset;
+  }
+
+  .relative:has(.p-inputtext:disabled) {
+    opacity: .4;
+    pointer-events: none;
+  }
+
+  .p-inputtext:disabled {
+    background-color: transparent !important;
+  }
+
+}

@@ -1,0 +1,133 @@
+<div class="multiple-auto-upload-example">
+  <h2>Multiple File Auto-Upload</h2>
+  
+  <p class="description">
+    This example demonstrates automatic file upload with multiple file selection. 
+    Files are uploaded to the server immediately after selection, and you can track 
+    the progress of each upload.
+  </p>
+
+  <!-- 
+    FileUploadComponent Configuration for Auto-Upload:
+    
+    [autoUpload]="true" - Enable automatic upload to server after file selection
+    [multiple]="true" - Allow multiple file selection
+    [maxFileCount]="5" - Limit to 5 files maximum
+    [(files)]="uploadedFiles" - Two-way binding to track uploaded files
+    (filesSelected)="onFilesSelected($event)" - Event fired when files are selected
+    (uploadComplete)="onUploadComplete($event)" - Event fired when upload succeeds
+    (uploadError)="onUploadError($event)" - Event fired when upload fails
+    (validationError)="onValidationError($event)" - Event fired when validation fails
+    (fileRemoved)="onFileRemoved($event)" - Event fired when a file is removed
+    
+    Note: In auto-upload mode, the component automatically:
+    - Uploads files to the server after selection
+    - Tracks upload progress for each file
+    - Updates file status (pending → uploading → success/error)
+    - Deletes files from server when removed
+  -->
+  <app-file-upload
+    [autoUpload]="true"
+    [multiple]="true"
+    [maxFileCount]="5"
+    [(files)]="uploadedFiles"
+    (filesSelected)="onFilesSelected($event)"
+    (uploadComplete)="onUploadComplete($event)"
+    (uploadError)="onUploadError($event)"
+    (validationError)="onValidationError($event)"
+    (fileRemoved)="onFileRemoved($event)">
+  </app-file-upload>
+
+  <!-- Upload Statistics -->
+  <div class="upload-stats" *ngIf="uploadStats.total > 0">
+    <h3>Upload Statistics</h3>
+    <div class="stats-grid">
+      <div class="stat-item">
+        <span class="stat-label">Total Files:</span>
+        <span class="stat-value">{{ uploadStats.total }}</span>
+      </div>
+      <div class="stat-item success">
+        <span class="stat-label">Successful:</span>
+        <span class="stat-value">{{ uploadStats.successful }}</span>
+      </div>
+      <div class="stat-item error" *ngIf="uploadStats.failed > 0">
+        <span class="stat-label">Failed:</span>
+        <span class="stat-value">{{ uploadStats.failed }}</span>
+      </div>
+      <div class="stat-item progress" *ngIf="uploadStats.inProgress > 0">
+        <span class="stat-label">In Progress:</span>
+        <span class="stat-value">{{ uploadStats.inProgress }}</span>
+      </div>
+    </div>
+
+    <!-- Upload Status Messages -->
+    <div class="status-messages">
+      <div class="status-message success" *ngIf="areAllUploadsComplete() && !hasFailedUploads()">
+        <i class="pi pi-check-circle"></i>
+        All files uploaded successfully!
+      </div>
+      <div class="status-message warning" *ngIf="uploadStats.inProgress > 0">
+        <i class="pi pi-spin pi-spinner"></i>
+        Uploading files... Please wait.
+      </div>
+      <div class="status-message error" *ngIf="hasFailedUploads()">
+        <i class="pi pi-exclamation-triangle"></i>
+        Some files failed to upload. Please try again.
+      </div>
+    </div>
+  </div>
+
+  <!-- Uploaded Attachment IDs -->
+  <div class="attachment-ids" *ngIf="attachmentIds.length > 0">
+    <h3>Uploaded Attachment IDs</h3>
+    <p class="info-text">
+      These IDs can be used to reference the uploaded files on the server.
+      In a real application, you would typically store these IDs in your database
+      or send them as part of a form submission.
+    </p>
+    <div class="ids-list">
+      <div class="id-item" *ngFor="let id of attachmentIds; let i = index">
+        <span class="id-number">{{ i + 1 }}.</span>
+        <code class="id-value">{{ id }}</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- Usage Information -->
+  <div class="usage-info">
+    <h3>How Auto-Upload Works</h3>
+    <ol>
+      <li>
+        <strong>Select Files:</strong> Click the upload zone or drag and drop files.
+        You can select up to 5 files at once.
+      </li>
+      <li>
+        <strong>Automatic Upload:</strong> Files are automatically uploaded to the server
+        immediately after selection. You'll see a progress bar for each file.
+      </li>
+      <li>
+        <strong>Track Progress:</strong> Watch the upload progress for each file.
+        The component shows real-time progress updates.
+      </li>
+      <li>
+        <strong>Get Attachment IDs:</strong> Once uploaded, each file receives a unique
+        attachment ID from the server. These IDs are displayed below.
+      </li>
+      <li>
+        <strong>Remove Files:</strong> Click the remove button to delete a file.
+        The file will be removed from both the UI and the server.
+      </li>
+    </ol>
+
+    <div class="note">
+      <strong>Note:</strong> In auto-upload mode, you don't need to manually upload files.
+      The component handles all upload logic, progress tracking, and error handling automatically.
+      You just need to listen to the <code>uploadComplete</code> event to get the attachment IDs.
+    </div>
+  </div>
+
+  <!-- Show message when no files are uploaded -->
+  <div class="no-files-message" *ngIf="uploadedFiles.length === 0">
+    <p>No files uploaded yet. Select files to see automatic upload in action.</p>
+  </div>
+</div>

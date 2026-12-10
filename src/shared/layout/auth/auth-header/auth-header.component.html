@@ -1,0 +1,48 @@
+<div class="card top-header">
+  <p-megamenu #megamenu breakpoint="1200px" [model]="items"
+    styleClass=" bg-[var(--bg-surface-light)] dark:bg-[var(--bg-surface-dark)]">
+    <ng-template #start>
+      <a routerLink="/">
+        <img class="main-logo h-[58px] w-[154px] light-logo" [src]="'/assets/imgs/logo-top-default.png' | safeUrl"
+          alt="" />
+        <img class="main-logo h-[58px] w-[154px] dark-logo" [src]="'/assets/imgs/logo-top-default-dark.png' | safeUrl"
+          alt="" />
+      </a>
+    </ng-template>
+    <ng-template #item let-item>
+      <div class="px-2">
+        <a *ngIf="item.root" pRipple
+          class="flex menu-link items-center h-[72px] py-2 cursor-pointer px-2 py-2 overflow-hidden relative font-semibold text-lg uppercase gap-2">
+          <i [ngClass]="item.icon"></i>
+          <span>{{ item.label | translate }}</span>
+          <i *ngIf="item.items" class="pi pi-chevron-down text-xs"></i>
+        </a>
+      </div>
+      <a *ngIf="!item.root && !item.image" class="flex items-center py-2 px-4 cursor-pointer hover:underline">
+        <span class="inline-flex flex-col gap-1">
+          <span class="font-medium text-lg text-[var(--color-onyx)] dark:text-surface-0">
+            {{ item.label | translate }}</span>
+        </span>
+      </a>
+    </ng-template>
+    <ng-template #end>
+
+      <button
+        class="all-[unset] px-4 lang-container rounded-[4px] header-lang-btn hover:bg-[var(--bg-gray-light)] py-2 h-[72px]"
+        *ngIf="isArabicLang == 'en'" (click)="changeLanguage('ar')">
+        <div class="w-[60px] h-[58px] flex flex-col gap-1 items-center justify-center lang-icon">
+          <p-avatar image="/assets/icons/en-lang.svg" shape="circle" />
+          <h4>العربية</h4>
+        </div>
+      </button>
+      <button
+        class="all-[unset] px-4 lang-container rounded-[4px] header-lang-btn hover:bg-[var(--bg-gray-light)] py-2 h-[72px]"
+        *ngIf="isArabicLang == 'ar'" (click)="changeLanguage('en')">
+        <div class="w-[60px] h-[58px] flex flex-col gap-1 items-center justify-center lang-icon">
+          <p-avatar class="w-6 h-6" image="/assets/icons/en-lang.svg" shape="circle" />
+          <h4>English</h4>
+        </div>
+      </button>
+    </ng-template>
+  </p-megamenu>
+</div>

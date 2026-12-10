@@ -1,0 +1,102 @@
+<section class="mb-10">
+  <form [formGroup]="verifyForm">
+    <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <!-- PHONE -->
+      <div class="relative w-full">
+        <label for="phoneNumber" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+          <span *ngIf="checkNationalIdIsSaudi()" class="text-[var(--color-crimson)] font-[600]"
+            >*</span
+          >
+          {{ 'INDIVIDUAL_REGISTER.PHONE_NUMBER' | translate }}
+        </label>
+        <div class="flex flex-col sm:flex-row gap-2 items-end sm:items-end">
+          <div class="flex gap-4 sm:gap-6 w-full min-w-0">
+            <!-- Country Code Dropdown -->
+            <div class="w-38 sm:w-auto">
+              <p-select
+                [options]="countryCodes"
+                [ngModel]="selectedCountryCode()"
+                [ngModelOptions]="{ standalone: true }"
+                optionLabel="label"
+                optionValue="code"
+                [dataKey]="'code'"
+                (onChange)="onCountryCodeChange($event.value)"
+                [showClear]="false"
+              ></p-select>
+            </div>
+            <!-- Phone Number Input -->
+            <div class="relative flex-1">
+              <input
+                [maxlength]="defaultLengths.PHONE_NUMBER_MAX"
+                id="phoneNumber"
+                pInputText
+                class="peer"
+                type="text"
+                formControlName="phoneNumber"
+                placeholder="{{ 'INDIVIDUAL_REGISTER.PHONE_NUMBER' | translate }}"
+                fluid="true"
+                (input)="setUnVerified(VERIFICATION_ENUM.PHONE)"
+              />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+              ></span>
+            </div>
+          </div>
+
+          <button
+            class="black-btn btn whitespace-nowrap w-full sm:w-auto"
+            [ngClass]="{
+              disabled: !canVerify(VERIFICATION_ENUM.PHONE),
+              'opacity-50': !canVerify(VERIFICATION_ENUM.PHONE),
+              'pointer-events-none': !canVerify(VERIFICATION_ENUM.PHONE),
+            }"
+            [disabled]="!canVerify(VERIFICATION_ENUM.PHONE)"
+            (click)="openPhoneVerification()"
+          >
+            {{ 'INDIVIDUAL_REGISTER.VERIFY' | translate }}
+          </button>
+        </div>
+        <app-validation-messages [control]="phoneNumberControl"></app-validation-messages>
+      </div>
+
+      <!-- EMAIL -->
+      <div>
+        <label for="email" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+          {{ 'INDIVIDUAL_REGISTER.EMAIL' | translate }}
+        </label>
+        <div class="flex flex-col sm:flex-row gap-2 items-end sm:items-end">
+          <div class="relative w-full min-w-0">
+            <input
+              id="email"
+              pInputText
+              class="peer"
+              type="email"
+              formControlName="email"
+              placeholder="{{ 'INDIVIDUAL_REGISTER.EMAIL' | translate }}"
+              fluid="true"
+              (input)="setUnVerified(VERIFICATION_ENUM.EMAIL)"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+            ></span>
+          </div>
+
+          <button
+            class="black-btn btn whitespace-nowrap w-full sm:w-auto"
+            [ngClass]="{
+              disabled: !canVerify(VERIFICATION_ENUM.EMAIL),
+              'opacity-50': !canVerify(VERIFICATION_ENUM.EMAIL),
+              'pointer-events-none': !canVerify(VERIFICATION_ENUM.EMAIL),
+            }"
+            [disabled]="!canVerify(VERIFICATION_ENUM.EMAIL)"
+            (click)="openEmailVerification()"
+          >
+            {{ 'INDIVIDUAL_REGISTER.VERIFY' | translate }}
+          </button>
+        </div>
+        <app-validation-messages [control]="emailControl"></app-validation-messages>
+      </div>
+    </div>
+  </form>
+</section>

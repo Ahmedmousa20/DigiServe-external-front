@@ -1,0 +1,15 @@
+.validation-message {
+  color: var(--color-crimson);
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+  display: block;
+}
+
+.error-border {
+  border-color: var(--color-crimson) !important;
+}
+
+input.error-border,
+p-select.error-border ::ng-deep .p-select {
+  border-color: var(--color-crimson) !important;
+}

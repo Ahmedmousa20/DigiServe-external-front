@@ -1,0 +1,101 @@
+:root {
+  --bg-ice-blue: #e0f2fe;
+  --bg-royal: #1e3a8a;
+  --bg-mint-light: #d1fae5;
+  --bg-pine-dark: #065f46;
+  --bg-rose-light: #ffe4e6;
+  --bg-crimson-deep: #991b1b;
+}
+
+.under-processing {
+  background-color: red !important;
+}
+
+
+/* Blue - Under Processing */
+.badge-blue {
+  background: #e8f1ff;
+  color: #1d4ed8;
+}
+
+.dot-blue {
+  background: #1d4ed8;
+}
+
+/* Orange - Pending requirements / invoice */
+.badge-orange {
+  background: #FFFAEB;
+  color: #93370D;
+}
+
+.dot-orange {
+  background: #93370D;
+}
+
+/* Green - License Issued */
+.badge-green {
+  background: #ECFDF3;
+  color: #085D3A;
+}
+
+.dot-green {
+  background: #085D3A;
+}
+
+/* Purple - Invoice Expired */
+.badge-purple {
+  background: #EFF8FF;
+  color: #1849A9;
+}
+
+.dot-purple {
+  background: #1849A9;
+}
+
+/* Red - Rejected */
+.badge-red {
+  background: #FEF3F2;
+  color: #912018;
+}
+
+.dot-red {
+  background: #912018;
+}
+
+/* Gray - Draft/default */
+.badge-gray {
+  background: #F9FAFB;
+  color: #1F2A37;
+}
+
+.dot-gray {
+  background: #1F2A37;
+}
+
+::ng-deep {
+  p-table .p-paginator {
+    display: none;
+  }
+
+  .speakers-badge {
+    background: var(--bg-cream-light);
+    border: 1px solid var(--border-sunshine);
+    color: var(--color-rust);
+    padding: 4px 8px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 500;
+    margin-inline-start: 24px;
+  }
+
+  .p-tieredmenu-item-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+
+  .p-tieredmenu-root-list .p-tieredmenu-item-content .p-tieredmenu-item-link {
+    width: 100% !important;
+  }
+}

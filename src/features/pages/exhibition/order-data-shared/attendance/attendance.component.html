@@ -1,0 +1,39 @@
+<p-accordion-panel value="1">
+  <p-accordion-header>
+    <h4 class="text-[var(--color-onyx)] font-semibold"> {{ 'REQUEST_DEATAILS.ATTENDANCE_VISITORS' | translate }}</h4>
+  </p-accordion-header>
+  <p-accordion-content>
+    <div class="p-4 bg-[var(--bg-soft-gray)]">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 ">
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm"> {{ 'REQUEST_DEATAILS.LOCAL_ATTENDANCE_COUNT' | translate }}</span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{data?.localAttendeesNumber}}</h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">{{ 'REQUEST_DEATAILS.INTERNATIONAL_ATTENDANCE_COUNT' | translate }}</span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{data?.internationalAttendeesNumber}}</h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">{{ 'REQUEST_DEATAILS.TOTAL_ATTENDANCE_COUNT' | translate }}</span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{data?.localAttendeesNumber + data?.internationalAttendeesNumber}}</h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">{{ 'REQUEST_DEATAILS.TARGET_GROUPS' | translate }}</span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{targetGroupsText}}</h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">{{ 'REQUEST_DEATAILS.HAS_ENTRY_FEES' | translate }}</span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{data?.hasFees ? 'نعم' : 'لا'}}</h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm"> {{ 'REQUEST_DEATAILS.AMOUNT' | translate }}</span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{data?.hasFees ? data?.paymentValue : '0'}}</h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">{{ 'REQUEST_DEATAILS.PAYMENT_METHOD' | translate }}</span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{paymentMethodsText}}</h5>
+        </div>
+      </div>
+    </div>
+  </p-accordion-content>
+</p-accordion-panel>

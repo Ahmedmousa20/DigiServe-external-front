@@ -1,0 +1,505 @@
+<form [formGroup]="form">
+  <section class="p-6 rounded-2xl bg-[var(--bg-white)] mb-12">
+    <header>
+      <h4
+        class="text-[var(--color-charcoal)] pb-[18px] font-bold text-2xl mb-8 border-b border-[var(--border-silver)]"
+      >
+        {{ 'CONSUPMTION.EVENT_DAYS' | translate }}
+      </h4>
+    </header>
+    <article>
+      <div>
+        <div
+          class="px-6 py-4 rounded-lg border border-[var(--bg-slate-light)] bg-white mb-6 flex flex-col sm:flex-row gap-3 border-s-8 border-s-[var(--border-light-blue)]"
+        >
+          <div>
+            <svg
+              width="40"
+              height="40"
+              viewBox="0 0 40 40"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M0 20C0 8.954 8.954 0 20 0s20 8.954 20 20-8.954 20-20 20S0 31.046 0 20z"
+                fill="#EFF8FF"
+              />
+              <path
+                d="m19.575 19.793-.207-.001a.625.625 0 0 1 0-1.25h.029c.17 0 .355 0 .511.02.183.025.417.088.613.285.197.196.26.43.284.613.021.156.021.34.021.511v4.196a.625.625 0 0 1-1.25 0v-4.374zM19.993 15.833a.833.833 0 0 0 0 1.667H20a.833.833 0 1 0 0-1.667h-.007z"
+                fill="#175CD3"
+              />
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M11.041 20a8.958 8.958 0 1 0 17.917 0 8.958 8.958 0 0 0-17.917 0zm8.958 7.708a7.708 7.708 0 1 1 0-15.416 7.708 7.708 0 0 1 0 15.416z"
+                fill="#175CD3"
+              />
+            </svg>
+          </div>
+          <div>
+            <h4 class="text-[var(--color-charcoal)] mb-2 font-bold">
+              {{ 'CONSUPMTION.APPLICATION_CONTROLS' | translate }}
+            </h4>
+            <ul class="text-[var(--text-color)]">
+              <li>
+                {{
+                  'CONSUMPTIVE.EVENT_CREATION_REGULATION_DESC'
+                    | translate
+                      : {
+                          daysBefore:
+                            seTtingOfNumberOfDates.beforeYouPick,
+                          eventDuration:
+                            eventDurationInUi,
+                        }
+                }}
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="mb-6">
+          <h4 class="text-[var(--color-smoke)] mb-2">
+            {{ 'CONSUPMTION.IS_SEPARATE_DAYS' | translate }}
+          </h4>
+          <div class="flex flex-wrap gap-4">
+            <label
+              class="relative flex flex-row-reverse items-center cursor-pointer gap-2 justify-between"
+              for="static-radio-1"
+            >
+              {{ 'CONSUPMTION.YES' | translate }}
+              <div class="relative w-5 h-5">
+                <input
+                  type="radio"
+                  id="static-radio-1"
+                  [value]="true"
+                  formControlName="isEventHeldOnSeparateDays"
+                  (change)="isHeldOnSeparateDaysChange()"
+                  class="peer appearance-none h-5 w-5 cursor-pointer rounded-full border border-[var(--border-storm)] checked:border-[var(--border-forest)] transition-all"
+                />
+                <span
+                  class="absolute bg-[var(--bg-forest-green)] w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transform top-[50%] left-[50%] -translate-y-1/2 -translate-x-1/2"
+                >
+                </span>
+              </div>
+            </label>
+            <label
+              class="relative flex flex-row-reverse items-center cursor-pointer gap-2 justify-between"
+              for="static-radio-2"
+            >
+              {{ 'CONSUPMTION.NO' | translate }}
+              <div class="relative w-5 h-5">
+                <input
+                  type="radio"
+                  id="static-radio-2"
+                  [value]="false"
+                  formControlName="isEventHeldOnSeparateDays"
+                  (change)="isHeldOnSeparateDaysChange()"
+                  class="peer appearance-none h-5 w-5 cursor-pointer rounded-full border border-[var(--border-storm)] checked:border-[var(--border-forest)] transition-all"
+                />
+                <span
+                  class="absolute bg-[var(--bg-forest-green)] w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transform top-[50%] left-[50%] -translate-y-1/2 -translate-x-1/2"
+                >
+                </span>
+              </div>
+            </label>
+          </div>
+        </div>
+        <div>
+          @if (form.get('isEventHeldOnSeparateDays')?.value) {
+            <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+              <div class="relative w-full group">
+                <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                  <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                  {{ 'CONSUPMTION.PERIOD_START_DATE_GREGORIAN' | translate }}
+                </label>
+                <p-datepicker
+                  inputId="startDate"
+                  [placeholder]="'INFORMATIVE.PLACE_HOLDER_HIGRI' | translate"
+                  [showIcon]="true"
+                  iconDisplay="input"
+                  inputStyleClass="w-full"
+                  class="block"
+                  formControlName="issueDateGregorianForConsumptiveDates"
+                  [minDate]="minStartDate"
+                  [hourFormat]="'12'"
+                  [disabledDates]="disabledConsumptiveDates"
+                  [maxDate]="consumptiveDates.length > 0 ? maxEndDate : null"
+                >
+                  <ng-template pTemplate="inputicon">
+                    <img alt="" src="assets/icons/calender-icon.svg" />
+                  </ng-template>
+                </p-datepicker>
+                <span
+                  class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 group-focus-within:left-0 group-focus-within:w-full"
+                ></span>
+              </div>
+              <div class="relative date higri">
+                <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                  <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                  {{ 'INFORMATIVE.START_DATE_HIJRI' | translate }}
+                </label>
+                <div>
+                  <img alt="" src="assets/icons/calender-icon.svg" />
+                  <input
+                    pInputText
+                    type="text"
+                    class="peer block w-full"
+                    readonly
+                    [placeholder]="'INFORMATIVE.PLACE_HOLDER_HIGRI' | translate"
+                    formControlName="issueDateHijriForConsumptiveDates"
+                    value="{{
+                      form.value.issueDateHijriForConsumptiveDates
+                        ? ' ' + form.value.issueDateHijriForConsumptiveDates + ''
+                        : ''
+                    }}"
+                  />
+                </div>
+              </div>
+              <div class="relative w-full group">
+                <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                  <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                  {{ 'CONSUPMTION.PERIOD_END_DATE_GREGORIAN' | translate }}
+                </label>
+                <p-datepicker
+                  inputId="startDate"
+                  [placeholder]="'INFORMATIVE.PLACE_HOLDER_HIGRI' | translate"
+                  [showIcon]="true"
+                  iconDisplay="input"
+                  inputStyleClass="w-full"
+                  class="block"
+                  formControlName="dueDateGregorianForConsumptiveDates"
+                  [invalid]="form.hasError('reversedPendingPeriod')"
+                  [minDate]="minEndDate"
+                  [maxDate]="maxEndDate"
+                  [hourFormat]="'12'"
+                >
+                  <ng-template pTemplate="inputicon">
+                    <img alt="" src="assets/icons/calender-icon.svg" />
+                  </ng-template>
+                </p-datepicker>
+                @if (form.hasError('reversedPendingPeriod')) {
+                  <p class="mt-1 text-sm text-[var(--color-crimson)]" role="alert">
+                    {{ 'COMMON.START_BEFORE_END' | translate }}
+                  </p>
+                }
+                <span
+                  class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 group-focus-within:left-0 group-focus-within:w-full"
+                ></span>
+              </div>
+              <div class="relative date higri">
+                <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                  <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                  {{ 'INFORMATIVE.END_DATE_HIJRI' | translate }}
+                </label>
+                <div>
+                  <img alt="" src="assets/icons/calender-icon.svg" />
+                  <input
+                    pInputText
+                    type="text"
+                    class="peer block w-full"
+                    readonly
+                    formControlName="dueDateHijriForConsumptiveDates"
+                    value="{{
+                      form.value.dueDateHijriForConsumptiveDates
+                        ? ' ' + form.value.dueDateHijriForConsumptiveDates + ''
+                        : ''
+                    }}"
+                    [placeholder]="'INFORMATIVE.PLACE_HOLDER_HIGRI' | translate"
+                  />
+                </div>
+              </div>
+            </div>
+            @if (getControl('consumptiveDates').touched && form.hasError('consumptivePeriodsRequired')) {
+              <p class="mb-4 text-sm text-[var(--color-crimson)]" role="alert">
+                {{ 'CONSUPMTION.MUST_ADD_EVENT_DAYS' | translate }}
+              </p>
+            }
+            <div>
+              <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                <div class="bg-[var(--bg-soft-gray)] px-6 py-2 rounded-lg flex flex-col w-fit">
+                  <span class="text-[var(--color-storm)] text-sm">{{
+                    'CONSUPMTION.TOTAL_EVENT_DAYS' | translate
+                  }}</span>
+                  <strong class="text-[var(--color-onyx)] font-bold">{{
+                    totalDaysOfConsumptiveDatesSelected
+                  }}</strong>
+                </div>
+                <div class="ms-auto">
+                  <button
+                    class="black-btn btn ms-auto"
+                    type="button"
+                    (click)="addConsumptiveDate()"
+                  >
+                    <i class="pi pi-plus"></i>
+                    {{ 'CONSUPMTION.ADD' | translate }}
+                  </button>
+                </div>
+              </div>
+              <div class="flex-1 grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6 items-end">
+                <!-- <div>
+                  <h4 class="text-[var(--color-onyx)] text-sm mb-1">
+                    {{ 'CONSUPMTION.DAYS_ALLOWED_INFO' | translate }}
+                  </h4>
+                  <div class="h-1 bg-[var(--bg-gray-light)] rounded relative">
+                    <span
+                      class="absolute bottom-0 start-0 w-[50%] h-full bg-[var(--color-forest)] rounded"
+                    ></span>
+                  </div>
+                </div> -->
+  <div class="mb-4" >
+                <p class="text-sm text-[var(--color-smoke)] mb-2">
+                  {{
+                    'CONSUPMTION.DAYS_ALLOWED_INFO'
+                      | translate
+                        : {
+                            selectedDays: totalDaysOfConsumptiveDatesSelected,
+                            totalDays: eventDurationInUi
+                          }
+                  }}
+                </p>
+                <div class="w-full bg-gray-200 rounded-full h-2">
+                  <div
+                    class="bg-green-600 h-2 rounded-full"
+                    [style.width.%]="consumptiveDaysPercentage"
+                  ></div>
+                </div>
+              </div>
+              </div>
+              <div class="mb-12">
+                @if (form.hasError('reversedSavedPeriod')) {
+                  <p class="mb-2 text-sm text-[var(--color-crimson)]" role="alert">
+                    {{ 'COMMON.START_BEFORE_END' | translate }}
+                  </p>
+                }
+                @if (consumptiveDates && consumptiveDates.length > 0) {
+                  <p-table [value]="consumptiveDates">
+                    <ng-template pTemplate="header">
+                      <tr>
+                        <th>
+                          <div class="flex items-center justify-between gap-2">
+                            {{ 'CONSUPMTION.PERIOD_START_DATE_GREGORIAN' | translate }}
+                            <img src="/assets/icons/sort-icon.svg" class="cursor-pointer" alt="" />
+                          </div>
+                        </th>
+                        <th>
+                          <div class="flex items-center justify-between gap-2">
+                            {{ 'CONSUPMTION.PERIOD_END_DATE_GREGORIAN' | translate }}
+                            <img src="/assets/icons/sort-icon.svg" class="cursor-pointer" alt="" />
+                          </div>
+                        </th>
+                        <th>
+                          <div class="flex items-center justify-between gap-2">
+                            {{ 'CONSUPMTION.PERIOD_START_DATE_HIJRI' | translate }}
+                            <img src="/assets/icons/sort-icon.svg" class="cursor-pointer" alt="" />
+                          </div>
+                        </th>
+                        <th>
+                          <div class="flex items-center justify-between gap-2">
+                            {{ 'CONSUPMTION.PERIOD_END_DATE_HIJRI' | translate }}
+                            <img src="/assets/icons/sort-icon.svg" class="cursor-pointer" alt="" />
+                          </div>
+                        </th>
+                        <th>{{ 'CONSUPMTION.OPTIONS' | translate }}</th>
+                      </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-date let-i="rowIndex">
+                      <tr>
+                        <td>{{ date.issueDateGregorian | date: 'dd/MM/yyyy' }}</td>
+                        <td>{{ date.dueDateGregorian | date: 'dd/MM/yyyy' }}</td>
+                        <td>{{ date.issueDateHijri }}</td>
+                        <td>{{ date.dueDateHijri }}</td>
+                        <td class="w-[36px]">
+                          <button class="delete-btn" (click)="deleteConsumptiveDate(i)">
+                            <img src="/assets/icons/delete.svg" alt="" />
+                          </button>
+                        </td>
+                      </tr>
+                    </ng-template>
+                  </p-table>
+                  @if (getControl('consumptiveDates').touched && form.hasError('consumptivePeriodsMinimum')) {
+                    <p class="mt-2 text-sm text-[var(--color-crimson)]" role="alert">
+                      {{ 'CONSUMPTIVE.MIN_TWO_PERIODS_REQUIRED' | translate }}
+                    </p>
+                  }
+                }
+              </div>
+            </div>
+          }
+
+          @if (!form.get('isEventHeldOnSeparateDays')?.value) {
+            <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div>
+                <div class="relative date">
+                  <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                    <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                    {{ 'INFORMATIVE.START_DATE_GREGORIAN' | translate }}
+                  </label>
+                  <p-datepicker
+                    [hourFormat]="'12'"
+                    [iconDisplay]="'input'"
+                    [placeholder]="'INFORMATIVE.START_DATE_GREGORIAN' | translate"
+                    [showIcon]="true"
+                    class="peer block w-full"
+                    id="date"
+                    inputId="icondisplay"
+                    formControlName="issueDateGregorian"
+                    [minDate]="minStartDate"
+                    appendTo="body"
+                  >
+                    <ng-template pTemplate="inputicon">
+                      <img alt="" src="assets/icons/calender-icon.svg" />
+                    </ng-template>
+                  </p-datepicker>
+                  <span
+                    class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+                  ></span>
+                </div>
+                <app-validation-messages
+                  [control]="getControl('issueDateGregorian')"
+                ></app-validation-messages>
+              </div>
+              <div class="relative date higri">
+                <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                  <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                  {{ 'INFORMATIVE.START_DATE_HIJRI' | translate }}
+                </label>
+                <div>
+                  <img alt="" src="assets/icons/calender-icon.svg" />
+                  <input
+                    pInputText
+                    type="text"
+                    class="peer block w-full"
+                    readonly
+                    [placeholder]="'INFORMATIVE.PLACE_HOLDER_HIGRI' | translate"
+                    formControlName="issueDateHijri"
+                    value="{{
+                      form.value.issueDateHijri ? ' ' + form.value.issueDateHijri + '' : ''
+                    }}"
+                  />
+                </div>
+              </div>
+              <div>
+                <div class="relative date">
+                  <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                    <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                    {{ 'INFORMATIVE.END_DATE_GREGORIAN' | translate }}
+                  </label>
+                  <p-datepicker
+                    [hourFormat]="'12'"
+                    [iconDisplay]="'input'"
+                    [placeholder]="'INFORMATIVE.END_DATE_GREGORIAN' | translate"
+                    [showIcon]="true"
+                    class="peer block w-full"
+                    id="date"
+                    inputId="icondisplay"
+                    formControlName="dueDateGregorian"
+                    [minDate]="minEndDate"
+                    [maxDate]="maxEndDate"
+                    appendTo="body"
+                  >
+                    <ng-template pTemplate="inputicon">
+                      <img alt="" src="assets/icons/calender-icon.svg" />
+                    </ng-template>
+                  </p-datepicker>
+                  <span
+                    class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+                  ></span>
+                </div>
+                <app-validation-messages
+                  [control]="getControl('dueDateGregorian')"
+                ></app-validation-messages>
+              </div>
+              <div class="relative date higri">
+                <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                  <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                  {{ 'INFORMATIVE.END_DATE_HIJRI' | translate }}
+                </label>
+                <div>
+                  <img alt="" src="assets/icons/calender-icon.svg" />
+                  <input
+                    pInputText
+                    type="text"
+                    class="peer block w-full"
+                    readonly
+                    formControlName="dueDateHijri"
+                    value="{{
+                      form.value.dueDateGregorian ? ' ' + form.value.dueDateHijri + '' : ''
+                    }}"
+                    [placeholder]="'INFORMATIVE.PLACE_HOLDER_HIGRI' | translate"
+                  />
+                </div>
+              </div>
+            </div>
+          }
+          <!-- time which in both yes or no  -->
+          <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-6 my-6">
+            <div>
+              <div class="relative time">
+                <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                  <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                  {{ 'INFORMATIVE.TIME_FROM' | translate }}
+                </label>
+                <p-datepicker
+                  [hourFormat]="'12'"
+                  [iconDisplay]="'input'"
+                  [placeholder]="'INFORMATIVE.TIME_FROM' | translate"
+                  [showIcon]="true"
+                  [timeOnly]="true"
+                  class="peer block w-full"
+                  id="time-pick-from"
+                  inputId="icondisplay"
+                  name="time-pick-from"
+                  formControlName="timeFrom"
+                  appendTo="body"
+                >
+                  <ng-template pTemplate="inputicon">
+                    <img alt="" src="assets/icons/time-icon.svg" />
+                  </ng-template>
+                </p-datepicker>
+                <span
+                  class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+                ></span>
+              </div>
+              <app-validation-messages [control]="getControl('timeFrom')"></app-validation-messages>
+            </div>
+            <div>
+              <div class="relative time">
+                <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                  <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                  {{ 'INFORMATIVE.TIME_TO' | translate }}
+                </label>
+                <p-datepicker
+                  [hourFormat]="'12'"
+                  [iconDisplay]="'input'"
+                  [placeholder]="'INFORMATIVE.TIME_TO' | translate"
+                  [showIcon]="true"
+                  [timeOnly]="true"
+                  class="peer block w-full"
+                  id="time-pick-from"
+                  inputId="icondisplay"
+                  name="time-pick-from"
+                  formControlName="timeTo"
+                  [attr.tabindex]="-1"
+                  role="group"
+                  [attr.aria-label]="'INFORMATIVE.TIME_TO' | translate"
+                  aria-describedby="event-time-to-error"
+                  appendTo="body"
+                >
+                  <ng-template pTemplate="inputicon">
+                    <img alt="" src="assets/icons/time-icon.svg" />
+                  </ng-template>
+                </p-datepicker>
+                <span
+                  class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+                ></span>
+              </div>
+              <app-validation-messages
+                id="event-time-to-error"
+                [control]="getControl('timeTo')"
+              ></app-validation-messages>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+</form>

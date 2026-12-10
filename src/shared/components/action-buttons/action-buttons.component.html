@@ -1,0 +1,51 @@
+﻿<!-- #region Action Buttons -->
+<!--
+  Layout: back button pinned to the inline-start (right in RTL), primary action + options menu pinned to the
+  inline-end (left in RTL). On narrow screens the groups wrap onto separate rows but keep their sides
+  (ms-auto on the end group) and never stretch to full width.
+-->
+<div class="actions flex flex-wrap gap-x-6 gap-y-4 justify-between items-center">
+  <!-- #region Back Button -->
+  <button *ngIf="config?.backRoute" [routerLink]="config?.backRoute || null" class="btn gray-btn h-[40px]"
+    (click)="onBackClick()">
+    {{ backLabel | translate }}
+  </button>
+  <!-- #endregion -->
+
+  <!-- #region Primary Action + Options Split Button -->
+  <div
+    class="actions-end flex flex-wrap gap-x-6 gap-y-4 items-center justify-end ms-auto"
+    *ngIf="
+      primaryActionLabel ||
+      dangerActionLabel ||
+      (config?.showActions !== false && currentActions.length)
+    "
+  >
+    <button
+      *ngIf="primaryActionLabel"
+      type="button"
+      class="btn green-btn h-[40px]"
+      [disabled]="primaryActionDisabled"
+      (click)="onPrimaryActionClick()"
+    >
+      {{ primaryActionLabel | translate }}
+    </button>
+    <button
+      *ngIf="dangerActionLabel"
+      type="button"
+      class="btn danger-btn h-[40px]"
+      [disabled]="dangerActionDisabled"
+      (click)="onDangerActionClick()"
+    >
+      {{ dangerActionLabel | translate }}
+    </button>
+    <p-splitbutton
+      *ngIf="config?.showActions !== false && currentActions.length"
+      [label]="optionsLabel | translate"
+      [model]="currentActions"
+      (onClick)="onMainActionClick()"
+    />
+  </div>
+  <!-- #endregion -->
+</div>
+<!-- #endregion -->

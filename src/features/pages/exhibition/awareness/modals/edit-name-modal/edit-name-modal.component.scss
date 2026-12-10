@@ -1,0 +1,15 @@
+.modal-container {
+  .btn {
+    padding: 0.5rem 1rem;
+  }
+
+  .btn-primary {
+    background: var(--color-primary);
+    color: #fff;
+  }
+
+  .btn-outline {
+    background: transparent;
+    border: 1px solid var(--border-silver);
+  }
+}

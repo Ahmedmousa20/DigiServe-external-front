@@ -1,0 +1,39 @@
+<form >
+  <Section class="mb-10">
+    <div class="flex-1 grid grid-cols-2 gap-4">
+      <div class="flex gap-2 items-end">
+        <div class="relative w-full">
+          <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+           {{ 'COMPANY_REGISTER_ENTITY.ENTITY_EMAIL' | translate }}
+          </label>
+          <input
+            id="userName"
+            pInputText
+            class="peer"
+            type="email"
+            placeholder="{{ 'COMPANY_REGISTER_ENTITY.ENTITY_EMAIL' | translate }}"
+            fluid="true"
+            readonly="true"
+            disabled="true"
+            [value]="companyData.email"
+          />
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+          ></span>
+        </div>
+        <!-- <div>
+        <button class="black-btn btn">تحقق</button>
+      </div> -->
+      </div>
+    </div>
+  </Section>
+
+  <div class="flex pt-6 justify-between">
+    <button type="button" class="btn cancel-btn" (click)="openDialogOnCancel()">{{"COMMON.CANCEL" | translate}}</button>
+    <div class="flex gap-2">
+      <p-button label="{{ 'COMMON.PREVIOUS' | translate }}" severity="secondary" (onClick)="prevStep()" />
+      <p-button label="{{ 'COMMON.NEXT' | translate }}" (onClick)="nextStep()" />
+    </div>
+  </div>
+</form>

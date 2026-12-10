@@ -1,0 +1,57 @@
+<p-accordion-panel value="3">
+  <p-accordion-header>
+    <h4 class="text-[var(--color-onyx)] font-semibold">{{ 'REQUEST_DEATAILS.EVENT_MANAGER' | translate }}</h4>
+  </p-accordion-header>
+  <p-accordion-content>
+    <div class="p-4 bg-[var(--bg-soft-gray)]">
+      <header>
+        <div class="flex items-center gap-2 mt-6 mb-2">
+          <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+           {{ 'REQUEST_DEATAILS.EMPLOYEES_COUNT' | translate }}
+          </h2>
+          <div class="flex-1 border-b border-gray-300"></div>
+        </div>
+      </header>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm"> {{ 'REQUEST_DEATAILS.PERMANENT_JOBS_COUNT' | translate }}</span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{data?.numberOfPermanentJobs}}</h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">{{ 'REQUEST_DEATAILS.TEMPORARY_JOBS_COUNT' | translate }}</span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{data?.numberOfTemporaryJobs}}</h5>
+        </div>
+        <div class="md:col-span-2 lg:col-span-3">
+          <span class="text-[var(--color-smoke)] text-sm">{{ 'REQUEST_DEATAILS.EMAIL' | translate }}</span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{data?.email ?? '-'}}</h5>
+        </div>
+      </div>
+      <header>
+        <div class="flex items-center gap-2 mt-6 mb-2">
+          <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+         {{ 'REQUEST_DEATAILS.EVENT_MANAGER_DATA' | translate }}
+          </h2>
+          <div class="flex-1 border-b border-gray-300"></div>
+        </div>
+      </header>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">{{ 'REQUEST_DEATAILS.EVENT_MANAGER_NAME' | translate }}</span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{managerName}}</h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">{{ 'REQUEST_DEATAILS.MOBILE_NUMBER' | translate }}</span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{data?.eventManager?.phoneNumber}}</h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">{{ 'REQUEST_DEATAILS.ALTERNATIVE_MOBILE_NUMBER' | translate }}</span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{data?.eventManager?.replacementPhoneNumber}}</h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">{{ 'REQUEST_DEATAILS.EMAIL' | translate }}</span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{data?.eventManager?.email}}</h5>
+        </div>
+      </div>
+    </div>
+  </p-accordion-content>
+</p-accordion-panel>

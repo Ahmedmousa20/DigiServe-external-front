@@ -1,0 +1,267 @@
+<div class="modal-container">
+  <div class="p-6">
+    <button type="button" class="block ms-auto" (click)="close()" (keydown.enter)="$event.preventDefault()">
+      <i class="pi pi-times"></i>
+    </button>
+    <!-- <h3 class="text-[#1f2a37 font-[600] mb-4 text-lg sm:text-xl">تعديل القائمة المرجعية</h3> -->
+
+    <h3 class="text-[var(--color-charcoal)] font-[600] mb-4 text-lg sm:text-xl">
+      {{ 'INFORMATIVE.ADD_NEW_MANAGER' | translate }}
+    </h3>
+    <form [formGroup]="form" (keydown.enter)="$event.preventDefault()">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="label" for="regionSelect">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'INFORMATIVE.DOCUMENT_TYPE' | translate }}</label
+          >
+          <div>
+            <div class="relative">
+              <p-select
+                class="w-full peer"
+                [options]="documentTypeData"
+                optionValue="id"
+                [optionLabel]="getPropertyName('lookupEn', 'lookupAr')"
+                id="regionSelect"
+                placeholder="{{ 'INFORMATIVE.DOCUMENT_TYPE' | translate }}"
+                formControlName="fkDocumentTypeId"
+              >
+              </p-select>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+              ></span>
+            </div>
+            <app-validation-messages
+              [control]="getControl('fkDocumentTypeId')"
+            ></app-validation-messages>
+          </div>
+        </div>
+        <div>
+          <label class="label" for="shiftName">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'INFORMATIVE.DOCUMENT_NUMBER' | translate }}</label
+          >
+          <div>
+            <div class="relative">
+              <input
+                class="peer"
+                fluid="true"
+                id="nationalityAr"
+                pInputText
+                placeholder="{{ 'INFORMATIVE.DOCUMENT_NUMBER' | translate }}"
+                type="text"
+                formControlName="documentNumber"
+              />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+              ></span>
+            </div>
+            <app-validation-messages
+              [control]="getControl('documentNumber')"
+            ></app-validation-messages>
+          </div>
+        </div>
+        <div>
+          <label class="label" for="shiftName">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'INFORMATIVE.NAME_ARABIC' | translate }}</label
+          >
+          <div>
+            <div class="relative">
+              <input
+                class="peer"
+                fluid="true"
+                pInputText
+                placeholder="{{ 'INFORMATIVE.NAME_ARABIC' | translate }}"
+                type="text"
+                formControlName="fullNameAr"
+              />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+              ></span>
+            </div>
+            <app-validation-messages [control]="getControl('fullNameAr')"></app-validation-messages>
+          </div>
+        </div>
+        <div>
+          <label class="label" for="shiftName">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'INFORMATIVE.NAME_ENGLISH' | translate }}</label
+          >
+          <div>
+            <div class="relative">
+              <input
+                class="peer"
+                fluid="true"
+                pInputText
+                placeholder="{{ 'INFORMATIVE.NAME_ENGLISH' | translate }}"
+                type="text"
+                formControlName="fullNameEn"
+              />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+              ></span>
+            </div>
+            <app-validation-messages [control]="getControl('fullNameEn')"></app-validation-messages>
+          </div>
+        </div>
+        <div>
+          <label class="label" for="regionSelect">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'INFORMATIVE.NATIONALITY' | translate }}</label
+          >
+          <div>
+            <div class="relative">
+              <p-select
+                class="w-full peer"
+                [options]="nationalityData"
+                optionValue="id"
+                [optionLabel]="getPropertyName('lookupEn', 'lookupAr')"
+                id="regionSelect"
+                placeholder="{{ 'INFORMATIVE.NATIONALITY' | translate }}"
+                formControlName="fkNationalityId"
+              >
+              </p-select>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+              ></span>
+            </div>
+            <app-validation-messages
+              [control]="getControl('fkNationalityId')"
+            ></app-validation-messages>
+          </div>
+        </div>
+        <div>
+          <label class="label" for="regionSelect">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'INFORMATIVE.GENDER' | translate }}</label
+          >
+          <div>
+            <div class="relative">
+              <p-select
+                class="w-full peer"
+                [options]="genderData"
+                optionValue="id"
+                [optionLabel]="getPropertyName('name', 'nameAr')"
+                id="regionSelect"
+                placeholder="{{ 'INFORMATIVE.GENDER' | translate }}"
+                formControlName="fkGanderId"
+              >
+              </p-select>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+              ></span>
+            </div>
+            <app-validation-messages [control]="getControl('fkGanderId')"></app-validation-messages>
+          </div>
+        </div>
+        <div>
+          <label class="label" for="shiftName">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'INFORMATIVE.PHONE_NUMBER' | translate }}</label
+          >
+          <div>
+            <div class="relative">
+              <input
+                class="peer"
+                fluid="true"
+                pInputText
+                placeholder="{{ 'INFORMATIVE.PHONE_NUMBER' | translate }}"
+                type="text"
+                formControlName="phoneNumber"
+              />
+
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+              ></span>
+            </div>
+            <app-validation-messages
+              [control]="getControl('phoneNumber')"
+            ></app-validation-messages>
+          </div>
+        </div>
+        <div>
+          <label class="label" for="shiftName">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'INFORMATIVE.ALTERNATIVE_PHONE' | translate }}</label
+          >
+          <div>
+            <div class="relative">
+              <input
+                class="peer"
+                fluid="true"
+                pInputText
+                placeholder="{{ 'INFORMATIVE.ALTERNATIVE_PHONE' | translate }}"
+                type="text"
+                formControlName="replacementPhoneNumber"
+              />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+              ></span>
+            </div>
+            <app-validation-messages
+              [control]="getControl('replacementPhoneNumber')"
+            ></app-validation-messages>
+          </div>
+        </div>
+        <div>
+          <label class="label" for="regionSelect">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'INFORMATIVE.EDUCATION_LEVEL' | translate }}</label
+          >
+          <div>
+            <div class="relative">
+              <p-select
+                class="w-full peer"
+                id="regionSelect"
+                [options]="educationLevelData"
+                optionValue="id"
+                [optionLabel]="getPropertyName('lookupEn', 'lookupAr')"
+                placeholder="{{ 'INFORMATIVE.EDUCATION_LEVEL' | translate }}"
+                formControlName="fkEducationLevelId"
+              >
+              </p-select>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+              ></span>
+            </div>
+            <app-validation-messages
+              [control]="getControl('fkEducationLevelId')"
+            ></app-validation-messages>
+          </div>
+        </div>
+        <div>
+          <label class="label" for="shiftName">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'INFORMATIVE.EMAIL' | translate }}</label
+          >
+          <div>
+            <div class="relative">
+              <input
+                class="peer"
+                fluid="true"
+                pInputText
+                placeholder="{{ 'INFORMATIVE.EMAIL' | translate }}"
+                type="text"
+                formControlName="email"
+              />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+              ></span>
+            </div>
+            <app-validation-messages [control]="getControl('email')"></app-validation-messages>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions mt-6 flex items-center justify-between gap-4">
+        <button type="button" class="btn cancel-btn" (click)="close()" (keydown.enter)="$event.preventDefault()">
+          {{ 'INFORMATIVE.CANCEL' | translate }}
+        </button>
+        <button type="button" class="btn green-btn" (click)="addManger()">
+          {{ 'INFORMATIVE.ADD' | translate }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,489 @@
+// Custom Styling Example Styles
+
+.custom-styling-example {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #161616;
+    margin-bottom: 1rem;
+  }
+
+  .intro-text {
+    font-size: 1rem;
+    color: #384250;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+
+    code {
+      background-color: #f3f4f6;
+      padding: 0.2rem 0.4rem;
+      border-radius: 3px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9em;
+      color: #b42318;
+    }
+  }
+
+  .theme-section {
+    margin-bottom: 3rem;
+    padding: 2rem;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #161616;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-description {
+      font-size: 0.95rem;
+      color: #6c737f;
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+
+      code {
+        background-color: #f3f4f6;
+        padding: 0.2rem 0.4rem;
+        border-radius: 3px;
+        font-family: 'Courier New', monospace;
+        font-size: 0.9em;
+        color: #b42318;
+      }
+    }
+  }
+
+  .tips-section {
+    padding: 2rem;
+    background-color: #f7fdf9;
+    border: 1px solid #b8eacb;
+    border-radius: 8px;
+    margin-top: 2rem;
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #161616;
+      margin-bottom: 1rem;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+
+      li {
+        padding: 0.75rem 0;
+        border-bottom: 1px solid #e5e7eb;
+        line-height: 1.6;
+        color: #384250;
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        strong {
+          color: #161616;
+          font-weight: 600;
+        }
+
+        code {
+          background-color: #ffffff;
+          padding: 0.2rem 0.4rem;
+          border-radius: 3px;
+          font-family: 'Courier New', monospace;
+          font-size: 0.9em;
+          color: #1b8354;
+          border: 1px solid #b8eacb;
+        }
+      }
+    }
+  }
+}
+
+// ============================================
+// THEME: BLUE
+// ============================================
+// This theme uses a blue color scheme with custom borders and hover effects
+// Applied via customClass="theme-blue"
+
+::ng-deep .theme-blue {
+  // Override upload zone styling
+  .upload-zone {
+    // Custom blue border and background
+    border-color: #3b82f6;
+    background-color: #eff6ff;
+    
+    .upload-icon i {
+      color: #3b82f6;
+    }
+    
+    .upload-text {
+      .main-text {
+        color: #1e40af;
+      }
+      
+      .sub-text {
+        color: #3b82f6;
+      }
+    }
+    
+    // Hover state with blue theme
+    &:hover:not(.disabled) {
+      border-color: #2563eb;
+      background-color: #dbeafe;
+      
+      .upload-icon i {
+        color: #1e40af;
+      }
+    }
+    
+    // Drag over state with blue theme
+    &.drag-over {
+      border-color: #1e40af;
+      background-color: #dbeafe;
+      
+      .upload-icon i {
+        color: #1e40af;
+      }
+    }
+    
+    // Focus state with blue theme
+    &:focus,
+    &:focus-visible {
+      outline-color: #3b82f6;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+    }
+  }
+  
+  // Override file item styling
+  .file-list {
+    .file-item {
+      // Blue border for file items
+      border-color: #bfdbfe;
+      
+      &:hover {
+        box-shadow: 0 2px 8px rgba(59, 130, 246, 0.15);
+      }
+      
+      // Status-specific blue theme colors
+      &.status-uploading {
+        border-color: #3b82f6;
+        background-color: #eff6ff;
+      }
+      
+      &.status-success {
+        border-color: #93c5fd;
+        background-color: #dbeafe;
+        
+        .file-status .status-icon.status-success {
+          color: #1e40af;
+        }
+      }
+      
+      // Custom progress bar color
+      .upload-progress {
+        ::ng-deep .upload-progress-bar {
+          .p-progressbar-value {
+            background-color: #3b82f6;
+          }
+        }
+      }
+      
+      // Blue theme for action buttons
+      .file-actions {
+        .download-button {
+          color: #3b82f6;
+          
+          &:hover:not(:disabled) {
+            background-color: #eff6ff;
+            border-color: #bfdbfe;
+            color: #1e40af;
+          }
+          
+          &:active:not(:disabled) {
+            background-color: #dbeafe;
+            border-color: #3b82f6;
+          }
+        }
+        
+        .delete-button {
+          &:hover:not(:disabled) {
+            background-color: #fef3f2;
+            border-color: #fecdca;
+            color: #b42318;
+          }
+        }
+      }
+    }
+  }
+}
+
+// ============================================
+// THEME: MINIMAL
+// ============================================
+// This theme uses simplified styling with reduced visual decoration
+// Applied via customClass="theme-minimal"
+
+::ng-deep .theme-minimal {
+  // Simplified upload zone
+  .upload-zone {
+    // Solid border instead of dashed
+    border-style: solid;
+    border-width: 1px;
+    border-color: #d2d6db;
+    background-color: #ffffff;
+    // Reduced padding for compact look
+    padding: 1.5rem;
+    
+    .upload-icon {
+      // Smaller icon
+      margin-bottom: 0.5rem;
+      
+      i {
+        font-size: 2rem;
+        color: #384250;
+      }
+    }
+    
+    .upload-text {
+      .main-text {
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: #161616;
+      }
+      
+      .sub-text {
+        font-size: 0.8rem;
+        color: #6c737f;
+      }
+    }
+    
+    // Subtle hover effect
+    &:hover:not(.disabled) {
+      border-color: #9da4ae;
+      background-color: #f9fafb;
+    }
+    
+    // Minimal drag over effect
+    &.drag-over {
+      border-color: #384250;
+      background-color: #f3f4f6;
+    }
+    
+    // Minimal focus indicator
+    &:focus,
+    &:focus-visible {
+      outline: 2px solid #384250;
+      outline-offset: 1px;
+      box-shadow: none;
+    }
+  }
+  
+  // Simplified file items
+  .file-list {
+    // Reduced gap between items
+    gap: 0.5rem;
+    
+    .file-item {
+      // Minimal padding
+      padding: 0.75rem;
+      border-color: #e5e7eb;
+      background-color: #ffffff;
+      
+      &:hover {
+        // Subtle shadow
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      }
+      
+      .file-icon {
+        font-size: 1.25rem;
+      }
+      
+      .file-info {
+        .file-name {
+          font-size: 0.9rem;
+          font-weight: 500;
+        }
+        
+        .file-size {
+          font-size: 0.8rem;
+        }
+      }
+      
+      // Minimal status colors
+      &.status-uploading {
+        border-color: #9da4ae;
+        background-color: #f9fafb;
+      }
+      
+      &.status-success {
+        border-color: #d2d6db;
+        background-color: #f9fafb;
+      }
+      
+      // Compact progress bar
+      .upload-progress {
+        min-width: 100px;
+        
+        ::ng-deep .upload-progress-bar {
+          height: 1rem;
+          
+          .p-progressbar-label {
+            font-size: 0.7rem;
+            line-height: 1rem;
+          }
+        }
+      }
+      
+      // Minimal action buttons
+      .file-actions {
+        gap: 0.25rem;
+        
+        .download-button,
+        .delete-button {
+          width: 1.75rem;
+          height: 1.75rem;
+          
+          i {
+            font-size: 1rem;
+          }
+          
+          &:focus,
+          &:focus-visible {
+            outline: 2px solid #384250;
+            outline-offset: 1px;
+            box-shadow: none;
+          }
+        }
+        
+        .download-button {
+          &:hover:not(:disabled) {
+            background-color: #f3f4f6;
+            border-color: #d2d6db;
+            transform: none;
+            box-shadow: none;
+          }
+        }
+        
+        .delete-button {
+          &:hover:not(:disabled) {
+            background-color: #f3f4f6;
+            border-color: #d2d6db;
+            transform: none;
+            box-shadow: none;
+          }
+        }
+      }
+    }
+  }
+}
+
+// ============================================
+// THEME: RTL (Right-to-Left)
+// ============================================
+// This theme demonstrates RTL layout support with Arabic text
+// Applied via customClass="theme-rtl" and dir="rtl" on parent element
+
+::ng-deep .theme-rtl {
+  // RTL-specific styling adjustments
+  // Note: The component already has built-in RTL support via [dir="rtl"]
+  // This theme adds additional RTL-specific visual enhancements
+  
+  .upload-zone {
+    // Enhanced RTL visual feedback
+    border-color: #1b8354;
+    background-color: #f7fdf9;
+    
+    .upload-icon i {
+      color: #1b8354;
+    }
+    
+    .upload-text {
+      // Ensure proper text alignment for Arabic
+      text-align: center;
+      
+      .main-text {
+        color: #161616;
+        // Better font rendering for Arabic text
+        font-weight: 600;
+      }
+      
+      .sub-text {
+        color: #384250;
+        line-height: 1.8;
+      }
+    }
+    
+    &:hover:not(.disabled) {
+      border-color: #15693f;
+      background-color: #f3fcf6;
+    }
+    
+    &.drag-over {
+      border-color: #15693f;
+      background-color: #e8f9f0;
+    }
+  }
+  
+  .file-list {
+    .file-item {
+      // Enhanced border for RTL
+      border-color: #b8eacb;
+      
+      .file-info {
+        // Ensure proper text alignment for Arabic filenames
+        .file-name,
+        .file-size {
+          text-align: right;
+          direction: rtl;
+        }
+      }
+      
+      &.status-success {
+        background-color: #f7fdf9;
+        border-color: #b8eacb;
+      }
+      
+      // RTL-specific action button styling
+      .file-actions {
+        // Ensure proper spacing in RTL
+        margin-right: 0.5rem;
+        margin-left: 0;
+        
+        .download-button {
+          &:hover:not(:disabled) {
+            background-color: #f7fdf9;
+            border-color: #b8eacb;
+          }
+        }
+      }
+    }
+  }
+}
+
+// RTL Section Container Styling
+.rtl-section {
+  // Ensure proper text direction for the entire section
+  direction: rtl;
+  text-align: right;
+  
+  h2,
+  .section-description {
+    text-align: right;
+  }
+  
+  code {
+    // Code snippets maintain LTR direction
+    direction: ltr;
+    display: inline-block;
+  }
+}

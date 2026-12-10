@@ -1,0 +1,32 @@
+<div class="p-4 bg-[var(--bg-soft-gray)]">
+  <!-- نوع التعديل + سبب التعديل -->
+  <div class="grid grid-cols-1 gap-6">
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'WORKSHOP_MOD.ACC_NAME_MOD_TYPE_LABEL' | translate }}
+      </span>
+
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{
+          data?.isDateChanged && data?.isPlaceChanged
+            ? ('WORKSHOP_MOD.MOD_TYPE_TIME_AND_PLACE' | translate)
+            : data?.isDateChanged
+              ? ('WORKSHOP_MOD.MOD_TYPE_TIME' | translate)
+              : data?.isPlaceChanged
+                ? ('WORKSHOP_MOD.MOD_TYPE_PLACE' | translate)
+                : '-'
+        }}
+      </h5>
+    </div>
+
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'WORKSHOP_MOD.ACC_NAME_MOD_REASON_LABEL' | translate }}
+      </span>
+
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ data?.editReason ?? '-' }}
+      </h5>
+    </div>
+  </div>
+</div>

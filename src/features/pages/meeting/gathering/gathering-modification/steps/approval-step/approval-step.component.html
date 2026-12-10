@@ -1,0 +1,165 @@
+<section class="p-6 rounded-2xl bg-[var(--bg-white)] mb-12">
+  <header>
+    <h4
+      class="text-[var(--color-charcoal)] pb-[18px] font-bold text-2xl mb-8 border-b border-[var(--border-silver)]"
+    >
+      {{ 'GATHERING.GATHERING_MODIFICATION.REQUEST_SUMMARY' | translate }}
+    </h4>
+  </header>
+
+  <article>
+    <div class="bg-[var(--bg-soft-gray)] p-6 rounded-2xl mb-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'GATHERING.GATHERING_MODIFICATION.NAME_ARABIC' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+           {{ transelateNameArAndEn(gatheringDetails, 'name')  }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'GATHERING.GATHERING_MODIFICATION.START_DATE_GREGORIAN' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{gatheringDetails.issueDateGregorian | date: 'dd/MM/yyyy'}}</h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'GATHERING.GATHERING_MODIFICATION.END_DATE_GREGORIAN' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{gatheringDetails.dueDateGregorian | date: 'dd/MM/yyyy'}}</h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'GATHERING.GATHERING_MODIFICATION.CITY_PROVINCE' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ transelateNameArAndEn(gatheringDetails.city, 'subLookup') }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'GATHERING.GATHERING_MODIFICATION.EVENT_LOCATION' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                       {{ transelateNameArAndEn(gatheringDetails.location, 'name') }}
+          </h5>
+        </div>
+
+        <!-- <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'GATHERING.GATHERING_MODIFICATION.TOTAL_EXPECTED_ATTENDEES' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">100</h5>
+        </div> -->
+
+        <!-- <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'GATHERING.GATHERING_MODIFICATION.FINANCIAL_FEES' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            <div
+              class="flex items-center gap-2 bg-[var(--bg-ice-blue)] border border-[#b2ddff] rounded-full px-4 w-fit mt-2"
+            >
+              <span class="text-[var(--color-royal)] font-semibold">
+                1000 {{ 'JOB.CURRENCY_SAR' | translate }}
+              </span>
+            </div>
+          </h5>
+        </div> -->
+      </div>
+    </div>
+
+    <form [formGroup]="form">
+    <div class="flex flex-col gap-4 mt-8 mb-10">
+
+
+      <div class="relative flex gap-2">
+        <input
+          type="checkbox"
+          class="appearance-none w-6 h-6 border border-[var(--border-storm)] rounded-[2px]
+                 checked:bg-[var(--bg-deep-emerald)] checked:border-transparent focus:outline-none peer"
+                 formControlName="financialFeesApproval"
+        />
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="absolute start-1 top-1 w-4 h-4 text-[var(--color-white)] pointer-events-none scale-0 peer-checked:scale-100 transition-transform"
+        >
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+
+        <div>
+          <label class="text-[var(--color-charcoal)] font-semibold cursor-pointer">
+            {{ 'GATHERING.GATHERING_MODIFICATION.FEES_NON_REFUNDABLE' | translate }}
+          </label>
+        </div>
+      </div>
+
+      <div class="relative flex gap-2">
+        <input
+        formControlName="informationCorrectApproval"
+          type="checkbox"
+          class="appearance-none w-6 h-6 border border-[var(--border-storm)] rounded-[2px]
+                 checked:bg-[var(--bg-deep-emerald)] checked:border-transparent focus:outline-none peer"
+        />
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="absolute start-1 top-1 w-4 h-4 text-[var(--color-white)] pointer-events-none scale-0 peer-checked:scale-100 transition-transform"
+        >
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+
+        <div>
+          <label class="text-[var(--color-charcoal)] font-semibold cursor-pointer">
+            {{ 'GATHERING.GATHERING_MODIFICATION.INFORMATION_ACCURATE' | translate }}
+          </label>
+        </div>
+      </div>
+
+      <div class="relative flex gap-2">
+        <input
+        formControlName="conditionsAndTermsApproval"
+          type="checkbox"
+          class="appearance-none w-6 h-6 border border-[var(--border-storm)] rounded-[2px]
+                 checked:bg-[var(--bg-deep-emerald)] checked:border-transparent focus:outline-none peer"
+        />
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="absolute start-1 top-1 w-4 h-4 text-[var(--color-white)] pointer-events-none scale-0 peer-checked:scale-100 transition-transform"
+        >
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+
+        <div>
+          <label class="text-[var(--color-charcoal)] font-semibold cursor-pointer">
+            {{ 'GATHERING.GATHERING_MODIFICATION.COMMIT_TO_TERMS' | translate }}
+            <a class="text-[var(--color-emerald)] underline cursor-pointer">
+              {{ 'GATHERING.GATHERING_MODIFICATION.TERMS_AND_CONDITIONS' | translate }}
+            </a>
+          </label>
+        </div>
+      </div>
+    </div>
+  </form>
+  </article>
+</section>

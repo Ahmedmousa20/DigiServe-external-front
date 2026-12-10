@@ -1,0 +1,216 @@
+<p-accordion-panel value="4">
+  <p-accordion-header>
+    <h4 class="text-[var(--color-onyx)] font-semibold">
+      {{ 'REQUEST_DEATAILS.HOSTING_LOCATION' | translate }}
+    </h4>
+  </p-accordion-header>
+  <p-accordion-content>
+    <div class="p-4 bg-[var(--bg-soft-gray)]">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">{{
+            'REQUEST_DEATAILS.LOCATION_CLASSIFICATION' | translate
+          }}</span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ locationCategoryName }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">{{
+            'REQUEST_DEATAILS.REGION' | translate
+          }}</span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{ regionName }}</h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'REQUEST_DEATAILS.CITY_GOVERNORATE' | translate }}</span
+          >
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{ cityName }}</h5>
+        </div>
+        <div *ngIf="data?.isLocationCategoryPermenant">
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'REQUEST_DEATAILS.LOCATION_NAME' | translate }}</span
+          >
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ getPropretyArAndEnDynamic(data, 'locationName') }}
+          </h5>
+        </div>
+
+        <div *ngIf="data?.isLocationCategoryPermenant">
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'REQUEST_DEATAILS.DISPLAY_AREAS_COUNT' | translate }}</span
+          >
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ data?.numberRegions }}
+          </h5>
+        </div>
+
+        <div *ngIf="data?.isLocationCategoryPermenant">
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'REQUEST_DEATAILS.VENUE_SPACE' | translate }}</span
+          >
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ data?.eventVenueSpace }} {{ 'INFORMATIVE.SQUARE_METERS' | translate }}
+          </h5>
+        </div>
+        <div *ngIf="data?.isLocationCategoryPermenant">
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'REQUEST_DEATAILS.RANTED_AREA' | translate }}</span
+          >
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ data?.amountOfRentedSpace }} {{ 'INFORMATIVE.SQUARE_METERS' | translate }}
+          </h5>
+        </div>
+        <div *ngIf="!data?.isLocationCategoryPermenant">
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'REQUEST_DEATAILS.DISTRICT' | translate }}</span
+          >
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ data?.neighborhood ?? '-' }}
+          </h5>
+        </div>
+
+        <div *ngIf="!data?.isLocationCategoryPermenant">
+          <span class="text-[var(--color-smoke)] text-sm">{{
+            'REQUEST_DEATAILS.STREET' | translate
+          }}</span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ data?.street ?? '-' }}
+          </h5>
+        </div>
+        <div class="md:col-span-2 lg:col-span-3" *ngIf="!data?.isLocationCategoryPermenant">
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'REQUEST_DEATAILS.LOCATION_DESCRIPTION' | translate }}</span
+          >
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ data?.locationDescription ?? '-' }}
+          </h5>
+        </div>
+        <div class="md:col-span-2 lg:col-span-3" *ngIf="!data?.isLocationCategoryPermenant">
+          <span class="text-[var(--color-smoke)] text-sm">{{
+            'REQUEST_DEATAILS.EVENT_LOCATION_URL' | translate
+          }}</span>
+          <h5 class="text-[var(--color-emerald)] text-base font-semibold mt-2">
+            {{ data?.locationLink ?? '-' }}
+          </h5>
+        </div>
+      </div>
+
+      <header class="mt-6" *ngIf="data?.isLocationCategoryPermenant">
+        <div class="flex items-center gap-2 mb-2">
+          <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+            {{ 'REQUEST_DEATAILS.DISPLAY_HALLS' | translate }}
+          </h2>
+          <div class="flex-1 border-b border-gray-300"></div>
+        </div>
+      </header>
+
+      <div
+        class="rounded-xl border border-gray-200 overflow-hidden bg-white"
+        *ngIf="data?.isLocationCategoryPermenant"
+      >
+        <p-table [value]="data?.halls || []">
+          <ng-template #header>
+            <tr>
+              <th class="w-[50%]">
+                {{ 'WORKSHOP_MOD.HOST_HALLS_NAME_HEADER' | translate }}
+              </th>
+              <th class="w-[50%]">{{ 'INFORMATIVE.HALL_CAPACITY' | translate }}</th>
+            </tr>
+          </ng-template>
+          <ng-template #body let-item>
+            <tr>
+              <td class="!bg-[#f9fafb]">
+                {{ getPropretyArAndEnDynamic(item?.hall, 'name') }}
+              </td>
+              <td class="!bg-[#f9fafb]">{{ item?.hall?.capacity }}</td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+        <div *ngIf="data?.workplanDocId">
+          <span class="text-[var(--color-smoke)] text-sm">{{
+            'REQUEST_DEATAILS.BUSINESS_PLAN' | translate
+          }}</span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            <app-attachment-one-file-preview
+              [fileName]="data?.workplanDocId"
+              [showView]="true"
+              [fileUrl]="data?.workplanDocId"
+            >
+            </app-attachment-one-file-preview>
+          </h5>
+        </div>
+        <div *ngIf="!data?.isLocationCategoryPermenant && data?.siteOwnerApprovalDocId">
+          <span class="text-[var(--color-smoke)] text-sm">{{
+            'REQUEST_DEATAILS.SITE_OWNER_APPROVAL_DOC_ID' | translate
+          }}</span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            <app-attachment-one-file-preview
+              [fileName]="data?.siteOwnerApprovalDocId"
+              [showView]="true"
+              [fileUrl]="data?.siteOwnerApprovalDocId"
+            >
+            </app-attachment-one-file-preview>
+          </h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'REQUEST_DEATAILS.PRODUCT_AGENCY_OWNERSHIP_PROOF' | translate }}</span
+          >
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            <app-attachment-one-file-preview
+              [fileName]="data?.productOwnershipDocId"
+              [showView]="true"
+              [fileUrl]="data?.productOwnershipDocId"
+            >
+            </app-attachment-one-file-preview>
+          </h5>
+        </div>
+        <div *ngIf="data?.isLocationCategoryPermenant">
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{  'REQUEST_DEATAILS.EVENT_LOCATION_BOOKING' | translate }}</span
+          >
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            <app-attachment-one-file-preview
+              [fileName]="data?.bokkEventLocationDocId"
+              [showView]="true"
+              [fileUrl]="data?.bokkEventLocationDocId"
+            >
+            </app-attachment-one-file-preview>
+          </h5>
+        </div>
+        <div *ngIf="!data?.isLocationCategoryPermenant">
+          <span class="text-[var(--color-smoke)] text-sm">{{
+            'REQUEST_DEATAILS.MUNICIPAL_NO_OBJECTION_OR_LICENSE' | translate
+          }}</span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            <app-attachment-one-file-preview
+              [fileName]="data?.municipalLicenseDocId"
+              [showView]="true"
+              [fileUrl]="data?.municipalLicenseDocId"
+            >
+            </app-attachment-one-file-preview>
+          </h5>
+        </div>
+        <div *ngIf="!data?.isLocationCategoryPermenant">
+          <span class="text-[var(--color-smoke)] text-sm">{{
+            'REQUEST_DEATAILS.EVENT_ENGINEERING_PLAN' | translate
+          }}</span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            <app-attachment-one-file-preview
+              [fileName]="data?.eventLayoutDocId"
+              [showView]="true"
+              [fileUrl]="data?.eventLayoutDocId"
+            >
+            </app-attachment-one-file-preview>
+          </h5>
+        </div>
+      </div>
+    </div>
+  </p-accordion-content>
+</p-accordion-panel>

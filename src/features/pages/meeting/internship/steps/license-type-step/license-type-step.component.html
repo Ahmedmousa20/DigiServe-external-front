@@ -1,0 +1,799 @@
+<section class="p-6">
+  <!-- #region Header -->
+  <header>
+    <h4
+      class="text-var[--color-charcoal)] pb-[18px] font-bold text-2xl mb-6 border-b border-[var(--border-silver)]"
+    >
+      {{ 'INTERNSHIP.LICENSE_TYPE.TITLE' | translate }}
+    </h4>
+  </header>
+  <!-- #endregion -->
+
+  <article>
+    <form [formGroup]="form">
+      <app-request-action-logs *ngIf="isPendingCompletionOfRequirements"></app-request-action-logs>
+      <!-- License Type Fields -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <!-- Internship Type -->
+        <div>
+          <label class="label">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'INTERNSHIP.INTERNSHIP_TYPE' | translate }}
+          </label>
+
+          <div class="relative group">
+            <p-select
+              [options]="internshipTypes"
+              optionValue="id"
+              optionLabel="displayName"
+              [placeholder]="'INTERNSHIP.INTERNSHIP_TYPE' | translate"
+              formControlName="fkInternshipTypeId"
+              class="w-full"
+              [emptyMessage]="'COMMON.NO_RESULTS_FOUND' | translate"
+            >
+            </p-select>
+
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 group-focus-within:left-0 group-focus-within:w-full"
+            >
+            </span>
+          </div>
+
+          <small
+            *ngIf="
+              form.get('fkInternshipTypeId')?.invalid && form.get('fkInternshipTypeId')?.touched
+            "
+            class="text-red-500"
+          >
+            {{ 'INTERNSHIP.LICENSE_TYPE.SECTION_REQUIRED' | translate }}
+          </small>
+        </div>
+
+        <!-- Professional Accreditation Number -->
+        <!-- Professional Accreditation + Attachment (ONLY when id = 50) -->
+        <div
+          *ngIf="
+            form.get('fkInternshipTypeId')?.value ===
+            intenrshipTypeEnum.INTURNSHIP_INCLUDING_INSTRUCTOR_AND_ATTENDANCE_CERTIFICATES
+          "
+          class="grid grid-cols-1 md:grid-cols-2 gap-6 md:col-span-2"
+        >
+          <!-- Professional Accreditation Number -->
+          <div>
+            <label class="label">
+              {{ 'INTERNSHIP.PROFESSIONAL_ACCREDITATION_NUMBER' | translate }}
+            </label>
+
+            <div class="relative group">
+              <input
+                pInputText
+                type="text"
+                class="w-full"
+                [placeholder]="'INTERNSHIP.PROFESSIONAL_ACCREDITATION_NUMBER' | translate"
+                formControlName="professionalAccreditationNumber"
+              />
+
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 group-focus-within:left-0 group-focus-within:w-full"
+              >
+              </span>
+            </div>
+          </div>
+
+          <!-- Attachment -->
+          <div>
+            <label class="label">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'INTERNSHIP.EVENT_OWNER.ATTACHMENT_LABEL' | translate }}
+            </label>
+
+            <app-file-upload
+              formControlName="organizationTechnicalVocationalInternshipDocId"
+              [autoUpload]="true"
+              [multiple]="false"
+              [enableDragDrop]="false"
+              [maxFileSize]="2097152"
+              [acceptedFileTypes]="['.jpg', '.png', '.pdf']"
+              [uploadZoneText]="'INTERNSHIP.EVENT_OWNER.UPLOAD_ZONE_TEXT' | translate"
+              [uploadZoneSubText]="'INTERNSHIP.EVENT_OWNER.ATTACHMENT_NOTE' | translate"
+            >
+            </app-file-upload>
+          </div>
+        </div>
+      </div>
+
+      <!-- #endregion -->
+
+      <!-- #region Economic Classification Header -->
+      <header>
+        <div class="flex items-center gap-2 mb-2">
+          <h2
+            class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap inline-flex items-center gap-1"
+          >
+            {{ 'INTERNSHIP.LICENSE_TYPE.ECONOMIC_CLASSIFICATION_TITLE' | translate }}
+            <svg
+              _ngcontent-ng-c2556508884=""
+              width="28"
+              height="28"
+              viewBox="0 0 28 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                _ngcontent-ng-c2556508884=""
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M14 23.166a9.167 9.167 0 1 0 0-18.333 9.167 9.167 0 0 0 0 18.333z"
+                fill="#fff"
+              ></path>
+              <path
+                _ngcontent-ng-c2556508884=""
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M23.166 14a9.167 9.167 0 1 1-18.333 0 9.167 9.167 0 0 1 18.333 0zm-10.152-3.104a1.667 1.667 0 0 1 2.51 1.44c0 .392-.303.8-.878 1.182a5.045 5.045 0 0 1-1.039.524l-.013.004a.833.833 0 0 0 .528 1.581l-.264-.79.265.79h.001l.003-.002.01-.003.028-.01a6.542 6.542 0 0 0 .422-.17c.263-.117.62-.295.983-.537.676-.45 1.621-1.292 1.622-2.567a3.334 3.334 0 0 0-6.478-1.111.833.833 0 1 0 1.572.553c.13-.371.388-.684.728-.884zm.91 6.44a.833.833 0 0 0 0 1.667h.01a.833.833 0 1 0 0-1.666h-.01z"
+                fill="#9DA4AE"
+              ></path>
+            </svg>
+          </h2>
+          <div class="flex-1 border-b border-gray-300"></div>
+        </div>
+      </header>
+      <!-- #endregion -->
+
+      <!-- #region Economic Classification Fields -->
+      <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <!-- #region Economic Section -->
+        <div>
+          <label class="label" for="regionSelect">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'INTERNSHIP.LICENSE_TYPE.SECTION' | translate }}
+          </label>
+          <div class="relative peer">
+            <p-select
+              [options]="economicSections"
+              optionValue="id"
+              [emptyMessage]="'COMMON.NO_RESULTS_FOUND' | translate"
+              [placeholder]="'INTERNSHIP.LICENSE_TYPE.SECTION' | translate"
+              class="w-full peer"
+              formControlName="fkEconomicSectionId"
+            >
+              <ng-template pTemplate="selectedItem" let-selectedOption>
+                {{ getLocalizedName(selectedOption) }}
+              </ng-template>
+              <ng-template pTemplate="item" let-option>
+                {{ getLocalizedName(option) }}
+              </ng-template>
+            </p-select>
+
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <small
+            *ngIf="
+              form.get('fkEconomicSectionId')?.invalid && form.get('fkEconomicSectionId')?.touched
+            "
+            class="text-red-500"
+          >
+            {{ 'INTERNSHIP.LICENSE_TYPE.SECTION_REQUIRED' | translate }}
+          </small>
+        </div>
+        <!-- #endregion -->
+
+        <!-- #region Group -->
+        <div>
+          <label class="label" for="regionSelect">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'INTERNSHIP.LICENSE_TYPE.GROUP' | translate }}
+          </label>
+          <div class="relative peer">
+            <p-select
+              [options]="groups"
+              optionValue="id"
+              [emptyMessage]="'COMMON.NO_RESULTS_FOUND' | translate"
+              [placeholder]="'INTERNSHIP.LICENSE_TYPE.GROUP' | translate"
+              class="w-full peer"
+              formControlName="fkGroupId"
+            >
+              <ng-template pTemplate="selectedItem" let-selectedOption>
+                {{ getLocalizedName(selectedOption) }}
+              </ng-template>
+              <ng-template pTemplate="item" let-option>
+                {{ getLocalizedName(option) }}
+              </ng-template>
+            </p-select>
+
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <small
+            *ngIf="form.get('fkGroupId')?.invalid && form.get('fkGroupId')?.touched"
+            class="text-red-500"
+          >
+            {{ 'INTERNSHIP.LICENSE_TYPE.GROUP_REQUIRED' | translate }}
+          </small>
+        </div>
+        <!-- #endregion -->
+
+        <!-- #region Category -->
+        <div>
+          <label class="label" for="regionSelect">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'INTERNSHIP.LICENSE_TYPE.CATEGORY' | translate }}
+          </label>
+          <div class="relative peer">
+            <p-select
+              [options]="categories"
+              optionValue="id"
+              [emptyMessage]="'COMMON.NO_RESULTS_FOUND' | translate"
+              [placeholder]="'INTERNSHIP.LICENSE_TYPE.CATEGORY' | translate"
+              class="w-full peer"
+              formControlName="fkCategoryId"
+            >
+              <ng-template pTemplate="selectedItem" let-selectedOption>
+                {{ getLocalizedName(selectedOption) }}
+              </ng-template>
+              <ng-template pTemplate="item" let-option>
+                {{ getLocalizedName(option) }}
+              </ng-template>
+            </p-select>
+
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <small
+            *ngIf="form.get('fkCategoryId')?.invalid && form.get('fkCategoryId')?.touched"
+            class="text-red-500"
+          >
+            {{ 'INTERNSHIP.LICENSE_TYPE.CATEGORY_REQUIRED' | translate }}
+          </small>
+        </div>
+        <!-- #endregion -->
+      </div>
+      <!-- #endregion -->
+
+      <!-- #region Participating Entities Fields -->
+      <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <!-- #region Participating Entities -->
+        <div>
+          <label class="label" for="regionSelect">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'INTERNSHIP.LICENSE_TYPE.PARTICIPATING_ENTITIES' | translate }}
+          </label>
+          <div class="relative peer">
+            <p-select
+              [options]="participatingEntities"
+              optionValue="id"
+              [emptyMessage]="'COMMON.NO_RESULTS_FOUND' | translate"
+              [placeholder]="'INTERNSHIP.LICENSE_TYPE.PARTICIPATING_ENTITIES' | translate"
+              class="w-full peer"
+              formControlName="fkActiveParticipantId"
+            >
+              <ng-template pTemplate="selectedItem" let-selectedOption>
+                {{ getLocalizedLookup(selectedOption) }}
+              </ng-template>
+              <ng-template pTemplate="item" let-option>
+                {{ getLocalizedLookup(option) }}
+              </ng-template>
+            </p-select>
+
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <small
+            *ngIf="
+              form.get('fkActiveParticipantId')?.invalid &&
+              form.get('fkActiveParticipantId')?.touched
+            "
+            class="text-red-500"
+          >
+            {{ 'INTERNSHIP.LICENSE_TYPE.PARTICIPATING_ENTITIES_REQUIRED' | translate }}
+          </small>
+        </div>
+        <!-- #endregion -->
+
+        <!-- #region Participating Entity Name -->
+        <div class="relative w-full">
+          <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+            <span
+              *ngIf="form.get('activeParticipantName')?.hasError('required')"
+              class="text-[var(--color-crimson)] font-[600]"
+              >*</span
+            >
+            {{ 'INTERNSHIP.LICENSE_TYPE.ENTITY_NAME' | translate }}
+          </label>
+          <input
+            pInputText
+            class="peer"
+            [class.opacity-60]="form.get('fkActiveParticipantId')?.value !== 37"
+            [class.cursor-not-allowed]="form.get('fkActiveParticipantId')?.value !== 37"
+            type="text"
+            [placeholder]="'INTERNSHIP.LICENSE_TYPE.ENTITY_NAME' | translate"
+            [disabled]="form.get('fkActiveParticipantId')?.value !== 37"
+            fluid="true"
+            formControlName="activeParticipantName"
+          />
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+          ></span>
+          <small
+            *ngIf="
+              form.get('activeParticipantName')?.invalid &&
+              form.get('activeParticipantName')?.touched
+            "
+            class="text-red-500"
+          >
+            {{ 'INTERNSHIP.LICENSE_TYPE.ENTITY_NAME_REQUIRED' | translate }}
+          </small>
+        </div>
+        <!-- #endregion -->
+      </div>
+      <!-- #endregion -->
+
+      <!-- #region Discussion Topics Header -->
+      <header>
+        <div class="flex items-center gap-2 mb-2">
+          <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+            {{ 'INTERNSHIP.LICENSE_TYPE.DISCUSSION_TOPICS_TITLE' | translate }}
+          </h2>
+          <div class="flex-1 border-b border-gray-300"></div>
+        </div>
+      </header>
+      <!-- #endregion -->
+
+      <!-- #region Discussion Topics Fields -->
+      <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <!-- #region Description -->
+
+        <div class="relative w-full lg:col-span-2">
+          <label class="label" for="regionSelect">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'INTERNSHIP.LICENSE_TYPE.TOPIC_DESCRIPTION' | translate }}
+          </label>
+          <textarea
+            class="h-24 block overflow-auto w-full rounded border border-[#9da4ae] px-4 py-2 px-4 py-3 focus:outline-none resize-none peer"
+            cols="30"
+            pTextarea
+            [placeholder]="'INTERNSHIP.LICENSE_TYPE.TOPIC_DESCRIPTION' | translate"
+            rows="5"
+            formControlName="description"
+          ></textarea>
+
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+          ></span>
+          <small
+            *ngIf="
+              form.get('description')?.invalid &&
+              form.get('description')?.touched &&
+              form.get('description')?.hasError('required')
+            "
+            class="text-red-500"
+          >
+            {{ 'INTERNSHIP.LICENSE_TYPE.TOPIC_DESCRIPTION_REQUIRED' | translate }}
+          </small>
+
+          <small
+            *ngIf="
+              form.get('description')?.hasError('allSpaces') && form.get('description')?.invalid
+            "
+            class="text-red-500"
+            >{{ 'INTERNSHIP.LICENSE_TYPE.WHITE_SPACE_ERROR' | translate }}</small
+          >
+        </div>
+        <!-- #endregion -->
+      </div>
+      <!-- #endregion -->
+
+      <!-- #region Attendance Header -->
+      <header>
+        <div class="flex items-center gap-2 mb-2">
+          <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+            {{ 'INTERNSHIP.LICENSE_TYPE.ATTENDANCE_TITLE' | translate }}
+          </h2>
+          <div class="flex-1 border-b border-gray-300"></div>
+        </div>
+      </header>
+      <!-- #endregion -->
+
+      <!-- #region Attendance Notice Banner -->
+      <div
+        class="px-6 py-4 rounded-lg border border-[var(--bg-slate-light)] bg-var(--bg-white) mb-6 flex flex-col sm:flex-row gap-3 border-s-8 border-s-[#1570ef]"
+      >
+        <div>
+          <svg
+            width="40"
+            height="40"
+            viewBox="0 0 40 40"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M0 20C0 8.954 8.954 0 20 0s20 8.954 20 20-8.954 20-20 20S0 31.046 0 20z"
+              fill="#EFF8FF"
+            />
+            <path
+              d="M20 16.459c-.576 0-1.042.466-1.042 1.041a.625.625 0 1 1-1.25 0 2.292 2.292 0 1 1 4.22 1.24 7.5 7.5 0 0 1-.468.63l-.084.104c-.13.16-.247.306-.357.456-.27.37-.395.65-.395.904v.416a.625.625 0 1 1-1.25 0v-.416c0-.666.327-1.217.635-1.64.13-.178.271-.354.4-.514l.077-.094c.154-.191.285-.36.39-.523A1.042 1.042 0 0 0 20 16.459zM19.993 23.334a.833.833 0 0 0 0 1.666H20a.833.833 0 1 0 0-1.666h-.007z"
+              fill="#175CD3"
+            />
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M11.041 20a8.958 8.958 0 1 1 17.917 0 8.958 8.958 0 0 1-17.917 0zm8.958-7.708a7.708 7.708 0 1 0 0 15.417 7.708 7.708 0 0 0 0-15.417z"
+              fill="#175CD3"
+            />
+          </svg>
+        </div>
+        <div>
+          <h4 class="text-[var(--color-charcoal)] mb-2 font-bold">
+            {{ 'INTERNSHIP.LICENSE_TYPE.EVENT_CREATION_RULES_TITLE' | translate }}
+          </h4>
+          <ul class="text-[var(--text-color)]">
+            <li>
+              {{ 'INTERNSHIP.LICENSE_TYPE.EVENT_CREATION_RULES_TEXT' | translate }}
+            </li>
+          </ul>
+        </div>
+      </div>
+      <!-- #endregion -->
+
+      <!-- #region Attendance Count Fields -->
+      <div class="flex-1 grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+        <!-- #region Local Attendance Count -->
+        <div>
+          <div class="relative">
+            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'INTERNSHIP.LICENSE_TYPE.LOCAL_ATTENDEES_COUNT' | translate }}
+            </label>
+            <p-inputnumber
+              class="peer"
+              formControlName="localAttendeesNumber"
+              [showButtons]="true"
+              buttonLayout="horizontal"
+              spinnerMode="vertical"
+              inputId="vertical"
+              [min]="0"
+              [max]="999999"
+            >
+              <ng-template #incrementbuttonicon>
+                <span class="pi pi-plus"></span>
+              </ng-template>
+              <ng-template #decrementbuttonicon>
+                <span class="pi pi-minus"></span>
+              </ng-template>
+            </p-inputnumber>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <small
+            *ngIf="
+              form.get('localAttendeesNumber')?.invalid && form.get('localAttendeesNumber')?.touched
+            "
+            class="text-red-500"
+          >
+            {{ 'INTERNSHIP.LICENSE_TYPE.LOCAL_ATTENDEES_COUNT_REQUIRED' | translate }}
+          </small>
+        </div>
+        <!-- #endregion -->
+
+        <!-- #region international Attendance Count -->
+        <div>
+          <div class="relative">
+            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'INTERNSHIP.LICENSE_TYPE.INTERNATIONAL_ATTENDEES_COUNT' | translate }}
+            </label>
+            <p-inputnumber
+              class="peer"
+              formControlName="internationalAttendeesNumber"
+              [showButtons]="true"
+              buttonLayout="horizontal"
+              spinnerMode="vertical"
+              inputId="vertical"
+              [min]="0"
+              [max]="999999"
+            >
+              <ng-template #incrementbuttonicon>
+                <span class="pi pi-plus"></span>
+              </ng-template>
+              <ng-template #decrementbuttonicon>
+                <span class="pi pi-minus"></span>
+              </ng-template>
+            </p-inputnumber>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <small
+            *ngIf="
+              form.get('internationalAttendeesNumber')?.invalid &&
+              form.get('internationalAttendeesNumber')?.touched
+            "
+            class="text-red-500"
+          >
+            {{ 'INTERNSHIP.LICENSE_TYPE.INTERNATIONAL_ATTENDEES_COUNT_REQUIRED' | translate }}
+          </small>
+        </div>
+        <!-- #endregion -->
+
+        <!-- #region Total Attendees Display -->
+        <div class="flex items-end">
+          <div
+            class="bg-[var(--bg-soft-gray)] px-6 py-2 rounded-lg flex flex-col w-fit ms-0 sm:ms-auto"
+          >
+            <span class="text-[var(--color-smoke)] text-sm">
+              {{ 'INTERNSHIP.LICENSE_TYPE.TOTAL_ATTENDEES' | translate }}
+            </span>
+            <strong class="font-bold text-[var(--color-charcoal)]">
+              {{ totalAttendees }}
+            </strong>
+          </div>
+        </div>
+        <!-- #endregion -->
+      </div>
+      <!-- #endregion -->
+
+      <!-- #region Date Fields -->
+      <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <!-- #region Start Date Gregorian -->
+        <div class="relative w-full group">
+          <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'INTERNSHIP.LICENSE_TYPE.START_DATE_GREGORIAN' | translate }}
+          </label>
+          <p-datepicker
+            inputId="joinDate"
+            name="joinDate"
+            [placeholder]="'INTERNSHIP.LICENSE_TYPE.START_DATE_GREGORIAN' | translate"
+            [showIcon]="true"
+            iconDisplay="input"
+            inputStyleClass="w-full"
+            formControlName="issueDateGregorian"
+            class="block"
+            dateFormat="dd/mm/yy"
+            [showButtonBar]="true"
+            [minDate]="minDate"
+            [defaultDate]="minDate"
+          >
+            <ng-template pTemplate="inputicon">
+              <img alt="" src="assets/icons/calender-icon.svg" />
+            </ng-template>
+          </p-datepicker>
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 group-focus-within:left-0 group-focus-within:w-full"
+          ></span>
+          <small
+            *ngIf="
+              form.get('issueDateGregorian')?.invalid && form.get('issueDateGregorian')?.touched
+            "
+            class="text-red-500"
+          >
+            {{ 'INTERNSHIP.EVENT_DETAILS.DATE_FROM_REQUIRED' | translate }}
+          </small>
+        </div>
+        <!-- #endregion -->
+
+        <!-- #region Start Date Hijri -->
+        <div class="relative w-full group date higri">
+          <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+            {{ 'INTERNSHIP.LICENSE_TYPE.START_DATE_HIJRI' | translate }}
+          </label>
+          <div>
+            <img alt="" src="assets/icons/calender-icon.svg" />
+            <input
+              pInputText
+              type="text"
+              [value]="form.get('issueDateHijri')?.value || ''"
+              [placeholder]="'INTERNSHIP.LICENSE_TYPE.START_DATE_HIJRI' | translate"
+              disabled
+              class="w-full opacity-60 cursor-not-allowed"
+              fluid="true"
+            />
+          </div>
+        </div>
+        <!-- #endregion -->
+
+        <!-- #region End Date Gregorian -->
+        <div class="relative w-full group">
+          <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'INTERNSHIP.LICENSE_TYPE.END_DATE_GREGORIAN' | translate }}
+          </label>
+          <p-datepicker
+            inputId="joinDate"
+            name="joinDate"
+            [placeholder]="'INTERNSHIP.LICENSE_TYPE.END_DATE_GREGORIAN' | translate"
+            [showIcon]="true"
+            iconDisplay="input"
+            formControlName="dueDateGregorian"
+            inputStyleClass="w-full"
+            class="block"
+            dateFormat="dd/mm/yy"
+            [showButtonBar]="true"
+            [minDate]="minEndDate"
+            [maxDate]="maxEndDate"
+            [defaultDate]="minEndDate"
+          >
+            <ng-template pTemplate="inputicon">
+              <img alt="" src="assets/icons/calender-icon.svg" />
+            </ng-template>
+          </p-datepicker>
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 group-focus-within:left-0 group-focus-within:w-full"
+          ></span>
+          <small
+            *ngIf="form.get('dueDateGregorian')?.invalid && form.get('dueDateGregorian')?.touched"
+            class="text-red-500"
+          >
+            {{ 'INTERNSHIP.EVENT_DETAILS.DATE_TO_REQUIRED' | translate }}
+          </small>
+        </div>
+        <!-- #endregion -->
+
+        <!-- #region End Date Hijri -->
+        <div class="relative w-full group date higri">
+          <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+            {{ 'INTERNSHIP.LICENSE_TYPE.END_DATE_HIJRI' | translate }}
+          </label>
+          <div>
+            <img alt="" src="assets/icons/calender-icon.svg" />
+            <input
+              pInputText
+              type="text"
+              [value]="form.get('dueDateHijri')?.value || ''"
+              [placeholder]="'INTERNSHIP.LICENSE_TYPE.END_DATE_HIJRI' | translate"
+              disabled
+              class="w-full opacity-60 cursor-not-allowed"
+              fluid="true"
+            />
+          </div>
+        </div>
+        <!-- #endregion -->
+      </div>
+      <!-- #endregion -->
+      <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+        <!-- #region Issue Time (From) -->
+        <div>
+          <div class="relative w-full group">
+            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'INTERNSHIP.EVENT_DETAILS.START_TIME' | translate }}
+            </label>
+            <app-time-picker
+              formControlName="issueAppointment"
+              [minTime]="form.get('issueAppointment')?.value"
+            ></app-time-picker>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 group-focus-within:left-0 group-focus-within:w-full"
+            ></span>
+          </div>
+          <small
+            *ngIf="form.get('issueAppointment')?.invalid && form.get('issueAppointment')?.touched"
+            class="text-red-500"
+          >
+            {{ 'INTERNSHIP.EVENT_DETAILS.START_TIME_REQUIRED' | translate }}
+          </small>
+        </div>
+        <!-- #endregion -->
+
+        <!-- #region Due Time (To) -->
+        <div>
+          <div class="relative w-full group">
+            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              {{ 'INTERNSHIP.EVENT_DETAILS.END_TIME' | translate }}
+            </label>
+            <app-time-picker
+              formControlName="dueAppointment"
+              [minTime]="form.get('dueAppointment')?.value"
+            ></app-time-picker>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 group-focus-within:left-0 group-focus-within:w-full"
+            ></span>
+          </div>
+          <small
+            *ngIf="form.get('dueAppointment')?.invalid && form.get('dueAppointment')?.touched"
+            class="text-red-500"
+          >
+            {{ 'INTERNSHIP.EVENT_DETAILS.END_TIME_REQUIRED' | translate }}
+          </small>
+        </div>
+      </div>
+      <!-- #endregion -->
+      <!-- #region Media Coverage and Audience Type Fields -->
+      <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <!-- #region Media Coverage Level -->
+        <div>
+          <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'INTERNSHIP.LICENSE_TYPE.MEDIA_COVERAGE_LEVEL' | translate }}
+          </label>
+          <p-multiselect
+            [options]="mediaCoverageOptions"
+            formControlName="levelOfMediaCoverageIds"
+            optionLabel="label"
+            optionValue="value"
+            [placeholder]="'INTERNSHIP.LICENSE_TYPE.MEDIA_COVERAGE_LEVEL_PLACEHOLDER' | translate"
+            [showClear]="true"
+            appendTo="body"
+            [filter]="true"
+            [filterPlaceHolder]="'INTERNSHIP.LICENSE_TYPE.FILTER_PLACEHOLDER' | translate"
+            [emptyFilterMessage]="'INTERNSHIP.LICENSE_TYPE.EMPTY_FILTER_MESSAGE' | translate"
+            [emptyMessage]="'INTERNSHIP.LICENSE_TYPE.EMPTY_MESSAGE' | translate"
+            [selectedItemsLabel]="'INTERNSHIP.LICENSE_TYPE.SELECTED_ITEMS_LABEL' | translate"
+            class="w-full peer"
+          >
+          </p-multiselect>
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-[0.7px] bg-[var(--bg-black)] transition-all duration-500 group-focus-within:left-0 group-focus-within:w-full"
+          ></span>
+          <small
+            *ngIf="
+              form.get('levelOfMediaCoverageIds')?.invalid &&
+              form.get('levelOfMediaCoverageIds')?.touched
+            "
+            class="text-red-500"
+          >
+            {{ 'INTERNSHIP.LICENSE_TYPE.MEDIA_COVERAGE_LEVEL_REQUIRED' | translate }}
+          </small>
+        </div>
+        <!-- #endregion -->
+
+        <!-- #region Attendance Type -->
+        <div>
+          <label class="label" for="regionSelect">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'INTERNSHIP.LICENSE_TYPE.AUDIENCE_TYPE' | translate }}
+          </label>
+          <div class="relative peer">
+            <p-select
+              [options]="audienceTypes"
+              optionValue="id"
+              [emptyMessage]="'COMMON.NO_RESULTS_FOUND' | translate"
+              [placeholder]="'INTERNSHIP.LICENSE_TYPE.AUDIENCE_TYPE' | translate"
+              class="w-full peer"
+              formControlName="fkParticipantTypeId"
+            >
+              <ng-template pTemplate="selectedItem" let-selectedOption>
+                {{ getLocalizedLookup(selectedOption) }}
+              </ng-template>
+              <ng-template pTemplate="item" let-option>
+                {{ getLocalizedLookup(option) }}
+              </ng-template>
+            </p-select>
+
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <small
+            *ngIf="
+              form.get('fkParticipantTypeId')?.invalid && form.get('fkParticipantTypeId')?.touched
+            "
+            class="text-red-500"
+          >
+            {{ 'INTERNSHIP.LICENSE_TYPE.AUDIENCE_TYPE_REQUIRED' | translate }}
+          </small>
+        </div>
+        <!-- #endregion -->
+      </div>
+
+      <!-- #region Selected Media Coverage Display -->
+      <app-selected-items-chips
+        [value]="form.get('levelOfMediaCoverageIds')?.value || []"
+        [allItems]="mediaCoverageLevels"
+        [displayProperty]="currentDisplayProperty"
+        valueProperty="id"
+        labelTranslationKey="INTERNSHIP.LICENSE_TYPE.SELECT_MEDIA_COVERAGE_LEVEL"
+        (valueChange)="onMediaCoverageChipsChange($event)"
+      ></app-selected-items-chips>
+      <!-- #endregion -->
+      <!-- #endregion -->
+    </form>
+  </article>
+</section>

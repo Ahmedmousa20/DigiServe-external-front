@@ -1,0 +1,152 @@
+<div class="custom-validation-example">
+  <h1>Custom Validation Example</h1>
+  <p class="description">
+    This example demonstrates how to configure different validation rules for different types of files.
+    Each upload zone has its own file type restrictions and size limits.
+  </p>
+
+  <!-- Images Only Section -->
+  <section class="validation-section">
+    <h2>Images Only Upload</h2>
+    <p class="section-description">
+      Upload image files with a maximum size of 5MB. Accepted formats: JPG, PNG, GIF
+    </p>
+
+    <!-- Display validation error for images -->
+    <div class="error-message" *ngIf="imageValidationError">
+      <i class="pi pi-exclamation-triangle"></i>
+      {{ imageValidationError }}
+    </div>
+
+    <!-- Image upload component with custom validation -->
+    <app-file-upload
+      [multiple]="true"
+      [acceptedFileTypes]="imageConfig.acceptedFileTypes"
+      [maxFileSize]="imageConfig.maxFileSize"
+      [maxFileCount]="5"
+      [uploadZoneText]="imageConfig.uploadZoneText"
+      [uploadZoneSubText]="imageConfig.uploadZoneSubText"
+      [(files)]="imageFiles"
+      (filesSelected)="onImageFilesSelected($event)"
+      (validationError)="onImageValidationError($event)"
+      (fileRemoved)="onImageFileRemoved($event)">
+    </app-file-upload>
+
+    <!-- Display selected image files info -->
+    <div class="file-info" *ngIf="imageFiles.length > 0">
+      <p><strong>Selected Images:</strong> {{ imageFiles.length }} file(s)</p>
+    </div>
+  </section>
+
+  <!-- Documents Only Section -->
+  <section class="validation-section">
+    <h2>Documents Only Upload</h2>
+    <p class="section-description">
+      Upload document files with a maximum size of 10MB. Accepted formats: PDF, DOC, DOCX
+    </p>
+
+    <!-- Display validation error for documents -->
+    <div class="error-message" *ngIf="documentValidationError">
+      <i class="pi pi-exclamation-triangle"></i>
+      {{ documentValidationError }}
+    </div>
+
+    <!-- Document upload component with custom validation -->
+    <app-file-upload
+      [multiple]="true"
+      [acceptedFileTypes]="documentConfig.acceptedFileTypes"
+      [maxFileSize]="documentConfig.maxFileSize"
+      [maxFileCount]="10"
+      [uploadZoneText]="documentConfig.uploadZoneText"
+      [uploadZoneSubText]="documentConfig.uploadZoneSubText"
+      [(files)]="documentFiles"
+      (filesSelected)="onDocumentFilesSelected($event)"
+      (validationError)="onDocumentValidationError($event)"
+      (fileRemoved)="onDocumentFileRemoved($event)">
+    </app-file-upload>
+
+    <!-- Display selected document files info -->
+    <div class="file-info" *ngIf="documentFiles.length > 0">
+      <p><strong>Selected Documents:</strong> {{ documentFiles.length }} file(s)</p>
+    </div>
+  </section>
+
+  <!-- Common File Type Combinations Reference -->
+  <section class="reference-section">
+    <h2>Common File Type Combinations</h2>
+    <p class="section-description">
+      Here are some common file type restriction patterns you can use:
+    </p>
+
+    <div class="reference-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Use Case</th>
+            <th>File Types</th>
+            <th>Recommended Max Size</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Images Only</td>
+            <td>.jpg, .jpeg, .png, .gif</td>
+            <td>5MB</td>
+          </tr>
+          <tr>
+            <td>Documents Only</td>
+            <td>.pdf, .doc, .docx</td>
+            <td>10MB</td>
+          </tr>
+          <tr>
+            <td>Spreadsheets Only</td>
+            <td>.xls, .xlsx, .csv</td>
+            <td>10MB</td>
+          </tr>
+          <tr>
+            <td>PDFs Only</td>
+            <td>.pdf</td>
+            <td>20MB</td>
+          </tr>
+          <tr>
+            <td>Images + PDFs</td>
+            <td>.jpg, .jpeg, .png, .pdf</td>
+            <td>10MB</td>
+          </tr>
+          <tr>
+            <td>All Office Documents</td>
+            <td>.doc, .docx, .xls, .xlsx, .ppt, .pptx</td>
+            <td>15MB</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Tips Section -->
+  <section class="tips-section">
+    <h2>Validation Tips</h2>
+    <ul>
+      <li>
+        <strong>File Type Validation:</strong> Use the <code>acceptedFileTypes</code> input to restrict file types.
+        You can specify file extensions (e.g., '.pdf') or MIME types (e.g., 'application/pdf').
+      </li>
+      <li>
+        <strong>File Size Validation:</strong> Use the <code>maxFileSize</code> input to set the maximum file size in bytes.
+        Remember: 1MB = 1,048,576 bytes (1024 × 1024).
+      </li>
+      <li>
+        <strong>File Count Validation:</strong> Use the <code>maxFileCount</code> input to limit the number of files
+        that can be uploaded at once in multiple upload mode.
+      </li>
+      <li>
+        <strong>Custom Error Messages:</strong> Handle the <code>validationError</code> event to display custom,
+        user-friendly error messages based on your application's needs.
+      </li>
+      <li>
+        <strong>Clear Error Messages:</strong> Make sure to clear validation errors when users successfully select
+        valid files or remove invalid files.
+      </li>
+    </ul>
+  </section>
+</div>

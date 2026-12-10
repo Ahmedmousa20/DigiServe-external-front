@@ -1,0 +1,119 @@
+<div class="modal-container">
+  <div class="p-6">
+    <button class="block ms-auto">
+      <i class="pi pi-times"></i>
+    </button>
+    <h3 class="text-[var(--color-charcoal)] font-[600] mb-4 text-lg sm:text-xl">
+      تعديل تفاصيل الفعالية
+    </h3>
+    <form action="">
+      <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="relative">
+          <label class="label" for="nameAr">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            الاسم باللغة العربية
+          </label>
+          <input
+            placeholder="الاسم باللغة العربية"
+            class="peer"
+            fluid="true"
+            id="nameAr"
+            pInputText
+            type="text"
+          />
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+          ></span>
+        </div>
+        <div class="relative">
+          <label class="label" for="nameAr">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            الاسم باللغة الإنجليزية
+          </label>
+          <input
+            placeholder="الاسم باللغة الإنجليزية"
+            class="peer"
+            fluid="true"
+            id="nameAr"
+            pInputText
+            type="text"
+          />
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+          ></span>
+        </div>
+        <div class="col-span-2 grid md:grid-cols-2 gap-6">
+          <div class="relative">
+            <label class="label" for="nameAr">
+              <span class="text-[var(--color-crimson)] font-[600]">*</span>
+              الاسم المختصر
+            </label>
+            <input
+              placeholder="الاسم المختصر"
+              class="peer"
+              fluid="true"
+              id="nameAr"
+              pInputText
+              type="text"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+        </div>
+        <div class="relative time">
+          <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            موعد (من)
+          </label>
+          <p-datepicker
+            [hourFormat]="'12'"
+            [iconDisplay]="'input'"
+            placeholder="موعد (من)"
+            [showIcon]="true"
+            [timeOnly]="true"
+            class="peer block w-full"
+            id="time-pick-from"
+            inputId="icondisplay"
+            name="time-pick-from"
+          >
+            <ng-template pTemplate="inputicon">
+              <img alt="" src="assets/icons/time-icon.svg" />
+            </ng-template>
+          </p-datepicker>
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+          ></span>
+        </div>
+        <div class="relative time">
+          <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            موعد (إلى)
+          </label>
+          <p-datepicker
+            [hourFormat]="'12'"
+            [iconDisplay]="'input'"
+            placeholder="موعد (إلى)"
+            [showIcon]="true"
+            [timeOnly]="true"
+            class="peer block w-full"
+            id="time-pick-to"
+            inputId="icondisplay"
+            name="time-pick-to"
+          >
+            <ng-template pTemplate="inputicon">
+              <img alt="" src="assets/icons/time-icon.svg" />
+            </ng-template>
+          </p-datepicker>
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+          ></span>
+        </div>
+      </div>
+      <div class="actions mt-6 flex items-center justify-between gap-4">
+        <button class="btn cancel-btn">الغاء</button>
+        <button class="btn green-btn">تعديل</button>
+      </div>
+    </form>
+  </div>
+</div>

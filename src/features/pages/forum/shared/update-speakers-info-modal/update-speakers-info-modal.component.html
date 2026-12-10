@@ -1,0 +1,380 @@
+<div class="modal-container">
+    <div class="p-6">
+        <button class="block ms-auto">
+            <i class="pi pi-times"></i>
+        </button>
+        <h3 class="text-[var(--color-charcoal)] font-[600] mb-4 text-lg sm:text-xl">إضتحديث بيانات المتحدثين</h3>
+        <div class="flex items-center gap-4 mb-6 flex-wrap">
+            <div class="relative flex gap-2  ">
+                <input type="checkbox"
+                    class="appearance-none w-6 h-6 border border-[var(--border-storm)] rounded-[2px] checked:bg-[var(--bg-deep-emerald)] checked:border-transparent focus:outline-none peer" />
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="absolute start-1 top-1 w-4 h-4 text-[var(--color-white)] pointer-events-none scale-0 peer-checked:scale-100 transition-transform">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+
+                <div>
+                    <label class="text-[var(--color-charcoal)] font-semibold cursor-pointer">
+                        متحدثين من المسجلين بالهيئة </label>
+                </div>
+            </div>
+            <div class="relative flex gap-2">
+                <input type="checkbox"
+                    class="appearance-none w-6 h-6 border border-[var(--border-storm)] rounded-[2px] checked:bg-[var(--bg-deep-emerald)] checked:border-transparent focus:outline-none peer" />
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="absolute start-1 top-1 w-4 h-4 text-[var(--color-white)] pointer-events-none scale-0 peer-checked:scale-100 transition-transform">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+
+                <div>
+                    <label class="text-[var(--color-charcoal)] font-semibold cursor-pointer">
+                        متحدثين خارجيين</label>
+                </div>
+            </div>
+        </div>
+        <div
+            class="px-6 py-4 rounded-lg border border-[var(--bg-slate-light)] bg-white mb-6 flex flex-col sm:flex-row gap-3 border-s-8 border-s-[var(--border-light-blue)]">
+            <div>
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0 20C0 8.954 8.954 0 20 0s20 8.954 20 20-8.954 20-20 20S0 31.046 0 20z" fill="#EFF8FF" />
+                    <path
+                        d="m19.575 19.793-.207-.001a.625.625 0 0 1 0-1.25h.029c.17 0 .355 0 .511.02.183.025.417.088.613.285.197.196.26.43.284.613.021.156.021.34.021.511v4.196a.625.625 0 0 1-1.25 0v-4.374zM19.993 15.833a.833.833 0 0 0 0 1.667H20a.833.833 0 1 0 0-1.667h-.007z"
+                        fill="#175CD3" />
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M11.041 20a8.958 8.958 0 1 0 17.917 0 8.958 8.958 0 0 0-17.917 0zm8.958 7.708a7.708 7.708 0 1 1 0-15.416 7.708 7.708 0 0 1 0 15.416z"
+                        fill="#175CD3" />
+                </svg>
+            </div>
+            <div>
+                <h4 class="text-[var(--color-charcoal)] mb-2 font-bold">
+                    ضوابط بيانات المشاركين (المتحدثين) </h4>
+                <ul class="text-[var(--text-color)]">
+                    <li>
+                        لا يتطلب ادخال معلومات الشخصيات الاعتبارية كالوزراء، رؤساء الدول الحاليين...
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <p-tabs value="0">
+            <p-tablist class="my-2 main-tabs">
+                <p-tab value="0">متحدثين من المسجلين بالهيئة</p-tab>
+                <p-tab value="1">متحدثين خارجيين</p-tab>
+
+            </p-tablist>
+            <p-tabpanels class="!p-0">
+                <p-tabpanel value="0">
+                    <div
+                        class="px-6 py-4 rounded-lg border border-[var(--bg-slate-light)] bg-white mb-6 flex flex-col sm:flex-row gap-3 border-s-8 border-s-[var(--border-light-blue)] mt-4">
+                        <div>
+                            <svg width="40" height="40" viewBox="0 0 40 40" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M0 20C0 8.954 8.954 0 20 0s20 8.954 20 20-8.954 20-20 20S0 31.046 0 20z"
+                                    fill="#EFF8FF" />
+                                <path
+                                    d="m19.575 19.793-.207-.001a.625.625 0 0 1 0-1.25h.029c.17 0 .355 0 .511.02.183.025.417.088.613.285.197.196.26.43.284.613.021.156.021.34.021.511v4.196a.625.625 0 0 1-1.25 0v-4.374zM19.993 15.833a.833.833 0 0 0 0 1.667H20a.833.833 0 1 0 0-1.667h-.007z"
+                                    fill="#175CD3" />
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M11.041 20a8.958 8.958 0 1 0 17.917 0 8.958 8.958 0 0 0-17.917 0zm8.958 7.708a7.708 7.708 0 1 1 0-15.416 7.708 7.708 0 0 1 0 15.416z"
+                                    fill="#175CD3" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="text-[var(--color-charcoal)] mb-2 font-bold">
+                                ضوابط بيانات المشاركين (المتحدثين) </h4>
+                            <ul class="text-[var(--text-color)]">
+                                <li>
+                                    لا يتطلب ادخال معلومات الشخصيات الاعتبارية كالوزراء، رؤساء الدول الحاليين...
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class=" grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6 items-end">
+
+                        <div class="relative w-full lg:col-span-5">
+                            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                                رقم وثيقة المتحدث </label>
+                            <input pInputText class="peer" type="email" placeholder="رقم وثيقة المتحدث" fluid="true" />
+                            <span
+                                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+                        </div>
+                        <div class="relative w-full lg:col-span-5">
+                            <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                                رقم جوال المتحدث </label>
+                            <input pInputText class="peer" type="email" placeholder="رقم جوال المتحدث" fluid="true" />
+                            <span
+                                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+                        </div>
+                        <div class="lg:col-span-2 ms-auto">
+                            <button class="black-btn btn ms-auto">
+                                <i class="pi pi-plus"></i>
+                                اضافة
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-end mb-6">
+                        <div>
+                            <div>
+                                <h4 class="text-[var(--color-onyx)] text-sm mb-1">
+                                    اجمالي المتحدثين 22 ، متبقي تغطيه 22 متحدث </h4>
+                                <div class="h-1 bg-[var(--bg-gray-light)] rounded relative">
+                                    <span
+                                        class="absolute bottom-0 start-0 w-[50%] h-full bg-[var(--bg-forest-green)] rounded"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn !text-[#b42318]  whitespace-nowrap ">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M7.917 14.375a.625.625 0 0 1-.625-.625v-5a.625.625 0 1 1 1.25 0v5c0 .345-.28.625-.625.625zM12.708 8.75a.625.625 0 1 0-1.25 0v5a.625.625 0 0 0 1.25 0v-5z"
+                                    fill="#B42318" />
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M10.055 1.042h-.053c-.421 0-.778 0-1.075.027-.314.029-.607.09-.89.241a2.29 2.29 0 0 0-.32.205c-.254.196-.432.437-.589.71-.147.26-.295.584-.47.968l-.35.766H2.5a.625.625 0 1 0 0 1.25h.662l.47 7.79c.063 1.042.113 1.868.216 2.528.107.677.278 1.241.621 1.734.314.452.719.832 1.188 1.119.513.313 1.086.45 1.768.515.665.064 1.493.064 2.537.064h.064c1.042 0 1.869 0 2.533-.064.682-.065 1.254-.202 1.767-.514a3.958 3.958 0 0 0 1.187-1.117c.344-.492.515-1.055.623-1.731.104-.66.155-1.484.22-2.524l.482-7.8h.662a.625.625 0 1 0 0-1.25h-3.729l-.41-.845c-.178-.37-.33-.684-.48-.933a2.278 2.278 0 0 0-.59-.684 2.29 2.29 0 0 0-.314-.198 2.278 2.278 0 0 0-.873-.231c-.29-.026-.638-.026-1.049-.026zm5.53 4.167h-2.192a.62.62 0 0 1-.026 0H4.414l.464 7.683c.065 1.08.112 1.847.205 2.441.092.584.22.94.412 1.214.215.31.492.57.813.765.286.175.648.282 1.237.339.598.057 1.366.058 2.449.058 1.081 0 1.848-.001 2.446-.058.588-.057.95-.163 1.235-.338.321-.195.598-.455.813-.764.192-.274.32-.629.413-1.212.094-.593.142-1.358.209-2.438l.475-7.69zm-3.203-1.25h-4.7l.102-.223c.189-.415.314-.687.43-.89.11-.194.189-.281.264-.339.046-.035.094-.066.145-.093.084-.045.196-.08.417-.1.234-.021.534-.022.989-.022.444 0 .736 0 .964.02.216.02.326.054.408.097.05.026.098.056.143.09.075.055.154.14.265.325.118.196.246.459.44.859l.133.276z"
+                                    fill="#B42318" />
+                            </svg>
+
+                            حذف كل المتحدثين
+                        </button>
+                    </div>
+                    <div class="relative pb-[120px] sm:pb-[75px] ">
+                        <p-table [value]="attendance">
+                            <ng-template #header>
+                                <tr>
+                                    <th></th>
+                                    <th>الاسم رباعي</th>
+                                    <th>خيارات</th>
+                                </tr>
+                            </ng-template>
+                            <ng-template #body let-attendance>
+                                <tr>
+                                    <td class="w-[36px]">
+                                        <div class="relative flex gap-2">
+                                            <input type="checkbox"
+                                                class="appearance-none w-6 h-6 border border-[var(--border-storm)] rounded-[2px] checked:bg-[var(--bg-deep-emerald)] checked:border-transparent focus:outline-none peer" />
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                                stroke-linecap="round" stroke-linejoin="round"
+                                                class="absolute start-1 top-1 w-4 h-4 text-[var(--color-white)] pointer-events-none scale-0 peer-checked:scale-100 transition-transform">
+                                                <polyline points="20 6 9 17 4 12"></polyline>
+                                            </svg>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        محمد أحمد طه محمود
+                                    </td>
+                                    <td class="w-[36px]">
+                                        <div class="actions flex gap-2">
+                                            <button class="table-action-red-btn">
+                                                <img src="/assets/icons/delete-action.svg" alt="حذف" />
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </ng-template>
+                        </p-table>
+                        <p-paginator class="mt-6" (onPageChange)="onPageChange($event)" [first]="first" [rows]="rows"
+                            [totalRecords]="120" [rowsPerPageOptions]="[10, 20, 30]" />
+                        <div
+                            class="flex flex-wrap items-center gap-6 justify-between w-full absolute bg-white bottom-0 px-6 py-3">
+                            <div class="flex items-center flex-wrap">
+                                <button class="pe-4">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                            d="M4.558 4.558a.625.625 0 0 1 .884 0L10 9.116l4.558-4.558a.625.625 0 1 1 .884.884L10.884 10l4.558 4.558a.625.625 0 1 1-.884.884L10 10.884l-4.558 4.558a.625.625 0 1 1-.884-.884L9.116 10 4.558 5.442a.625.625 0 0 1 0-.884z"
+                                            fill="#161616" />
+                                    </svg>
+                                </button>
+                                <div class="flex gap-2 items-center border-s border-[var(--border-silver)] ps-4">
+                                    <div
+                                        class="bg-[var(--bg-soft-gray)] rounded-full border border-[var(--border-gray-light)]">
+                                        22</div>
+                                    <span class="text-[var(--color-onyx)] text-sm">متحدث من اجمالي 1000</span>
+                                </div>
+                            </div>
+                            <button class=" btn red-btn">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M7.917 14.375a.625.625 0 0 1-.625-.625v-5a.625.625 0 1 1 1.25 0v5c0 .345-.28.625-.625.625zM12.708 8.75a.625.625 0 1 0-1.25 0v5a.625.625 0 0 0 1.25 0v-5z"
+                                        fill="#fff" />
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                        d="M10.055 1.042h-.053c-.421 0-.778 0-1.075.027-.314.029-.607.09-.89.241a2.29 2.29 0 0 0-.32.205c-.254.196-.432.437-.589.71-.147.26-.295.584-.47.968l-.35.766H2.5a.625.625 0 1 0 0 1.25h.662l.47 7.79c.063 1.042.113 1.868.216 2.528.107.677.278 1.241.621 1.734.314.452.719.832 1.188 1.119.513.313 1.086.45 1.768.515.665.064 1.493.064 2.537.064h.064c1.042 0 1.869 0 2.533-.064.682-.065 1.254-.202 1.767-.514a3.958 3.958 0 0 0 1.187-1.117c.344-.492.515-1.055.623-1.731.104-.66.155-1.484.22-2.524l.482-7.8h.662a.625.625 0 1 0 0-1.25h-3.729l-.41-.845c-.178-.37-.33-.684-.48-.933a2.278 2.278 0 0 0-.59-.684 2.29 2.29 0 0 0-.314-.198 2.278 2.278 0 0 0-.873-.231c-.29-.026-.638-.026-1.049-.026zm5.53 4.167h-2.192a.62.62 0 0 1-.026 0H4.414l.464 7.683c.065 1.08.112 1.847.205 2.441.092.584.22.94.412 1.214.215.31.492.57.813.765.286.175.648.282 1.237.339.598.057 1.366.058 2.449.058 1.081 0 1.848-.001 2.446-.058.588-.057.95-.163 1.235-.338.321-.195.598-.455.813-.764.192-.274.32-.629.413-1.212.094-.593.142-1.358.209-2.438l.475-7.69zm-3.203-1.25h-4.7l.102-.223c.189-.415.314-.687.43-.89.11-.194.189-.281.264-.339.046-.035.094-.066.145-.093.084-.045.196-.08.417-.1.234-.021.534-.022.989-.022.444 0 .736 0 .964.02.216.02.326.054.408.097.05.026.098.056.143.09.075.055.154.14.265.325.118.196.246.459.44.859l.133.276z"
+                                        fill="#fff" />
+                                </svg>
+                                حذف المتحدثين (22)
+                            </button>
+                        </div>
+                    </div>
+                </p-tabpanel>
+                <p-tabpanel value="1">
+                    <div
+                        class="px-6 py-4 rounded-lg border border-[var(--bg-slate-light)] bg-[var(--bg-white)] mb-12 flex flex-col sm:flex-row gap-3 border-s-8 border-s-[var(--border-light-blue)] mt-4">
+                        <div>
+                            <svg width="40" height="40" viewBox="0 0 40 40" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M0 20C0 8.954 8.954 0 20 0s20 8.954 20 20-8.954 20-20 20S0 31.046 0 20z"
+                                    fill="#EFF8FF" />
+                                <path
+                                    d="m19.575 19.793-.207-.001a.625.625 0 0 1 0-1.25h.029c.17 0 .355 0 .511.02.183.025.417.088.613.285.197.196.26.43.284.613.021.156.021.34.021.511v4.196a.625.625 0 0 1-1.25 0v-4.374zM19.993 15.833a.833.833 0 0 0 0 1.667H20a.833.833 0 1 0 0-1.667h-.007z"
+                                    fill="#175CD3" />
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M11.041 20a8.958 8.958 0 1 0 17.917 0 8.958 8.958 0 0 0-17.917 0zm8.958 7.708a7.708 7.708 0 1 1 0-15.416 7.708 7.708 0 0 1 0 15.416z"
+                                    fill="#175CD3" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="text-[var(--color-charcoal)] mb-2 font-bold">
+                                تحميل نموذج القائمة</h4>
+                            <ul class="text-[var(--text-color)]">
+                                <li>
+                                    نموذج القائمة يوضح الأعمدة و البيانات المطلوبة و التي يلزم إدخالها صحيحة، بعد تعبئة
+                                    البيانات، أعد إرفاق الملف لاستكمال
+                                    الإجراء.
+                                </li>
+                            </ul>
+                            <div class="flex gap-2 items-center mt-6">
+                                <button class="btn gray-btn">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M10.625 4.167a.625.625 0 1 0-1.25 0v7.052l-.005-.006a21.817 21.817 0 0 1-.508-.631l-.037-.048a7.882 7.882 0 0 0-.46-.553.625.625 0 0 0-.896.872c.074.076.195.227.373.453l.039.05c.158.202.344.439.536.665.205.242.434.493.664.689.115.098.245.194.384.27.135.071.32.145.535.145.216 0 .4-.074.536-.146.139-.074.269-.171.384-.27.23-.195.459-.446.664-.688.191-.226.377-.463.536-.665l.039-.05a7.21 7.21 0 0 1 .373-.453.625.625 0 1 0-.896-.872c-.131.135-.3.35-.46.553l-.037.048c-.161.204-.333.423-.509.63l-.005.007V4.167zM4.167 15.209a.625.625 0 1 0 0 1.25h11.667a.625.625 0 0 0 0-1.25H4.167z"
+                                            fill="#161616" />
+                                    </svg>
+                                    تحميل النموذج
+                                </button>
+                                <button class="btn black-btn" (click)="openTermsAndConditionsModal()">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                            d="M10 13.125a3.125 3.125 0 1 1 0-6.25 3.125 3.125 0 0 1 0 6.25zM8.125 10a1.875 1.875 0 1 0 3.75 0 1.875 1.875 0 0 0-3.75 0z"
+                                            fill="#fff" />
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                            d="M10 3.542c-2.142 0-3.978.943-5.4 2.052-1.422 1.111-2.474 2.423-3.062 3.248l-.044.061c-.211.294-.452.629-.452 1.097 0 .469.24.804.452 1.097l.044.062c.588.825 1.64 2.136 3.063 3.247 1.421 1.11 3.257 2.053 5.4 2.053 2.142 0 3.978-.943 5.4-2.053 1.422-1.11 2.473-2.422 3.061-3.247l.045-.062c.21-.293.452-.628.452-1.097 0-.468-.241-.803-.452-1.097l-.045-.061c-.588-.825-1.64-2.137-3.062-3.248-1.421-1.11-3.258-2.052-5.4-2.052zM2.556 9.567c.55-.771 1.521-1.978 2.814-2.987C6.664 5.57 8.235 4.792 10 4.792c1.766 0 3.337.778 4.63 1.788 1.293 1.009 2.265 2.216 2.815 2.987.136.191.2.284.24.359.024.047.024.06.024.072v.004c0 .013 0 .026-.025.073a3.593 3.593 0 0 1-.24.358c-.55.772-1.52 1.979-2.813 2.988-1.294 1.01-2.865 1.788-4.63 1.788-1.766 0-3.337-.778-4.631-1.788-1.293-1.01-2.264-2.216-2.814-2.988-.136-.19-.201-.284-.24-.358-.024-.047-.024-.06-.024-.073v-.004c0-.012 0-.025.024-.072a3.56 3.56 0 0 1 .24-.359z"
+                                            fill="#fff" />
+                                    </svg>
+                                    شروط و ضوابط إضافة متحدث
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <label class="label" for="regionSelect">
+                            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                            رفع الملف </label>
+                        <p class="text-[var(--color-storm)] text-sm my-2 mb-4">
+                            الحد الأقصى لحجم الملف المسموح به هو 2 ميجابايت، وتشمل الصيغ المدعومة .jpg و .png و .pdf.
+                        </p>
+                        <label for="file" class="btn black-btn w-fit">تصفح الملفات</label>
+                        <input type="file" hidden id="file" />
+                    </div>
+                    <div class="flex justify-between items-end mb-6">
+                        <div>
+                            <div>
+                                <h4 class="text-[var(--color-onyx)] text-sm mb-1">
+                                    اجمالي المتحدثين 22 ، متبقي تغطيه 22 متحدث </h4>
+                                <div class="h-1 bg-[var(--bg-gray-light)] rounded relative">
+                                    <span
+                                        class="absolute bottom-0 start-0 w-[50%] h-full bg-[var(--bg-forest-green)] rounded"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn !text-[#b42318]  whitespace-nowrap ">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M7.917 14.375a.625.625 0 0 1-.625-.625v-5a.625.625 0 1 1 1.25 0v5c0 .345-.28.625-.625.625zM12.708 8.75a.625.625 0 1 0-1.25 0v5a.625.625 0 0 0 1.25 0v-5z"
+                                    fill="#B42318" />
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M10.055 1.042h-.053c-.421 0-.778 0-1.075.027-.314.029-.607.09-.89.241a2.29 2.29 0 0 0-.32.205c-.254.196-.432.437-.589.71-.147.26-.295.584-.47.968l-.35.766H2.5a.625.625 0 1 0 0 1.25h.662l.47 7.79c.063 1.042.113 1.868.216 2.528.107.677.278 1.241.621 1.734.314.452.719.832 1.188 1.119.513.313 1.086.45 1.768.515.665.064 1.493.064 2.537.064h.064c1.042 0 1.869 0 2.533-.064.682-.065 1.254-.202 1.767-.514a3.958 3.958 0 0 0 1.187-1.117c.344-.492.515-1.055.623-1.731.104-.66.155-1.484.22-2.524l.482-7.8h.662a.625.625 0 1 0 0-1.25h-3.729l-.41-.845c-.178-.37-.33-.684-.48-.933a2.278 2.278 0 0 0-.59-.684 2.29 2.29 0 0 0-.314-.198 2.278 2.278 0 0 0-.873-.231c-.29-.026-.638-.026-1.049-.026zm5.53 4.167h-2.192a.62.62 0 0 1-.026 0H4.414l.464 7.683c.065 1.08.112 1.847.205 2.441.092.584.22.94.412 1.214.215.31.492.57.813.765.286.175.648.282 1.237.339.598.057 1.366.058 2.449.058 1.081 0 1.848-.001 2.446-.058.588-.057.95-.163 1.235-.338.321-.195.598-.455.813-.764.192-.274.32-.629.413-1.212.094-.593.142-1.358.209-2.438l.475-7.69zm-3.203-1.25h-4.7l.102-.223c.189-.415.314-.687.43-.89.11-.194.189-.281.264-.339.046-.035.094-.066.145-.093.084-.045.196-.08.417-.1.234-.021.534-.022.989-.022.444 0 .736 0 .964.02.216.02.326.054.408.097.05.026.098.056.143.09.075.055.154.14.265.325.118.196.246.459.44.859l.133.276z"
+                                    fill="#B42318" />
+                            </svg>
+
+                            حذف كل المتحدثين
+                        </button>
+                    </div>
+                    <div class="relative pb-[75px]">
+                        <p-table [value]="attendance">
+                            <ng-template #header>
+                                <tr>
+                                    <th></th>
+                                    <th>الاسم رباعي</th>
+                                    <th>خيارات</th>
+                                </tr>
+                            </ng-template>
+                            <ng-template #body let-attendance>
+                                <tr>
+                                    <td class="w-[36px]">
+                                        <div class="relative flex gap-2">
+                                            <input type="checkbox"
+                                                class="appearance-none w-6 h-6 border border-[var(--border-storm)] rounded-[2px] checked:bg-[var(--bg-deep-emerald)] checked:border-transparent focus:outline-none peer" />
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                                stroke-linecap="round" stroke-linejoin="round"
+                                                class="absolute start-1 top-1 w-4 h-4 text-[var(--color-white)] pointer-events-none scale-0 peer-checked:scale-100 transition-transform">
+                                                <polyline points="20 6 9 17 4 12"></polyline>
+                                            </svg>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        محمد أحمد طه محمود
+                                    </td>
+                                    <td class="w-[36px]">
+                                        <div class="actions flex gap-2">
+                                            <button class="table-action-red-btn">
+                                                <img src="/assets/icons/delete-action.svg" alt="حذف" />
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </ng-template>
+                        </p-table>
+                        <p-paginator class="mt-6" (onPageChange)="onPageChange($event)" [first]="first" [rows]="rows"
+                            [totalRecords]="120" [rowsPerPageOptions]="[10, 20, 30]" />
+                        <div
+                            class="flex wrap items-center gap-6 justify-between w-full absolute bg-white bottom-0 px-6 py-3">
+                            <div class="flex items-center">
+                                <button class="pe-4">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                            d="M4.558 4.558a.625.625 0 0 1 .884 0L10 9.116l4.558-4.558a.625.625 0 1 1 .884.884L10.884 10l4.558 4.558a.625.625 0 1 1-.884.884L10 10.884l-4.558 4.558a.625.625 0 1 1-.884-.884L9.116 10 4.558 5.442a.625.625 0 0 1 0-.884z"
+                                            fill="#161616" />
+                                    </svg>
+                                </button>
+                                <div class="flex gap-2 items-center border-s border-[var(--border-silver)] ps-4">
+                                    <div
+                                        class="bg-[var(--bg-soft-gray)] rounded-full border border-[var(--border-gray-light)]">
+                                        22</div>
+                                    <span class="text-[var(--color-onyx)] text-sm">متحدث من اجمالي 1000</span>
+                                </div>
+                            </div>
+                            <button class=" btn red-btn">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M7.917 14.375a.625.625 0 0 1-.625-.625v-5a.625.625 0 1 1 1.25 0v5c0 .345-.28.625-.625.625zM12.708 8.75a.625.625 0 1 0-1.25 0v5a.625.625 0 0 0 1.25 0v-5z"
+                                        fill="#fff" />
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                        d="M10.055 1.042h-.053c-.421 0-.778 0-1.075.027-.314.029-.607.09-.89.241a2.29 2.29 0 0 0-.32.205c-.254.196-.432.437-.589.71-.147.26-.295.584-.47.968l-.35.766H2.5a.625.625 0 1 0 0 1.25h.662l.47 7.79c.063 1.042.113 1.868.216 2.528.107.677.278 1.241.621 1.734.314.452.719.832 1.188 1.119.513.313 1.086.45 1.768.515.665.064 1.493.064 2.537.064h.064c1.042 0 1.869 0 2.533-.064.682-.065 1.254-.202 1.767-.514a3.958 3.958 0 0 0 1.187-1.117c.344-.492.515-1.055.623-1.731.104-.66.155-1.484.22-2.524l.482-7.8h.662a.625.625 0 1 0 0-1.25h-3.729l-.41-.845c-.178-.37-.33-.684-.48-.933a2.278 2.278 0 0 0-.59-.684 2.29 2.29 0 0 0-.314-.198 2.278 2.278 0 0 0-.873-.231c-.29-.026-.638-.026-1.049-.026zm5.53 4.167h-2.192a.62.62 0 0 1-.026 0H4.414l.464 7.683c.065 1.08.112 1.847.205 2.441.092.584.22.94.412 1.214.215.31.492.57.813.765.286.175.648.282 1.237.339.598.057 1.366.058 2.449.058 1.081 0 1.848-.001 2.446-.058.588-.057.95-.163 1.235-.338.321-.195.598-.455.813-.764.192-.274.32-.629.413-1.212.094-.593.142-1.358.209-2.438l.475-7.69zm-3.203-1.25h-4.7l.102-.223c.189-.415.314-.687.43-.89.11-.194.189-.281.264-.339.046-.035.094-.066.145-.093.084-.045.196-.08.417-.1.234-.021.534-.022.989-.022.444 0 .736 0 .964.02.216.02.326.054.408.097.05.026.098.056.143.09.075.055.154.14.265.325.118.196.246.459.44.859l.133.276z"
+                                        fill="#fff" />
+                                </svg>
+                                حذف المتحدثين (22)
+                            </button>
+                        </div>
+                    </div>
+                </p-tabpanel>
+            </p-tabpanels>
+        </p-tabs>
+        <div class="actions mt-6 flex items-center justify-between gap-4">
+            <button class="btn gray-btn border border-[#d2d6db] !bg-[#fff] hover:!bg-[#d2d6db]">
+                الغاء
+            </button>
+            <button class="btn green-btn">
+                تحديث بيانات المتحدثين
+            </button>
+        </div>
+    </div>
+</div>

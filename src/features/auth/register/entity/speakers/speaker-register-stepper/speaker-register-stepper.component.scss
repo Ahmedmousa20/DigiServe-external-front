@@ -1,0 +1,68 @@
+::ng-deep {
+  .p-stepper .p-step-header {
+    pointer-events: none !important;
+    cursor: default !important;
+  }
+
+  .p-step-number {
+    cursor: default !important;
+    font-weight: bold !important;
+    background-color: #e8e8e8 !important;
+    color: #999999 !important;
+    border-color: #e8e8e8 !important;
+  }
+
+  .p-step-number * {
+    color: #999999 !important;
+  }
+
+  section .p-step.p-step-active .p-step-number {
+    background-color: #fff !important;
+    color: #074d31 !important;
+    border-color: #074d31 !important;
+  }
+
+  .p-step.p-step-active .p-step-number * {
+    color: #ffffff !important;
+  }
+
+  .p-step-title {
+    cursor: default !important;
+  }
+
+  .p-step-header {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start !important;
+  }
+
+  .p-step-active .p-step-header {
+    p {
+      font-weight: bold;
+      color: var(--color-onyx);
+    }
+  }
+
+  .p-step.p-step-active .p-step-number {
+    background-color: #074d31 !important;
+  }
+
+  .p-stepper-separator {
+    position: absolute;
+    top: 24px;
+  }
+
+  .p-steppanel .p-stepper-separator {
+    display: none;
+  }
+  .p-disabled, .p-component:disabled {
+    opacity: 1;
+  }
+  .p-step-number {
+    background-color: #fff !important;
+  }
+  .completed-step {
+    background-color: #1b8354 !important;
+    color: #fff !important;
+  }
+}

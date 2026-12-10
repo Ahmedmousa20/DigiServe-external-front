@@ -1,0 +1,53 @@
+<div class="home-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+    <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+        <p-breadcrumb class="max-w-full" [model]="items" [home]="home" />
+        <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">
+            الاشعارات
+        </h3>
+    </div>
+
+    <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6">
+        <div class="flex flex-col gap-0">
+            <div class="flex gap-4 p-5 sm:p-4 border-b border-[#e5e7eb] transition-colors hover:bg-[#f9fafb] last:border-b-0"
+                *ngFor="let notification of notifications">
+                <div class="flex-shrink-0">
+                    <div class="w-12 h-12 md:w-10 md:h-10 flex items-center justify-center rounded-lg bg-[#f3fcf6]">
+                        <svg class="w-6 h-6 md:w-5 md:h-5" viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M12 1.25c-4.546 0-8.274 3.572-8.274 8.03 0 1.027-.071 1.793-.553 2.482-.088.125-.182.249-.284.385l-.082.109c-.131.174-.273.366-.406.568-.262.4-.522.885-.611 1.454-.292 1.859 1.056 3.046 2.363 3.572 4.642 1.867 11.053 1.867 15.696 0 1.307-.526 2.655-1.713 2.363-3.572-.09-.569-.35-1.055-.612-1.454a11.124 11.124 0 0 0-.405-.568l-.082-.11c-.102-.135-.196-.259-.284-.384-.482-.69-.553-1.455-.553-2.483 0-4.457-3.729-8.029-8.275-8.029zM5.227 9.28c0-3.583 3.01-6.53 6.775-6.53 3.765 0 6.775 2.947 6.775 6.53 0 1.052.053 2.241.825 3.344l.002.003c.103.146.214.293.319.432l.073.098c.129.17.247.33.352.49.213.324.342.6.383.864.133.846-.42 1.537-1.441 1.947-4.283 1.723-10.293 1.723-14.576 0-1.021-.41-1.574-1.1-1.441-1.947.041-.263.17-.54.383-.863.105-.16.223-.32.351-.492l.074-.097c.104-.139.216-.286.319-.432l.002-.003c.771-1.103.825-2.292.825-3.345z"
+                                fill="#1B8354" />
+                            <path
+                                d="M9.463 20.409a.75.75 0 1 0-.923 1.182c.93.727 2.146 1.159 3.462 1.159 1.315 0 2.53-.432 3.461-1.159a.75.75 0 0 0-.923-1.182c-.661.517-1.55.841-2.538.841-.99 0-1.878-.325-2.539-.841z"
+                                fill="#1B8354" />
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="flex-1 flex flex-col gap-2 min-w-0">
+                    <div class="flex justify-between items-start gap-4 flex-col md:flex-row md:gap-4">
+                        <h4 class="text-lg md:text-base font-semibold text-[var(--color-charcoal)] m-0 leading-snug">
+                            {{ notification.title }}
+                        </h4>
+                        <span class="text-sm md:text-[13px] text-[var(--text-color)] whitespace-nowrap flex-shrink-0">
+                            {{ notification.time }}
+                        </span>
+                    </div>
+                    <p class="text-sm md:text-[13px] text-[var(--text-color)] m-0 leading-relaxed">
+                        {{ notification.description }}
+                    </p>
+                    <div class="text-end">
+                        <a href="#"
+                            class="text-sm md:text-[13px] text-[var(--color-green)] font-medium inline-block mt-1 underline hover:no-underline transition-all">
+                            عرض التفاصيل
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <a href="#"
+            class="bg-[var(--bg-gray-light-main)] block text-center p-2 hover:bg-[var(--border-silver)] font-medium mt-2 rounded transition-colors">
+            عرض المزيد
+        </a>
+    </div>
+</div>

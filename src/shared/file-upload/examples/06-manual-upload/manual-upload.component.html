@@ -1,0 +1,193 @@
+<div class="manual-upload-example">
+  <h2>Manual Upload Mode Example</h2>
+  
+  <p class="description">
+    This example demonstrates manual upload mode where you have full control over the upload process.
+    Files are not automatically uploaded - instead, you handle the upload logic yourself.
+  </p>
+
+  <div class="example-section">
+    <h3>File Upload Component</h3>
+    
+    <!-- 
+      FileUploadComponent in manual mode (autoUpload = false)
+      
+      Key configuration:
+      - autoUpload: false - Disables automatic upload, parent handles upload
+      - multiple: true - Allows multiple file selection
+      - [(files)]: Two-way binding to track uploaded files
+      - (filesSelected): Event fired when files are selected and validated
+      - (fileRemoved): Event fired when a file is removed
+      - (validationError): Event fired when validation fails
+    -->
+    <app-file-upload
+      [autoUpload]="false"
+      [multiple]="true"
+      [maxFileCount]="5"
+      [maxFileSize]="10485760"
+      [(files)]="uploadedFiles"
+      (filesSelected)="onFilesSelected($event)"
+      (fileRemoved)="onFileRemoved($event)"
+      (validationError)="onValidationError($event)"
+      uploadZoneText="Select files for manual upload"
+      uploadZoneSubText="Files will be uploaded using custom logic with progress tracking">
+    </app-file-upload>
+  </div>
+
+  <div class="example-section" *ngIf="uploadedFiles.length > 0">
+    <h3>Upload Controls</h3>
+    
+    <div class="file-controls">
+      <div *ngFor="let file of uploadedFiles" class="file-control-item">
+        <div class="file-info">
+          <span class="file-name">{{ file.name }}</span>
+          <span class="file-status" [ngClass]="'status-' + file.status">
+            {{ file.status }}
+          </span>
+          <span class="file-error" *ngIf="file.error">
+            {{ file.error }}
+          </span>
+          <span class="retry-count" *ngIf="getRetryCount(file) > 0">
+            (Retry {{ getRetryCount(file) }}/3)
+          </span>
+        </div>
+        
+        <div class="file-actions">
+          <!-- Cancel button - shown during upload -->
+          <button 
+            *ngIf="canCancelUpload(file)"
+            (click)="cancelUpload(file)"
+            class="btn-cancel"
+            type="button">
+            Cancel Upload
+          </button>
+          
+          <!-- Retry button - shown after error -->
+          <button 
+            *ngIf="canRetryUpload(file)"
+            (click)="retryUpload(file)"
+            class="btn-retry"
+            type="button">
+            Retry Upload
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="example-section info-section">
+    <h3>How It Works</h3>
+    
+    <div class="info-content">
+      <h4>1. File Selection</h4>
+      <p>
+        When files are selected, the component validates them and emits the <code>filesSelected</code> event.
+        The component does NOT automatically upload - you must handle the upload yourself.
+      </p>
+
+      <h4>2. Custom Upload Logic</h4>
+      <p>
+        In the <code>onFilesSelected()</code> handler, we implement custom upload logic:
+      </p>
+      <ul>
+        <li>Create a cancellation subject for each upload</li>
+        <li>Call our upload service (mock service in this example)</li>
+        <li>Track upload progress using HttpEventType.UploadProgress</li>
+        <li>Update file status using <code>updateFileStatus()</code></li>
+      </ul>
+
+      <h4>3. Progress Tracking</h4>
+      <p>
+        As the upload progresses, we call <code>updateFileStatus()</code> to update:
+      </p>
+      <ul>
+        <li>Status: UPLOADING, SUCCESS, or ERROR</li>
+        <li>Progress: 0-100 percentage</li>
+        <li>Error message: If upload fails</li>
+      </ul>
+
+      <h4>4. Cancellation</h4>
+      <p>
+        We use RxJS subjects to implement upload cancellation:
+      </p>
+      <ul>
+        <li>Create a Subject for each upload</li>
+        <li>Use <code>takeUntil(cancellation$)</code> in the upload pipeline</li>
+        <li>Emit on the subject to cancel the upload</li>
+      </ul>
+
+      <h4>5. Retry Logic</h4>
+      <p>
+        Failed uploads can be retried automatically or manually:
+      </p>
+      <ul>
+        <li>Automatic: Use RxJS <code>retry()</code> operator with exponential backoff</li>
+        <li>Manual: Provide a retry button that calls <code>retryUpload()</code></li>
+        <li>Track retry attempts to limit retries</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="example-section code-section">
+    <h3>Key Code Snippets</h3>
+    
+    <div class="code-block">
+      <h4>Handle Files Selected</h4>
+      <pre><code>onFilesSelected(files: File[]): void {{'{'}}{{'{'}}
+  files.forEach(file => {{'{'}}{{'{'}}
+    const fileItem = this.uploadedFiles.find(f => f.file === file);
+    if (fileItem) {{'{'}}{{'{'}}
+      this.uploadFile(fileItem, file);
+    {{'}'}}
+  {{'}'}});
+{{'}'}}</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>Upload with Progress Tracking</h4>
+      <pre><code>this.uploadService.upload(file).subscribe({{'{'}}{{'{'}}
+  next: (event) => {{'{'}}{{'{'}}
+    if (event.type === HttpEventType.UploadProgress) {{'{'}}{{'{'}}
+      const progress = Math.round(100 * event.loaded / event.total!);
+      this.fileUploadComponent.updateFileStatus(
+        fileItem.id,
+        FileStatus.UPLOADING,
+        progress
+      );
+    {{'}'}} else if (event.type === HttpEventType.Response) {{'{'}}{{'{'}}
+      this.fileUploadComponent.updateFileStatus(
+        fileItem.id,
+        FileStatus.SUCCESS,
+        100
+      );
+    {{'}'}}
+  {{'}'}},
+  error: (error) => {{'{'}}{{'{'}}
+    this.fileUploadComponent.updateFileStatus(
+      fileItem.id,
+      FileStatus.ERROR,
+      0,
+      error.message
+    );
+  {{'}'}}
+{{'}'}});</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>Cancel Upload</h4>
+      <pre><code>cancelUpload(fileItem: FileUploadItem): void {{'{'}}{{'{'}}
+  const cancellation$ = this.uploadCancellations.get(fileItem.id);
+  if (cancellation$) {{'{'}}{{'{'}}
+    cancellation$.next();
+    cancellation$.complete();
+    this.fileUploadComponent.updateFileStatus(
+      fileItem.id,
+      FileStatus.ERROR,
+      0,
+      'Upload cancelled'
+    );
+  {{'}'}}
+{{'}'}}</code></pre>
+    </div>
+  </div>
+</div>

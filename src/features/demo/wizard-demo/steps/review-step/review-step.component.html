@@ -1,0 +1,13 @@
+<section class="step">
+  <h3 class="step-title">Review &amp; Submit</h3>
+
+  <div class="summary">
+    <h4>Payload</h4>
+    <pre>{{ payload | json }}</pre>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn outline" (click)="editProfile()">Edit Profile</button>
+    <button type="button" class="btn solid" (click)="stepper.next()">Submit</button>
+  </div>
+</section>

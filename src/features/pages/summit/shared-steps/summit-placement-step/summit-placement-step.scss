@@ -1,0 +1,17 @@
+:host(:not(.show-venue-errors)) app-validation-messages {
+  display: none;
+}
+
+// The DGA `.ng-touched.ng-invalid` rule colours the element carrying the classes; for these two
+// fields that element has no border, so colour the visible box like the other required fields.
+:host(.show-venue-errors) {
+  ::ng-deep p-inputnumber.ng-touched.ng-invalid input,
+  ::ng-deep .halls-invalid .p-select {
+    border-color: #b42318 !important;
+  }
+
+  ::ng-deep p-inputnumber.ng-touched.ng-invalid input::placeholder,
+  ::ng-deep .halls-invalid .p-select-label {
+    color: #b42318 !important;
+  }
+}

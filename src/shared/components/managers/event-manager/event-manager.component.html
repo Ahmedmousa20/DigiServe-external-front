@@ -1,0 +1,147 @@
+<div class="event-manager-component" [class.disabled]="disabled">
+  <!-- Label with required indicator -->
+  <label class="label mb-2 flex gap-1" [attr.for]="'event-manager-select'">
+    <span *ngIf="required" class="text-[var(--color-crimson)] font-[600]" aria-label="مطلوب">*</span>
+    <span class="text-[var(--color-onyx)]">{{ label }}</span>
+  </label>
+
+  <!-- Error Display -->
+  <div *ngIf="error"
+    class="error-banner mb-4 p-3 bg-red-50 border border-red-200 rounded text-red-700 flex items-center gap-2"
+    role="alert" aria-live="polite">
+    <i class="pi pi-exclamation-triangle" aria-hidden="true"></i>
+    <span>{{ error }}</span>
+  </div>
+
+  <!-- Main Content (always visible) -->
+  <div class="content">
+    <!-- Selection Controls -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+      <!-- Dropdown for selecting event managers -->
+      <div class="flex-1 relative">
+        <!-- Loading State for Dropdown -->
+        <div *ngIf="isLoading"
+          class="loading-dropdown p-3 border border-gray-300 rounded flex items-center gap-2 text-gray-500">
+          <i class="pi pi-spinner pi-spin" aria-hidden="true"></i>
+          <span>{{ 'MANAGER.EVENT_MANAGER.LOADING' | translate }}</span>
+        </div>
+
+        <!-- Dropdown (visible when not loading) -->
+        <div *ngIf="!isLoading">
+          <p-select class="w-full peer" [id]="'event-manager-select'"
+            [options]="multiple ? getAvailableEventManagersForDropdown() : availableEventManagers" optionLabel="nameAr"
+            optionValue="id" [placeholder]="placeholder" [disabled]="disabled"
+            [ngModel]="multiple ? null : (selectedEventManagers.length > 0 ? selectedEventManagers[0].id : null)"
+            [attr.aria-label]="label" [attr.aria-required]="required" [attr.aria-disabled]="disabled"
+            [attr.aria-describedby]="error ? 'error-message' : null" (onChange)="onEventManagerSelected($event.value)">
+          </p-select>
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            aria-hidden="true">
+          </span>
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <!-- Add New Event Manager Button (always visible) -->
+        <button type="button" class="btn black-btn flex items-center gap-2 px-4" [disabled]="disabled"
+          [attr.aria-label]="'MANAGER.EVENT_MANAGER.ADD_BUTTON_ARIA' | translate" [attr.aria-disabled]="disabled"
+          [title]="'MANAGER.EVENT_MANAGER.ADD_BUTTON_ARIA' | translate" (click)="openAddEventManagerModal()">
+          <i class="pi pi-plus" aria-hidden="true"></i>
+          <span>{{ 'MANAGER.EVENT_MANAGER.ADD_BUTTON' | translate }}</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Selected Event Managers Display -->
+    <div class="selected-managers mt-6" role="region" [attr.aria-label]="'قائمة ' + label + ' المختارين'">
+      <!-- Multiple Mode: Show list of selected managers -->
+      <div *ngIf="multiple">
+        <!-- Empty State -->
+        <div *ngIf="selectedEventManagers.length === 0"
+          class="empty-state p-4 text-center text-gray-500 border border-dashed border-gray-300 rounded" role="status">
+          <i class="pi pi-users text-2xl mb-2" aria-hidden="true"></i>
+          <p>{{ 'MANAGER.EVENT_MANAGER.EMPTY_STATE' | translate }}</p>
+        </div>
+
+        <!-- Selected Managers List -->
+        <div *ngIf="selectedEventManagers.length > 0" class="managers-list space-y-2" role="list"
+          [attr.aria-label]="label + ' المختارين: ' + selectedEventManagers.length">
+          <div *ngFor="let manager of selectedEventManagers; let i = index"
+            class="manager-item p-3 border border-gray-200 rounded flex items-center justify-between hover:bg-gray-50 transition-colors"
+            role="listitem" [attr.aria-label]="'مدير ' + (i + 1) + ': ' + manager.nameAr">
+            <div class="manager-info">
+              <div class="manager-name font-semibold text-[var(--color-charcoal)]">
+                {{ manager.nameAr }}
+              </div>
+              <div class="manager-details text-sm text-gray-600 mt-1">
+                <span class="me-3">
+                  <i class="pi pi-phone text-xs" aria-hidden="true"></i>
+                  <span class="sr-only">{{ 'MANAGER.EVENT_MANAGER.PHONE_LABEL' | translate }}</span>
+                  {{ manager.phoneNumber }}
+                </span>
+                <span>
+                  <i class="pi pi-envelope text-xs" aria-hidden="true"></i>
+                  <span class="sr-only">{{ 'MANAGER.EVENT_MANAGER.EMAIL_LABEL' | translate }}</span>
+                  {{ manager.email }}
+                </span>
+              </div>
+            </div>
+
+            <!-- Remove Button -->
+            <button type="button" class="remove-btn p-2 text-red-600 hover:bg-red-50 rounded transition-colors"
+              [disabled]="disabled"
+              [attr.aria-label]="('MANAGER.EVENT_MANAGER.REMOVE_BUTTON_ARIA' | translate: {name: manager.nameAr})"
+              [attr.aria-disabled]="disabled" (click)="onEventManagerRemoved(manager.id)"
+              [title]="'MANAGER.EVENT_MANAGER.REMOVE_BUTTON_TITLE' | translate">
+              <i class="pi pi-trash" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Single Mode: Show selected manager details (like in informative) -->
+      <div *ngIf="!multiple && selectedEventManagers.length > 0" class="selected-manager-details">
+        <div class="bg-[var(--bg-soft-gray)] p-6 rounded-2xl mb-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div>
+              <span class="text-[var(--color-smoke)] text-sm">{{ 'MANAGER.EVENT_MANAGER.MANAGER_NAME_LABEL' | translate
+                }}</span>
+              <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                {{ selectedEventManagers[0].nameAr }}
+              </h5>
+            </div>
+
+            <div>
+              <span class="text-[var(--color-smoke)] text-sm">{{ 'MANAGER.EVENT_MANAGER.PHONE_NUMBER_LABEL' | translate
+                }}</span>
+              <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                <bdi>
+                  {{ selectedEventManagers[0].phoneNumber }}
+                </bdi>
+              </h5>
+            </div>
+
+            <div *ngIf="selectedEventManagers[0].replacementPhoneNumber">
+              <span class="text-[var(--color-smoke)] text-sm">{{ 'MANAGER.EVENT_MANAGER.ALTERNATE_PHONE_LABEL' |
+                translate }}</span>
+              <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                <bdi>
+                  {{ selectedEventManagers[0].replacementPhoneNumber }}
+                </bdi>
+              </h5>
+            </div>
+
+            <div>
+              <span class="text-[var(--color-smoke)] text-sm">{{ 'MANAGER.EVENT_MANAGER.EMAIL_ADDRESS_LABEL' | translate
+                }}</span>
+              <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2 truncate">
+                {{ selectedEventManagers[0].email }}
+              </h5>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

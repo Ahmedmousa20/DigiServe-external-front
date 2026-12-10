@@ -1,0 +1,14 @@
+<!-- <span
+  class="flex items-center justify-center  rounded-full text-[var(--color-white)] p-2"
+   style="width: 22px; height: 22px"
+
+  [ngClass]="value ? 'bg-[var(--bg-forest-green)]' : 'bg-[var(--bg-crimson-dark)]'"
+>
+  <i class="pi" [ngClass]="value ? 'pi-check' : 'pi-times'"></i>
+</span> -->
+
+<div>
+  @if (value === true || value === false) {
+    <img [src]="'/assets/icons/' + (value ? 'success-icon.svg' : 'error-icon.svg')" alt="" />
+  }
+</div>
